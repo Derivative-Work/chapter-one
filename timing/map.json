@@ -6,8 +6,8 @@
   "duration": 329.96
  },
  "fps": 24,
- "duration": 391.9583,
- "frames": 9407,
+ "duration": 408.4583,
+ "frames": 9803,
  "segments": [
   {
    "id": "preroll",
@@ -34,9 +34,9 @@
    "type": "silence",
    "edit_start": 337.96,
    "why": "the run-out groove and the closing bookend: added sounds only",
-   "dur": 53.9983,
+   "dur": 70.4983,
    "to_end_of_shot": "84",
-   "edit_end": 391.9583
+   "edit_end": 408.4583
   }
  ],
  "dropped": [],
@@ -118,8 +118,8 @@
    "start": 361.9583,
    "start_frame": 8687,
    "first_shot": "81",
-   "end": 391.9583,
-   "end_frame": 9407,
+   "end": 408.4583,
+   "end_frame": 9803,
    "last_shot": "84"
   }
  ],
@@ -1911,17 +1911,18 @@
    "section": "Closing bookend",
    "type": "K",
    "start_frame": 9311,
-   "end_frame": 9407,
-   "frames": 96,
+   "end_frame": 9803,
+   "frames": 492,
    "start": 387.9583,
-   "end": 391.9583,
-   "dur": 4.0,
+   "end": 408.4583,
+   "dur": 20.5,
    "song_start": null,
    "song_end": null,
    "brief_time": "7:41–7:45",
    "cut_on": "End",
    "cut": {
-    "dur_s": 4.0
+    "dur_s": 20.5,
+    "note": "one group of links at a time at a fast reader's pace: 10 groups x 1.5 s + 5 further links x 0.8 s + 1.5 s hold (config/sleeve.json card_print.84.pace; human interventions 11). Was 4.0 s."
    },
    "shot": "A sources card in the liner-notes design, listing every link.",
    "insert": false
@@ -2087,7 +2088,7 @@
    "id": "room_tone_close",
    "source": "room_tone",
    "edit_start": 357.9583,
-   "dur": 34.0,
+   "dur": 50.5,
    "frame": 8591,
    "in_shot": "80",
    "gain_db": 0,

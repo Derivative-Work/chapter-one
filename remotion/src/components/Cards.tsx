@@ -3,7 +3,7 @@
 // which liner entries each card prints. The Suno CEO's quote and his walk-back are one note and are never split.
 import React from 'react';
 import {AbsoluteFill, interpolate, Easing} from 'remotion';
-import {H, LINER, LOOK, MONO, PAL, SANS, SERIF, SLEEVE, TYPE, W, clamp} from '../config';
+import {FPS, H, LINER, LOOK, MONO, PAL, SANS, SERIF, SLEEVE, STAMPS, TYPE, W, clamp} from '../config';
 
 const paper: React.CSSProperties = {background: `linear-gradient(180deg, ${PAL.paper} 0%, ${PAL.paper_shade} 100%)`, color: PAL.ink, fontFamily: SERIF};
 const ROWS: Record<string, any> = Object.fromEntries(LINER.rows.map((r: any) => [r.id, r]));
@@ -96,22 +96,53 @@ export const LinerCard2: React.FC<{local: number}> = ({local}) => {
   );
 };
 
-/** Every link in the liner notes (rows shown in the video, and the notes), once each, in the order they are cited. */
-export const allLinks = (): string[] => {
-  const out: string[] = [];
-  for (const r of [...LINER.rows.filter((x: any) => x.in_video !== false), ...LINER.notes]) for (const s of r.sources) if (!out.includes(s.url)) out.push(s.url);
+/** The links in groups, in the order the liner notes cite them: a row or a note with its links, each link once.
+ * The label is the stamp's first word, the row's image (the record itself) or the note's printed label. */
+export const linkGroups = (): {label: string; urls: string[]}[] => {
+  const seen = new Set<string>();
+  const out: {label: string; urls: string[]}[] = [];
+  const add = (label: string, sources: any[]) => {
+    const urls: string[] = [];
+    for (const s of sources) if (!seen.has(s.url)) { seen.add(s.url); urls.push(s.url); }
+    if (urls.length) out.push({label, urls});
+  };
+  for (const r of LINER.rows.filter((x: any) => x.in_video !== false)) {
+    const st = (STAMPS.stamps as any[]).find((x) => x.liner === r.id);
+    add(st ? st.text[0].replace(/"/g, '') : r.image, r.sources);
+  }
+  for (const n of LINER.notes) {
+    const pr = SLEEVE.card_print['83'].notes.find((x: any) => x.label === n.label);
+    add((pr && pr.print_label) || n.label, n.sources);
+  }
   return out;
 };
+export const allLinks = (): string[] => linkGroups().flatMap((g) => g.urls);
 
-export const SourcesCard: React.FC<{local: number}> = ({local}) => (
-  <AbsoluteFill style={{...paper, padding: '0 90px', justifyContent: 'center'}}>
-    <div style={{columnCount: 2, columnGap: 60, fontFamily: MONO, fontSize: 26, lineHeight: 1.25, opacity: fadeIn(local)}}>
-      {allLinks().map((u) => (
-        <div key={u} style={{marginBottom: 20, overflowWrap: 'anywhere', breakInside: 'avoid', paddingLeft: 24, textIndent: -24}}>{u.replace(/^https?:\/\//, '')}</div>
-      ))}
-    </div>
-  </AbsoluteFill>
-);
+/** One group at a time at a fast reader's pace (config/sleeve.json card_print.84.pace): the group being read is in
+ * full ink, the ones already read stay on the card, paler. Everything is in full ink for the closing hold. */
+export const SourcesCard: React.FC<{local: number}> = ({local}) => {
+  const P = SLEEVE.card_print['84'].pace;
+  const groups = linkGroups();
+  let t = 0;
+  const starts = groups.map((g) => { const a = t; t += P.first_link_s + (g.urls.length - 1) * P.more_link_s; return Math.round(a * FPS); });
+  const end = Math.round(t * FPS);
+  return (
+    <AbsoluteFill style={{...paper, padding: '0 90px', justifyContent: 'center'}}>
+      <div style={{columnCount: 2, columnGap: 60, fontFamily: MONO, fontSize: 24, lineHeight: 1.2}}>
+        {groups.map((g, i) => {
+          const cur = local >= starts[i] && local < (i + 1 < groups.length ? starts[i + 1] : end);
+          const o = fadeIn(local, starts[i]) * (cur || local >= end ? 1 : 0.62);
+          return (
+            <div key={g.label} style={{marginBottom: 20, breakInside: 'avoid', opacity: o}}>
+              <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 22, letterSpacing: 2.5, textTransform: 'uppercase', color: PAL.rust, marginBottom: 3}}>{g.label}</div>
+              {g.urls.map((u) => <div key={u} style={{overflowWrap: 'anywhere', paddingLeft: 24, textIndent: -24}}>{u.replace(/^https?:\/\//, '')}</div>)}
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 /** A flat labelled stand-in for a shot that is not Remotion's (W, O) or not made yet (R: the human's capture). */
 export const Placeholder: React.FC<{shot: any}> = ({shot}) => {

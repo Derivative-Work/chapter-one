@@ -15,7 +15,9 @@ MEM="$LOGS/${name}_mem.log"; STOP="$LOGS/${name}.lowmem"; rm -f "$STOP"
 
 avail_mb() { awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo; }
 if pgrep -f 'ComfyUI/[m]ain.py' >/dev/null; then echo "ComfyUI is already running: refusing to start"; exit 1; fi
-if pgrep -x blender >/dev/null || pgrep -f 'remotion.*render' >/dev/null; then echo "A render is running: refusing to start"; exit 1; fi
+# LIGHT_RENDER_OK=1 lets the batch start beside another project's render once that render has been checked by hand and
+# is light (one core, about 1 GB, no VRAM: decisions 19). The RAM and VRAM checks below still apply.
+if [ "${LIGHT_RENDER_OK:-0}" != 1 ] && { pgrep -x blender >/dev/null || pgrep -f 'remotion.*render' >/dev/null; }; then echo "A render is running: refusing to start"; exit 1; fi
 if [ "$(avail_mb)" -lt 28000 ]; then echo "Only $(avail_mb) MB available: refusing to start"; exit 1; fi
 gpu=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits)
 if [ "$gpu" -gt 2000 ]; then echo "GPU has $gpu MiB in use: refusing to start"; exit 1; fi

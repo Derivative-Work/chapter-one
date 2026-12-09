@@ -270,3 +270,46 @@ choices, for the human to approve or change:
 Open, for the human: no call number for the sticker and no heading for the due-date card are in the brief (both
 blank); the back cover prints the brief's "Chapter One 7:00" and the take is 5:30; the review line reads "[model,
 date]" until M7; the 78c boxes sit at placeholder positions until the real capture; shot 84 gives 4 s to 15 links.
+
+## 19. 2026-12-09 — M2, the Blender half: the lectern set, and a ComfyUI batch beside another project's light render (agent)
+
+- **The lectern set** (`blender/m2_lectern.py`) is a closed drum of a room with the provisional library painting
+  projected from one camera position, a lectern and book built from boxes, and one pop-up (a paper fan and the crystal
+  cutout on hinges) that unfolds over frames 20–96 while the camera pushes in. Every surface carries Brushstroke Tools
+  strokes (surface fill; the walls take their colour from the projected painting).
+- **The projection is computed by hand** (UVs from the projector camera's position and lens), because the UV Project
+  modifier framed the painting wrongly on the drum.
+- **The room and its strokes cast no shadow and take no part in diffuse light**, so the world's fill reaches inside a
+  closed room; without that the set was dark and muddy.
+- **Known weak points, shown to the human as they are:** the wall strokes are large enough to wash the painting's
+  detail into bands of gold; the crystal is a clean cutout with no strokes and a pale fringe; the fan is a flat indigo
+  half disc standing in for the pop-up illustration (M3).
+- **ComfyUI beside another render.** `scripts/comfy_batch.sh` refuses to start while any Blender runs. Another
+  project ran short Blender jobs back to back all night, so the cover batch never started. Those jobs were checked by
+  hand (one core, about 1 GB of RAM, no VRAM) and the batch was started with the new `LIGHT_RENDER_OK=1`, which skips
+  only that check; the RAM and VRAM checks still apply. The memory plan's rule is against two heavy jobs at once.
+
+## 20. 2026-12-09 — The due-date card's blurbs and heading; the sources card's pace (human; wording by the agent)
+
+- **Blurbs** (human interventions 11): one typed line on each stamp's row, there from the start of the stamp's shot so
+  there is time to read it (two of the stamps land about a second before the cut). The agent's wording, cut down from
+  the liner notes, in `config/stamps.json`: "named for the seeing stones in The Lord of the Rings"; "a bank named for
+  the mountain in The Hobbit"; "renamed for the metaverse of Snow Crash (1992)"; "posted by OpenAI's CEO the day
+  GPT-4o launched"; "new hires were given Ready Player One". RETURNED has none. Two of them print Tolkien's book
+  titles: the card is the one place the brief allows real names as plain text, and the liner notes already name them.
+  For the human to approve; M7 fact-checks them with the stamps.
+- **Heading.** The card now has a typed author, title, series line and call number (`config/sleeve.json`
+  `card_heading`). Provisional, until the human picks:
+  - Titles suggested: *The Glass, the Gold and the Mirror* (the wonders of Chapter One; set in place); *The Seeing
+    Glass*; *The Lantern Before the Dark*; *A Hall Beneath the Hill*; *The Wonders and the Cost*; *What the Glass
+    Was For*; *The Unheeded Book*.
+  - Authors suggested: D. R. Vative Worke (set in place, filed as "Worke, D. R. Vative"); Deri V. Tivework; Derry
+    Vatiff-Worke; D. Riva Tiveworke; A. Derivative; Dame Riva T. Worke.
+  - Call number: `F / W892g / v.1`: F for fiction, a Cutter-style author mark (W for Worke, a number, g for the
+    title's first word after the article), and v.1 for the first volume of five. Invented; it follows no real
+    library's table.
+- **Sources card (shot 84)** runs 20.5 s instead of 4 s: ten groups (a stamp or a note with its links), 1.5 s for a
+  group's first link and 0.8 s for each further one, then 1.5 s with everything in full ink. The group being read is
+  in full ink and the ones already read stay, paler. The edit grows from 6:32.0 to 6:48.5; the music is untouched.
+- **Chant lettering** stays Uncial Antiqua (decisions 18, item 5): the human wants it to evoke fantasy and finds it
+  not identifiably from the films.

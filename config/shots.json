@@ -1008,7 +1008,8 @@
    "shot": "A sources card in the liner-notes design, listing every link.",
    "cut_on": "End",
    "cut": {
-    "dur_s": 4.0
+    "dur_s": 20.5,
+    "note": "one group of links at a time at a fast reader's pace: 10 groups x 1.5 s + 5 further links x 0.8 s + 1.5 s hold (config/sleeve.json card_print.84.pace; human interventions 11). Was 4.0 s."
    }
   }
  ]

@@ -165,9 +165,24 @@
   "frame": 9215
  },
  {
-  "name": "k84_sources",
+  "name": "k84_sources_a",
   "comp": "Edit",
-  "frame": 9369
+  "frame": 9370
+ },
+ {
+  "name": "k84_sources_b",
+  "comp": "Edit",
+  "frame": 9557
+ },
+ {
+  "name": "k84_sources_c",
+  "comp": "Edit",
+  "frame": 9798
+ },
+ {
+  "name": "k11_blurb_before_stamp",
+  "comp": "Edit",
+  "frame": 1357
  },
  {
   "name": "caption_author",

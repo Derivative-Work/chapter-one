@@ -1,12 +1,12 @@
 {
- "_doc": "Every stamp on the due-date card, verbatim from the brief (rev 67: Video, Shot list, Liner notes). The card is the only part of the video with real names; names are plain stamp text, never logos. tier is the liner notes' evidence tier. Every stamp and its date are fact-checked at M7 before release (brief, 'Facts to verify'); 'verify' lists what the brief already flags. All text on screen reads from here (brief: no painted text).",
+ "_doc": "Every stamp on the due-date card, verbatim from the brief (rev 67: Video, Shot list, Liner notes). The card is the only part of the video with real names; names are plain stamp text, never logos. tier is the liner notes' evidence tier. Every stamp and its date are fact-checked at M7 before release (brief, 'Facts to verify'); 'verify' lists what the brief already flags. All text on screen reads from here (brief: no painted text). blurb is the one line typed on the stamp's row so the link reads in the moment (human interventions 11): the agent's wording, cut down from the row's case in config/liner.json, for the human to approve and M7 to fact-check.",
  "separator": " · ",
  "stamps": [
-  {"shot": "11", "text": ["PALANTIR", "2003", "NAMED IT"], "tier": "Named it", "image": "A crystal stone that sees across the world", "liner": "palantir"},
-  {"shot": "13", "text": ["EREBOR", "2026", "NAMED IT"], "tier": "Named it", "image": "A hall of gold beneath the hill", "liner": "erebor", "verify": "Erebor's current status"},
-  {"shot": "15", "text": ["META", "2021", "NAMED IT"], "tier": "Named it", "image": "A mirror-realm", "liner": "meta"},
-  {"shot": "17", "text": ["\"HER\"", "2024", "CITED IT (DISPUTED)"], "tier": "Cited it (disputed)", "image": "A voice inside the glass", "liner": "her", "verify": "Any legal developments in the Johansson and Sky dispute"},
-  {"shot": "31", "text": ["OCULUS", "2015", "HANDED IT OUT"], "tier": "Handed it out", "image": "The book for every hire", "liner": "oculus", "verify": "The stamp year: Cline said in 2015 that Oculus treated the book as required reading, and Business Insider reported the handout in 2016"},
+  {"shot": "11", "blurb": "named for the seeing stones in The Lord of the Rings", "text": ["PALANTIR", "2003", "NAMED IT"], "tier": "Named it", "image": "A crystal stone that sees across the world", "liner": "palantir"},
+  {"shot": "13", "blurb": "a bank named for the mountain in The Hobbit", "text": ["EREBOR", "2026", "NAMED IT"], "tier": "Named it", "image": "A hall of gold beneath the hill", "liner": "erebor", "verify": "Erebor's current status"},
+  {"shot": "15", "blurb": "renamed for the metaverse of Snow Crash (1992)", "text": ["META", "2021", "NAMED IT"], "tier": "Named it", "image": "A mirror-realm", "liner": "meta"},
+  {"shot": "17", "blurb": "posted by OpenAI's CEO the day GPT-4o launched", "text": ["\"HER\"", "2024", "CITED IT (DISPUTED)"], "tier": "Cited it (disputed)", "image": "A voice inside the glass", "liner": "her", "verify": "Any legal developments in the Johansson and Sky dispute"},
+  {"shot": "31", "blurb": "new hires were given Ready Player One", "text": ["OCULUS", "2015", "HANDED IT OUT"], "tier": "Handed it out", "image": "The book for every hire", "liner": "oculus", "verify": "The stamp year: Cline said in 2015 that Oculus treated the book as required reading, and Business Insider reported the handout in 2016"},
   {"shot": "81", "text": ["RETURNED", "CHAPTER ONE ONLY"], "tier": null, "image": null, "liner": null}
  ],
  "not_used": [

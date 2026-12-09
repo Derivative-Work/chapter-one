@@ -136,3 +136,34 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** the chime is A, G and the run's ringing D (decisions 17). The bar-line cuts are re-anchored
   on drum onsets before M4, as proposed (decisions 16). The M1 gate is passed; M2 (look test) and M3 (paintings) start.
 - **Why:** M1 gate.
+
+## 10. 2026-12-09 — Concept cover, first takes: a pointed tower
+
+- **What:** On seeing the four concept-cover takes, the human wrote: "Let's try for a pointed tower instead of a round
+  domed one, which looks phallic at a glance".
+- **The agent's reading:** the four takes (v1) are rejected for the tower's shape; the rest of the picture wasn't
+  faulted. The cover is prompted again (v2) with a square bell tower under a steep pointed tiled roof, in pale stone
+  and red-brown tile so it stays clear of the guardrail's black spire, and with a belfry, since shot 73 swings the
+  tower's bell. The v1 takes stay in `assets/gen/stills/concept_cover/`.
+- **Why:** M3 gate (approve the concept cover).
+
+## 11. 2026-12-09 — M2, first look at the code half: the card, the lettering, the sources card
+
+- **What:** After the two contact sheets and the stamp and lettering clips, the human wrote:
+  "Card design is mostly good, but put a one-line blurb/quote to make the link clearer in the moment. / Chant
+  lettering is fine as-is: I'd like this to evoke fantasy. This isn't identifiably from the films. / Print finish
+  looks fine at a glance, so does the marginalia. / Suggest invented fantasy titles that could work for this to use
+  where needed. It should fit as a title as part of an actual "Torment Nexus Suite" (if one were to exist). For the
+  author, suggest some that play on the channel title (Derivative Work). / Make up a call number that would be
+  reasonable for an invented fantasy book. / I'll go over the end cards' duration later, but for this one I think it
+  would make sense to slow down and show one group at a time at a pace for a fast reader / Did you end up
+  regenerating the tower paintings? I don't see them here"
+- **The agent's reading:** each stamp's row gets one typed line saying what the company did (`config/stamps.json`
+  `blurb`; the agent's wording, from the liner notes, for the human to approve). Uncial Antiqua stays for the chant
+  (decisions 18, item 5, settled). The print finish and the marginalia pass at a glance; the Blender half of the look
+  hadn't been shown yet. The card gets a typed heading: title, author and call number, with the agent's suggestions
+  listed in decisions 20 and one set in place provisionally. "This one" is read as the sources card (shot 84), the one
+  flagged for 4 s: it now shows one group of links at a time and runs 20.5 s; the other end cards keep their lengths
+  until the human goes over them. The pointed-tower takes had not been generated: the batch sat queued behind another
+  project's Blender job all night (production log 19).
+- **Why:** M2 gate (look and card design), M3 gate (concept cover).

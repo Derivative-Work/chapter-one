@@ -1,10 +1,11 @@
 // The due-date card (brief: 'the only part of the video that contains real names'; plain stamp text, never logos).
 // Stamps come from config/stamps.json and land on the frame of their thump in the timing map (sounds stamp_<shot>).
-// A stamp that has landed stays on the card in every later shot. The card has no printed heading: the brief gives
-// none, and no component types its own words.
+// A stamp that has landed stays on the card in every later shot. Each row carries a typed one-line blurb from the
+// start of its stamp's shot, so the link reads in the moment; the heading (author, title, call number) is typed from
+// config/sleeve.json card_heading (human interventions 11).
 import React from 'react';
 import {AbsoluteFill, interpolate, Easing} from 'remotion';
-import {H, PAL, SLEEVE, SOUNDS, STAMPS, TYPE, SERIF, W, clamp, seed} from '../config';
+import {H, PAL, SHOTS, SLEEVE, SOUNDS, STAMPS, TYPE, SERIF, W, clamp, seed} from '../config';
 import {hash} from '../rand';
 
 const CW = 1000; // card space
@@ -16,6 +17,18 @@ const INKS = [PAL.stamp_red, PAL.stamp_blue, PAL.stamp_violet, PAL.stamp_black, 
 const ALL = STAMPS.stamps as any[];
 export const stampFrame = (shot: string): number => SOUNDS[`stamp_${shot}`].frame as number;
 const rowY = (i: number) => ROW0 + ROWH * (i + 0.5);
+const HEAD = SLEEVE.card_heading;
+const printed: React.CSSProperties = {fontFamily: SERIF, fontWeight: 700, fontSize: 21, letterSpacing: 3, textTransform: 'uppercase', color: PAL.rust, opacity: 0.8};
+const typed: React.CSSProperties = {fontFamily: TYPE, color: '#2b2622', opacity: 0.88, whiteSpace: 'nowrap'};
+
+/** The typed line on a stamp's row: there from the start of the stamp's shot. */
+const Blurb: React.FC<{i: number; frame: number}> = ({i, frame}) => {
+  const s = ALL[i];
+  if (!s.blurb) return null;
+  const o = interpolate(frame, [SHOTS[s.shot].start_frame, SHOTS[s.shot].start_frame + 5], [0, 1], clamp);
+  if (o <= 0) return null;
+  return <div style={{...typed, position: 'absolute', left: 0, width: CW, top: rowY(i) + 26, textAlign: 'center', fontSize: 27, opacity: 0.88 * o}}>{s.blurb}</div>;
+};
 
 const Stamp: React.FC<{i: number; age: number}> = ({i, age}) => {
   const s = ALL[i];
@@ -25,7 +38,7 @@ const Stamp: React.FC<{i: number; age: number}> = ({i, age}) => {
   const hit = interpolate(age, [0, 3], [1.14, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   const size = last ? 50 : s.text.join('').length > 22 ? 41 : 48;
   return (
-    <div style={{position: 'absolute', left: 0, width: CW, top: rowY(i) + (last ? 26 : 0), height: 0, display: 'flex',
+    <div style={{position: 'absolute', left: 0, width: CW, top: rowY(i) + (last ? 26 : s.blurb ? -20 : 0), height: 0, display: 'flex',
       justifyContent: 'center', alignItems: 'center'}}>
       <div style={{transform: `translateX(${dx}px) rotate(${rot}deg) scale(${hit})`, fontFamily: TYPE, fontSize: size,
         letterSpacing: last ? 3 : 1.5, color: INKS[i % INKS.length], whiteSpace: 'nowrap', filter: 'url(#card-ink)',
@@ -74,13 +87,27 @@ export const DueDateCard: React.FC<{frame: number; focus: string; local: number;
         {/* the card */}
         <div style={{position: 'absolute', left: 0, top: 0, width: CW, height: CH, background: `linear-gradient(180deg, ${PAL.paper} 0%, ${PAL.paper_shade} 100%)`,
           boxShadow: '0 6px 18px rgba(0,0,0,0.45)', borderRadius: 5, transform: 'rotate(-0.6deg)', overflow: 'hidden'}}>
-          <div style={{position: 'absolute', left: 60, right: 60, top: 110, borderTop: `3px solid ${PAL.rust}`, opacity: 0.6}} />
-          <div style={{position: 'absolute', left: 60, right: 60, top: 122, borderTop: `1px solid ${PAL.rust}`, opacity: 0.6}} />
+          <div style={{...typed, position: 'absolute', left: 70, top: 34, fontSize: 30, lineHeight: 1.22}}>
+            {HEAD.call_number.map((l: string) => <div key={l}>{l}</div>)}
+          </div>
+          <div style={{position: 'absolute', left: 270, right: 60, top: 30}}>
+            <div style={{display: 'flex', alignItems: 'baseline', gap: 18, borderBottom: '1.5px solid #5f7fa388', height: 46}}>
+              <span style={{...printed, width: 110}}>{HEAD.labels.author}</span><span style={{...typed, fontSize: 31}}>{HEAD.author}</span>
+            </div>
+            <div style={{display: 'flex', alignItems: 'baseline', gap: 18, borderBottom: '1.5px solid #5f7fa388', height: 52}}>
+              <span style={{...printed, width: 110}}>{HEAD.labels.title}</span><span style={{...typed, fontSize: 31}}>{HEAD.title}</span>
+            </div>
+            <div style={{...typed, fontSize: 24, marginLeft: 128, marginTop: 10, opacity: 0.75}}>{HEAD.series}</div>
+          </div>
+          <div style={{position: 'absolute', left: 60, right: 60, top: 178, borderTop: `3px solid ${PAL.rust}`, opacity: 0.6}} />
+          <div style={{position: 'absolute', left: 60, right: 60, top: 190, borderTop: `1px solid ${PAL.rust}`, opacity: 0.6}} />
+          <div style={{...printed, position: 'absolute', left: 0, width: CW, top: 208, textAlign: 'center'}}>{HEAD.labels.date_due}</div>
           {Array.from({length: ROWS + 1}, (_, r) => (
             <div key={r} style={{position: 'absolute', left: 60, right: 60, top: ROW0 + ROWH * r, borderTop: '1.5px solid #5f7fa3', opacity: 0.45}} />
           ))}
           <div style={{position: 'absolute', left: 60, top: ROW0, height: ROWH * ROWS, borderLeft: '1.5px solid #5f7fa3', opacity: 0.45}} />
           <div style={{position: 'absolute', right: 60, top: ROW0, height: ROWH * ROWS, borderLeft: '1.5px solid #5f7fa3', opacity: 0.45}} />
+          {ALL.map((s, i) => <Blurb key={'b' + s.shot} i={i} frame={frame} />)}
           {ALL.map((s, i) => (frame >= stampFrame(s.shot) ? <Stamp key={s.shot} i={i} age={frame - stampFrame(s.shot)} /> : null))}
         </div>
         {/* the pocket's front, over the card's foot, with the library's mark */}

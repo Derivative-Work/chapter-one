@@ -18,3 +18,7 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | lt_popup_crystal | 1109 | 1280×1280 | `assets/gen/stills/lt_popup_crystal/lt_popup_crystal_s1109.png` | 48.1 | 2026-12-09T00:08:49-05:00 |
 | lt_popup_crystal | 1110 | 1280×1280 | `assets/gen/stills/lt_popup_crystal/lt_popup_crystal_s1110.png` | 48.1 | 2026-12-09T00:09:37-05:00 |
 | lt_popup_crystal | 1111 | 1280×1280 | `assets/gen/stills/lt_popup_crystal/lt_popup_crystal_s1111.png` | 48.1 | 2026-12-09T00:10:25-05:00 |
+| concept_cover_v2 | 1108 | 1440×1440 | `assets/gen/stills/concept_cover/concept_cover_v2_s1108.png` | 79.5 | 2026-12-09T07:03:23-05:00 |
+| concept_cover_v2 | 1109 | 1440×1440 | `assets/gen/stills/concept_cover/concept_cover_v2_s1109.png` | 56.2 | 2026-12-09T07:04:19-05:00 |
+| concept_cover_v2 | 1110 | 1440×1440 | `assets/gen/stills/concept_cover/concept_cover_v2_s1110.png` | 57.2 | 2026-12-09T07:05:16-05:00 |
+| concept_cover_v2 | 1111 | 1440×1440 | `assets/gen/stills/concept_cover/concept_cover_v2_s1111.png` | 58.3 | 2026-12-09T07:06:15-05:00 |

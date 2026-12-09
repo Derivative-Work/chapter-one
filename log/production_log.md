@@ -353,3 +353,52 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
 - **Looked at by this session:** both sheets. Every stamp and card reads; every word comes from the configs; shot 78b
   is a grey plate marked as a placeholder, not an interface. The print fade has only been seen on a test plate so far.
 - Not rendered: the whole 6:32 edit as one video.
+
+## 18. 2026-12-09 — M2, the Blender half: the lectern set at final quality (GPU, 18 min)
+
+- **Set:** `blender/m2_lectern.py` (decisions 19): the room with the provisional library painting projected, the
+  lectern and book, one pop-up, Brushstroke Tools strokes on every surface (8 layers, 37 objects), seed `m2_lectern`.
+  Saves `renders/m2/lectern.blend`.
+- **Command:** `scripts/m2_lectern.sh` → five stills at 1920×1080, 96 samples (`renders/m2/lectern/final_f0001`,
+  `0048`, `0072`, `0096`, `0127.png`; 176 s) and the 127-frame move at 960×540, 32 samples
+  (`renders/m2/lectern/move0001–0127.png`; 873 s) → `renders/m2/lectern_move.mp4`. Log
+  `log/render_logs/m2_lectern.log`; memory `log/render_logs/m2_lectern_mem.log`.
+- **Memory:** lowest available RAM 20.9 GB, peak VRAM 6.7 GB, Blender's peak RSS 11.2 GB.
+- **Fixed on the way** (previews p1–p4, looked at each time): the projection (UV Project framed the painting wrongly;
+  now computed by hand); a dark, muddy room (the room no longer blocks the world's light); then an overexposed one
+  (world 0.72, lamp 14, darker pages). The script's encode step pointed at the wrong frame path and failed; fixed in
+  the script and the clip encoded by hand from the rendered frames.
+- **Looked at:** `review/m2/lectern.jpg` (the five stills). The pop-up unfolds and the crystal lights as the camera
+  pushes in. Weak points in decisions 19: the wall strokes wash out the painting, the crystal has no strokes and a pale
+  fringe, the fan is a flat stand-in. Not yet run through the Remotion wrapper, so the print fade is still unseen on a
+  Blender render.
+
+## 19. 2026-12-09 — Concept cover v2: a pointed bell tower (GPU, 4.5 min)
+
+- **Why:** human interventions 10. The batch was chained behind the lectern render and then sat from about 00:40 to
+  07:00 because another project's Blender jobs ran back to back and `scripts/comfy_batch.sh` refuses to start beside
+  any Blender. Started by hand with `LIGHT_RENDER_OK=1` after checking that job (decisions 19).
+- **Command:** `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m3_cover_v2 '.venv/bin/python -I scripts/stills.py concept_cover'`
+  → `assets/gen/stills/concept_cover/concept_cover_v2_s1108–s1111.png`; prompt in
+  `log/prompts/stills/concept_cover_v2.txt` and `log/prompts/stills.md`; about 70 s a take.
+- **Memory:** lowest available RAM 30.8 GB, peak VRAM 32.0 GB, swap in use up to 10.7 GB (7.5 GB of it was there
+  before the batch); `log/render_logs/m3_cover_v2_mem.log`. ComfyUI stopped afterwards; RAM back to 31 GB available.
+- **Looked at:** `review/m3/concept_cover_v2.jpg`. All four have a square pale-stone bell tower under a pointed tiled
+  roof, a blank open book on a lectern, the orb on a plain block, dusk over a river valley. No text, faces or logos.
+  1108 and 1109 carry a faint painted ring-wear arc at the top edge (the wear is the wrapper's job); 1110 shows a bell
+  in the belfry. Awaiting the human's pick.
+
+## 20. 2026-12-09 — The card's blurbs and heading; the sources card paced; the edit is 6:48.5 (CPU)
+
+- **Why:** human interventions 11, decisions 20.
+- **Changed:** `config/stamps.json` (`blurb`), `config/sleeve.json` (`card_heading`, `card_print.84.pace`),
+  `config/shots.json` (shot 84: 4.0 → 20.5 s), `remotion/src/components/DueDateCard.tsx`, `Cards.tsx`,
+  `scripts/m2_stills.mjs`.
+- **Commands:** `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json` (408.46 s, 9,803 frames);
+  `.venv/bin/python -I scripts/audio_edit.py nofallback` → `edit/audio/chapter-one-edit-nofallback.wav` (the tail is
+  longer; the music is the same, −14.0 LUFS, −1.2 dBTP); `.venv/bin/python -I scripts/m2_stage_public.py`;
+  `node scripts/m2_stills.mjs k` and `.venv/bin/python -I scripts/m2_contact_sheet.py` → `review/m2/k_components.jpg`;
+  `review/m2/card_v2.jpg` (six of the stills, by ffmpeg). `npx tsc -p .` is clean.
+- **Looked at:** the blurbs read under their stamps and fit the rows; the heading fits; the sources card shows the
+  group being read in full ink, earlier ones paler, all in full ink at the end. The earlier sheet and the old sources
+  still are in `archive/m2_card_v1/`. The review clips in `renders/m2/` predate this change.

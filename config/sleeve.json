@@ -96,7 +96,29 @@
    "_doc": "The suno row ('The record itself') is printed here as the brief's 'music credit (Suno)', beside the CEO's quote and walk-back, instead of on card 1."
   },
   "84": {
-   "all_links": true
+   "all_links": true,
+   "_doc": "One group of links at a time, at a fast reader's pace (human interventions 11): a group is a row or note with its links; its label is the stamp's first word, the row's image or the note's label. Shot 84's length in config/shots.json is the sum: groups x first_link_s + further links x more_link_s + hold_end_s.",
+   "pace": {
+    "first_link_s": 1.5,
+    "more_link_s": 0.8,
+    "hold_end_s": 1.5
+   }
   }
+ },
+ "card_heading": {
+  "_doc": "The due-date card's typed heading (human interventions 11: invent a fantasy title, an author who plays on the channel's name, Derivative Work, and a call number). Provisional picks from the agent's suggestions (decisions 20): the human chooses.",
+  "labels": {
+   "author": "Author",
+   "title": "Title",
+   "date_due": "Date due"
+  },
+  "author": "Worke, D. R. Vative",
+  "title": "The Glass, the Gold and the Mirror",
+  "series": "The Torment Nexus Suite, Book One",
+  "call_number": [
+   "F",
+   "W892g",
+   "v.1"
+  ]
  }
 }
