@@ -10,8 +10,8 @@
    "tracks": [
     {
      "title": "Chapter One",
-     "time": "7:00",
-     "_note": "the brief's running time; the take runs 5:30 (decisions 3). For the human: print 5:30?"
+     "time": "5:30",
+     "_note": "the take's length (329.96 s); the brief planned 7:00 (human interventions 12)"
     }
    ]
   },
@@ -106,14 +106,14 @@
   }
  },
  "card_heading": {
-  "_doc": "The due-date card's typed heading (human interventions 11: invent a fantasy title, an author who plays on the channel's name, Derivative Work, and a call number). Provisional picks from the agent's suggestions (decisions 20): the human chooses.",
+  "_doc": "The due-date card's typed heading: title, author and call number, chosen by the human from the agent's suggestions (human interventions 11, 12; decisions 20). The call number is invented.",
   "labels": {
    "author": "Author",
    "title": "Title",
    "date_due": "Date due"
   },
   "author": "Worke, D. R. Vative",
-  "title": "The Glass, the Gold and the Mirror",
+  "title": "The Glass, the Gold, and the Mirror",
   "series": "The Torment Nexus Suite, Book One",
   "call_number": [
    "F",

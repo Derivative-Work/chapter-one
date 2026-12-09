@@ -1,5 +1,5 @@
 {
- "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference.",
+ "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -11,7 +11,8 @@
  "styles": {
   "cover": "painted 1970s fantasy record sleeve illustration, gouache and airbrush on board, visible directional brushstrokes, soft airbrushed gradients in the sky, warm amber and deep indigo palette, matte, slightly faded print colours, square composition filling the whole image edge to edge, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
   "set": "painted 1970s fantasy illustration, gouache and airbrush on board, visible directional brushstrokes that follow the forms, warm amber and deep indigo palette, matte, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
-  "paper": "flat cut-paper pop-up book illustration painted in gouache, visible brushstrokes, warm amber and deep indigo palette, the object alone and whole in the centre on a plain flat pale grey background, even light, no cast shadow, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame"
+  "paper": "flat cut-paper pop-up book illustration painted in gouache, visible brushstrokes, warm amber and deep indigo palette, the object alone and whole in the centre on a plain flat pale grey background, even light, no cast shadow, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
+  "figure": "a single flat painted theatre-flat cutout figure, 1970s fantasy illustration in gouache with visible brushstrokes, warm amber and deep indigo palette, the whole subject alone and complete in the centre on a plain flat pale grey background, even light, no cast shadow, no scenery, no text, no letters, no numbers, no writing, no logo, no signature, no border, no frame"
  },
  "items": {
   "concept_cover": {
@@ -45,6 +46,344 @@
    "takes": 4,
    "style": "paper",
    "subject": "A smooth clear glass sphere glowing from within with pale golden light, resting on a short plain square stone plinth with a simple stepped base, seen straight on from the front"
+  },
+  "set_valley": {
+   "stage": "sets",
+   "size": [
+    1920,
+    1088
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A wide river valley at dusk seen from a grassy hillside: a broad winding river, gentle rolling green hills, scattered woods and small fields on both banks, a low empty green rise beside the river in the middle distance, a huge sky shading from amber at the horizon to deep indigo above with a few long clouds. No buildings, no tower, no mountains, no people, no animals, nothing in the foreground but grass. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "set_sky": {
+   "stage": "sets",
+   "size": [
+    2048,
+    1024
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "Nothing but sky at dusk, filling the whole picture: a smooth airbrushed gradient from glowing amber at the bottom edge to deep indigo at the top, with long thin horizontal clouds lit from below and the first few stars. No land, no horizon, no buildings, no birds. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "set_valley_fire": {
+   "stage": "sets",
+   "size": [
+    1920,
+    1088
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A wide river valley at night on fire: woods and fields burning on both banks of a winding river, tall orange flames, drifting sparks and heavy rust-coloured smoke under a dark indigo sky, the river reflecting the fire. No buildings, no tower, no mountains, no people, no animals. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "set_tower": {
+   "stage": "sets",
+   "size": [
+    1088,
+    1920
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "The whole of a tall square bell tower seen straight on from the front in flat even dusk light, from its base to the tip of its roof: pale honey-coloured stone blocks, buttressed corners, a plain arched wooden door at the foot, a few narrow arched windows, an open belfry of paired arched openings near the top, and a steep pointed four-sided roof of weathered red-brown tiles with a small plain finial. Behind it only a plain dusk sky. No people, no flags, no clock. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "set_stair": {
+   "stage": "sets",
+   "size": [
+    1088,
+    1920
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "Inside a square stone tower, looking up a wide wooden and stone stair that winds round the four walls in a square spiral to a far landing: pale honey-coloured stone, worn steps, a plain iron handrail, small arched windows showing indigo dusk, warm amber light from plain wall lanterns. No people, no banners, no carvings of creatures. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "set_library": {
+   "stage": "sets",
+   "size": [
+    1920,
+    1088
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "Interior of a square stone tower library at dusk: walls of pale honey-coloured stone lined with tall dark wooden bookshelves full of books with plain blank spines in muted reds, greens and blues, a tall arched window on the left wall showing an indigo evening sky, warm amber lamplight from a plain hanging brass lamp, a worn wooden floor with a wide empty space in the centre of the room. No people, no furniture in the centre. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "set_vault": {
+   "stage": "sets",
+   "size": [
+    1920,
+    1088
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A low vaulted stone undercroft lit by warm lantern light, its floor heaped with drifts and mounds of plain gold coins that glow amber, with a big plain round iron vault door standing in the far wall, heavy stone pillars and indigo shadows between them. The coins are blank discs. No creature, no animal, no people, no crown, no jewellery, no chests. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "set_mirror": {
+   "stage": "sets",
+   "size": [
+    1920,
+    1088
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A bright unreal mirror-world: an endless hall of tall plain arches made of polished silver mirror, a glassy reflective floor, cool white and pale blue light with no visible source, everything doubled in reflection, one tall arched window in the back wall showing only blank pale light. Cold and clean, in contrast with warm amber. No people, no furniture. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "set_towertop": {
+   "stage": "sets",
+   "size": [
+    1920,
+    1088
+   ],
+   "takes": 4,
+   "style": "set",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A bare wooden stage on the flat open top of a stone tower at night, seen from the front: worn floorboards, a low stone parapet at the sides, one hard pool of white spotlight on the empty centre of the stage, and behind it a very large completely blank pale rectangular cloth screen hung from a plain timber frame, under a deep indigo sky full of stars. No people, no microphone, no instruments. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "prop_synth": {
+   "stage": "sets",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A large 1970s modular synthesizer: a tall wooden cabinet of plain panels covered in rows of blank round knobs, small lamps and loose coloured patch cables, above a short piano keyboard on a wooden stand, seen from the front. No maker's name, no labels, no people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "popup_crystal": {
+   "stage": "popups",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A smooth clear glass sphere glowing from within with pale golden light, resting on a short plain square stone plinth with a simple stepped base, seen straight on from the front. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "popup_gold_hall": {
+   "stage": "popups",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A cut-paper pop-up of a rounded green hill shown in cross-section: under the hill's grassy paper arch is a hollow hall with plain stone pillars and heaped mounds of glowing gold coins, built from three flat layers of cut paper standing one behind another, seen straight on from the front. No creature, no people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "popup_mirror": {
+   "stage": "popups",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A cut-paper pop-up of a tall arched standing mirror in a plain silver frame, its glass a bright pale blue and white world of receding mirrored arches, built from flat layers of cut paper standing one behind another, seen straight on from the front. No people, no face in the mirror. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "popup_glass": {
+   "stage": "popups",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A tall narrow upright pane of clear glass with rounded corners in a thin plain dark frame on a small flat base, and inside the glass one soft glowing ribbon of golden light that wavers like a sound wave, seen straight on from the front. Nothing else on or in the glass: no face, no figure, no symbols. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_author": {
+   "stage": "figures",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "The Author: an old storyteller in a long plain indigo hooded robe with a rust-red lining, the hood up and the whole face lost in deep shadow inside it, ordinary adult proportions, standing full length, turned three-quarters towards the viewer, one arm slightly raised as if speaking, hands hidden inside the long sleeves. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_author_bust": {
+   "stage": "figures",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "Head and shoulders of the Author seen in profile facing left: an old storyteller in a long plain indigo hooded robe with a rust-red lining, the hood up and the whole face lost in deep shadow inside it, ordinary adult proportions, lit from above by warm amber lamplight so that only the edge of the hood and one shoulder catch the light and the face stays a dark shape. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_author_hand": {
+   "stage": "figures",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "One left hand and forearm in a long plain indigo sleeve with a rust-red lining, reaching in from the left edge, the hand relaxed and flat with the palm down and five fingers gently together, seen from above. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_founder": {
+   "stage": "figures",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "The Founder: a tall confident figure in a short amber-gold cape over a plain dark tunic and tall boots, wearing a plain close-fitting hood that leaves the whole upper face in deep shadow, ordinary adult proportions, full length in profile facing right, striding forward with one arm swinging and the chin up. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_founder_arms": {
+   "stage": "figures",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "The Founder seen from behind: a tall confident figure in a short amber-gold cape over a plain dark tunic and tall boots, wearing a plain close-fitting hood that leaves the whole upper face in deep shadow, ordinary adult proportions, standing full length with both arms raised high and wide in triumph, the back of the cape and hood towards the viewer. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_founder_bust": {
+   "stage": "figures",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "Head and shoulders of the Founder in strict profile facing right: a tall confident figure in a short amber-gold cape over a plain dark tunic and tall boots, wearing a plain close-fitting hood that leaves the whole upper face in deep shadow, ordinary adult proportions, lit only from below by pale golden light, so the chin, the jaw and the edge of the hood glow and the eyes and upper face stay in black shadow. A simple stylised face with no likeness to any real person. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_founder_hand": {
+   "stage": "figures",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "One right hand and forearm in a plain dark sleeve with a wide amber-gold cuff, reaching in from the right edge, the hand flat and open with the palm down and five fingers together, seen from above. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_engineer": {
+   "stage": "figures",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "An Engineer: a plain figure in a pale grey-blue hooded tabard over dark clothes, the hood up and the face lost in shadow inside it, ordinary adult proportions, full length in profile facing right, marching stiffly in step with one knee lifted and the arms straight at the sides. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_engineer_shout": {
+   "stage": "figures",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "An Engineer: a plain figure in a pale grey-blue hooded tabard over dark clothes, the hood up and the face lost in shadow inside it, ordinary adult proportions, full length facing the viewer, feet apart, one fist punched straight up in the air, the head thrown back as if shouting. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_engineer_salute": {
+   "stage": "figures",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "An Engineer: a plain figure in a pale grey-blue hooded tabard over dark clothes, the hood up and the face lost in shadow inside it, ordinary adult proportions, full length facing the viewer, standing to attention with one flat hand held across the chest in salute. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_engineer_candle": {
+   "stage": "figures",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "An Engineer: a plain figure in a pale grey-blue hooded tabard over dark clothes, the hood up and the face lost in shadow inside it, ordinary adult proportions, full length in profile facing right, standing with the head bowed and holding one plain lit candle in both hands at chest height, the small flame lighting the front of the hood. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "fig_hire": {
+   "stage": "figures",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A new hire: a plain young adult figure in a simple pale tunic and dark trousers with a small satchel, full length in profile facing left, both arms held out in front to catch something, the head a simple shape in shadow with no features, ordinary adult proportions. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
   }
  }
 }

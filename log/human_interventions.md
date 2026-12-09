@@ -167,3 +167,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   until the human goes over them. The pointed-tower takes had not been generated: the batch sat queued behind another
   project's Blender job all night (production log 19).
 - **Why:** M2 gate (look and card design), M3 gate (concept cover).
+
+## 12. 2026-12-09 — The cover take, the card's title and author, the printed length
+
+- **What:** The human wrote: "1. Use 1111 / 2. "The Glass, the Gold, and the Mirror" by D. R. Vative Worke. Blurbs'
+  wording are clear and short, so they work / 3. Yes update the printed length".
+- **The agent's reading:** the concept cover is `concept_cover_v2_s1111` (`config/picks.json`), the style reference
+  for every other painting. The card's title takes the human's comma: *The Glass, the Gold, and the Mirror*, by D. R.
+  Vative Worke; the series line and the call number stand, since nothing was said against them. The five blurbs are
+  approved as worded (M7 still fact-checks them). The back cover prints "5:30".
+- **Why:** M3 gate (concept cover approved), M2 gate (card design).

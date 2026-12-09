@@ -1,0 +1,4 @@
+{
+ "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/.",
+ "stills": {"concept_cover": "concept_cover_v2_s1111"}
+}
