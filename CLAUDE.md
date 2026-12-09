@@ -61,7 +61,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   preview and look at it before moving on: a script that runs without errors isn't proof the shot is right. Use
   Brushstroke Tools or Grease Pencil, not hand-built geometry-node trees. Strokes must follow the painting's lines, not
   blur them: give every stroke layer flow curves (`blender/brush_flow.py` for projected paintings, straight grain
-  lines for built objects; decisions 22), and stroke only what the shot's camera sees. Figures are flat cards: no rigs, no lip sync.
+  lines for built objects; decisions 22), and stroke only what the shot's camera sees. Geometry must make sense under the paint (human interventions 22): build
+  bookcases, recesses, steps and the wall's foot as real shapes and give each surface its own flat-on painting
+  (decisions 23); project a perspective painting only onto far backdrops. Figures are flat cards: no rigs, no lip sync.
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).

@@ -265,3 +265,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** the re-anchored cuts stand (production log 31, 32). The bar-line item carried from M1 is
   closed.
 - **Why:** carried from the M1 gate.
+
+## 22. 2026-12-09 — M2 approved; the geometry must make sense under the paint
+
+- **What:** On the lectern finals with the corrected fold the human wrote: "Yes, much better. Just make sure that the
+  geometry makes sense as you're painting (bookcases, wall/floor boundaries, etc.)".
+- **The agent's reading:** the look (the print finish, the card design, the line-following strokes) is approved: M2's
+  gate is passed. The condition for M4: what is painted must sit on geometry of the same shape. In the look test one
+  perspective painting was projected onto a plain box, so bookcases were flat pictures bending round a corner and the
+  wall met the floor where the painting said, not where the room did. In M4 a bookcase is a built bookcase and the
+  wall meets the floor at the room's own edge (decisions 23).
+- **Why:** M2 gate.

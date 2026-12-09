@@ -354,3 +354,19 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **Two out-of-memory stops this session.** The second was the agent's own doing: Blender tests started while a
   ComfyUI batch was still generating, against the memory plan's one heavy job at a time. Nothing was lost (takes are
   resumable). The first, a restart at about 09:59, came after its batch had finished; cause unknown.
+
+## 23. 2026-12-09 — M4: surfaces are painted flat-on and mapped to built geometry (agent, after human interventions 22)
+
+- **The problem with one projected painting per set:** it is right from one viewpoint only. Anything the painting
+  shows in perspective (a bookcase, the line where wall meets floor) lands on whatever geometry is behind it, and
+  bends or slides as the camera moves.
+- **The method for M4:** each set is built as real shapes (a round wall, a floor disc, bookcases with depth, a window
+  in a recess, a stair of actual steps), and each surface gets its own flat-on painting: a stone wall seen straight
+  on, a bookcase bay seen straight on, floorboards from above. These are generated with the cover and the set's
+  picked painting as references, so the colour and brushwork match what the human approved, and mapped onto the
+  geometry they belong to. Strokes follow each surface's own lines (`blender/brush_flow.py`), as approved in M2.
+- **The picked set paintings** stay the design for each set (layout, light, palette) and the reference for its
+  surface paintings; they are projected only where the camera never moves off their viewpoint (far backdrops: the
+  valley, the sky).
+- **Takes for surface paintings:** two each; the agent picks and shows the result in the set's orbit render, which is
+  what the human approves at M4's gate. Any the human dislikes are made again.
