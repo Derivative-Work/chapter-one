@@ -210,3 +210,30 @@ edit list and configs).
   `chime_4_and_ending_nofallback` (300 s to the end). `ending_lead.wav` and `solo_end_song.wav` removed with the
   questions they served.
 - `scripts/manifest.sh` → `MANIFEST.sha256`.
+
+## 12. 2026-12-08 — The chime from the run of bells; premix, post-filter, failure map, edit and slates again (CPU; GPU about 2 min)
+
+After human interventions 6. Entry 9's bell, premix, post-filtered runs, edits, slates, failure map and logs are in
+`archive/m1_bell_16s/`.
+
+- **The run** (inline: 20 ms levels and each strike's strongest partials on the percussion stem, 23.5–29.6 s):
+  strikes at 23.91 and 24.11 (B and C with E), 24.49 and 24.91 (A), 25.32 (G), 25.73, 26.0 and 26.2 (A with D), 26.60
+  (F sharp), 27.02 (E), 27.42 (D), a faint one at 27.88, silent by 28.4 s. Stem levels over 24.4–28.4 s: percussion
+  −34.3 dB, keyboard −34.6, synth −35.5, everything else below −51.
+- **Premix:** `.venv/bin/python -I scripts/premix.py` → `audio/sfx/bell_chime.wav` (1.875 s, peak −21.6 dBFS before
+  gain) and `audio/mix/chapter-one-premix.wav` (the chime at 123.228, 259.25 and 308.152 s at +9 dB; peak −3.26 dBFS,
+  the take's own).
+- **Post-filter:** `scripts/postfilter.sh` (music-deslop bb374a4, clean before and after; GPU idle before) →
+  `audio/mix/chapter-one-premix-m6f10k-{nofallback,fallback}.wav` (62 and 66 s). The fallback run lists 1:14.9–1:23.1,
+  2:00.5–2:11.3, 2:52.5–3:12.1, 3:15.1–3:35.2, 3:49.4–4:08.5, 4:19.8–4:30.5 and 4:41.4–5:03.0: the bare take's seven,
+  to the tenth of a second (`log/render_logs/m1b_postfilter_take_only.log`).
+- **Failure map:** `.venv/bin/python -I scripts/failure_map.py` → `timing/failure_map.json`: 110.1 s. Against entry
+  10's table: F2 is −23.7 dB (strongest half second −20.5 dB at 127.5 s, no longer on the chime); F6 is 259.8–270.5 s,
+  −23.1 dB (strongest −17.2 dB at 263.8 s); the other five are unchanged.
+- **Edit and slates:** `scripts/timing_map.py`, `scripts/audio_edit.py nofallback fallback` (−14.0 LUFS at −1.2 dBTP
+  after +2.0 dB), `scripts/m1_review.py nofallback` and `fallback`. Same 88 shots and 6:32.0; only the chime changed.
+- **For the human's ear** (`review/listen/`, sent in the conversation): `bell_chime_alone.wav`;
+  `chimes_in_context_1_take_2_3_4_added.wav` (13–31 s of the master, then 4 s before to 7 s after each added chime);
+  `F{1..7}_A_nofallback_then_B_fallback.wav` (8 s around each region's strongest half second: the master, 0.8 s of
+  silence, the same span from the with-fallback run); `chapter-one-edit-nofallback.flac` (the whole edit, 16-bit).
+- `scripts/manifest.sh` → `MANIFEST.sha256`.

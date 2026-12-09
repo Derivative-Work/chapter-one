@@ -1,9 +1,9 @@
 """M1b: the take with its own bell as the chime -> audio/sfx/bell_chime.wav and audio/mix/chapter-one-premix.wav.
 
-The human asked for the chimes to be the take's tubular bell, pulled from the stems (human interventions 5). The take
-strikes one bell alone at 16.04 s, just before the narration: the percussion stem is silent before it (-80 dB) and
-carries the strike and four seconds of ring; the "other" stem carries more of the ring. That strike is the chime, one
-sample every time (brief). It is laid onto Suno's export at the song times in config/edl.json "bells" BEFORE the
+The human asked for the chimes to be the take's tubular bells, pulled from the stems, and chose the run at about
+23-27 s (human interventions 5, 6). That run is a melody on the percussion stem, alone there, coming down to the
+tonic before "Chapter One."; its last three notes (config/edl.json "bell") are the chime, one clip every time (brief).
+It is laid onto Suno's export at the song times in config/edl.json "bells" BEFORE the
 post-filter, so the bells are post-filtered wherever they sound (scripts/postfilter.sh runs next). No cut, no stretch:
 the premix is the take plus the bells, on the take's timeline.
 Usage: .venv/bin/python -I scripts/premix.py

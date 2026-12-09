@@ -1,5 +1,5 @@
 {
- "_doc": "The audio edit list (brief, Audio; revised at the M1 gate, human interventions 5): how the take becomes the video's soundtrack. Edit time runs from the first frame of shot 1. The music is the whole take, uncut and never stretched, after 8 s of pre-roll. The chime is the take's own tubular bell (bell: the strike at 16.04 s, from the stems), laid onto Suno's export at the song times in bells (scripts/premix.py) and post-filtered with it (scripts/postfilter.sh): masters are those post-filtered premixes. sounds are the non-musical sounds added after the post-filter, each at an anchor (a shot's start + offset_s, or the first bar or half-bar line in a stamp shot); they are placeholders made in code until the human supplies or approves sources (scripts/sfx_synth.py, decisions 6). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
+ "_doc": "The audio edit list (brief, Audio; revised at the M1 gate, human interventions 5): how the take becomes the video's soundtrack. Edit time runs from the first frame of shot 1. The music is the whole take, uncut and never stretched, after 8 s of pre-roll. The chime is the take's own tubular bell (bell: three notes of its run of bells before 'Chapter One.', from the percussion stem), laid onto Suno's export at the song times in bells (scripts/premix.py) and post-filtered with it (scripts/postfilter.sh): masters are those post-filtered premixes. sounds are the non-musical sounds added after the post-filter, each at an anchor (a shot's start + offset_s, or the first bar or half-bar line in a stamp shot); they are placeholders made in code until the human supplies or approves sources (scripts/sfx_synth.py, decisions 6). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
  "take": "audio/song/chapter-one-suno.wav",
  "masters": {
   "nofallback": "audio/mix/chapter-one-premix-m6f10k-nofallback.wav",
@@ -199,18 +199,17 @@
  },
  "default_master": "nofallback",
  "bell": {
-  "_doc": "The chime: one tubular-bell strike from the take, alone at 16.04 s (the percussion stem is at -80 dB before it). The same clip every time.",
+  "_doc": "The chime: the last three notes of the take's own run of bells before 'Chapter One.' (F sharp, E, D at 26.60, 27.02 and 27.42 s, ringing out by 28.4 s), from the percussion stem, where the run sits alone. The same clip every time. The human chose this run (human interventions 6) over the lone strike at 16.04 s (archive/m1_bell_16s/).",
   "stems": [
-   "audio/stems/suno/6 Percussion.wav",
-   "audio/stems/suno/9 Other.wav"
+   "audio/stems/suno/6 Percussion.wav"
   ],
   "song_s": [
-   15.98,
-   21.5
+   26.575,
+   28.45
   ],
-  "onset_s": 16.035,
-  "fade_in_ms": 5,
-  "fade_out_s": 1.0
+  "onset_s": 26.6,
+  "fade_in_ms": 15,
+  "fade_out_s": 0.25
  },
  "bells": [
   {
@@ -219,26 +218,26 @@
    "song_s": 24.49,
    "gain_db": null,
    "shot": "5",
-   "why": "not added: the take's own bells (a run from 24.49 to 27.9 s) ring before 'Chapter One.' (28.32 s); the lone strike this chime is cut from sounds at 16.04 s, before the narration"
+   "why": "not added: this is where the chime comes from. The take's own run of bells (24.49 to 27.9 s) rings before 'Chapter One.' (28.32 s); its last three notes are the chime everywhere else"
   },
   {
    "id": "chime_2",
    "song_s": 123.228,
-   "gain_db": 0.0,
+   "gain_db": 9.0,
    "shot": "34",
    "why": "the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'"
   },
   {
    "id": "chime_3",
    "song_s": 259.25,
-   "gain_db": 0.0,
+   "gain_db": 9.0,
    "shot": "64",
-   "why": "just after 'We called it a roadmap.' (ends 259.0 s)"
+   "why": "just after 'We called it a roadmap.' (ends 259.0 s); its last note lands on the bar line before the Reprise (260.1 s)"
   },
   {
    "id": "chime_4",
    "song_s": 308.152,
-   "gain_db": 0.0,
+   "gain_db": 9.0,
    "shot": "76",
    "why": "a bar line in the last chord's decay, 2.7 s before 'Chapter Two...'; the band answers it with the coda"
   }

@@ -156,3 +156,35 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   2 s of silence are gone, which replaces that row of decisions 4. Shot 54 ends on the solo's last bar line
   (216.04 s) and shot 55 (black, then the page's edge) is the 1 s ring-out before the Author's first word.
 - The music is now the whole take, uncut: edit time is song time + 8 s throughout.
+
+## 13. 2026-12-08 — The chime is the last three notes of the take's run of bells (agent, on the human's instruction; for the human's ear)
+
+- The human rejected the lone strike at 16.04 s ("No, not at all") and pointed to "the bells at roughly 23-27
+  seconds" (human interventions 6). This replaces decisions 9's choice of clip; its order of work stands (the bell
+  goes on before the post-filter). The rejected clip and everything built on it are in `archive/m1_bell_16s/`.
+- That run is a melody on the percussion stem, where it sits alone (the stem is below −90 dB before it): two pickup
+  strikes at 23.9 and 24.1 s, then about one note a pulse from 24.49 s, coming down through A, G, F sharp and E to D
+  at 27.42 s, ringing out by 28.4 s (production log 12). The stem carries it at −34 dB; the keyboard and synth stems
+  play along at about the same level.
+- **The clip:** the last three notes, F sharp, E, D (26.60, 27.02 and 27.42 s; 26.575–28.45 s, 1.9 s, with a 15 ms
+  fade in over the ring of the note before). Why these: a page-turn chime has to be short (chime 3 has 2.2 s before the
+  Reprise's downbeat and chime 4 2.7 s before the whisper, and the whole run is 4 s); they end the phrase on the
+  tonic; and the take sits around G and D at all three spots. One clip every time, at +9 dB (first half second at −24
+  dB; the music is at −20, −24 and −18 dB there). The agent can't hear whether three notes read as one chime: a single
+  note or the whole run are the alternatives.
+- **Chime 1** is still the take's own run, not added: the clip is its ending, so the first chime the viewer hears is
+  the full phrase and the later ones are its last three notes.
+- **The chimes and the fallback** (the human's point 2): the bare take, with no chime added, has seven fallback
+  passages (production log 9). With the lone strike at 259.25 s, the sixth started 2 s early (4:17.8, not 4:19.8) and
+  took in the chime and "We called it a roadmap"; that was the strike's doing. With the new chime the seven passages
+  are exactly the bare take's. So no passage is caused by a chime now. Two chimes sit inside or beside passages the
+  take fails on by itself: chime 2 (2:03.2) is inside F2 (2:00.5–2:11.3), and chime 3 (4:19.25) ends as F6 begins
+  (4:19.8). Decisions 11's table stands with F6 at 259.8–270.5 s ("roadmap" is now clean) and F2 at −23.7 dB.
+
+## 14. 2026-12-08 — Shot 78c lights up the brief's words (human)
+
+- "Go with the styles from the brief. Suno changes them during generation before saving them in the metadata" (human
+  interventions 6). The style prompt typed into Suno was the brief's paste-ready one; `metadata.tags` in Suno's record
+  is Suno's rewording of it. Shot 78c highlights "odd time signatures" in the style prompt and "key change up a step"
+  in the final chorus tag, as the brief has it. What the real Suno page shows of the typed prompt is seen when the
+  human makes the capture (M4); if it shows only the reworded one, the highlight is raised again then.

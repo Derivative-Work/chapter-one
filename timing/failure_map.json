@@ -2,9 +2,9 @@
  "_doc": "Passages where music-deslop's fallback would step in on the premix (song time; edit time = +8 s). The master is the no-fallback run, so it carries the model's failing change there. artifact = no-fallback minus with-fallback. relative_db is against the master in the same span. confirmed_by_ear is the human's. Made by scripts/failure_map.py.",
  "outside_regions_difference_db": -200.0,
  "whole_song": {
-  "model_change_relative_db": -27.2
+  "model_change_relative_db": -27.4
  },
- "total_s": 112.1,
+ "total_s": 110.1,
  "regions": [
   {
    "id": "F1",
@@ -55,19 +55,19 @@
     139.3
    ],
    "dur_s": 10.8,
-   "artifact_db": -42.5,
-   "master_db": -20.3,
-   "relative_db": -22.2,
-   "model_change_relative_db": -22.1,
+   "artifact_db": -43.9,
+   "master_db": -20.2,
+   "relative_db": -23.7,
+   "model_change_relative_db": -23.6,
    "strongest_0.5s": {
-    "song_s": 123.0,
-    "relative_db": -19.0
+    "song_s": 127.5,
+    "relative_db": -20.5
    },
    "energy_percent": {
-    "under 1 kHz": 33.3,
-    "1-4 kHz": 47.0,
-    "4-10 kHz": 14.7,
-    "over 10 kHz": 5.0
+    "under 1 kHz": 31.3,
+    "1-4 kHz": 50.5,
+    "4-10 kHz": 13.9,
+    "over 10 kHz": 4.3
    },
    "lines": [
     "But turn the page: the stone looks back"
@@ -107,7 +107,7 @@
     "under 1 kHz": 18.5,
     "1-4 kHz": 25.9,
     "4-10 kHz": 44.8,
-    "over 10 kHz": 10.7
+    "over 10 kHz": 10.8
    },
    "lines": [
     "Scala!",
@@ -208,48 +208,44 @@
   {
    "id": "F6",
    "song_s": [
-    257.8,
+    259.8,
     270.5
    ],
    "edit_s": [
-    265.8,
+    267.8,
     278.5
    ],
-   "dur_s": 12.7,
-   "artifact_db": -43.2,
-   "master_db": -19.1,
-   "relative_db": -24.1,
-   "model_change_relative_db": -23.8,
+   "dur_s": 10.7,
+   "artifact_db": -41.7,
+   "master_db": -18.6,
+   "relative_db": -23.1,
+   "model_change_relative_db": -22.9,
    "strongest_0.5s": {
     "song_s": 263.8,
-    "relative_db": -18.3
+    "relative_db": -17.2
    },
    "energy_percent": {
-    "under 1 kHz": 34.8,
-    "1-4 kHz": 25.7,
-    "4-10 kHz": 30.6,
-    "over 10 kHz": 8.9
+    "under 1 kHz": 42.4,
+    "1-4 kHz": 28.2,
+    "4-10 kHz": 23.0,
+    "over 10 kHz": 6.5
    },
    "lines": [
-    "We called it a roadmap.",
     "The wonders all come in chapter one!",
     "Chapter one!",
     "The warnings come at the end...",
     "No spoilers!"
    ],
    "shots": [
-    "63",
     "64",
     "65",
     "66",
     "67",
     "68"
    ],
-   "bells": [
-    "chime_3"
-   ],
+   "bells": [],
    "confirmed_by_ear": null,
-   "clip_offset_s": 255.8
+   "clip_offset_s": 257.8
   },
   {
    "id": "F7",

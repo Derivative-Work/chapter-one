@@ -80,3 +80,20 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Not answered yet:** shot 78c's highlight, the bar lines, the optional vocal and pitch shift, the licences, the
   go-ahead for M2 and M3 (`docs/plan.md`).
 - **Why:** M1 gate.
+
+## 6. 2026-12-08 — M1 gate, second pass answered
+
+- **What:** The human listened to the second edit and answered, in their words:
+  1. (Does the bell read as a chime?) "No, not at all. Pull from the bells at roughly 23-27 seconds."
+  2. (Keep all seven failure passages?) "Hard to tell at this point because the previous "chimes" were themselves
+     causing the fallback."
+  3. (Shot 78c's highlight) "Go with the styles from the brief. Suno changes them during generation before saving
+     them in the metadata."
+  4. "Not a huge fan of the placeholder sounds, but they're fine for now. I'll give you better ones later. Send me
+     the audio you want me to check directly here."
+- **The agent's reading:** (1) the lone strike at 16.04 s is rejected; the chime comes from the take's run of bells
+  before "Chapter One." (decisions 13). (2) The failure question waits for the new chime; the agent's check of which
+  passages the chimes caused is in decisions 13. (3) Shot 78c lights up "odd time signatures", the brief's words; the
+  style prompt in Suno's record is Suno's own rewording (decisions 14). (4) The placeholders stand until the human's
+  recordings; audio for checking goes to the human as files in the conversation (`review/listen/`).
+- **Why:** M1 gate.

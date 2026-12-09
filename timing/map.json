@@ -2113,7 +2113,7 @@
    "in_shot": "5",
    "in_take": true,
    "gain_db": null,
-   "why": "not added: the take's own bells (a run from 24.49 to 27.9 s) ring before 'Chapter One.' (28.32 s); the lone strike this chime is cut from sounds at 16.04 s, before the narration"
+   "why": "not added: this is where the chime comes from. The take's own run of bells (24.49 to 27.9 s) rings before 'Chapter One.' (28.32 s); its last three notes are the chime everywhere else"
   },
   {
    "id": "chime_2",
@@ -2122,7 +2122,7 @@
    "frame": 3149,
    "in_shot": "34",
    "in_take": false,
-   "gain_db": 0.0,
+   "gain_db": 9.0,
    "why": "the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'"
   },
   {
@@ -2132,8 +2132,8 @@
    "frame": 6414,
    "in_shot": "64",
    "in_take": false,
-   "gain_db": 0.0,
-   "why": "just after 'We called it a roadmap.' (ends 259.0 s)"
+   "gain_db": 9.0,
+   "why": "just after 'We called it a roadmap.' (ends 259.0 s); its last note lands on the bar line before the Reprise (260.1 s)"
   },
   {
    "id": "chime_4",
@@ -2142,7 +2142,7 @@
    "frame": 7588,
    "in_shot": "76",
    "in_take": false,
-   "gain_db": 0.0,
+   "gain_db": 9.0,
    "why": "a bar line in the last chord's decay, 2.7 s before 'Chapter Two...'; the band answers it with the coda"
   }
  ],

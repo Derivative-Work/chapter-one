@@ -37,3 +37,8 @@ display tags: "symphonic progressive rock, pastoral, bombastic". Not public; own
 
 The brief's paste-ready lyrics block, character for character (`difflib`: no difference), with its section tags. The
 tag for the final chorus carries "key change up a step", the other phrase shot 78c lights up.
+
+## Added 2026-12-08 (human interventions 6)
+
+The human: "Suno changes them during generation before saving them in the metadata." So the prompt typed was the
+brief's paste-ready one, and the record's is Suno's rewording of it. This settles "who reworded it" above.
