@@ -549,3 +549,16 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
 - **Looked at:** a golden orb on a grey stone plinth, both in strokes. Before the fold the illustration now shows
   lying flat on the page in front of the fan (frame 1), as a folded pop-up would; before, the fan's strokes hid it.
   The bookcase-corner wedge in frame 1 and the square room remain (M4).
+
+## 31. 2026-12-09 — The bar-anchored cuts moved onto played onsets (CPU, 1 min)
+
+- **Why:** the bar lines drift in the opening by ear (human interventions 8); the fix was agreed for before M4
+  (human interventions 9).
+- **Command:** `OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/reanchor.py --write` → `config/shots.json` (the 17
+  shots' cuts are now `song_s`, with `was_bar_near` kept), `timing/reanchor.json`, `audio/check/click_cuts.wav`;
+  then `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`. For listening: `audio/check/click_cuts.m4a`
+  and `click_cuts_opening.m4a` (24–44 s), by ffmpeg.
+- **Result:** every cut found an onset in the rhythm stems within 0.3 s. Four moved audibly: shot 5 +162 ms, 6
+  +197 ms, 8 −244 ms (the opening) and 54 +186 ms (the solo's end). The other 13 moved by a frame or less (0 to
+  24 ms). Shot 55 (the page edge) is now 0.83 s, down from 1.0 s, because 54 ends later.
+- **Not checked by ear by the agent;** the clicks are with the human.

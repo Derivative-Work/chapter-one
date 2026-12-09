@@ -1,0 +1,142 @@
+{
+ "_doc": "The bar lines (timing/bars.json) are a grid estimated from the harmony, and by ear they drift in the opening (human\ninterventions 8). 17 shots cut on one (\"bar_near\" in config/shots.json). For each, this finds the strongest note\nonset within +-WINDOW s of the bar line, in the rhythm stems first (drums, percussion, bass) and, where they are\nsilent, in the whole take, and writes it into the shot as \"song_s\" (the bar line is kept as \"was_bar_near\"). A cut\nwith no clear onset nearby keeps its bar line. Also writes timing/reanchor.json and audio/check/click_cuts.wav: the\ntake at -6 dB with a click on each of these cuts, to check by ear.\nUsage: OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/reanchor.py [--write]\n",
+ "window_s": 0.3,
+ "cuts": [
+  {
+   "shot": "5",
+   "bar_s": 29.095,
+   "cut_s": 29.257,
+   "shift_ms": 162,
+   "on": "rhythm stems",
+   "strength": 1.1
+  },
+  {
+   "shot": "6",
+   "bar_s": 31.858,
+   "cut_s": 32.055,
+   "shift_ms": 197,
+   "on": "rhythm stems",
+   "strength": 0.75
+  },
+  {
+   "shot": "7",
+   "bar_s": 35.016,
+   "cut_s": 35.004,
+   "shift_ms": -12,
+   "on": "rhythm stems",
+   "strength": 1.74
+  },
+  {
+   "shot": "8",
+   "bar_s": 38.058,
+   "cut_s": 37.814,
+   "shift_ms": -244,
+   "on": "rhythm stems",
+   "strength": 0.61
+  },
+  {
+   "shot": "20",
+   "bar_s": 80.48,
+   "cut_s": 80.457,
+   "shift_ms": -23,
+   "on": "rhythm stems",
+   "strength": 0.98
+  },
+  {
+   "shot": "32",
+   "bar_s": 120.07,
+   "cut_s": 120.047,
+   "shift_ms": -23,
+   "on": "rhythm stems",
+   "strength": 0.79
+  },
+  {
+   "shot": "33",
+   "bar_s": 123.228,
+   "cut_s": 123.217,
+   "shift_ms": -11,
+   "on": "rhythm stems",
+   "strength": 0.88
+  },
+  {
+   "shot": "47",
+   "bar_s": 184.436,
+   "cut_s": 184.413,
+   "shift_ms": -23,
+   "on": "rhythm stems",
+   "strength": 0.39
+  },
+  {
+   "shot": "48",
+   "bar_s": 187.246,
+   "cut_s": 187.222,
+   "shift_ms": -24,
+   "on": "rhythm stems",
+   "strength": 0.53
+  },
+  {
+   "shot": "49",
+   "bar_s": 193.631,
+   "cut_s": 193.608,
+   "shift_ms": -23,
+   "on": "rhythm stems",
+   "strength": 0.37
+  },
+  {
+   "shot": "50",
+   "bar_s": 200.04,
+   "cut_s": 200.017,
+   "shift_ms": -23,
+   "on": "rhythm stems",
+   "strength": 0.37
+  },
+  {
+   "shot": "51",
+   "bar_s": 203.221,
+   "cut_s": 203.221,
+   "shift_ms": 0,
+   "on": "rhythm stems",
+   "strength": 0.51
+  },
+  {
+   "shot": "52",
+   "bar_s": 206.449,
+   "cut_s": 206.425,
+   "shift_ms": -24,
+   "on": "rhythm stems",
+   "strength": 0.38
+  },
+  {
+   "shot": "53",
+   "bar_s": 212.834,
+   "cut_s": 212.834,
+   "shift_ms": 0,
+   "on": "rhythm stems",
+   "strength": 0.36
+  },
+  {
+   "shot": "54",
+   "bar_s": 216.038,
+   "cut_s": 216.224,
+   "shift_ms": 186,
+   "on": "rhythm stems",
+   "strength": 0.63
+  },
+  {
+   "shot": "75",
+   "bar_s": 308.152,
+   "cut_s": 308.129,
+   "shift_ms": -23,
+   "on": "rhythm stems",
+   "strength": 0.47
+  },
+  {
+   "shot": "77",
+   "bar_s": 315.141,
+   "cut_s": 315.118,
+   "shift_ms": -23,
+   "on": "rhythm stems",
+   "strength": 1.04
+  }
+ ]
+}

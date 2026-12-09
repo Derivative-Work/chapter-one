@@ -62,11 +62,11 @@ Each shot ends at its cut. Brief time is the brief's target on the planned 7:00 
 | 2 | O | 0:04.00–0:08.00 | 96–192 | 4.00 | –0.00 | 0:04–0:08 | The first note of the swell | the first note of the swell: song 0.0 |
 | 3 | W | 0:08.00–0:24.54 | 192–589 | 16.54 | 0.00–16.54 | 0:08–0:18 | No cut: the move continues into 4 | no cut in the brief: the move continues; the boundary is where the narration starts |
 | 4 | W | 0:24.54–0:32.50 | 589–780 | 7.96 | 16.54–24.50 | 0:18–0:27 | The chime | the chime is the take's own bells (a run from 24.49 s, before 'Chapter One.' at 28.32 s); the cut is on its first strike (decisions 9) |
-| 5 | W | 0:32.50–0:37.08 | 780–890 | 4.58 | 24.50–29.08 | 0:27–0:31 | The riff's first downbeat | the riff enters on this bar (song level +10 dB at 29.2 s) |
-| 6 | W | 0:37.08–0:39.88 | 890–957 | 2.79 | 29.08–31.88 | 0:31–0:38 | Downbeat, 4 bars in |  |
-| 7 | W | 0:39.88–0:43.00 | 957–1032 | 3.12 | 31.88–35.00 | 0:38–0:45 | Downbeat, 4 bars on |  |
-| 8 | W | 0:43.00–0:46.04 | 1032–1105 | 3.04 | 35.00–38.04 | 0:45–0:53 | The twelve-string comes in | the brief cuts where the twelve-string comes in; in the take the riff runs to the first word |
-| 9 | W | 0:46.04–0:50.75 | 1105–1218 | 4.71 | 38.04–42.75 | 0:53–0:59 | The first sung word |  |
+| 5 | W | 0:32.50–0:37.25 | 780–894 | 4.75 | 24.50–29.25 | 0:27–0:31 | The riff's first downbeat | the riff enters on this bar (song level +10 dB at 29.2 s) |
+| 6 | W | 0:37.25–0:40.04 | 894–961 | 2.79 | 29.25–32.04 | 0:31–0:38 | Downbeat, 4 bars in |  |
+| 7 | W | 0:40.04–0:43.00 | 961–1032 | 2.96 | 32.04–35.00 | 0:38–0:45 | Downbeat, 4 bars on |  |
+| 8 | W | 0:43.00–0:45.83 | 1032–1100 | 2.83 | 35.00–37.83 | 0:45–0:53 | The twelve-string comes in | the brief cuts where the twelve-string comes in; in the take the riff runs to the first word |
+| 9 | W | 0:45.83–0:50.75 | 1100–1218 | 4.92 | 37.83–42.75 | 0:53–0:59 | The first sung word |  |
 | 10 | W | 0:50.75–0:56.04 | 1218–1345 | 5.29 | 42.75–48.04 | 0:59–1:09 | "world" |  |
 | 11 | K | 0:56.04–1:00.12 | 1345–1443 | 4.08 | 48.04–52.12 | 1:09–1:12 | "of a hall" |  |
 | 12 | W | 1:00.12–1:01.88 | 1443–1485 | 1.75 | 52.12–53.88 | 1:12–1:15 | "beneath" |  |
@@ -77,8 +77,8 @@ Each shot ends at its cut. Brief time is the brief's target on the planned 7:00 
 | 17 | K | 1:15.46–1:18.62 | 1811–1887 | 3.17 | 67.46–70.62 | 1:34–1:37 | "The wonders" |  |
 | 18 | W | 1:18.62–1:23.42 | 1887–2002 | 4.79 | 70.62–75.42 | 1:37–1:43 | "The warnings" |  |
 | 19 | W | 1:23.42–1:26.92 | 2002–2086 | 3.50 | 75.42–78.92 | 1:43–1:50 | The last word's release |  |
-| 20 | W | 1:26.92–1:28.50 | 2086–2124 | 1.58 | 78.92–80.50 | 1:50–1:53 | The Hammond riff's first downbeat | estimated: no clear organ entry in the stems; the bar line before 'We climbed' |
-| 21 | W | 1:28.50–1:32.17 | 2124–2212 | 3.67 | 80.50–84.17 | 1:53–1:57 | "We climbed the stair" |  |
+| 20 | W | 1:26.92–1:28.46 | 2086–2123 | 1.54 | 78.92–80.46 | 1:50–1:53 | The Hammond riff's first downbeat | estimated: no clear organ entry in the stems; the bar line before 'We climbed' |
+| 21 | W | 1:28.46–1:32.17 | 2123–2212 | 3.71 | 80.46–84.17 | 1:53–1:57 | "We climbed the stair" |  |
 | 22 | W | 1:32.17–1:36.12 | 2212–2307 | 3.96 | 84.17–88.12 | 1:57–2:02 | "we saw the crystal" |  |
 | 23 | W | 1:36.12–1:38.67 | 2307–2368 | 2.54 | 88.12–90.67 | 2:02–2:06 | "(Chapter one!)" |  |
 | 24 | W | 1:38.67–1:41.83 | 2368–2444 | 3.17 | 90.67–93.83 | 2:06–2:08 | "and every marvel" |  |
@@ -89,8 +89,8 @@ Each shot ends at its cut. Brief time is the brief's target on the planned 7:00 
 | 29 | W | 1:56.75–2:00.46 | 2802–2891 | 3.71 | 108.75–112.46 | 2:26–2:30 | "just chapter one" |  |
 | 30 | W | 2:00.46–2:02.83 | 2891–2948 | 2.38 | 112.46–114.83 | 2:30–2:33 | "that's all" |  |
 | 31 | K | 2:02.83–2:05.04 | 2948–3001 | 2.21 | 114.83–117.04 | 2:33–2:36 | "(That's all!)" | the take has no separate '(That's all!)': the choir joins the Founder's 'that's all', so the stamp sits on it |
-| 32 | W | 2:05.04–2:08.08 | 3001–3074 | 3.04 | 117.04–120.08 | 2:36–2:38 | The downbeat after the shout | the synth enters at 119.0 s; first bar line of the tail |
-| 33 | W | 2:08.08–2:11.21 | 3074–3149 | 3.12 | 120.08–123.21 | 2:38–2:53 | The music dropping to sparse | the tail is 11.5 s (117.0-128.5), shared with shot 34; the music doesn't drop to sparse; the chime (the take's bell) is added on this bar line |
+| 32 | W | 2:05.04–2:08.04 | 3001–3073 | 3.00 | 117.04–120.04 | 2:36–2:38 | The downbeat after the shout | the synth enters at 119.0 s; first bar line of the tail |
+| 33 | W | 2:08.04–2:11.21 | 3073–3149 | 3.17 | 120.04–123.21 | 2:38–2:53 | The music dropping to sparse | the tail is 11.5 s (117.0-128.5), shared with shot 34; the music doesn't drop to sparse; the chime (the take's bell) is added on this bar line |
 | 34 | W | 2:11.21–2:16.54 | 3149–3277 | 5.33 | 123.21–128.54 | 2:53–2:57 | "But turn the page" |  |
 | 35 | W | 2:16.54–2:18.12 | 3277–3315 | 1.58 | 128.54–130.12 | 2:57–3:01 | "the stone looks back" |  |
 | 36 | W | 2:18.12–2:25.29 | 3315–3487 | 7.17 | 130.12–137.29 | 3:01–3:08 | "the gold beneath" |  |
@@ -105,14 +105,14 @@ Each shot ends at its cut. Brief time is the brief's target on the planned 7:00 
 | 45 | K | 2:58.21–3:01.75 | 4277–4362 | 3.54 | 170.21–173.75 | 3:41–3:43 | "Scala!" |  |
 | 46 | K | 3:01.75–3:07.08 | 4362–4490 | 5.33 | 173.75–179.08 | 3:43–3:46 | The spoken line |  |
 | 47 | W | 3:07.08–3:12.42 | 4490–4618 | 5.33 | 179.08–184.42 | 3:46–3:52 | The chant returns | the brief cuts when the chant returns; the take drops the second chant, so the cut is the solo's first note (synth enters 184.0-184.5 s) |
-| 48 | W | 3:12.42–3:15.25 | 4618–4686 | 2.83 | 184.42–187.25 | 3:52–4:00 | The solo's first note | moved: the monks sit on the solo's first bar, before the drums come in at 187.5 s |
-| 49 | W | 3:15.25–3:21.62 | 4686–4839 | 6.38 | 187.25–193.62 | 4:00–4:08 | Downbeat, 4 bars on |  |
-| 50 | W | 3:21.62–3:28.04 | 4839–4993 | 6.42 | 193.62–200.04 | 4:08–4:16 | Downbeat, 4 bars on |  |
-| 51 | W | 3:28.04–3:31.21 | 4993–5069 | 3.17 | 200.04–203.21 | 4:16–4:24 | Downbeat, 4 bars on |  |
-| 52 | W | 3:31.21–3:34.46 | 5069–5147 | 3.25 | 203.21–206.46 | 4:24–4:32 | Downbeat, 4 bars on |  |
-| 53 | W | 3:34.46–3:40.83 | 5147–5300 | 6.38 | 206.46–212.83 | 4:32–4:40 | Downbeat, 4 bars on |  |
-| 54 | W | 3:40.83–3:44.04 | 5300–5377 | 3.21 | 212.83–216.04 | 4:40–4:48 | The dead stop | no dead stop (human interventions 5): the solo rings out into the verse; the cut is the solo's last bar line |
-| 55 | K | 3:44.04–3:45.04 | 5377–5401 | 1.00 | 216.04–217.04 | 4:48–4:50 | The flute's first note | no inserted silence: black, then the page's edge, over the solo's ring-out (1 s) |
+| 48 | W | 3:12.42–3:15.21 | 4618–4685 | 2.79 | 184.42–187.21 | 3:52–4:00 | The solo's first note | moved: the monks sit on the solo's first bar, before the drums come in at 187.5 s |
+| 49 | W | 3:15.21–3:21.62 | 4685–4839 | 6.42 | 187.21–193.62 | 4:00–4:08 | Downbeat, 4 bars on |  |
+| 50 | W | 3:21.62–3:28.00 | 4839–4992 | 6.38 | 193.62–200.00 | 4:08–4:16 | Downbeat, 4 bars on |  |
+| 51 | W | 3:28.00–3:31.21 | 4992–5069 | 3.21 | 200.00–203.21 | 4:16–4:24 | Downbeat, 4 bars on |  |
+| 52 | W | 3:31.21–3:34.42 | 5069–5146 | 3.21 | 203.21–206.42 | 4:24–4:32 | Downbeat, 4 bars on |  |
+| 53 | W | 3:34.42–3:40.83 | 5146–5300 | 6.42 | 206.42–212.83 | 4:32–4:40 | Downbeat, 4 bars on |  |
+| 54 | W | 3:40.83–3:44.21 | 5300–5381 | 3.38 | 212.83–216.21 | 4:40–4:48 | The dead stop | no dead stop (human interventions 5): the solo rings out into the verse; the cut is the solo's last bar line |
+| 55 | K | 3:44.21–3:45.04 | 5381–5401 | 0.83 | 216.21–217.04 | 4:48–4:50 | The flute's first note | no inserted silence: black, then the page's edge, over the solo's ring-out (1 s) |
 | 56 | K | 3:45.04–3:48.21 | 5401–5477 | 3.17 | 217.04–220.21 | 4:50–4:56 | "I thought" | the take has no flute introduction: the voice enters at once, so 56 takes the first line and 57 the second |
 | 57 | K | 3:48.21–3:51.38 | 5477–5553 | 3.17 | 220.21–223.38 | 4:56–5:03 | "Now I'm not sure" |  |
 | 58 | K | 3:51.38–3:57.79 | 5553–5707 | 6.42 | 223.38–229.79 | 5:03–5:10 | "The monster" |  |
@@ -132,8 +132,8 @@ Each shot ends at its cut. Brief time is the brief's target on the planned 7:00 
 | 72 | W | 4:45.50–4:49.21 | 6852–6941 | 3.71 | 277.50–281.21 | 6:14–6:18 | "just chapter one" |  |
 | 73 | W | 4:49.21–4:54.00 | 6941–7056 | 4.79 | 281.21–286.00 | 6:18–6:24 | The held chord | the held chord: the drums stop at 286.0 s |
 | 74 | W | 4:54.00–5:14.50 | 7056–7548 | 20.50 | 286.00–306.50 | 6:24–6:40 | The chord's last decay | the chord starts to decay (a last drum fill at 296.5-298.5 s) |
-| 75 | O | 5:14.50–5:16.17 | 7548–7588 | 1.67 | 306.50–308.17 | 6:40–6:45 | The chime | no silence: the take's chord is still decaying; the cut is the chime (the take's bell, added on this bar line) |
-| 76 | W | 5:16.17–5:18.83 | 7588–7652 | 2.67 | 308.17–310.83 | 6:45–6:48 | "Chapter Two..." | the whisper, 2.7 s after the chime |
+| 75 | O | 5:14.50–5:16.12 | 7548–7587 | 1.62 | 306.50–308.12 | 6:40–6:45 | The chime | no silence: the take's chord is still decaying; the cut is the chime (the take's bell, added on this bar line) |
+| 76 | W | 5:16.12–5:18.83 | 7587–7652 | 2.71 | 308.12–310.83 | 6:45–6:48 | "Chapter Two..." | the whisper, 2.7 s after the chime |
 | 77 | W | 5:18.83–5:23.12 | 7652–7755 | 4.29 | 310.83–315.12 | 6:48–6:51 | The needle | the take brings the band back in under 'Two' (311.0 s); the page lifts through the coda's first bar |
 | 77a | W | 5:23.12–5:37.96 | 7755–8111 | 14.83 | 315.12–329.96 |  | The take ends (the needle) | the take's 18 s coda, kept (human interventions 5); it fades in its last second and the needle cuts it off |
 | 78 | O | 5:37.96–5:42.96 | 8111–8231 | 5.00 | 329.96– | 6:51–6:56 | After two turns |  |

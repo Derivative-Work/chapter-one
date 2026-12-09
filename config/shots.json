@@ -57,8 +57,10 @@
    "shot": "The book on the lectern opens to a page that reads CHAPTER ONE. Chime, then \"Chapter One.\"",
    "cut_on": "The riff's first downbeat",
    "cut": {
-    "bar_near": 29.1,
-    "note": "the riff enters on this bar (song level +10 dB at 29.2 s)"
+    "note": "the riff enters on this bar (song level +10 dB at 29.2 s)",
+    "was_bar_near": 29.1,
+    "song_s": 29.257,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -69,7 +71,9 @@
    "shot": "The tower from below, with painted clouds racing through the 3D sky.",
    "cut_on": "Downbeat, 4 bars in",
    "cut": {
-    "bar_near": 31.86
+    "was_bar_near": 31.86,
+    "song_s": 32.055,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -80,7 +84,9 @@
    "shot": "The camera climbs the spiral stair inside the tower.",
    "cut_on": "Downbeat, 4 bars on",
    "cut": {
-    "bar_near": 35.02
+    "was_bar_near": 35.02,
+    "song_s": 35.004,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -91,8 +97,10 @@
    "shot": "Through a high window into the tower library: shelves, the lectern, and the Author, a painted card figure, turning to camera.",
    "cut_on": "The twelve-string comes in",
    "cut": {
-    "bar_near": 38.06,
-    "note": "the brief cuts where the twelve-string comes in; in the take the riff runs to the first word"
+    "note": "the brief cuts where the twelve-string comes in; in the take the riff runs to the first word",
+    "was_bar_near": 38.06,
+    "song_s": 37.814,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -236,8 +244,10 @@
    "shot": "Hold as the Founder's shadow falls across the page.",
    "cut_on": "The Hammond riff's first downbeat",
    "cut": {
-    "bar_near": 80.48,
-    "note": "estimated: no clear organ entry in the stems; the bar line before 'We climbed'"
+    "note": "estimated: no clear organ entry in the stems; the bar line before 'We climbed'",
+    "was_bar_near": 80.48,
+    "song_s": 80.457,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -370,8 +380,10 @@
    "shot": "The Engineers salute.",
    "cut_on": "The downbeat after the shout",
    "cut": {
-    "bar_near": 120.07,
-    "note": "the synth enters at 119.0 s; first bar line of the tail"
+    "note": "the synth enters at 119.0 s; first bar line of the tail",
+    "was_bar_near": 120.07,
+    "song_s": 120.047,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -382,8 +394,10 @@
    "shot": "Instrumental: banners unfurl down the tower, and the Founder looks out over the valley from a window. Cut every 4 bars, or drop this shot if the Oath ends sooner.",
    "cut_on": "The music dropping to sparse",
    "cut": {
-    "bar_near": 123.23,
-    "note": "the tail is 11.5 s (117.0-128.5), shared with shot 34; the music doesn't drop to sparse; the chime (the take's bell) is added on this bar line"
+    "note": "the tail is 11.5 s (117.0-128.5), shared with shot 34; the music doesn't drop to sparse; the chime (the take's bell) is added on this bar line",
+    "was_bar_near": 123.23,
+    "song_s": 123.217,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -541,8 +555,10 @@
    "shot": "The Founder spotlit on a stage at the top of the tower, before a giant slide of the book's cover reading INSPIRED BY A CLASSIC. \"Available today.\"",
    "cut_on": "The chant returns",
    "cut": {
-    "bar_near": 184.44,
-    "note": "the brief cuts when the chant returns; the take drops the second chant, so the cut is the solo's first note (synth enters 184.0-184.5 s)"
+    "note": "the brief cuts when the chant returns; the take drops the second chant, so the cut is the solo's first note (synth enters 184.0-184.5 s)",
+    "was_bar_near": 184.44,
+    "song_s": 184.413,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -553,8 +569,10 @@
    "shot": "Rows of Engineers chanting like monks, holding candles.",
    "cut_on": "The solo's first note",
    "cut": {
-    "bar_near": 187.25,
-    "note": "moved: the monks sit on the solo's first bar, before the drums come in at 187.5 s"
+    "note": "moved: the monks sit on the solo's first bar, before the drums come in at 187.5 s",
+    "was_bar_near": 187.25,
+    "song_s": 187.222,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -565,7 +583,9 @@
    "shot": "Solo: a painted synthesizer under a spotlight.",
    "cut_on": "Downbeat, 4 bars on",
    "cut": {
-    "bar_near": 193.63
+    "was_bar_near": 193.63,
+    "song_s": 193.608,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -576,7 +596,9 @@
    "shot": "Solo: queues of tiny figures winding down the valley.",
    "cut_on": "Downbeat, 4 bars on",
    "cut": {
-    "bar_near": 200.04
+    "was_bar_near": 200.04,
+    "song_s": 200.017,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -587,7 +609,9 @@
    "shot": "Solo: a number climbing on a banner.",
    "cut_on": "Downbeat, 4 bars on",
    "cut": {
-    "bar_near": 203.22
+    "was_bar_near": 203.22,
+    "song_s": 203.221,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -598,7 +622,9 @@
    "shot": "Solo: crystals coming off a conveyor belt.",
    "cut_on": "Downbeat, 4 bars on",
    "cut": {
-    "bar_near": 206.45
+    "was_bar_near": 206.45,
+    "song_s": 206.425,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -609,7 +635,9 @@
    "shot": "Solo: scaffolding and cranes grow around the tower in a time-lapse.",
    "cut_on": "Downbeat, 4 bars on",
    "cut": {
-    "bar_near": 212.83
+    "was_bar_near": 212.83,
+    "song_s": 212.834,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -620,8 +648,10 @@
    "shot": "The solo climbs as the camera pushes in on the Founder's raised arms.",
    "cut_on": "The dead stop",
    "cut": {
-    "bar_near": 216.04,
-    "note": "no dead stop (human interventions 5): the solo rings out into the verse; the cut is the solo's last bar line"
+    "note": "no dead stop (human interventions 5): the solo rings out into the verse; the cut is the solo's last bar line",
+    "was_bar_near": 216.04,
+    "song_s": 216.224,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -861,8 +891,10 @@
    "shot": "The gatefold darkens as the chord dies away, then 2 seconds of silence.",
    "cut_on": "The chime",
    "cut": {
-    "bar_near": 308.15,
-    "note": "no silence: the take's chord is still decaying; the cut is the chime (the take's bell, added on this bar line)"
+    "note": "no silence: the take's chord is still decaying; the cut is the chime (the take's bell, added on this bar line)",
+    "was_bar_near": 308.15,
+    "song_s": 308.129,
+    "anchored_on": "rhythm stems"
    }
   },
   {
@@ -885,8 +917,10 @@
    "shot": "The page lifts as the Author whispers \"Chapter Two...\"",
    "cut_on": "The needle",
    "cut": {
-    "bar_near": 315.14,
-    "note": "the take brings the band back in under 'Two' (311.0 s); the page lifts through the coda's first bar"
+    "note": "the take brings the band back in under 'Two' (311.0 s); the page lifts through the coda's first bar",
+    "was_bar_near": 315.14,
+    "song_s": 315.118,
+    "anchored_on": "rhythm stems"
    }
   },
   {
