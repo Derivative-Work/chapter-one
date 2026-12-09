@@ -20,6 +20,9 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brush_flow  # noqa: E402  (flow lines from a painting's edges)
+
 ROOT = Path(__file__).resolve().parents[1]
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 MODE = ARGS[0]
@@ -92,8 +95,12 @@ def box(name, size, loc, mat, rot=(0, 0, 0), parent=None):
     return ob
 
 
-def strokes(ob, colour=None, image=None, density=20.0, length=0.3, width=0.05, seed=0):
-    """Surface fill on ob: colour from an image through ob's UVs, or one colour."""
+CULL = []  # stroke layers to cull to the shot camera, once it exists
+
+
+def strokes(ob, colour=None, image=None, density=20.0, length=0.3, width=0.05, seed=0, flow=None, smooth=10, cull=False):
+    """Surface fill on ob: colour from an image through ob's UVs, or one colour. flow: polylines in world space the
+    strokes run along (an artist's strokes follow the form and the drawn lines; without flow they scatter)."""
     if not STROKES:
         return None
     activate(ob)
@@ -110,7 +117,36 @@ def strokes(ob, colour=None, image=None, density=20.0, length=0.3, width=0.05, s
     else:
         i.Socket_59.value = "Single"
         i.Socket_58.value = (*colour, 1)
+    if flow:
+        fl = bpy.data.objects[f"{ob.name} - Brushstrokes-FLOW"]
+        inv_f = fl.matrix_world.inverted()
+        brush_flow.add_to_flow_object(fl, [[tuple(inv_f @ Vector(p)) for p in line] for line in flow])
+        i.Socket_4.value = smooth
+    if cull:
+        CULL.append(i)
     return bs
+
+
+def grain(ob, axis, n=5):
+    """Straight flow lines along one local axis on every face of a box that contains it: wood grain, lines of a page."""
+    bb = [Vector(c) for c in ob.bound_box]
+    lo, hi = Vector(map(min, zip(*bb))), Vector(map(max, zip(*bb)))
+    a = "xyz".index(axis)
+    lines = []
+    for b in range(3):
+        if b == a:
+            continue
+        c = 3 - a - b
+        for side in (lo[c], hi[c]):
+            for k in range(n):
+                t = lo[b] + (hi[b] - lo[b]) * (k + 0.5) / n
+                pts = []
+                for j in range(6):
+                    v = Vector((0, 0, 0))
+                    v[a], v[b], v[c] = lo[a] + (hi[a] - lo[a]) * j / 5, t, side
+                    pts.append(tuple(ob.matrix_world @ v))
+                lines.append(pts)
+    return lines
 
 
 # ---- the room: a blockout the painting is projected onto ----
@@ -145,7 +181,45 @@ for loop in room.data.loops:
     uv[loop.index].uv = (0.5 + c.x / -z * k, 0.5 + c.y / -z * k * asp)
 room.data.uv_layers.active = room.data.uv_layers["proj"]
 room.data.uv_layers["proj"].active_render = True
-room_bs = strokes(room, image=img, density=42.0, length=0.15, width=0.042, seed=0)
+# The strokes follow the painting's own lines: streamlines along its edges, cast from the projector onto the room.
+bpy.context.view_layer.update()
+import numpy as np  # noqa: E402
+_px = np.zeros(img.size[0] * img.size[1] * 4, np.float32)
+img.pixels.foreach_get(_px)
+_rgb = _px.reshape(img.size[1], img.size[0], 4)[::-1, :, :3]
+_small = _rgb[::2, ::2]  # half size is enough for the edge field
+room_flow, r_inv, origin = [], room.matrix_world.inverted(), proj.matrix_world.translation
+for line in brush_flow.streamlines(_small, spacing=10, sigma=3):
+    pts = []
+    for u, v in line:
+        d = proj.matrix_world.to_3x3() @ Vector(((u - 0.5) / k, (v - 0.5) / (k * asp), -1.0))
+        hit, loc, _n, _i = room.ray_cast(r_inv @ origin, (r_inv.to_3x3() @ d).normalized())
+        if not hit:
+            break
+        pts.append(tuple(room.matrix_world @ loc))
+    if len(pts) >= 4:
+        room_flow.append(pts)
+print("room flow lines", len(room_flow))
+# Only the part of the room the shot can see carries strokes, on a finer copy of those faces (cells of about 6 cm, fine
+# enough to carry the flow of a shelf edge). The whole room at this density does not fit in RAM.
+CAM_PATH, AIM, LENS = ((1.15, -3.7, 1.9), (0.5, -2.2, 1.7)), Vector((0, 0, 1.36)), 32
+half = math.atan(math.hypot(18, 18 * 9 / 16) / LENS) + math.radians(5)
+bpy.ops.object.select_all(action="DESELECT")
+activate(room)
+bpy.ops.object.duplicate()
+seen = bpy.context.object
+seen.name = "room_seen"
+import bmesh  # noqa: E402
+bm = bmesh.new()
+bm.from_mesh(seen.data)
+drop = [f for f in bm.faces if not any((seen.matrix_world @ f.calc_center_median() - Vector(c)).angle(AIM - Vector(c)) < half for c in CAM_PATH)]
+bmesh.ops.delete(bm, geom=drop, context="FACES")
+bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
+bm.to_mesh(seen.data)
+bm.free()
+print("room_seen faces", len(seen.data.polygons))
+room_bs = strokes(seen, image=img, density=float(KV.get("dens", 70)), length=0.11, width=0.024, seed=0, flow=room_flow, smooth=3)
+seen.hide_render = True  # the room itself shows between strokes; this copy only carries them
 # The room is closed, so the world's fill can't reach inside it. The painting carries its own light: the room and its
 # strokes cast no shadows and are invisible to diffuse rays, so every surface sees the flat white world through them.
 for o in (room, room_bs):
@@ -197,7 +271,8 @@ rb = box("book_ribbon", (0.03, 0.30, 0.004), book.matrix_world @ Vector((0.02, -
 for k, (ob, col, d, ln, wd, gr) in enumerate(((base, (0.17, 0.08, 0.04), 80, 0.10, 0.028, 0.25), (post, (0.36, 0.18, 0.07), 80, 0.13, 0.028, 0.3),
                                              (top, (0.22, 0.10, 0.045), 80, 0.10, 0.028, 0.25), (lip, (0.36, 0.18, 0.07), 100, 0.07, 0.02, 0.2),
                                              (pl, (0.86, 0.77, 0.56), 110, 0.07, 0.022, 0.0), (pr, (0.86, 0.77, 0.56), 110, 0.07, 0.022, 0.0))):
-    strokes(ob, image=tex(f"paint_{ob.name}", col, vary=0.12 if gr == 0 else 0.3, grain=gr, seed=k), density=d, length=ln, width=wd, seed=10 + k)
+    strokes(ob, image=tex(f"paint_{ob.name}", col, vary=0.12 if gr == 0 else 0.3, grain=gr, seed=k), density=d, length=ln, width=wd, seed=10 + k,
+            flow=grain(ob, "z" if ob is post else "x"), smooth=4)
 
 # ---- the pop-up: a fan of paper behind, the crystal card in front, both hinged on the page ----
 card_img = bpy.data.images.load(str(CARD))
@@ -240,7 +315,9 @@ def hinged_card(name, width, height, y, mat, f0, f1, angle_up, round_top=False):
 UP = math.radians(90) - TILT  # upright in the world: the page is tilted by TILT
 fan_mat = flat_mat("fan_paper", (0.16, 0.13, 0.36))
 fan = hinged_card("popup_fan", 0.46, 0.24, 0.0, fan_mat, FOLD[0], FOLD[1] - 14, UP - math.radians(8), round_top=True)
-strokes(fan, image=tex("paint_fan", (0.18, 0.15, 0.42), vary=0.35, grain=0.35, seed=30), density=130, length=0.06, width=0.018, seed=30)
+strokes(fan, image=tex("paint_fan", (0.18, 0.15, 0.42), vary=0.35, grain=0.35, seed=30), density=130, length=0.06, width=0.018, seed=30,
+        flow=[[tuple(fan.matrix_world @ Vector((0.23 * r / 5 * math.cos(a), 0.24 * r / 5 * math.sin(a), 0))) for r in range(1, 6)]
+              for a in [math.radians(8 + 164 * j / 11) for j in range(12)]], smooth=4)  # pleats: strokes run out from the hinge
 card_mat = image_mat("popup_card", card_img, alpha=True, emit=0.3)
 card = hinged_card("popup_crystal", cw, ch, -0.12, card_mat, FOLD[0] + 10, FOLD[1], UP)
 # the crystal's glow, switched on as the card stands up
@@ -278,10 +355,10 @@ tk.target, tk.track_axis, tk.up_axis = aim, "TRACK_NEGATIVE_Z", "UP_Y"
 bpy.ops.object.camera_add()
 cam = bpy.context.object
 cam.name = "cam_shot10"
-cam.data.lens = 32
+cam.data.lens = LENS
 tr = cam.constraints.new("TRACK_TO")
 tr.target, tr.track_axis, tr.up_axis = aim, "TRACK_NEGATIVE_Z", "UP_Y"
-for f, loc in ((1, (1.15, -3.7, 1.9)), (N_FRAMES, (0.5, -2.2, 1.7))):
+for f, loc in ((1, CAM_PATH[0]), (N_FRAMES, CAM_PATH[1])):
     cam.location = loc
     cam.keyframe_insert("location", frame=f)
 S.camera = cam

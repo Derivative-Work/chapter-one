@@ -334,3 +334,23 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   agent's prompt asked for that. v2 asks for a helix round a central column, seen from the steps.
 - **Stair, proposed after v2:** 1109, the one take that looks up the helix (the camera climbs it in shot 7 and the
   Founder's party marches up it in 22); the other three look down the steps.
+
+## 22. 2026-12-09 — Strokes follow the painting's lines; memory is capped by a watchdog (agent, after human interventions 15)
+
+- **Flow from the painting.** `blender/brush_flow.py` takes the projected painting, finds the direction along its
+  edges at every pixel (a structure tensor), traces short streamlines along them from a grid of seeds, and the set
+  casts those lines from the projector onto the room and gives them to Brushstroke Tools as flow curves (the add-on's
+  own mechanism: a painter's guide lines). Strokes then run along a shelf edge, down a spine, along a window bar, and
+  each keeps one colour, so the lines stay drawn. Flat areas get no line and keep the add-on's default flow. Tested on
+  one wall panel with and without (`scratch/bs/`): without, edges are a fringe of bristles; with, they are lines.
+- **Flow on built objects** is straight lines along the form: wood grain along each board and up the post, along the
+  page, out from the hinge on the pop-up's fan.
+- **Smaller strokes, only where seen.** Wall strokes are 11 cm by 2.4 cm at density 70 on a finer copy of only the
+  faces the shot's camera can see (`room_seen`); the rest of the room shows the bare painting, out of shot. Memory
+  grows with about the square of the density times the area: the whole room at density 110 reached 36 GB.
+- **The memory cap is a watchdog.** `systemd-run -p MemoryMax` was not enforced here: a run under a 22 GB cap reached
+  37 GB. `scripts/capped.sh <GB> <command>` now watches the job's process tree and kills it past the limit or when
+  the machine has under 3 GB available. Every heavy Blender run goes through it.
+- **Two out-of-memory stops this session.** The second was the agent's own doing: Blender tests started while a
+  ComfyUI batch was still generating, against the memory plan's one heavy job at a time. Nothing was lost (takes are
+  resumable). The first, a restart at about 09:59, came after its batch had finished; cause unknown.

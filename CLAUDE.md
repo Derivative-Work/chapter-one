@@ -59,7 +59,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   Remotion (23), R the capture (1).
 - **Driving Blender:** headless `bpy` scripts in `blender/` (Blender 5.2). After every change to a set, render a
   preview and look at it before moving on: a script that runs without errors isn't proof the shot is right. Use
-  Brushstroke Tools or Grease Pencil, not hand-built geometry-node trees. Figures are flat cards: no rigs, no lip sync.
+  Brushstroke Tools or Grease Pencil, not hand-built geometry-node trees. Strokes must follow the painting's lines, not
+  blur them: give every stroke layer flow curves (`blender/brush_flow.py` for projected paintings, straight grain
+  lines for built objects; decisions 22), and stroke only what the shot's camera sees. Figures are flat cards: no rigs, no lip sync.
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).
@@ -81,6 +83,8 @@ projects saw 32–33 GB held at idle and batches stopped for low memory.
 2. **Start ComfyUI fresh** for the batch and record its PID.
 3. **One process, one job at a time.** Never point a second script at the same ComfyUI queue.
 4. **One model at a time.** Free the models (`POST /free`) between stages.
+4a. **Cap Blender with `scripts/capped.sh <GB> <command>`** (22 or less): stroke layers can take 36 GB, and
+   `systemd-run -p MemoryMax` is not enforced here. Never start Blender while a ComfyUI batch runs, tests included.
 5. **Sample RAM, swap and VRAM every 2 s** to `log/render_logs/`, and log the peak.
 6. **Make batches resumable** (skip existing takes), so a stopped batch restarts with the same command.
 7. **Afterwards:** free the models and stop the server by its PID. Confirm RAM is back to its idle level.

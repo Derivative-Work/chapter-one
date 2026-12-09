@@ -198,3 +198,15 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   the library and the tower-top are prompted again as round. The human's pick of the cover is open again until a v3
   take is approved; the other items keep `concept_cover_v2_s1111` as their style reference until then.
 - **Why:** M3 gate.
+
+## 15. 2026-12-09 — M2: the strokes must follow the lines, not blur them
+
+- **What:** On the rebuilt lectern set the human wrote: "Keep pushing on the brushstroke. I know it's supposed to lose
+  details, but this is going a bit too far - it should still follow how an artist would actually paint lines rather
+  than blurring them". After the session's second out-of-memory stop: "you OOM'ed again, keep going. the look is good
+  though".
+- **The agent's reading:** the scattered strokes smear the painting's drawn lines (shelf edges, spines, window bars);
+  strokes should run along them the way a painter's would. "The look is good though" is read as approval of the
+  direction (the rebuilt set's light, colour and painting), not of the strokes, which are still to be fixed. The
+  agent's own uncertainty: the human may have meant something they saw in the session view.
+- **Why:** M2 gate.

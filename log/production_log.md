@@ -483,3 +483,31 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   crystal reads pale rather than golden and has no strokes of its own; the shelves bend where the painting crosses
   the box's corner; the room is square and the tower is now to be round (human interventions 14), so the room is
   rebuilt round at M4.
+
+## 26. 2026-12-09 — M3: the round tower: cover v3 and three sets again (GPU, about 25 min in two runs)
+
+- **Why:** human interventions 14.
+- **Commands:** `scripts/comfy_batch.sh m3_round '.venv/bin/python -I scripts/stills.py concept_cover set_tower set_library set_towertop'`,
+  stopped by the out-of-memory kill after 14 of 16 takes (decisions 22), then the same command as `m3_round2`, which
+  skipped the finished takes → `assets/gen/stills/concept_cover/concept_cover_v3_s*.png` (from the picked v2 take as
+  reference), `set_tower/set_tower_v2_s*.png`, `set_library/set_library_v2_s*.png`, `set_towertop/set_towertop_v2_s*.png`.
+- **Memory (second run):** lowest available RAM 31.7 GB, peak VRAM 30.3 GB.
+- **Looked at:** `review/m3/concept_cover_v3.jpg`, `review/m3/round_sets.jpg` (by ffmpeg). Cover: 1108, 1109 and 1110
+  have a round tower under an eight-sided tiled roof with the rest of the picture unchanged; 1111 stayed square
+  (rejected). The agent proposes 1110 (the widest eaves). Tower: all four round (1109 is faceted). Library: round
+  rooms with curved shelves; 1109 to 1111 show open sky where the ceiling should be, 1108 does not. Tower-top: all
+  four round. No text, faces or logos.
+
+## 27. 2026-12-09 — M2: strokes that follow the painting's lines (GPU; test bench and previews)
+
+- **Why:** human interventions 15; method in decisions 22.
+- **Test bench:** `blender -b --python scratch/bs/test.py -- out=c_noflow flow=0 dens=160 len=0.10 wid=0.022` and
+  `out=d_flow flow=1 ... smooth=3` → `scratch/bs/cd.jpg`: the same panel of the library painting without and with
+  flow lines.
+- **New:** `blender/brush_flow.py`; `scripts/capped.sh`; `blender/m2_lectern.py` (flow on the room from the painting,
+  grain flow on the lectern, book and fan; `room_seen`; wall strokes 0.11 × 0.024 at density 70).
+- **Runs that failed:** p8 at density 120 under `systemd-run`'s cap reached 37.4 GB and died; again at 120 under
+  `scripts/capped.sh 20`, killed at 22 GB as intended.
+- **Preview:** `scripts/capped.sh 20 blender -b --python blender/m2_lectern.py -- still res=960x540 spp=32 tag=p8 strokes=1 frames=96 dens=70`
+  → `renders/m2/lectern/p8_f0096.png` (112 s, peak RSS 12.6 GB). Looked at: the window bars, shelf edges and the
+  lectern's boards are drawn lines now; the fan was still frizzy and got its own flow afterwards.
