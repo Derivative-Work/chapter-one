@@ -1,5 +1,5 @@
 {
- "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone.",
+ "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone. Stage 'surf_library' (M4, decisions 23): flat-on paintings of single surfaces, mapped onto built geometry; references are the cover and the set's picked painting; two takes, the agent picks.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -12,7 +12,8 @@
   "cover": "painted 1970s fantasy record sleeve illustration, gouache and airbrush on board, visible directional brushstrokes, soft airbrushed gradients in the sky, warm amber and deep indigo palette, matte, slightly faded print colours, square composition filling the whole image edge to edge, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
   "set": "painted 1970s fantasy illustration, gouache and airbrush on board, visible directional brushstrokes that follow the forms, warm amber and deep indigo palette, matte, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
   "paper": "flat cut-paper pop-up book illustration painted in gouache, visible brushstrokes, warm amber and deep indigo palette, the object alone and whole in the centre on a plain flat pale grey background, even light, no cast shadow, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
-  "figure": "a single flat painted theatre-flat cutout figure, 1970s fantasy illustration in gouache with visible brushstrokes, warm amber and deep indigo palette, the whole subject alone and complete in the centre on a plain flat pale grey background, even light, no cast shadow, no scenery, no text, no letters, no numbers, no writing, no logo, no signature, no border, no frame"
+  "figure": "a single flat painted theatre-flat cutout figure, 1970s fantasy illustration in gouache with visible brushstrokes, warm amber and deep indigo palette, the whole subject alone and complete in the centre on a plain flat pale grey background, even light, no cast shadow, no scenery, no text, no letters, no numbers, no writing, no logo, no signature, no border, no frame",
+  "surface": "painted 1970s fantasy illustration, gouache on board, visible directional brushstrokes that follow the forms, warm amber and deep indigo palette, matte, seen exactly straight on with no perspective and no vanishing point, flat even light with no cast shadows, filling the whole picture from edge to edge, no text, no letters, no numbers, no writing, no logo, no signature, no border, no frame"
  },
  "items": {
   "concept_cover": {
@@ -403,6 +404,90 @@
     "concept_cover"
    ],
    "subject": "A new hire: a plain young adult figure in a simple pale tunic and dark trousers with a small satchel, full length in profile facing left, both arms held out in front to catch something, the head a simple shape in shadow with no features, ordinary adult proportions. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "surf_stone_wall": {
+   "stage": "surf_library",
+   "size": [
+    1536,
+    1024
+   ],
+   "takes": 2,
+   "style": "surface",
+   "refs": [
+    "concept_cover",
+    "set_library"
+   ],
+   "subject": "A plain wall of large pale honey-coloured stone blocks laid in even horizontal courses with staggered joints, lit warm amber, nothing on it and nothing in front of it. Painted in the same gouache style, brushwork and colours as the reference pictures, as a flat study of this one surface"
+  },
+  "surf_bookcase": {
+   "stage": "surf_library",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 2,
+   "style": "surface",
+   "refs": [
+    "concept_cover",
+    "set_library"
+   ],
+   "subject": "The front of one tall dark wooden bookcase: a plain dark frame with six shelves, every shelf packed from end to end with upright books with plain blank spines in muted reds, greens, blues and browns. Only the bookcase, from its left edge to its right edge and from its top to its foot. Painted in the same gouache style, brushwork and colours as the reference pictures, as a flat study of this one surface"
+  },
+  "surf_floor": {
+   "stage": "surf_library",
+   "size": [
+    1536,
+    1536
+   ],
+   "takes": 2,
+   "style": "surface",
+   "refs": [
+    "concept_cover",
+    "set_library"
+   ],
+   "subject": "Worn wooden floorboards seen from directly above: long straight boards running from left to right, warm brown and amber, with gaps, knots and scuffs, nothing on them. Painted in the same gouache style, brushwork and colours as the reference pictures, as a flat study of this one surface"
+  },
+  "surf_ceiling": {
+   "stage": "surf_library",
+   "size": [
+    1536,
+    1536
+   ],
+   "takes": 2,
+   "style": "surface",
+   "refs": [
+    "concept_cover",
+    "set_library"
+   ],
+   "subject": "A round timber ceiling seen from directly below: dark wooden beams radiating from a central boss to the edge like the spokes of a wheel, with dark boards between them, warm lamplight in the middle fading to indigo shadow at the rim. Painted in the same gouache style, brushwork and colours as the reference pictures, as a flat study of this one surface"
+  },
+  "surf_window": {
+   "stage": "surf_library",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 2,
+   "style": "surface",
+   "refs": [
+    "concept_cover",
+    "set_library"
+   ],
+   "subject": "One tall arched window set in pale honey-coloured stone: a plain stone surround and sill, dark wooden glazing bars dividing the glass into panes, and through the glass a deep indigo evening sky over a low dark line of hills. The stone surround fills the rest of the picture to its edges. Painted in the same gouache style, brushwork and colours as the reference pictures, as a flat study of this one surface"
+  },
+  "surf_lamp": {
+   "stage": "surf_library",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 2,
+   "style": "paper",
+   "refs": [
+    "concept_cover",
+    "set_library"
+   ],
+   "subject": "A plain hanging brass lamp with a wide shallow shade and a lit bulb glowing warm amber beneath it, hanging from a straight length of dark chain that runs up to the top edge of the picture, seen straight on from the side. Painted in the same gouache style, brushwork and colours as the reference pictures, as a flat study of this one object"
   }
  }
 }

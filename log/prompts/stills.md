@@ -166,3 +166,15 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | set_towertop_v3 (refs: concept_cover) | 1109 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v3_s1109.png` | 86.3 | 2026-12-09T12:55:12-05:00 |
 | set_towertop_v3 (refs: concept_cover) | 1110 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v3_s1110.png` | 86.1 | 2026-12-09T12:56:38-05:00 |
 | set_towertop_v3 (refs: concept_cover) | 1111 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v3_s1111.png` | 87.4 | 2026-12-09T12:58:05-05:00 |
+| surf_stone_wall (refs: concept_cover, set_library) | 1108 | 1536×1024 | `assets/gen/stills/surf_stone_wall/surf_stone_wall_s1108.png` | 110.2 | 2026-12-09T14:11:43-05:00 |
+| surf_stone_wall (refs: concept_cover, set_library) | 1109 | 1536×1024 | `assets/gen/stills/surf_stone_wall/surf_stone_wall_s1109.png` | 103.3 | 2026-12-09T14:13:27-05:00 |
+| surf_bookcase (refs: concept_cover, set_library) | 1108 | 1024×1536 | `assets/gen/stills/surf_bookcase/surf_bookcase_s1108.png` | 108.2 | 2026-12-09T14:15:15-05:00 |
+| surf_bookcase (refs: concept_cover, set_library) | 1109 | 1024×1536 | `assets/gen/stills/surf_bookcase/surf_bookcase_s1109.png` | 108.1 | 2026-12-09T14:17:03-05:00 |
+| surf_floor (refs: concept_cover, set_library) | 1108 | 1536×1536 | `assets/gen/stills/surf_floor/surf_floor_s1108.png` | 145.2 | 2026-12-09T14:19:28-05:00 |
+| surf_floor (refs: concept_cover, set_library) | 1109 | 1536×1536 | `assets/gen/stills/surf_floor/surf_floor_s1109.png` | 144.2 | 2026-12-09T14:21:53-05:00 |
+| surf_ceiling (refs: concept_cover, set_library) | 1108 | 1536×1536 | `assets/gen/stills/surf_ceiling/surf_ceiling_s1108.png` | 138.2 | 2026-12-09T14:24:11-05:00 |
+| surf_ceiling (refs: concept_cover, set_library) | 1109 | 1536×1536 | `assets/gen/stills/surf_ceiling/surf_ceiling_s1109.png` | 135.3 | 2026-12-09T14:26:26-05:00 |
+| surf_window (refs: concept_cover, set_library) | 1108 | 1024×1536 | `assets/gen/stills/surf_window/surf_window_s1108.png` | 107.2 | 2026-12-09T14:28:13-05:00 |
+| surf_window (refs: concept_cover, set_library) | 1109 | 1024×1536 | `assets/gen/stills/surf_window/surf_window_s1109.png` | 104.1 | 2026-12-09T14:29:57-05:00 |
+| surf_lamp (refs: concept_cover, set_library) | 1108 | 1024×1536 | `assets/gen/stills/surf_lamp/surf_lamp_s1108.png` | 105.1 | 2026-12-09T14:31:43-05:00 |
+| surf_lamp (refs: concept_cover, set_library) | 1109 | 1024×1536 | `assets/gen/stills/surf_lamp/surf_lamp_s1109.png` | 104.1 | 2026-12-09T14:33:27-05:00 |

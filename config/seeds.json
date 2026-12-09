@@ -1,5 +1,5 @@
 {
- "_doc": "Every random process, in Blender and in Remotion, reads its seed from here by name (brief, look layer). Main video seed 1108, for the date of the tweet (8 November). Named seeds are offsets from main so they stay distinct. m3_stills: the seeds of the generated paintings' takes, in order; an item with n takes uses the first n. m2_lectern: the brushstroke fill of the M2 look-test set (blender/m2_lectern.py).",
+ "_doc": "Every random process, in Blender and in Remotion, reads its seed from here by name (brief, look layer). Main video seed 1108, for the date of the tweet (8 November). Named seeds are offsets from main so they stay distinct. m3_stills: the seeds of the generated paintings' takes, in order; an item with n takes uses the first n. m2_lectern: the brushstroke fill of the M2 look-test set (blender/m2_lectern.py). m4_<set>: the stroke fills of each M4 set (blender/set_<set>.py).",
  "main": 1108,
  "sfx": 1109,
  "m3_stills": [
@@ -18,5 +18,6 @@
   "marginalia": 6,
   "lettering": 7
  },
- "m2_lectern": 1112
+ "m2_lectern": 1112,
+ "m4_library": 1113
 }

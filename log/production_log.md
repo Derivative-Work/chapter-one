@@ -588,3 +588,34 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   `renders/m2/lectern/final_f*.png`, `move0001–0127.png`, `renders/m2/lectern_move.mp4`; the version before is in
   `renders/m2/lectern_v4/` and `archive/m2_lectern_v4/`. `review/m2/lectern.jpg`.
 - **Looked at:** the six stills: the crystal lies flat, stands, and the fan opens behind it; neither cuts the other.
+
+## 34. 2026-12-09 — M4: the library's surface paintings (GPU, about 20 min)
+
+- **Why:** decisions 23: each surface gets its own flat-on painting.
+- **Command:** `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m4_surf_library '.venv/bin/python -I scripts/stills.py --stage surf_library'`
+  (a first start refused beside a sibling project's light Blender job; checked by hand, 270 MiB of VRAM in use).
+  Six items, two takes each (seeds 1108, 1109), references the cover and the library pick; prompts in
+  `config/stills.json`, `log/prompts/stills.md` and `log/prompts/stills/surf_*.txt`.
+- **Output:** `assets/gen/stills/surf_{stone_wall,bookcase,floor,ceiling,window,lamp}/`; sheet
+  `review/m4/surf_library.jpg`; logs `log/render_logs/m4_surf_library_{comfy,mem}.log`.
+- **The agent's picks:** wall 1109 (even courses), floor 1109 (1108 is in perspective), ceiling 1109 (1108 has a
+  painted lamp and a pale surround), window 1109, bookcase 1109 cropped to its frame
+  (`assets/gen/cutouts/surf_bookcase_crop.png`), lamp 1108 cut out (`scripts/cutouts.py` →
+  `assets/gen/cutouts/surf_lamp.png`). No text, face or logo in any take.
+
+## 35. 2026-12-09 — M4: the library built round, previews (GPU, three runs of 2–3 min)
+
+- **Why:** human interventions 22; decisions 23.
+- **New:** `blender/world_common.py` (materials, stroke layers with flow, colour maps, cut-out cards, render setup,
+  shared by the set scripts) and `blender/set_library.py`: a cylinder wall (radius 3.3 m, 4.4 m high), floor and
+  ceiling discs, a skirting band where wall meets floor, eleven bookcases as boxes 0.38 m deep with the bookcase
+  painting on the front, a window panel, the lamp as a cut-out card on its chain, the lectern and book from M2. No
+  wall is built or stroked behind a bookcase. Seed `m4_library` in `config/seeds.json`.
+- **Runs:** `scripts/capped.sh 20 blender -b --python blender/set_library.py -- still res=960x540 spp=24 tag=p1 q=0.5`
+  (8.6 GB) → `archive/m4_library_previews/p1_f0001.png`: wall blown out, book spines lost in coarse strokes, a wooden
+  sill floating under the window's own stone one. Then lamp down, finer and denser strokes on the bookcase fronts, the
+  sill removed, four views: at `q=0.8` the cap stopped it at 20.7 GB; at `q=0.55 frames=1,37,73,109` it ran in 17.4 GB
+  → `review/m4/library_p2.jpg`.
+- **Looked at:** the room reads round; the bookcases stand as objects with sides and tops; the wall meets the floor at
+  the skirting all the way round. Still to do: the light is too even (no amber pool, no indigo shadow), and the
+  shelves are a flat picture on each case's front.

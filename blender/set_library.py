@@ -1,0 +1,180 @@
+"""M4, the tower library: a round room built as real shapes, each surface with its own flat-on painting.
+
+  blender -b --python blender/set_library.py -- <still|orbit> [res=WxH] [spp=N] [tag=T] [q=0.6] [strokes=1] [frames=..]
+
+The wall is a cylinder; the floor and ceiling are discs; a skirting ring marks where wall meets floor; every bookcase
+is a box with depth standing against the wall, with the bookcase painting on its front; the window is a panel in the
+wall; the lamp hangs from the ceiling as a card that turns to the camera. Strokes sample each surface's painting and
+run along its lines (decisions 22, 23). q scales every stroke density: the whole room at full density does not fit in
+RAM, so the orbit uses a lower q and each shot will stroke only what its camera sees. Run under scripts/capped.sh.
+"""
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import world_common as wc  # noqa: E402
+from world_common import ROOT, Vector, bpy  # noqa: E402
+
+MODE, KV = wc.args()
+Q = float(KV.get("q", 0.6))
+S = wc.start("m4_library", frames=144, strokes=KV.get("strokes", "1") == "1")
+R, HC = 3.3, 4.4
+# The agent's picks of the surface paintings (production log 34). The bookcase is cropped to its frame and the lamp cut out.
+SURF = {"surf_stone_wall": 1109, "surf_floor": 1109, "surf_ceiling": 1109, "surf_window": 1109}
+SURF.update({k: int(v) for k, v in (x.split(":") for x in KV.get("surf", "").split(",") if x)})
+img = {k: wc.load(wc.still(k, f"{k}_s{s}")) for k, s in SURF.items()}
+img["surf_bookcase"] = wc.load(ROOT / "assets/gen/cutouts/surf_bookcase_crop.png")  # surf_bookcase_s1109
+lamp_img = wc.load(ROOT / "assets/gen/cutouts/surf_lamp.png")  # surf_lamp_s1108
+BAY_W, BAY_H, BAY_D = 1.3, 2.35, 0.38  # the painted bookcase's proportions
+BAYS = [-60 + 23.5 * i for i in range(7)] + [157 + 23.5 * i for i in range(4)]  # degrees; the door is at -90
+WIN_A, WIN_W, WIN_H, WIN_Z = 119.0, 1.07, 1.6, 1.45  # the window: angle, size, sill height
+
+
+def polar(a_deg, r, z):
+    a = math.radians(a_deg)
+    return Vector((r * math.cos(a), r * math.sin(a), z))
+
+
+# ---- wall: inner face of a cylinder, the stone painting four times round (mirrored, so the joins match) ----
+wall_img = wc.tiled("wall_tiled", img["surf_stone_wall"], nx=4, ny=1)
+NA, NZ = 240, 44
+behind = lambda a: any(abs((a - b + 180) % 360 - 180) < math.degrees(BAY_W / 2 / R) - 0.8 for b in BAYS)  # noqa: E731
+verts = [tuple(polar(360 * i / NA, R, HC * j / NZ)) for j in range(NZ + 1) for i in range(NA)]
+faces, uvs = [], []
+for j in range(NZ):
+    for i in range(NA):
+        if behind(360 * (i + 0.5) / NA) and HC * (j + 1) / NZ < BAY_H - 0.05:
+            continue  # hidden behind a bookcase: no wall, no strokes
+        a, b = j * NA + i, j * NA + (i + 1) % NA
+        faces.append((b, a, a + NA, b + NA))  # facing inward
+        uvs += [((i + 1) / NA, j / NZ), (i / NA, j / NZ), (i / NA, (j + 1) / NZ), ((i + 1) / NA, (j + 1) / NZ)]
+wall = wc.mesh_object("wall", verts, faces, uvs, wc.image_mat("wall", wall_img))
+wc.strokes(wall, image=wall_img, density=46 * Q, length=0.16, width=0.036, seed=1,
+           flow=wc.image_flow(wall_img, lambda u, v: polar(360 * u, R - 0.004, HC * v), spacing=14, half=False))
+
+# ---- floor and ceiling: discs with planar paintings ----
+def disc(name, z, image, up, seed, dens):
+    n = 72
+    verts = [((ix / n - 0.5) * 2 * R, (iy / n - 0.5) * 2 * R, z) for iy in range(n + 1) for ix in range(n + 1)]
+    faces, uvs = [], []
+    for iy in range(n):
+        for ix in range(n):
+            cx, cy = ((ix + 0.5) / n - 0.5) * 2 * R, ((iy + 0.5) / n - 0.5) * 2 * R
+            if math.hypot(cx, cy) > R + 0.06:
+                continue
+            a = iy * (n + 1) + ix
+            f = (a, a + 1, a + n + 2, a + n + 1)
+            uv = [(ix / n, iy / n), ((ix + 1) / n, iy / n), ((ix + 1) / n, (iy + 1) / n), (ix / n, (iy + 1) / n)]
+            faces.append(f if up else f[::-1])
+            uvs += uv if up else uv[::-1]
+    ob = wc.mesh_object(name, verts, faces, uvs, wc.image_mat(name, image))
+    wc.strokes(ob, image=image, density=dens * Q, length=0.2, width=0.045, seed=seed,
+               flow=wc.image_flow(image, lambda u, v: ((u - 0.5) * 2 * R, (v - 0.5) * 2 * R, z), spacing=16))
+    return ob
+
+
+floor = disc("floor", 0.0, img["surf_floor"], True, 2, 40)
+ceiling = disc("ceiling", HC, img["surf_ceiling"], False, 3, 30)
+
+# ---- skirting: a dark wooden band where the wall meets the floor ----
+wood_dark = (0.16, 0.08, 0.04)
+NS = 120
+verts = [tuple(polar(360 * i / NS, R - 0.035, z)) for z in (0.0, 0.14) for i in range(NS)]
+faces = [((i + 1) % NS, i, i + NS, (i + 1) % NS + NS) for i in range(NS)]
+uvs = [uv for i in range(NS) for uv in (((i + 1) / NS, 0), (i / NS, 0), (i / NS, 1), ((i + 1) / NS, 1))]
+skirt_tex = wc.tex("paint_skirting", wood_dark, vary=0.3, grain=0.2, seed=4)
+skirt = wc.mesh_object("skirting", verts, faces, uvs, wc.image_mat("skirting", skirt_tex))
+wc.strokes(skirt, image=skirt_tex, density=60 * Q, length=0.14, width=0.03, seed=4,
+           flow=[[tuple(polar(360 * (i + k / 4) / 24, R - 0.04, 0.07)) for k in range(5)] for i in range(24)])
+
+# ---- bookcases: boxes with depth against the wall, the painting on the front ----
+case_tex = wc.tex("paint_case", wood_dark, vary=0.3, grain=0.3, seed=5)
+case_mat, front_mat = wc.image_mat("case_wood", case_tex), wc.image_mat("case_front", img["surf_bookcase"])
+rc = math.sqrt(R * R - (BAY_W / 2) ** 2)  # the back corners touch the wall
+for k, a in enumerate(BAYS):
+    rot = (0, 0, math.radians(a + 90))  # local x along the wall, local -y toward the room's centre
+    body = wc.box(f"case_{k}", (BAY_W, BAY_D, BAY_H), tuple(polar(a, rc - BAY_D / 2, BAY_H / 2)), case_mat, rot=rot)
+    wc.strokes(body, image=case_tex, density=50 * Q, length=0.14, width=0.03, seed=20 + k, flow=wc.grain(body, "z"))
+    front = wc.grid_plane(f"case_front_{k}", BAY_W - 0.02, BAY_H - 0.02, 28, 60, front_mat)
+    front.location = polar(a, rc - BAY_D - 0.006, 0.01)
+    front.rotation_euler = (math.radians(90), 0, math.radians(a - 90))  # up is z, facing the centre, reading left to right from inside
+    bpy.context.view_layer.update()
+    mw = front.matrix_world.copy()
+    wc.strokes(front, image=img["surf_bookcase"], density=150 * Q, length=0.06, width=0.013, seed=40 + k,
+               flow=wc.image_flow(img["surf_bookcase"], lambda u, v, mw=mw: mw @ Vector(((u - 0.5) * (BAY_W - 0.02), v * (BAY_H - 0.02), 0.0)), spacing=12))
+
+# ---- window: a panel in the wall, lit from behind as dusk ----
+wrc = math.sqrt(R * R - (WIN_W / 2) ** 2) - 0.012
+win = wc.grid_plane("window", WIN_W, WIN_H, 26, 40, wc.image_mat("window", img["surf_window"], emit=0.25))
+win.location, win.rotation_euler = polar(WIN_A, wrc, WIN_Z), (math.radians(90), 0, math.radians(WIN_A - 90))
+bpy.context.view_layer.update()
+mw = win.matrix_world.copy()
+wc.strokes(win, image=img["surf_window"], density=80 * Q, length=0.09, width=0.02, seed=6,
+           flow=wc.image_flow(img["surf_window"], lambda u, v: mw @ Vector(((u - 0.5) * WIN_W, v * WIN_H, 0.0)), spacing=10))
+# no separate sill: the window painting has its own stone surround and sill
+
+# ---- lectern and book (as approved in M2), in the middle of the room ----
+TILT = math.radians(24)
+wood = (0.36, 0.18, 0.07)
+lect = [("lectern_base", (0.62, 0.5, 0.08), (0, 0, 0.04), wood_dark, (0, 0, 0), "x"), ("lectern_post", (0.34, 0.26, 0.98), (0, 0.02, 0.57), wood, (0, 0, 0), "z"),
+        ("lectern_top", (0.92, 0.62, 0.05), (0, -0.02, 1.12), (0.22, 0.10, 0.045), (TILT, 0, 0), "x"), ("lectern_lip", (0.92, 0.04, 0.06), (0, -0.30, 1.01), wood, (TILT, 0, 0), "x")]
+up = Vector((0, -math.sin(TILT), math.cos(TILT)))  # the slanted top's normal
+o = Vector((0, -0.03, 1.155))
+lect += [("book_cover", (0.80, 0.52, 0.02), tuple(o), (0.30, 0.06, 0.05), (TILT, 0, 0), "x"),
+         ("book_pages_l", (0.37, 0.48, 0.045), tuple(o + Vector((-0.19, 0, 0)) + up * 0.032), (0.86, 0.77, 0.56), (TILT, 0, 0), "x"),
+         ("book_pages_r", (0.37, 0.48, 0.045), tuple(o + Vector((0.19, 0, 0)) + up * 0.032), (0.86, 0.77, 0.56), (TILT, 0, 0), "x")]
+for k, (name, size, loc, col, rot, ax) in enumerate(lect):
+    t = wc.tex(f"paint_{name}", col, vary=0.12 if "pages" in name else 0.3, grain=0.0 if "pages" in name else 0.25, seed=60 + k)
+    ob = wc.box(name, size, loc, wc.image_mat(name, t), rot=rot)
+    wc.strokes(ob, image=t, density=(110 if "pages" in name else 80) * Q, length=0.08 if "pages" in name else 0.11, width=0.024, seed=60 + k, flow=wc.grain(ob, ax), smooth=4)
+
+# ---- light: a warm lamp over the middle, dusk from the window, a low even fill ----
+S.world = bpy.data.worlds.new("fill")
+S.world.use_nodes = True
+S.world.node_tree.nodes["Background"].inputs["Color"].default_value = (1.0, 0.95, 0.88, 1)
+S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = float(KV.get("world", 0.12))
+for o_ in (ceiling, wall):  # the room is closed: let the fill in through the shell
+    o_.visible_shadow = o_.visible_diffuse = False
+for o_ in bpy.data.objects:
+    if o_.name in ("ceiling - Brushstrokes", "wall - Brushstrokes"):
+        o_.visible_shadow = o_.visible_diffuse = False
+bpy.ops.object.light_add(type="POINT", location=(0, 0, 3.3))
+lamp = bpy.context.object
+lamp.name = "lamp_light"
+lamp.data.energy, lamp.data.color, lamp.data.shadow_soft_size = float(KV.get("lamp", 340)), (1.0, 0.72, 0.38), 0.25
+bpy.ops.object.light_add(type="AREA", location=tuple(polar(WIN_A, wrc - 0.3, WIN_Z + WIN_H / 2)), rotation=(math.radians(90), 0, math.radians(WIN_A + 90)))
+dusk = bpy.context.object
+dusk.name = "dusk"
+dusk.data.energy, dusk.data.size, dusk.data.color = 120, 1.0, (0.36, 0.42, 1.0)
+
+# ---- cameras ----
+bpy.ops.object.camera_add()
+cam = bpy.context.object
+cam.name = "cam"
+
+# ---- the lamp: a cut-out card hanging from the ceiling, turning on its chain to face the camera ----
+lamp_mat = wc.image_mat("lamp_card", lamp_img, alpha=True, emit=1.2)
+lamp_card, lamp_h = wc.cutout_card("lamp_card", lamp_img, 0.8, lamp_mat)
+lamp_card.location, lamp_card.rotation_euler = (0, 0, HC - lamp_h), (math.radians(90), 0, 0)
+lt = lamp_card.constraints.new("LOCKED_TRACK")
+lt.target, lt.track_axis, lt.lock_axis = cam, "TRACK_Z", "LOCK_Y"
+lamp.location = (0, 0, HC - lamp_h - 0.15)
+
+bpy.ops.object.empty_add(location=(0, 0, 2.0))
+aim = bpy.context.object
+aim.name = "aim"
+cam.data.lens = 18
+tr = cam.constraints.new("TRACK_TO")
+tr.target, tr.track_axis, tr.up_axis = aim, "TRACK_NEGATIVE_Z", "UP_Y"
+if MODE == "orbit" or "frames" in KV:  # a full turn just inside the wall, looking across the room
+    for f in range(1, S.frame_end + 2, 8):
+        cam.location = tuple(polar(-90 + 360 * (f - 1) / S.frame_end, 2.5, 1.75))
+        cam.keyframe_insert("location", frame=f)
+else:
+    cam.location = tuple(polar(float(KV.get("cam_a", -90)), float(KV.get("cam_r", 2.6)), 1.75))
+S.camera = cam
+
+wc.render_setup(KV)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/library.blend"))
+wc.render("anim" if MODE == "orbit" else "still", KV, ROOT / "renders/m4/library", KV.get("tag", "p"))
