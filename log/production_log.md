@@ -695,3 +695,28 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   line where the render has them; the window a little larger; painted light, coloured shadows, loose edges; warm
   stone. 1109: the lectern moved down and the room gone grey-violet. No text, face or logo.
 - **Sent to the human.** Nothing is projected yet.
+
+## 41. 2026-12-09 — M4: the repaint projected onto the built library (GPU; previews of about a minute each)
+
+- **Why:** human interventions 25; decisions 24.
+- **Changed:** `blender/set_library.py` takes `paint=<repaint>` and `clean=<clean plate>`: the set is built without
+  surface strokes, the key camera is the one the repainted render came from (orbit frame 1), the paint is projected
+  from it as emission (the paint carries the light; no lamps), and strokes sample the projection along the paint's
+  own lines, only on faces the move sees. The move is an eased push toward the lectern over 96 frames.
+- **First try (`tag=rp1`, one layer, 14.4 GB)** → `review/m4/library_repaint_p1.jpg`: it reads as a painting, but as
+  the camera moves the lectern's and the lamp's pictures stay on the floor, wall and ceiling behind them, and the
+  floor below the key frame's edge smears.
+- **Clean plate:** item `repaint_library_clean` (stage `repaint_clean`; reference: the repaint; lectern and lamp
+  painted out), `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m4_repaint_clean '.venv/bin/python -I scripts/stills.py --stage repaint_clean'`
+  → two takes, both keep the layout (`review/m4/library_clean_plates.jpg`: repaint, 1108, 1109). 1108 is harsher than
+  the repaint; 1109 is close to it but without the indigo wall shadow.
+- **Two layers (`tag=rp2`, then `rp3`, 18.6 GB):** the lectern, book and lamp take the repaint; the room takes a
+  plate made in the script (`assets/gen/cutouts/repaint_library_room_plate.png`): the repaint everywhere except
+  where those three stood in front of the room from the key camera (ray-cast mask, grown 20 px and feathered; 8.8 %
+  of the picture), where clean plate 1109, matched to the repaint's colour per channel, fills in. The move now aims
+  up a little so it stays inside what the key frame saw.
+  `scripts/capped.sh 22 blender -b --python blender/set_library.py -- still res=960x540 spp=16 tag=rp3 paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png frames=1,48,96`
+  → `review/m4/library_repaint_p3.jpg` (frames 1, 48, 96 and the room plate).
+- **Looked at:** no ghosts behind the lectern or lamp; painted light, coloured shadows and loose edges hold through
+  the move; the bookcases, window and wall line sit on their geometry. Faults: the strokes on the books are fuzzy at
+  half size; the lamp card's rim shows a pale fringe.

@@ -293,3 +293,10 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** a question, and a rejection of the frame as it stands. Answered with the list in
   decisions 24 and a test of the remedy the agent recommends.
 - **Why:** M4, the look of the built sets.
+
+## 25. 2026-12-09 — The repaint-and-project method: "Yes try it"
+
+- **What:** On the repaint test and the proposal in decisions 24 the human wrote: "Yes try it".
+- **The agent's reading:** go ahead with take 1108 projected onto the built library with a camera move, as a trial.
+  Not yet an approval of the method for every set.
+- **Why:** M4, the look of the built sets.

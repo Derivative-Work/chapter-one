@@ -18,7 +18,8 @@ from world_common import ROOT, Vector, bpy  # noqa: E402
 
 MODE, KV = wc.args()
 Q = float(KV.get("q", 0.6))
-S = wc.start("m4_library", frames=144, strokes=KV.get("strokes", "1") == "1")
+PAINT = KV.get("paint")  # a repaint of this set's render, projected back from the camera it was rendered from (decisions 24)
+S = wc.start("m4_library", frames=144, strokes=KV.get("strokes", "1") == "1" and not PAINT)
 R, HC = 3.3, 3.6
 # The agent's picks of the surface paintings (production log 34). The bookcase is cropped to its frame and the lamp cut out.
 SURF = {"surf_stone_wall": 1109, "surf_floor": 1109, "surf_ceiling": 1109, "surf_window": 1109}
@@ -176,7 +177,7 @@ aim.name = "aim"
 cam.data.lens = 18
 tr = cam.constraints.new("TRACK_TO")
 tr.target, tr.track_axis, tr.up_axis = aim, "TRACK_NEGATIVE_Z", "UP_Y"
-if MODE == "orbit" or "frames" in KV:  # a full turn just inside the wall, looking across the room
+if MODE == "orbit" or ("frames" in KV and not PAINT):  # a full turn just inside the wall, looking across the room
     for f in range(1, S.frame_end + 2, 8):
         cam.location = tuple(polar(-90 + 360 * (f - 1) / S.frame_end, 2.5, 1.75))
         cam.keyframe_insert("location", frame=f)
@@ -184,6 +185,158 @@ else:
     cam.location = tuple(polar(float(KV.get("cam_a", -90)), float(KV.get("cam_r", 2.6)), 1.75))
 S.camera = cam
 
+if PAINT:
+    # Two layers (decisions 24): the room takes the clean plate (the repaint with the lectern and lamp painted out), so
+    # nothing in front leaves its picture on what is behind it; the lectern, book and lamp take the repaint itself.
+    import bmesh
+    CLEAN = KV.get("clean", PAINT)
+    KEY = (polar(-90, 2.5, 1.75), Vector((0, 0, 2.0)))  # the camera of the render that was repainted (orbit frame 1)
+    END = (Vector((0.4, -1.7, 1.75)), Vector((0, 0.2, 1.9)))  # a push toward the lectern that stays inside what the key frame saw
+    S.frame_end = int(KV.get("n", 96))
+    cam.animation_data_clear()
+    for f in range(1, S.frame_end + 1, 4):
+        t = (f - 1) / (S.frame_end - 1)
+        e = t * t * (3 - 2 * t)
+        cam.location, aim.location = KEY[0].lerp(END[0], e), KEY[1].lerp(END[1], e)
+        cam.keyframe_insert("location", frame=f)
+        aim.keyframe_insert("location", frame=f)
+    mats = []
+    for f in (1, S.frame_end):
+        S.frame_set(f)
+        bpy.context.view_layer.update()
+        mats.append(cam.matrix_world.copy())
+    S.frame_set(1)
+    bpy.context.view_layer.update()
+    pm = mats[0]
+    k = cam.data.lens / cam.data.sensor_width
+    th, tv = 18 / cam.data.lens * 1.12, 18 / cam.data.lens * 9 / 16 * 1.12
+    cinv = [m.inverted() for m in mats]
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT"]:
+        bpy.data.objects.remove(o)
+    wc.activate(lamp_card)
+    bpy.ops.object.visual_transform_apply()
+    lamp_card.constraints.clear()
+
+    def joined(name, obs):
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in obs:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = obs[0]
+        bpy.ops.object.join()
+        ob = obs[0]
+        ob.name = name
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True)  # finer faces: less stretch
+        bm.to_mesh(ob.data)
+        bm.free()
+        return ob
+
+    def seen_from(p):
+        for ci in cinv:
+            c = ci @ p
+            if c.z < -0.05 and abs(c.x) < -c.z * th and abs(c.y) < -c.z * tv:
+                return True
+        return False
+
+    def projected(ob, path, dens, length, width, seed):
+        """Project the painting at path onto ob from the key camera; stroke what the move sees, along its lines."""
+        pimg = wc.load(ROOT / path) if isinstance(path, (str, Path)) else path
+        pmat = bpy.data.materials.new("paint_" + ob.name)
+        pmat.use_nodes = True
+        nt = pmat.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        t_, e_ = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeEmission")
+        t_.image, t_.extension = pimg, "EXTEND"
+        nt.links.new(t_.outputs["Color"], e_.inputs["Color"])
+        nt.links.new(e_.outputs["Emission"], nt.nodes["Material Output"].inputs["Surface"])
+        ob.data.materials.clear()
+        ob.data.materials.append(pmat)
+        ob.data.polygons.foreach_set("material_index", [0] * len(ob.data.polygons))
+        for l in list(ob.data.uv_layers):
+            ob.data.uv_layers.remove(l)
+        uv = ob.data.uv_layers.new(name="proj").data
+        inv, asp = pm.inverted() @ ob.matrix_world, pimg.size[0] / pimg.size[1]
+        vc = [inv @ v.co for v in ob.data.vertices]
+        for loop in ob.data.loops:
+            c = vc[loop.vertex_index]
+            z = min(c.z, -0.05)
+            uv[loop.index].uv = (0.5 + c.x / -z * k, 0.5 + c.y / -z * k * asp)
+        bpy.context.view_layer.update()
+        rgb = wc.pixels(pimg)[::2, ::2, :3]
+        s_inv, flow = ob.matrix_world.inverted(), []
+        o_loc = s_inv @ pm.translation
+        for line in wc.brush_flow.streamlines(rgb, spacing=10, sigma=3):
+            pts = []
+            for u, v in line:
+                d = pm.to_3x3() @ Vector(((u - 0.5) / k, (v - 0.5) / (k * asp), -1.0))
+                hit, loc, _n, _i = ob.ray_cast(o_loc, (s_inv.to_3x3() @ d).normalized())
+                if not hit:
+                    if len(pts) >= 4:
+                        flow.append(pts)
+                    pts = []
+                    continue
+                pts.append(tuple(ob.matrix_world @ loc))
+            if len(pts) >= 4:
+                flow.append(pts)
+        bpy.ops.object.select_all(action="DESELECT")
+        wc.activate(ob)
+        bpy.ops.object.duplicate()
+        seen = bpy.context.object
+        seen.name = ob.name + "_seen"
+        bm = bmesh.new()
+        bm.from_mesh(seen.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if not seen_from(seen.matrix_world @ f.calc_center_median())], context="FACES")
+        bm.to_mesh(seen.data)
+        bm.free()
+        print(seen.name, "faces", len(seen.data.polygons), "area", round(sum(p.area for p in seen.data.polygons), 1), "flow", len(flow), flush=True)
+        bs = wc.strokes(seen, image=pimg, density=dens, length=length, width=width, seed=seed, flow=flow, smooth=3, hide_surface=True)
+        for o in (ob, bs):
+            if o:
+                o.visible_shadow = o.visible_diffuse = False
+
+    wc.STROKES = KV.get("strokes", "1") == "1"
+    FRONT = [o for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith(("lectern_", "book_")) or o.name == "lamp_card")]
+    BACK = [o for o in bpy.data.objects if o.type == "MESH" and o not in FRONT]
+    BACK.sort(key=lambda o: o.name != "wall")
+    front, back = joined("front", FRONT), joined("room", BACK)
+    # The room's plate: the repaint itself wherever the key camera saw the room, and the clean plate (matched to the
+    # repaint's colours) only where the lectern, book or lamp stood in front of it.
+    import numpy as np
+    A, B = wc.pixels(wc.load(ROOT / PAINT)).copy(), wc.pixels(wc.load(ROOT / CLEAN)).copy()
+    hh, ww = A.shape[:2]
+    mh, mw = hh // 4, ww // 4
+    f_inv = front.matrix_world.inverted()
+    f_o, asp_ = f_inv @ pm.translation, ww / hh
+    mask = np.zeros((mh, mw), np.float32)
+    for y in range(mh):
+        for x in range(mw):
+            d = pm.to_3x3() @ Vector((((x + 0.5) / mw - 0.5) / k, (0.5 - (y + 0.5) / mh) / (k * asp_), -1.0))
+            if front.ray_cast(f_o, (f_inv.to_3x3() @ d).normalized())[0]:
+                mask[y, x] = 1
+    grown = mask.copy()
+    for dy in range(-5, 6):  # the painted lectern is a little larger than the built one: grow the mask 20 px
+        for dx in range(-5, 6):
+            grown = np.maximum(grown, np.roll(np.roll(mask, dy, 0), dx, 1))
+    for ax in (0, 1):  # and feather it
+        grown = sum(np.roll(grown, d, ax) for d in range(-2, 3)) / 5
+    m = np.repeat(np.repeat(grown, 4, 0), 4, 1)[:hh, :ww, None]
+    keep = m[..., 0] < 0.01
+    for c in range(3):
+        B[..., c] = (B[..., c] - B[..., c][keep].mean()) / (B[..., c][keep].std() + 1e-6) * A[..., c][keep].std() + A[..., c][keep].mean()
+    mixed = np.clip(A * (1 - m) + B * m, 0, 1)
+    mixed[..., 3] = 1
+    mim = bpy.data.images.new("room_plate", ww, hh)
+    mim.pixels.foreach_set(np.ascontiguousarray(mixed[::-1]).ravel())
+    mim.filepath_raw, mim.file_format = str(ROOT / "assets/gen/cutouts/repaint_library_room_plate.png"), "PNG"
+    mim.save()
+    print("room plate: clean plate used on", round(float(m.mean()) * 100, 1), "% of the picture", flush=True)
+    projected(back, mim, float(KV.get("dens", 62)), 0.085, 0.019, 90)
+    projected(front, PAINT, float(KV.get("dens_front", 120)), 0.06, 0.014, 91)
+    # the paint carries the light: a flat white world that every surface sees through the set
+    S.world.node_tree.nodes["Background"].inputs["Color"].default_value = (1, 1, 1, 1)
+    S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
+
 wc.render_setup(KV)
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/library.blend"))
-wc.render("anim" if MODE == "orbit" else "still", KV, ROOT / "renders/m4/library", KV.get("tag", "p"))
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / ("renders/m4/library_repaint.blend" if PAINT else "renders/m4/library.blend")))
+wc.render("anim" if MODE in ("orbit", "anim") else "still", KV, ROOT / "renders/m4/library", KV.get("tag", "p"))

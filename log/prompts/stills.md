@@ -180,3 +180,5 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | surf_lamp (refs: concept_cover, set_library) | 1109 | 1024×1536 | `assets/gen/stills/surf_lamp/surf_lamp_s1109.png` | 104.1 | 2026-12-09T14:33:27-05:00 |
 | repaint_library_test (refs: renders/m4/library/p4_f0001.png, set_library) | 1108 | 1536×864 | `assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png` | 103.2 | 2026-12-09T17:08:16-05:00 |
 | repaint_library_test (refs: renders/m4/library/p4_f0001.png, set_library) | 1109 | 1536×864 | `assets/gen/stills/repaint_library_test/repaint_library_test_s1109.png` | 96.1 | 2026-12-09T17:09:52-05:00 |
+| repaint_library_clean (refs: assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png) | 1108 | 1536×864 | `assets/gen/stills/repaint_library_clean/repaint_library_clean_s1108.png` | 87.0 | 2026-12-09T17:17:24-05:00 |
+| repaint_library_clean (refs: assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png) | 1109 | 1536×864 | `assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png` | 67.5 | 2026-12-09T17:18:32-05:00 |
