@@ -575,3 +575,16 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   `scripts/timing_map.py` → `config/shots.json`, `timing/reanchor.json`, `timing/map.json`,
   `audio/check/click_cuts.wav` and the two `.m4a` copies. Shots 6, 7 and 8 are now a bar each (3.17, 3.17, 3.21 s).
 - **Not checked by ear by the agent;** the opening clip is with the human.
+
+## 33. 2026-12-09 — M2: the fold without intersection; finals and move (GPU, about 22 min)
+
+- **Why:** human interventions 18.
+- **Changed in `blender/m2_lectern.py`:** the crystal card rises first (frames 20–66) and the fan after it (44–96);
+  the crystal's hinge is in front of the fan's and its angle is always the steeper, so the two never cross; folded,
+  the crystal lies 1.4 cm above the fan. The glow comes up with the crystal.
+- **Preview:** `scripts/capped.sh 20 blender -b --python blender/m2_lectern.py -- still res=960x540 spp=24 tag=p10 strokes=1 frames=24,36,48,60,72,96`
+  → `review/m2/lectern_fold.jpg` (crops of the six frames): no intersection.
+- **Finals:** `scripts/capped.sh 22 scripts/m2_lectern.sh` (stills now at frames 1, 30, 44, 58, 96, 127) →
+  `renders/m2/lectern/final_f*.png`, `move0001–0127.png`, `renders/m2/lectern_move.mp4`; the version before is in
+  `renders/m2/lectern_v4/` and `archive/m2_lectern_v4/`. `review/m2/lectern.jpg`.
+- **Looked at:** the six stills: the crystal lies flat, stands, and the fan opens behind it; neither cuts the other.
