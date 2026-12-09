@@ -524,3 +524,28 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   read; the fan's strokes run out from its hinge. Faults left: a grey-blue wedge at the top left corner of the
   bookcase in frame 1 (where the painting crosses the room's corner); the crystal is still a pale, unstroked cutout;
   the room is square and will be round at M4.
+
+## 29. 2026-12-09 — M3: the tower-top inside the belfry (v3) (GPU, 7 min)
+
+- **Why:** human interventions 17. `scripts/comfy_batch.sh m3_towertop_v3 '.venv/bin/python -I scripts/stills.py set_towertop'`
+  → `assets/gen/stills/set_towertop/set_towertop_v3_s1108–s1111.png`; `review/m3/towertop_v3.jpg` (by ffmpeg).
+- **Looked at:** all four are a round board stage inside a ring of stone arches open to the stars, under the rafters
+  of a pointed roof, with a blank cloth screen at the back: the same tower as the cover. 1108 and 1111 paint a
+  visible spotlight beam; 1109 is seen from higher up; the agent proposes 1110 (no beam, the screen square on).
+  No text, no figures.
+
+## 30. 2026-12-09 — M2: the crystal card with its own strokes; finals and move again (GPU, about 20 min)
+
+- **Why:** human interventions 17 ("Fix the crystal, but it's otherwise good").
+- **Changed in `blender/m2_lectern.py`:** a mesh cut to the illustration's outline (`popup_crystal_paint`) carries
+  strokes coloured from the illustration, the orb pushed toward gold and the plinth left stone, flowing along the
+  illustration's own edges (`brush_flow.streamlines`, 730 lines); 2.8 cm by 0.7 cm strokes at density 420.
+- **Preview:** `scripts/capped.sh 20 blender -b --python blender/m2_lectern.py -- still res=1920x1080 spp=64 tag=p9 strokes=1 frames=96`
+  (140 s, peak RSS 14.3 GB): the orb golden with strokes round its rim, but the plinth orange; the tint was then
+  limited to the orb.
+- **Finals:** `scripts/capped.sh 22 scripts/m2_lectern.sh` → `renders/m2/lectern/final_f*.png`, `move0001–0127.png`,
+  `renders/m2/lectern_move.mp4`; the version before is in `renders/m2/lectern_v3/` and `archive/m2_lectern_v3/`.
+  `review/m2/lectern.jpg`, `review/m2/lectern_look.jpg` (frame 96 through the wrapper).
+- **Looked at:** a golden orb on a grey stone plinth, both in strokes. Before the fold the illustration now shows
+  lying flat on the page in front of the fan (frame 1), as a folded pop-up would; before, the fan's strokes hid it.
+  The bookcase-corner wedge in frame 1 and the square room remain (M4).

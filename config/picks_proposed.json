@@ -7,7 +7,6 @@
   "set_library": "set_library_v2_s1108",
   "set_vault": "set_vault_s1109",
   "set_mirror": "set_mirror_s1108",
-  "set_towertop": "set_towertop_v2_s1109",
   "set_tower": "set_tower_v2_s1108",
   "set_stair": "set_stair_v2_s1109",
   "prop_synth": "prop_synth_s1110",
@@ -26,6 +25,7 @@
   "fig_engineer_shout": "fig_engineer_shout_v2_s1110",
   "fig_engineer_salute": "fig_engineer_salute_s1108",
   "fig_engineer_candle": "fig_engineer_candle_s1109",
-  "fig_hire": "fig_hire_s1111"
+  "fig_hire": "fig_hire_s1111",
+  "set_towertop": "set_towertop_v3_s1110"
  }
 }

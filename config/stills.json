@@ -171,9 +171,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "A bare round wooden stage on the flat open top of a round stone tower at night, seen from the front: worn floorboards, a low curved stone parapet running round the back, one hard pool of white spotlight on the empty centre of the stage, and behind it a very large completely blank pale rectangular cloth screen hung from a plain timber frame, under a deep indigo sky full of stars. No people, no microphone, no instruments. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
-   "v": 2,
-   "_note": "the tower is round again, under an eight-sided pyramid roof (human interventions 14)"
+   "subject": "Inside the open belfry at the very top of the round stone tower in the reference picture, under its roof: a round floor of worn wooden boards used as a small stage, ringed by the belfry's plain stone arches of pale honey-coloured stone, each arch open to a deep indigo night sky full of stars, and overhead the dark timber rafters of the steep eight-sided pointed roof meeting at the centre. One hard pool of white spotlight on the empty middle of the floor, and at the back a large completely blank pale cloth screen hung between two of the arches. No battlements, no parapet, no people, no microphone, no instruments, no bell. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 3,
+   "_note": "v1 and v2 were an open battlemented roof, which the tower on the cover does not have: a continuity error (human interventions 17). v3 puts the stage inside the belfry, under the pointed roof."
   },
   "prop_synth": {
    "stage": "sets",

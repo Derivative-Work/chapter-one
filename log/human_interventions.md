@@ -219,3 +219,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   and palette are the same picture's. The proposed picks for the three round sets are updated
   (`config/picks_proposed.json`: tower v2 1108, library v2 1108, tower-top v2 1109) and still await the human.
 - **Why:** M3 gate.
+
+## 17. 2026-12-09 — M2: fix the crystal, otherwise good; the tower-top must be the same tower
+
+- **What:** The human wrote: "1. Fix the crystal, but it's otherwise good. 2. The tower top reads as a continuity
+  error if it's supposed to be the same tower".
+- **The agent's reading:** the stroke treatment is approved for building the world once the crystal card has strokes
+  of its own and reads golden. The tower-top takes (an open roof with battlements) contradict the cover's tower, which
+  has a pointed roof over a belfry: the stage goes inside the belfry, under the roof, and the set is prompted again
+  (v3). No other proposed pick was vetoed; the agent treats the rest as accepted unless told otherwise and records
+  them as picks only when the human confirms.
+- **Why:** M2 and M3 gates.

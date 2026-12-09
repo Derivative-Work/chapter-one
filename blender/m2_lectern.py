@@ -320,6 +320,49 @@ strokes(fan, image=tex("paint_fan", (0.18, 0.15, 0.42), vary=0.35, grain=0.35, s
               for a in [math.radians(8 + 164 * j / 11) for j in range(12)]], smooth=4)  # pleats: strokes run out from the hinge
 card_mat = image_mat("popup_card", card_img, alpha=True, emit=0.3)
 card = hinged_card("popup_crystal", cw, ch, -0.12, card_mat, FOLD[0] + 10, FOLD[1], UP)
+# The card's own strokes: a mesh cut to the illustration's outline carries them, coloured from the illustration (pushed
+# toward gold, since the lights bleach it) and flowing along its drawn edges: round the orb's rim, along the plinth.
+if STROKES:
+    cpx = np.zeros(card_img.size[0] * card_img.size[1] * 4, np.float32)
+    card_img.pixels.foreach_get(cpx)
+    cpx = cpx.reshape(card_img.size[1], card_img.size[0], 4)  # row 0 at the bottom
+    rgb, al = cpx[..., :3], cpx[..., 3]
+    mean = rgb.mean(-1, keepdims=True)
+    gold = np.clip((mean + (rgb - mean) * 1.9) * np.array([1.0, 0.84, 0.52]) * 0.92, 0, 1)
+    orb = np.clip((np.linspace(0, 1, rgb.shape[0])[:, None, None] - 0.36) / 0.06, 0, 1)  # the orb is the card's upper part
+    gold = gold * orb + np.clip(rgb * 0.82, 0, 1) * (1 - orb)  # the plinth stays stone
+    gpx = np.concatenate([gold, np.ones_like(al)[..., None]], -1).astype(np.float32)
+    gimg = bpy.data.images.new("crystal_paint", card_img.size[0], card_img.size[1])
+    gimg.pixels.foreach_set(gpx.ravel())
+    gimg.pack()
+    nx = 56
+    ny = int(nx * ch / cw)
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UVMap")
+    vs = [[bm.verts.new(((ix / nx - 0.5) * cw, iy / ny * ch, 0.0015)) for ix in range(nx + 1)] for iy in range(ny + 1)]
+    for iy in range(ny):
+        for ix in range(nx):
+            ax, ay = int((ix + 0.5) / nx * card_img.size[0]), int((iy + 0.5) / ny * card_img.size[1])
+            if al[ay, ax] < 0.6:
+                continue
+            f = bm.faces.new((vs[iy][ix], vs[iy][ix + 1], vs[iy + 1][ix + 1], vs[iy + 1][ix]))
+            for lp, (ux, uy) in zip(f.loops, ((ix, iy), (ix + 1, iy), (ix + 1, iy + 1), (ix, iy + 1))):
+                lp[uvl].uv = (ux / nx, uy / ny)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    cme = bpy.data.meshes.new("popup_crystal_paint")
+    bm.to_mesh(cme)
+    bm.free()
+    cpaint = bpy.data.objects.new("popup_crystal_paint", cme)
+    S.collection.objects.link(cpaint)
+    cpaint.parent = card.parent
+    cme.materials.append(card_mat)
+    bpy.context.view_layer.update()
+    comp = gold * al[..., None] + 0.5 * (1 - al[..., None])  # on mid grey, so the outline is an edge too
+    cflow = [[tuple(cpaint.matrix_world @ Vector(((u - 0.5) * cw, v * ch, 0.0015))) for u, v in line]
+             for line in brush_flow.streamlines(comp[::-1][::2, ::2], spacing=8, sigma=3)]
+    print("crystal flow lines", len(cflow))
+    strokes(cpaint, image=gimg, density=420, length=0.028, width=0.007, seed=31, flow=cflow, smooth=3)
+    cpaint.hide_render = True
 # the crystal's glow, switched on as the card stands up
 bpy.ops.object.light_add(type="POINT", location=(0, 0, 0))
 glow = bpy.context.object

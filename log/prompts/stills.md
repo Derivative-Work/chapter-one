@@ -162,3 +162,7 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | set_towertop_v2 (refs: concept_cover) | 1109 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v2_s1109.png` | 93.2 | 2026-12-09T11:36:54-05:00 |
 | set_towertop_v2 (refs: concept_cover) | 1110 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v2_s1110.png` | 95.2 | 2026-12-09T11:49:19-05:00 |
 | set_towertop_v2 (refs: concept_cover) | 1111 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v2_s1111.png` | 87.4 | 2026-12-09T11:50:46-05:00 |
+| set_towertop_v3 (refs: concept_cover) | 1108 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v3_s1108.png` | 94.4 | 2026-12-09T12:53:46-05:00 |
+| set_towertop_v3 (refs: concept_cover) | 1109 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v3_s1109.png` | 86.3 | 2026-12-09T12:55:12-05:00 |
+| set_towertop_v3 (refs: concept_cover) | 1110 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v3_s1110.png` | 86.1 | 2026-12-09T12:56:38-05:00 |
+| set_towertop_v3 (refs: concept_cover) | 1111 | 1920×1088 | `assets/gen/stills/set_towertop/set_towertop_v3_s1111.png` | 87.4 | 2026-12-09T12:58:05-05:00 |
