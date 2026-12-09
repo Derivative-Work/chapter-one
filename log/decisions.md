@@ -371,7 +371,7 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **Takes for surface paintings:** two each; the agent picks and shows the result in the set's orbit render, which is
   what the human approves at M4's gate. Any the human dislikes are made again.
 
-## 24. 2026-12-09 — Proposed: repaint each shot's render and project it back onto its own geometry (agent; awaits the human)
+## 24. 2026-12-09 — Repaint each shot's render and project it back onto its own geometry (agent; approved by the human, human interventions 25, 26)
 
 - **Why the built sets read as CG** (human interventions 23, 24): the light is computed (smooth falloff, correct
   shadows, clipped whites) where an illustrator designs it in patches with coloured shadows; every stroke is the same

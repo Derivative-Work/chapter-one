@@ -300,3 +300,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** go ahead with take 1108 projected onto the built library with a camera move, as a trial.
   Not yet an approval of the method for every set.
 - **Why:** M4, the look of the built sets.
+
+## 26. 2026-12-09 — The repaint-and-project look approved
+
+- **What:** On the projected repaint's move and full-size still, asked whether this is the look wanted for the built
+  sets, the human wrote: "Yes that's it, keep going".
+- **The agent's reading:** decisions 24 is approved as M4's method for every set: build the geometry, render the key
+  frame, repaint it with the layout kept, project the repaint (and a clean plate behind foreground objects) from the
+  key camera, stroke along the paint's lines. The two faults reported (fuzzy book spines, ragged lamp rim) are to be
+  fixed on the way.
+- **Why:** M4, the look of the built sets.

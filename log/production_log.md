@@ -733,3 +733,15 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   nothing is left behind the lectern or lamp. Faults: the books' spines, crisp in the repaint, are smeared into fuzzy
   patches by strokes too large for them; the lamp's lower rim is ragged.
 - **Sent to the human.**
+
+## 43. 2026-12-09 — M4: the projected library's two faults fixed; the method moved into `world_common.py` (GPU, two stills of a minute)
+
+- **Why:** human interventions 26.
+- **Changed:** `blender/world_common.py` gains `joined`, `cam_matrices`, `cam_ray`, `room_plate`, `project_paint` and
+  `paint_light` (the repaint-and-project method, for every set). `blender/set_library.py` uses them with four layers:
+  the room (density 46, strokes 10.5 × 2.3 cm), the bookcase fronts (density 100, 5.5 × 1.2 cm), the lectern and book
+  (density 120, 6 × 1.4 cm) and the lamp (bare paint, no strokes, its cut-out at 200 cells across).
+- **Runs:** `scripts/capped.sh 22 blender -b --python blender/set_library.py -- still res=1920x1080 spp=48 tag=rp4 frames=48 paint=... clean=...`
+  (19.9 GB), then `tag=rp5 frames=1,96` with the room at density 46 (19.0 GB) → `review/m4/library_repaint_p5.jpg`.
+- **Looked at:** the spines read as spines at both ends of the move; the lamp's edge is clean. Memory is 3 GB under
+  the cap: a wider or longer move in this room will need coarser room strokes.

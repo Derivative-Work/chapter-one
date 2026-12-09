@@ -261,6 +261,156 @@ def grid_plane(name, w, h, nx, ny, mat):
     return mesh_object(name, verts, faces, uvs, mat)
 
 
+# ---- repaint and project (decisions 24) ----
+def joined(name, obs, cuts=1):
+    """Join obs into one mesh and cut its faces finer, so a projection stretches less across each face."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in obs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = obs[0]
+    if len(obs) > 1:
+        bpy.ops.object.join()
+    ob = obs[0]
+    ob.name = name
+    if cuts:
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=cuts, use_grid_fill=True)
+        bm.to_mesh(ob.data)
+        bm.free()
+    return ob
+
+
+def cam_matrices(cam, frames):
+    out = []
+    for f in frames:
+        S.frame_set(f)
+        bpy.context.view_layer.update()
+        out.append(cam.matrix_world.copy())
+    S.frame_set(frames[0])
+    bpy.context.view_layer.update()
+    return out
+
+
+def cam_ray(pm, k, asp, u, v):
+    """World direction through picture point (u right, v up, 0..1) of a camera with matrix pm and lens/sensor k."""
+    return pm.to_3x3() @ Vector(((u - 0.5) / k, (v - 0.5) / (k * asp), -1.0))
+
+
+def room_plate(paint, clean, occluders, pm, k, out_path, grow=5):
+    """The plate for what stands behind: paint everywhere, except where an occluder stood in front from the key camera,
+    where clean (matched to paint's colours) fills in. The mask is ray-cast at quarter size, grown and feathered."""
+    A, B = pixels(load(paint)).copy(), pixels(load(clean)).copy()
+    hh, ww = A.shape[:2]
+    mh, mw, asp = hh // 4, ww // 4, ww / hh
+    mask = np.zeros((mh, mw), np.float32)
+    for ob in occluders:
+        inv = ob.matrix_world.inverted()
+        o, r = inv @ pm.translation, inv.to_3x3()
+        for y in range(mh):
+            for x in range(mw):
+                if not mask[y, x] and ob.ray_cast(o, (r @ cam_ray(pm, k, asp, (x + 0.5) / mw, 1 - (y + 0.5) / mh)).normalized())[0]:
+                    mask[y, x] = 1
+    grown = mask.copy()
+    for dy in range(-grow, grow + 1):  # the painted object is a little larger than the built one
+        for dx in range(-grow, grow + 1):
+            grown = np.maximum(grown, np.roll(np.roll(mask, dy, 0), dx, 1))
+    for ax in (0, 1):
+        grown = sum(np.roll(grown, d, ax) for d in range(-2, 3)) / 5
+    m = np.repeat(np.repeat(grown, 4, 0), 4, 1)[:hh, :ww, None]
+    keep = m[..., 0] < 0.01
+    for c in range(3):
+        B[..., c] = (B[..., c] - B[..., c][keep].mean()) / (B[..., c][keep].std() + 1e-6) * A[..., c][keep].std() + A[..., c][keep].mean()
+    mixed = np.clip(A * (1 - m) + B * m, 0, 1)
+    mixed[..., 3] = 1
+    im = bpy.data.images.new(Path(out_path).stem, ww, hh)
+    im.pixels.foreach_set(np.ascontiguousarray(mixed[::-1]).ravel())
+    im.filepath_raw, im.file_format = str(out_path), "PNG"
+    im.save()
+    print("room plate: clean plate on", round(float(m.mean()) * 100, 1), "% of the picture", flush=True)
+    return im
+
+
+def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, seed=0, spacing=10, margin=1.12):
+    """Project img onto ob from the key camera (matrix pm, lens/sensor k) as emission: the paint carries the light.
+    Then stroke, along the paint's own lines, the faces any camera in cams (matrices along the move) can see.
+    dens=0: no strokes (the bare projection shows)."""
+    mat = bpy.data.materials.new("paint_" + ob.name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    t, e = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeEmission")
+    t.image, t.extension = img, "EXTEND"
+    nt.links.new(t.outputs["Color"], e.inputs["Color"])
+    nt.links.new(e.outputs["Emission"], nt.nodes["Material Output"].inputs["Surface"])
+    ob.data.materials.clear()
+    ob.data.materials.append(mat)
+    ob.data.polygons.foreach_set("material_index", [0] * len(ob.data.polygons))
+    for l in list(ob.data.uv_layers):
+        ob.data.uv_layers.remove(l)
+    uv = ob.data.uv_layers.new(name="proj").data
+    inv, asp = pm.inverted() @ ob.matrix_world, img.size[0] / img.size[1]
+    vc = [inv @ v.co for v in ob.data.vertices]
+    for loop in ob.data.loops:
+        c = vc[loop.vertex_index]
+        z = min(c.z, -0.05)
+        uv[loop.index].uv = (0.5 + c.x / -z * k, 0.5 + c.y / -z * k * asp)
+    ob.visible_shadow = ob.visible_diffuse = False
+    bpy.context.view_layer.update()
+    if not (dens and STROKES):
+        return None
+    s_inv, flow = ob.matrix_world.inverted(), []
+    o_loc, r = s_inv @ pm.translation, s_inv.to_3x3()
+    for line in brush_flow.streamlines(pixels(img)[::2, ::2, :3], spacing=spacing, sigma=3):
+        pts = []
+        for u, v in line:
+            hit, loc, _n, _i = ob.ray_cast(o_loc, (r @ cam_ray(pm, k, asp, u, v)).normalized())
+            if hit:
+                pts.append(tuple(ob.matrix_world @ loc))
+            else:
+                if len(pts) >= 4:
+                    flow.append(pts)
+                pts = []
+        if len(pts) >= 4:
+            flow.append(pts)
+    th, tv = 0.5 / k * margin, 0.5 / k / asp * margin
+    cinv = [m.inverted() for m in cams]
+
+    def seen_from(p):
+        for ci in cinv:
+            c = ci @ p
+            if c.z < -0.05 and abs(c.x) < -c.z * th and abs(c.y) < -c.z * tv:
+                return True
+        return False
+    bpy.ops.object.select_all(action="DESELECT")
+    activate(ob)
+    bpy.ops.object.duplicate()
+    seen = bpy.context.object
+    seen.name = ob.name + "_seen"
+    bm = bmesh.new()
+    bm.from_mesh(seen.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not seen_from(seen.matrix_world @ f.calc_center_median())], context="FACES")
+    bm.to_mesh(seen.data)
+    bm.free()
+    print(seen.name, "faces", len(seen.data.polygons), "area", round(sum(p.area for p in seen.data.polygons), 1), "flow", len(flow), flush=True)
+    if not seen.data.polygons:
+        return None
+    bs = strokes(seen, image=img, density=dens, length=length, width=width, seed=seed, flow=flow, smooth=3, hide_surface=True)
+    bs.visible_shadow = bs.visible_diffuse = False
+    return bs
+
+
+def paint_light():
+    """A flat white world and no lamps: every painted surface shows its paint as it is."""
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT"]:
+        bpy.data.objects.remove(o)
+    if not S.world:
+        S.world = bpy.data.worlds.new("fill")
+        S.world.use_nodes = True
+    S.world.node_tree.nodes["Background"].inputs["Color"].default_value = (1, 1, 1, 1)
+    S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
+
+
 def render_setup(kv, w=1920, h=1080):
     W, H = (int(v) for v in kv.get("res", f"{w}x{h}").split("x"))
     S.render.engine = "CYCLES"
