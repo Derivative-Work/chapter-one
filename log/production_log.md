@@ -720,3 +720,16 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
 - **Looked at:** no ghosts behind the lectern or lamp; painted light, coloured shadows and loose edges hold through
   the move; the bookcases, window and wall line sit on their geometry. Faults: the strokes on the books are fuzzy at
   half size; the lamp card's rim shows a pale fringe.
+
+## 42. 2026-12-09 — M4: the projected repaint's move and a full-size still (GPU, about 8 min)
+
+- **Commands** (arguments `paint=` and `clean=` as in entry 41):
+  `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 tag=rpmove ...` →
+  `renders/m4/library/rpmove_0001–0096.png`, encoded (libx264, crf 18) → `review/m4/library_repaint_move.mp4`;
+  `... still res=1920x1080 spp=64 tag=rpfinal frames=48 ...` (55 s, peak 18.4 GB) →
+  `renders/m4/library/rpfinal_f0048.png`; that frame through the print finish (`node scripts/m2_stills.mjs plate_1`,
+  depth 1; the M2 plate put back and its stills regenerated) → `review/m4/library_repaint_f0048_print.jpg`.
+- **Looked at:** the full-size frame: stone, ceiling, window, floor and lectern read as brushwork with painted light;
+  nothing is left behind the lectern or lamp. Faults: the books' spines, crisp in the repaint, are smeared into fuzzy
+  patches by strokes too large for them; the lamp's lower rim is ragged.
+- **Sent to the human.**
