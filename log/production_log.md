@@ -650,3 +650,20 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   blown out under the lamp (to be set per shot, where the pop-up's own light matters). Peak memory is close to the
   cap: shots must stroke only what their camera sees.
 - **Sent to the human.**
+
+## 38. 2026-12-09 — M4: the spiral stair, first pass (GPU, two previews of under a minute, climb 16 min)
+
+- **Why:** the brief's spiral stair, built as geometry (human interventions 22; decisions 23).
+- **New:** `blender/set_stair.py`: the tower wall as a cylinder (inner radius 2.2 m) with the library's stone
+  painting, a central column (0.45 m), 18 steps to the turn rising 17.2 cm each, every step a tread and a riser with a
+  sloping soffit beneath, all one mesh with flow lines along each tread; point lights every third of a turn. The set's
+  "orbit" is a climb of one turn, the camera 1.6 m above the tread looking ahead. Seed `m4_stair`.
+- **Runs:** `scripts/capped.sh 20 blender -b --python blender/set_stair.py -- still res=960x540 spp=24 tag=p1 frames=1,49,97`
+  (overlit, the camera against the column); `tag=p2 frames=1,73` after moving the camera out and dimming →
+  `review/m4/stair_p2.jpg`; then `... orbit res=960x540 spp=24 tag=orbit q=0.8` (936 s, peak 15.1 GB) →
+  `renders/m4/stair/orbit_*.png`, `review/sets/stair.mp4`, `review/m4/stair_orbit.jpg`.
+- **Looked at:** frames 1, 37, 73, 109: the steps wind round the column and meet the wall and the column cleanly; it
+  reads as a spiral. Faults: the steps read as earth-brown, not stone; the wall's strokes swirl across the courses in
+  places instead of following them; no lamp is seen, there is no window and no indigo shadow, so it is far plainer
+  than the picked painting.
+- **Sent to the human** as a first pass.
