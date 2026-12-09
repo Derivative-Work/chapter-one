@@ -210,3 +210,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   direction (the rebuilt set's light, colour and painting), not of the strokes, which are still to be fixed. The
   agent's own uncertainty: the human may have meant something they saw in the session view.
 - **Why:** M2 gate.
+
+## 16. 2026-12-09 — The cover is the round tower, take 1110
+
+- **What:** The human wrote: "1110 tower as recommended looks good to me".
+- **The agent's reading:** the concept cover is `concept_cover_v3_s1110` (`config/picks.json`), replacing the v2 pick.
+  It is the style reference from here on. The items already generated from the v2 take keep their takes: the style
+  and palette are the same picture's. The proposed picks for the three round sets are updated
+  (`config/picks_proposed.json`: tower v2 1108, library v2 1108, tower-top v2 1109) and still await the human.
+- **Why:** M3 gate.
