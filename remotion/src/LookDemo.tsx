@@ -2,7 +2,7 @@
 // per frame shows the print at depth 0, 0.5 and 1, the sleeve wear, the gold relight and the outro grade. CardFull is
 // the due-date card as shot 74 lands on it (the five stamps, before RETURNED).
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {H, LOOK, PAL, SHOTS, W, seed} from './config';
 import {Fonts} from './Fonts';
 import {Look} from './components/Look';
@@ -47,6 +47,14 @@ export const LookDemo: React.FC = () => {
   const s = STATES[Math.min(f, STATES.length - 1)];
   if (s.depth < 0) return <TestPlate />;
   return <Look state={{depth: s.depth, wear: s.wear, grade: G[s.grade]}}><TestPlate /></Look>;
+};
+
+/** A real Blender frame (gen/look_plate.png, staged by hand: production log 23) through the wrapper: none, inside, half, flat. */
+export const PLATE_DEPTHS = [-1, 1, 0.5, 0];
+export const LookPlate: React.FC = () => {
+  const d = PLATE_DEPTHS[Math.min(useCurrentFrame(), PLATE_DEPTHS.length - 1)];
+  const img = <Img src={staticFile('gen/look_plate.png')} style={{width: W, height: H}} />;
+  return d < 0 ? img : <Look state={{depth: d, wear: 0, grade: G[d === 0 ? 'object' : 'world']}}>{img}</Look>;
 };
 
 export const CardFull: React.FC = () => {

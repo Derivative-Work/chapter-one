@@ -70,6 +70,26 @@
   "frame": 0
  },
  {
+  "name": "plate_0_none",
+  "comp": "LookPlate",
+  "frame": 0
+ },
+ {
+  "name": "plate_1_depth_1_inside",
+  "comp": "LookPlate",
+  "frame": 1
+ },
+ {
+  "name": "plate_2_depth_0.5",
+  "comp": "LookPlate",
+  "frame": 2
+ },
+ {
+  "name": "plate_3_depth_0_flat",
+  "comp": "LookPlate",
+  "frame": 3
+ },
+ {
   "name": "k43_lettering",
   "comp": "Edit",
   "frame": 4162

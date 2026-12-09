@@ -143,7 +143,7 @@ for loop in room.data.loops:
     uv[loop.index].uv = (0.5 + c.x / -z * k, 0.5 + c.y / -z * k * asp)
 room.data.uv_layers.active = room.data.uv_layers["proj"]
 room.data.uv_layers["proj"].active_render = True
-room_bs = strokes(room, image=img, density=30.0, length=0.26, width=0.065, seed=0)
+room_bs = strokes(room, image=img, density=42.0, length=0.15, width=0.042, seed=0)
 # The room is closed, so the world's fill can't reach inside it. The painting carries its own light: the room and its
 # strokes cast no shadows and are invisible to diffuse rays, so every surface sees the flat white world through them.
 for o in (room, room_bs):

@@ -19,6 +19,7 @@ const add = (name, comp, frame) => jobs.push({name, comp, frame});
 for (const id of ['11', '13', '15', '17', '31']) add(`k${id}_stamp`, 'Edit', SND[`stamp_${id}`].frame + 10);
 add('k17_stamp_landing', 'Edit', SND.stamp_17.frame + 1);
 add('k74_card_full', 'CardFull', 0);
+['none', 'depth_1_inside', 'depth_0.5', 'depth_0_flat'].forEach((n, i) => add(`plate_${i}_${n}`, 'LookPlate', i));
 for (const id of ['43', '44', '45']) add(`k${id}_lettering`, 'Edit', at(id, 0.5));
 add('k46_lettering', 'Edit', at('46', 0.85));
 add('k55_page_edge', 'Edit', at('55', 0.95));

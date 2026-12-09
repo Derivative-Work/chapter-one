@@ -4,12 +4,13 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {FPS, H, TOTAL_F, W} from './config';
 import {Edit} from './Edit';
-import {CardFull, LookDemo, STATES} from './LookDemo';
+import {CardFull, LookDemo, LookPlate, PLATE_DEPTHS, STATES} from './LookDemo';
 
 export const Root: React.FC = () => (
   <>
     <Composition id="Edit" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true}} />
     <Composition id="LookDemo" component={LookDemo} width={W} height={H} fps={FPS} durationInFrames={STATES.length} />
+    <Composition id="LookPlate" component={LookPlate} width={W} height={H} fps={FPS} durationInFrames={PLATE_DEPTHS.length} />
     <Composition id="CardFull" component={CardFull} width={W} height={H} fps={FPS} durationInFrames={1} />
   </>
 );

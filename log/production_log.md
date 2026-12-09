@@ -435,3 +435,21 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   the face a dark shape lit along its edge from below; both hands lie palm down, except `fig_author_hand_v2_s1108`
   (palm up; rejected); the shouting Engineers' hoods are empty shadow. No text; no likeness.
 - **Awaiting:** the human's picks for all 26 items.
+
+## 23. 2026-12-09 — M2: the lectern's walls with smaller strokes, and a Blender frame through the print finish (GPU, 3 min)
+
+- **Why:** the wall strokes washed the painting into bands (decisions 19), and the print fade had only been seen on a
+  test plate.
+- **Changed:** `blender/m2_lectern.py` room strokes: density 30 → 42, length 0.26 → 0.15, width 0.065 → 0.042.
+- **A mistake first:** density 110 with length 0.11 took Blender to 36.5 GB of RAM with 0.5 GB left on the machine;
+  killed by hand before it finished. A second try under `ulimit -v` failed on allocation (the limit counts address
+  space, not use). Heavy Blender runs now go under a cgroup cap:
+  `systemd-run --user --scope -q -p MemoryMax=24G -p MemorySwapMax=0 blender -b --python blender/m2_lectern.py -- still res=1920x1080 spp=64 tag=p5 strokes=1 frames=96`
+  → `renders/m2/lectern/p5_f0096.png` (173 s, peak RSS 17.9 GB against 11.2 GB at the old setting).
+- **Through the wrapper:** the frame copied to `remotion/public/gen/look_plate.png`; new composition `LookPlate`
+  (`remotion/src/LookDemo.tsx`): the frame bare, at depth 1, 0.5 and 0. `node scripts/m2_stills.mjs plate_` →
+  `review/m2/plate_*.png`; `review/m2/lectern_look.jpg` (the four, by ffmpeg).
+- **Looked at:** the stone courses now read on the walls and the strokes still show at their edges. The print finish
+  sits lightly at depth 1 and is plainly a printed page at depth 0, with the halftone visible and the blacks lifted.
+  The crystal cutout still has no strokes and a pale fringe; the final stills and the move in `renders/m2/` are from
+  the old setting and were not rendered again.
