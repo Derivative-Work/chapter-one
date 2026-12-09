@@ -278,6 +278,13 @@ def render_setup(kv, w=1920, h=1080):
 
 
 def render(mode, kv, out_dir, tag):
+    if kv.get("matte", "1") == "1":  # paint is matte: no sheen on the strokes (human interventions 23)
+        for m in bpy.data.materials:
+            if m.use_nodes:
+                for n in m.node_tree.nodes:
+                    if n.bl_idname == "ShaderNodeBsdfPrincipled":
+                        n.inputs["Roughness"].default_value = 1.0
+                        n.inputs["Specular IOR Level"].default_value = 0.0
     out_dir.mkdir(parents=True, exist_ok=True)
     n_bs = sum(1 for o in bpy.data.objects if o.name.endswith("Brushstrokes"))
     print(f"built: {len(bpy.data.objects)} objects, {n_bs} brushstroke layers", flush=True)

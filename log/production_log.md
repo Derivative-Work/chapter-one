@@ -667,3 +667,18 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   places instead of following them; no lamp is seen, there is no window and no indigo shadow, so it is far plainer
   than the picked painting.
 - **Sent to the human** as a first pass.
+
+## 39. 2026-12-09 — M4: matte strokes, and the print finish on a library frame (GPU, 3 min)
+
+- **Why:** human interventions 23 (the sets read as CG).
+- **Found:** Brushstroke Tools' stroke material is a Principled BSDF at roughness 0.5 and specular 0.5, so every
+  stroke carried a sheen (the blue-grey glare on the bookcases and ceiling).
+- **Changed:** `blender/world_common.py` `render()`: all Principled materials go to roughness 1, specular 0 unless
+  `matte=0`.
+- **Runs:** `scripts/capped.sh 20 blender -b --python blender/set_library.py -- still res=960x540 spp=24 tag=p4 q=0.55 frames=1`
+  (18.1 GB) → `renders/m4/library/p4_f0001.png`; that frame through the Remotion print finish
+  (`remotion/public/gen/look_plate.png`, `node scripts/m2_stills.mjs plate_`, depth 1; the M2 plate put back after) →
+  `review/m4/library_matte_print.jpg` beside the orbit's frame 1.
+- **Looked at:** the glare is gone, the books keep their colours, the ceiling's beams read as paint. Still CG: the
+  light is a smooth computed gradient, the pages are blown out, every edge is ruler-straight.
+- **Sent to the human.**
