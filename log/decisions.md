@@ -1,0 +1,85 @@
+# Decisions
+
+Append-only. Deviations from the brief and choices it leaves open, each with why and who decided.
+
+## 1. 2026-12-08 — Folder layout, pins and scripts (agent)
+
+- The brief's layout (`audio/ timing/ assets/capture/ assets/gen/ blender/ remotion/ renders/ review/ edit/ log/`)
+  with the series' additions (`docs/ lyrics/ config/ scripts/ archive/`). The brief puts `stamps.json`, `liner.json`
+  and `seeds.json` at the top level; they are in `config/`, where every other project in the series keeps its data and
+  where the Remotion and Blender code will look.
+- Sitting On It's environment pins (`package.json` and lock; `pyproject.toml` without its two speech packages, so
+  `uv.lock` is resolved afresh with the same torch and WhisperX pins) and its capture, manifest, audio-check and
+  mirror scripts, adapted. Same author and MIT, so they are copied, not linked; the siblings stay untouched.
+
+## 2. 2026-12-08 — Licences: the series default (agent; for the human to confirm)
+
+- MIT for code (`LICENSE`) and CC BY-NC-SA 4.0 for the video and assets (`LICENSE-media.md`), as in the rest of the
+  series. Suno's record gives the take's ownership reason as "subscribed".
+
+## 3. 2026-12-08 — The shot list keeps its cues and moves its times (agent, as the brief says)
+
+- The brief's times assume a 7:00 song; the take is 5:30. The brief: "if a section of your track runs long or short,
+  keep the lyric cues and move the times." Every shot in `config/shots.json` keeps the brief's text and gets an anchor
+  on the take: a word, a line, a bar line or a measured landmark. All 87 shots are placed; none is dropped. The edit
+  runs 6:22.5 against the brief's 7:45.
+- Where the take has no such cue, the anchor is the nearest thing it has, noted per shot (`edit/audio_edl.md`, Note
+  column): the riff shots 6–8 are a bar each; shot 33's tail is one bar, not 15 s; shot 47 ends at the solo's first
+  note because the chant doesn't return; shot 48 (the monks) sits on the solo's first bar; shots 56 and 57 split the
+  Margins' first two lines because there is no flute introduction; shot 31's stamp lands on the sung "that's all".
+- Eight shots come out under 2 s (12, 14, 20, 35, 40, 66, 69, 70). They stand as the brief's cues place them; whether
+  to merge or re-cue any is a question for the animatic (M5), raised at this gate.
+
+## 4. 2026-12-08 — The audio edit list against this take (agent; for the human's ear)
+
+`config/edl.json`. The brief's edits were written before the take was measured; what each becomes:
+
+| Brief's edit | On this take |
+| --- | --- |
+| Pre-roll, 8 s | As written: 8 s of room tone and sleeve flicks before song 0.0 |
+| Overture riff trimmed to about 22 s | Nothing to trim: the riff is 13.7 s |
+| Oath tail, up to 15 s | The take's tail is 11.5 s (117.0–128.5), kept whole; shots 32–34 share it |
+| Hard stop after "(No spoilers!)" | Not cut: the take already breaks there (drums and keyboard out for 1.5 s) and Launch's first downbeat (161.75 s) follows the choir's shout directly, so there is no tail to remove |
+| Launch solo about 40 s, dead stop, 2 s silence | The solo is 32.5 s, kept whole. Cut dead at 216.90 s (60 ms fade), just before the Author's first word; 2 s of silence inserted |
+| The Margins: the human's vocal (optional) | Not done; the human's choice |
+| Key change by pitch shift (optional) | Not done; the human's choice |
+| Final chord decays fully, 2 s silence, last chime | The decay is faded to silence over its last 1.5 s (to 310.55 s), then 2 s of silence |
+| Run-out groove, about 17 s of crackle | As written, from the needle drop to the tone-arm click (18.25 s) |
+
+- Nothing is time-stretched; the one cut in the music (216.90 s) is 0.9 s after an estimated bar line, at the point
+  where the solo's ring-out is dying (the drums about 15 dB down and falling). It is not on a bar line: the brief's "dead stop" is where
+  the take's sound ends, and the voice follows 0.12 s later.
+
+## 5. 2026-12-08 — The first chime sits after the take's bells (agent; for the human's ear)
+
+- The brief cuts shot 4 to 5 on the chime, then "Chapter One." The take plays tubular bells at about 24–28 s, in the
+  gap where the chime would go. The chime is placed at 27.3 s, in the quiet half second before "Chapter One." (28.32
+  s), and the cut on the bar line before it (25.8 s), so the book opens on the bells and the chime stays distinct.
+
+## 6. 2026-12-08 — The added sounds are placeholders made in code (agent; for the human to replace or approve)
+
+- The brief wants each post sound "from a logged source" and the chime from "one glockenspiel sample, yours or CC0".
+  The agent has no recordings and didn't pick sound-library files on its own, so `scripts/sfx_synth.py` synthesises
+  all nine (chime, stamp thump, book slam, page turn, sleeve flick, needle drop, crackle loop, tone-arm click, room
+  tone) from `config/seeds.json` `sfx`. They put every cue on the timeline for the listen. The chime is D7 (2349 Hz):
+  D is in the harmony at all three in-song chime spots (production log 6).
+- The brief lists the chime 4 times (shots 5, 34, 64, 76) and the stamp thump 6 times (11, 13, 15, 17, 31, 81): all
+  placed. In-song thumps land on the first bar or half-bar line in the stamp shot.
+
+## 7. 2026-12-08 — The coda is dropped and the whisper comes from the stem (agent; for the human to decide)
+
+- The brief's ending is: chord, silence, chime, the whispered "Chapter Two...", the run-out groove. The take whispers
+  "Chapter Two" over the chord's tail and brings the band back in under the second word for an 18 s coda. To get the
+  brief's order, the song stops at 310.55 s and the whisper (310.6–312.1 s) is taken from the lead-vocal stem, where
+  the band isn't, and placed after the last chime.
+- This is the one place the edit uses a stem's sound and not the song's. The stems are separations (production log 3),
+  so the whisper may carry artefacts: `audio/check/ending_lead.wav` is the stem, `ending_song.wav` the song.
+- The other reading, offered at the gate: keep the coda. The take does start Chapter Two and is cut off after 18 s,
+  which is the song's own joke told by the generator.
+
+## 8. 2026-12-08 — Both masters are edited; the choice is the human's (agent)
+
+- The brief says "The Suno master is locked, so the edit is built from it". The human also made a post-filtered copy
+  (human interventions 3), as on the last project, where the post-filtered take was the release audio. The two share a
+  timeline (lag 0 samples; the difference is 27 dB below the song), so one edit list serves both, and the draft edit
+  is rendered from each. Timing is measured on Suno's export and its stems.

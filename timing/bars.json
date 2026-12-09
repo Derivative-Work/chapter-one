@@ -1,0 +1,856 @@
+{
+ "_doc": "Estimated bar lines (song time). Made by scripts/bars.py; see its docstring. Check by ear against audio/check/click_bars.wav.",
+ "pulse_median_s": 0.395,
+ "pulses_per_bar": 8,
+ "passages": [
+  {
+   "passage": "Overture: swell and narration",
+   "from_s": 0,
+   "to_s": 29.4,
+   "phase": 7,
+   "margin": 2.41,
+   "half_bar_twin_ratio": 0.15,
+   "mean_change_by_phase": [
+    0.035,
+    0.042,
+    0.027,
+    0.049,
+    0.078,
+    0.061,
+    0.136,
+    0.327
+   ],
+   "n_bars": 9
+  },
+  {
+   "passage": "Overture: riff",
+   "from_s": 29.4,
+   "to_s": 42.5,
+   "phase": 6,
+   "margin": 1.01,
+   "half_bar_twin_ratio": 0.25,
+   "mean_change_by_phase": [
+    0.133,
+    0.014,
+    0.033,
+    0.063,
+    0.049,
+    0.057,
+    0.134,
+    0.113
+   ],
+   "n_bars": 4
+  },
+  {
+   "passage": "Chapter One",
+   "from_s": 42.5,
+   "to_s": 80.5,
+   "phase": 0,
+   "margin": 2.4,
+   "half_bar_twin_ratio": 0.8,
+   "mean_change_by_phase": [
+    0.223,
+    0.034,
+    0.061,
+    0.059,
+    0.178,
+    0.046,
+    0.055,
+    0.093
+   ],
+   "n_bars": 12
+  },
+  {
+   "passage": "Oath: intro",
+   "from_s": 80.5,
+   "to_s": 84.0,
+   "phase": 0,
+   "margin": 2.0,
+   "half_bar_twin_ratio": 0.29,
+   "mean_change_by_phase": [
+    0.113,
+    0.029,
+    0.017,
+    0.037,
+    0.033,
+    0.028,
+    0.038,
+    0.056
+   ],
+   "n_bars": 1
+  },
+  {
+   "passage": "The Founders' Oath",
+   "from_s": 84.0,
+   "to_s": 117.2,
+   "phase": 0,
+   "margin": 1.64,
+   "half_bar_twin_ratio": 0.71,
+   "mean_change_by_phase": [
+    0.192,
+    0.016,
+    0.019,
+    0.07,
+    0.136,
+    0.033,
+    0.058,
+    0.117
+   ],
+   "n_bars": 10
+  },
+  {
+   "passage": "Oath: tail",
+   "from_s": 117.2,
+   "to_s": 128.4,
+   "phase": 4,
+   "margin": 2.35,
+   "half_bar_twin_ratio": 0.63,
+   "mean_change_by_phase": [
+    0.097,
+    0.058,
+    0.041,
+    0.066,
+    0.155,
+    0.061,
+    0.024,
+    0.048
+   ],
+   "n_bars": 3
+  },
+  {
+   "passage": "Turn the Page",
+   "from_s": 128.4,
+   "to_s": 161.9,
+   "phase": 0,
+   "margin": 4.34,
+   "half_bar_twin_ratio": 0.82,
+   "mean_change_by_phase": [
+    0.383,
+    0.013,
+    0.088,
+    0.055,
+    0.313,
+    0.068,
+    0.044,
+    0.064
+   ],
+   "n_bars": 10
+  },
+  {
+   "passage": "Launch: chant",
+   "from_s": 161.9,
+   "to_s": 184.7,
+   "phase": 5,
+   "margin": 1.74,
+   "half_bar_twin_ratio": 0.73,
+   "mean_change_by_phase": [
+    0.089,
+    0.119,
+    0.01,
+    0.093,
+    0.056,
+    0.162,
+    0.028,
+    0.048
+   ],
+   "n_bars": 7
+  },
+  {
+   "passage": "Launch: solo",
+   "from_s": 184.7,
+   "to_s": 216.9,
+   "phase": 4,
+   "margin": 1.0,
+   "half_bar_twin_ratio": 0.46,
+   "mean_change_by_phase": [
+    0.122,
+    0.176,
+    0.216,
+    0.215,
+    0.263,
+    0.262,
+    0.144,
+    0.216
+   ],
+   "n_bars": 10
+  },
+  {
+   "passage": "The Margins",
+   "from_s": 216.9,
+   "to_s": 260.5,
+   "phase": 5,
+   "margin": 5.58,
+   "half_bar_twin_ratio": 0.8,
+   "mean_change_by_phase": [
+    0.028,
+    0.181,
+    0.033,
+    0.023,
+    0.026,
+    0.227,
+    0.02,
+    0.041
+   ],
+   "n_bars": 13
+  },
+  {
+   "passage": "Grand Reprise",
+   "from_s": 260.5,
+   "to_s": 287.0,
+   "phase": 2,
+   "margin": 2.45,
+   "half_bar_twin_ratio": 0.93,
+   "mean_change_by_phase": [
+    0.018,
+    0.027,
+    0.183,
+    0.016,
+    0.026,
+    0.075,
+    0.169,
+    0.034
+   ],
+   "n_bars": 8
+  },
+  {
+   "passage": "Last chord",
+   "from_s": 287.0,
+   "to_s": 310.7,
+   "phase": 2,
+   "margin": 8.2,
+   "half_bar_twin_ratio": 0.85,
+   "mean_change_by_phase": [
+    0.011,
+    0.014,
+    0.173,
+    0.021,
+    0.004,
+    0.008,
+    0.147,
+    0.014
+   ],
+   "n_bars": 7
+  },
+  {
+   "passage": "Coda",
+   "from_s": 310.7,
+   "to_s": 329.96,
+   "phase": 4,
+   "margin": 1.37,
+   "half_bar_twin_ratio": 0.47,
+   "mean_change_by_phase": [
+    0.105,
+    0.041,
+    0.098,
+    0.164,
+    0.225,
+    0.005,
+    0.01,
+    0.013
+   ],
+   "n_bars": 6
+  }
+ ],
+ "bars": [
+  {
+   "s": 3.251,
+   "pulse": 7,
+   "passage": "Overture: swell and narration",
+   "half_s": 4.83
+  },
+  {
+   "s": 6.432,
+   "pulse": 15,
+   "passage": "Overture: swell and narration",
+   "half_s": 8.057
+  },
+  {
+   "s": 9.683,
+   "pulse": 23,
+   "passage": "Overture: swell and narration",
+   "half_s": 11.308
+  },
+  {
+   "s": 12.887,
+   "pulse": 31,
+   "passage": "Overture: swell and narration",
+   "half_s": 14.489
+  },
+  {
+   "s": 16.068,
+   "pulse": 39,
+   "passage": "Overture: swell and narration",
+   "half_s": 17.74
+  },
+  {
+   "s": 19.342,
+   "pulse": 47,
+   "passage": "Overture: swell and narration",
+   "half_s": 21.014
+  },
+  {
+   "s": 22.593,
+   "pulse": 55,
+   "passage": "Overture: swell and narration",
+   "half_s": 24.172
+  },
+  {
+   "s": 25.821,
+   "pulse": 63,
+   "passage": "Overture: swell and narration",
+   "half_s": 27.492
+  },
+  {
+   "s": 29.095,
+   "pulse": 71,
+   "passage": "Overture: swell and narration",
+   "half_s": 30.697
+  },
+  {
+   "s": 31.858,
+   "pulse": 78,
+   "passage": "Overture: riff",
+   "half_s": 33.437
+  },
+  {
+   "s": 35.016,
+   "pulse": 86,
+   "passage": "Overture: riff",
+   "half_s": 36.548
+  },
+  {
+   "s": 38.058,
+   "pulse": 94,
+   "passage": "Overture: riff",
+   "half_s": 39.613
+  },
+  {
+   "s": 41.215,
+   "pulse": 102,
+   "passage": "Overture: riff",
+   "half_s": 42.841
+  },
+  {
+   "s": 45.279,
+   "pulse": 112,
+   "passage": "Chapter One",
+   "half_s": 46.881
+  },
+  {
+   "s": 48.483,
+   "pulse": 120,
+   "passage": "Chapter One",
+   "half_s": 50.085
+  },
+  {
+   "s": 51.664,
+   "pulse": 128,
+   "passage": "Chapter One",
+   "half_s": 53.29
+  },
+  {
+   "s": 54.892,
+   "pulse": 136,
+   "passage": "Chapter One",
+   "half_s": 56.471
+  },
+  {
+   "s": 58.073,
+   "pulse": 144,
+   "passage": "Chapter One",
+   "half_s": 59.675
+  },
+  {
+   "s": 61.254,
+   "pulse": 152,
+   "passage": "Chapter One",
+   "half_s": 62.88
+  },
+  {
+   "s": 64.482,
+   "pulse": 160,
+   "passage": "Chapter One",
+   "half_s": 66.084
+  },
+  {
+   "s": 67.686,
+   "pulse": 168,
+   "passage": "Chapter One",
+   "half_s": 69.288
+  },
+  {
+   "s": 70.891,
+   "pulse": 176,
+   "passage": "Chapter One",
+   "half_s": 72.493
+  },
+  {
+   "s": 74.072,
+   "pulse": 184,
+   "passage": "Chapter One",
+   "half_s": 75.697
+  },
+  {
+   "s": 77.276,
+   "pulse": 192,
+   "passage": "Chapter One",
+   "half_s": 78.878
+  },
+  {
+   "s": 80.48,
+   "pulse": 200,
+   "passage": "Chapter One",
+   "half_s": 82.059
+  },
+  {
+   "s": 83.638,
+   "pulse": 208,
+   "passage": "Oath: intro",
+   "half_s": 85.24
+  },
+  {
+   "s": 86.819,
+   "pulse": 216,
+   "passage": "The Founders' Oath",
+   "half_s": 88.398
+  },
+  {
+   "s": 90.001,
+   "pulse": 224,
+   "passage": "The Founders' Oath",
+   "half_s": 91.58
+  },
+  {
+   "s": 93.158,
+   "pulse": 232,
+   "passage": "The Founders' Oath",
+   "half_s": 94.761
+  },
+  {
+   "s": 96.316,
+   "pulse": 240,
+   "passage": "The Founders' Oath",
+   "half_s": 97.919
+  },
+  {
+   "s": 99.498,
+   "pulse": 248,
+   "passage": "The Founders' Oath",
+   "half_s": 101.076
+  },
+  {
+   "s": 102.655,
+   "pulse": 256,
+   "passage": "The Founders' Oath",
+   "half_s": 104.234
+  },
+  {
+   "s": 105.813,
+   "pulse": 264,
+   "passage": "The Founders' Oath",
+   "half_s": 107.416
+  },
+  {
+   "s": 108.994,
+   "pulse": 272,
+   "passage": "The Founders' Oath",
+   "half_s": 110.573
+  },
+  {
+   "s": 112.152,
+   "pulse": 280,
+   "passage": "The Founders' Oath",
+   "half_s": 113.731
+  },
+  {
+   "s": 115.31,
+   "pulse": 288,
+   "passage": "The Founders' Oath",
+   "half_s": 116.889
+  },
+  {
+   "s": 120.07,
+   "pulse": 300,
+   "passage": "Oath: tail",
+   "half_s": 121.649
+  },
+  {
+   "s": 123.228,
+   "pulse": 308,
+   "passage": "Oath: tail",
+   "half_s": 124.83
+  },
+  {
+   "s": 126.409,
+   "pulse": 316,
+   "passage": "Oath: tail",
+   "half_s": 128.012
+  },
+  {
+   "s": 131.146,
+   "pulse": 328,
+   "passage": "Turn the Page",
+   "half_s": 132.748
+  },
+  {
+   "s": 134.351,
+   "pulse": 336,
+   "passage": "Turn the Page",
+   "half_s": 135.93
+  },
+  {
+   "s": 137.532,
+   "pulse": 344,
+   "passage": "Turn the Page",
+   "half_s": 139.111
+  },
+  {
+   "s": 140.69,
+   "pulse": 352,
+   "passage": "Turn the Page",
+   "half_s": 142.292
+  },
+  {
+   "s": 143.871,
+   "pulse": 360,
+   "passage": "Turn the Page",
+   "half_s": 145.473
+  },
+  {
+   "s": 147.052,
+   "pulse": 368,
+   "passage": "Turn the Page",
+   "half_s": 148.654
+  },
+  {
+   "s": 150.233,
+   "pulse": 376,
+   "passage": "Turn the Page",
+   "half_s": 151.835
+  },
+  {
+   "s": 153.437,
+   "pulse": 384,
+   "passage": "Turn the Page",
+   "half_s": 155.063
+  },
+  {
+   "s": 156.735,
+   "pulse": 392,
+   "passage": "Turn the Page",
+   "half_s": 158.29
+  },
+  {
+   "s": 159.8,
+   "pulse": 400,
+   "passage": "Turn the Page",
+   "half_s": 161.495
+  },
+  {
+   "s": 165.071,
+   "pulse": 413,
+   "passage": "Launch: chant",
+   "half_s": 166.673
+  },
+  {
+   "s": 168.275,
+   "pulse": 421,
+   "passage": "Launch: chant",
+   "half_s": 169.877
+  },
+  {
+   "s": 171.479,
+   "pulse": 429,
+   "passage": "Launch: chant",
+   "half_s": 173.082
+  },
+  {
+   "s": 174.707,
+   "pulse": 437,
+   "passage": "Launch: chant",
+   "half_s": 176.332
+  },
+  {
+   "s": 177.935,
+   "pulse": 445,
+   "passage": "Launch: chant",
+   "half_s": 179.583
+  },
+  {
+   "s": 181.209,
+   "pulse": 453,
+   "passage": "Launch: chant",
+   "half_s": 182.834
+  },
+  {
+   "s": 184.436,
+   "pulse": 461,
+   "passage": "Launch: chant",
+   "half_s": 186.038
+  },
+  {
+   "s": 187.246,
+   "pulse": 468,
+   "passage": "Launch: solo",
+   "half_s": 188.848
+  },
+  {
+   "s": 190.427,
+   "pulse": 476,
+   "passage": "Launch: solo",
+   "half_s": 192.052
+  },
+  {
+   "s": 193.631,
+   "pulse": 484,
+   "passage": "Launch: solo",
+   "half_s": 195.233
+  },
+  {
+   "s": 196.836,
+   "pulse": 492,
+   "passage": "Launch: solo",
+   "half_s": 198.438
+  },
+  {
+   "s": 200.04,
+   "pulse": 500,
+   "passage": "Launch: solo",
+   "half_s": 201.642
+  },
+  {
+   "s": 203.221,
+   "pulse": 508,
+   "passage": "Launch: solo",
+   "half_s": 204.846
+  },
+  {
+   "s": 206.449,
+   "pulse": 516,
+   "passage": "Launch: solo",
+   "half_s": 208.028
+  },
+  {
+   "s": 209.63,
+   "pulse": 524,
+   "passage": "Launch: solo",
+   "half_s": 211.232
+  },
+  {
+   "s": 212.834,
+   "pulse": 532,
+   "passage": "Launch: solo",
+   "half_s": 214.436
+  },
+  {
+   "s": 216.038,
+   "pulse": 540,
+   "passage": "Launch: solo",
+   "half_s": 217.641
+  },
+  {
+   "s": 219.614,
+   "pulse": 549,
+   "passage": "The Margins",
+   "half_s": 221.217
+  },
+  {
+   "s": 222.819,
+   "pulse": 557,
+   "passage": "The Margins",
+   "half_s": 224.421
+  },
+  {
+   "s": 226.023,
+   "pulse": 565,
+   "passage": "The Margins",
+   "half_s": 227.625
+  },
+  {
+   "s": 229.227,
+   "pulse": 573,
+   "passage": "The Margins",
+   "half_s": 230.83
+  },
+  {
+   "s": 232.432,
+   "pulse": 581,
+   "passage": "The Margins",
+   "half_s": 234.034
+  },
+  {
+   "s": 235.636,
+   "pulse": 589,
+   "passage": "The Margins",
+   "half_s": 237.238
+  },
+  {
+   "s": 238.84,
+   "pulse": 597,
+   "passage": "The Margins",
+   "half_s": 240.419
+  },
+  {
+   "s": 242.045,
+   "pulse": 605,
+   "passage": "The Margins",
+   "half_s": 243.624
+  },
+  {
+   "s": 245.249,
+   "pulse": 613,
+   "passage": "The Margins",
+   "half_s": 246.828
+  },
+  {
+   "s": 248.454,
+   "pulse": 621,
+   "passage": "The Margins",
+   "half_s": 250.032
+  },
+  {
+   "s": 251.611,
+   "pulse": 629,
+   "passage": "The Margins",
+   "half_s": 253.214
+  },
+  {
+   "s": 254.816,
+   "pulse": 637,
+   "passage": "The Margins",
+   "half_s": 256.395
+  },
+  {
+   "s": 257.974,
+   "pulse": 645,
+   "passage": "The Margins",
+   "half_s": 259.646
+  },
+  {
+   "s": 263.268,
+   "pulse": 658,
+   "passage": "Grand Reprise",
+   "half_s": 264.893
+  },
+  {
+   "s": 266.519,
+   "pulse": 666,
+   "passage": "Grand Reprise",
+   "half_s": 268.121
+  },
+  {
+   "s": 269.723,
+   "pulse": 674,
+   "passage": "Grand Reprise",
+   "half_s": 271.348
+  },
+  {
+   "s": 272.951,
+   "pulse": 682,
+   "passage": "Grand Reprise",
+   "half_s": 274.53
+  },
+  {
+   "s": 276.132,
+   "pulse": 690,
+   "passage": "Grand Reprise",
+   "half_s": 277.711
+  },
+  {
+   "s": 279.313,
+   "pulse": 698,
+   "passage": "Grand Reprise",
+   "half_s": 280.892
+  },
+  {
+   "s": 282.494,
+   "pulse": 706,
+   "passage": "Grand Reprise",
+   "half_s": 284.073
+  },
+  {
+   "s": 285.675,
+   "pulse": 714,
+   "passage": "Grand Reprise",
+   "half_s": 287.3
+  },
+  {
+   "s": 288.879,
+   "pulse": 722,
+   "passage": "Last chord",
+   "half_s": 290.482
+  },
+  {
+   "s": 292.084,
+   "pulse": 730,
+   "passage": "Last chord",
+   "half_s": 293.663
+  },
+  {
+   "s": 295.265,
+   "pulse": 738,
+   "passage": "Last chord",
+   "half_s": 296.844
+  },
+  {
+   "s": 298.423,
+   "pulse": 746,
+   "passage": "Last chord",
+   "half_s": 300.025
+  },
+  {
+   "s": 301.627,
+   "pulse": 754,
+   "passage": "Last chord",
+   "half_s": 303.229
+  },
+  {
+   "s": 304.832,
+   "pulse": 762,
+   "passage": "Last chord",
+   "half_s": 306.503
+  },
+  {
+   "s": 308.152,
+   "pulse": 770,
+   "passage": "Last chord",
+   "half_s": 309.731
+  },
+  {
+   "s": 312.053,
+   "pulse": 780,
+   "passage": "Coda",
+   "half_s": 313.539
+  },
+  {
+   "s": 315.141,
+   "pulse": 788,
+   "passage": "Coda",
+   "half_s": 316.79
+  },
+  {
+   "s": 318.462,
+   "pulse": 796,
+   "passage": "Coda",
+   "half_s": 320.134
+  },
+  {
+   "s": 321.898,
+   "pulse": 804,
+   "passage": "Coda",
+   "half_s": 323.5
+  },
+  {
+   "s": 325.079,
+   "pulse": 812,
+   "passage": "Coda",
+   "half_s": 326.728
+  },
+  {
+   "s": 328.377,
+   "pulse": 820,
+   "passage": "Coda",
+   "half_s": 329.956
+  }
+ ]
+}

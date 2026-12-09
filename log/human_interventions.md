@@ -1,0 +1,59 @@
+# Human interventions
+
+Append-only. Every human action: when, what, and why. Planning-chat message numbers follow
+`docs/planning_chat/planning_chat.md`.
+
+## 1. 2026-11-23 to 2026-12-08 UTC (logged retroactively) — Planning chat and brief
+
+- **What:** The human asked Claude where the claim that "tech CEOs consumed dystopian media, drew exactly the wrong
+  conclusions from it, and then went ahead and implemented it" comes from, whether it holds up, and for leads for a
+  song (message 1). They chose the prog option, "Draft the prog" (3; the brief, 4), and asked for "a version I can paste
+  directly into the generator" (5).
+- **After the take:** "As expected, Suno did not properly do the odd meters -- there are no bars that don't also pass
+  as 4/4 with some hand waving. The resulting track feels more ELP than anything else, but it seems to work for this.
+  Add the full cut/shot list, as this informs how I'll edit the audio" (7). "It also dropped the key change.
+  Additionally, is there somewhere a visual Suno reveal would work here" (9; the run-out groove, 10). "I think shot
+  29 would land harder if the actual titles of the books are shown on books that are obviously way too thin to
+  contain them" (11).
+- **Suno as a subject:** "Are there any factual hooks for Suno to potentially be one of the companies doing this?" (13);
+  "Yes, go ahead. Also add the generation/render/real plan" (15: the "listen" etching, the versificator row, the CEO's
+  quote with its walk-back, and the production plan).
+- **No real shots:** "let's see about doing this one as generated/rendered as possible, without the real shots" (17).
+  The one capture left is the Suno page (18).
+- **Painted 3D:** "I'm considering a slightly different visual style, where I have Claude Code (likely using Fable)
+  driving 3D painting in Blender like other creators have been doing for concepts that require more ornate settings"
+  (19); "yes go ahead" (21; the brief's current Video, Shot list and Production plan, 22).
+- **Evidence:** `docs/planning_chat/` (22 messages, snapshot taken 2026-12-09T03:14:43Z); the brief at rev 67
+  (`docs/brief.md`).
+
+## 2. 2026-11-23T14:23:22Z (Suno's created_at; logged retroactively) — Suno take
+
+- **What:** The human generated the song in Suno and chose this take.
+- **Take:** clip `320986f5-d92b-4db6-a7f8-70fc4b7b7ec5`, shared as https://suno.com/s/gswKlQcRqul92lM8, titled "The
+  Torment Nexus Suite: Chapter One" under the series' Suno profile. Model v6 (`chirp-hawk`), 329.96 s, task `gen`, the
+  first take of its batch (`batch_index` 0), slider `aug_creativity` 1, not public; ownership "subscribed" (a paid
+  plan). Other takes aren't visible from the share page.
+- **Style prompt and lyrics:** `log/prompts/m0_suno.md`. The lyrics are the brief's paste-ready block; the style
+  prompt in Suno's record is worded differently from the brief's.
+- **Why:** The agent has no access to Suno.
+
+## 3. 2026-11-27 and 2026-11-29 local (file times and Suno's export stamps; logged retroactively) — Song, post-filtered copy and stems
+
+- **What:** The human exported the take as WAV (`~/Downloads/chapter-one.wav`, Suno's stamp 2026-11-27T11:18:02Z) and
+  ran it through the post-filter the same morning (`chapter-one-deslopped-nofallback.wav`, 06:23 local, five minutes
+  after the export; a second file, `…-nofallback-temp.wav`, 21:45 local, is byte-identical). They exported the 12 stems
+  from Suno Studio on 2026-11-29 (`chapter-one-stems.zip`; Suno Studio's stamp 2026-11-30T00:31:40Z).
+- **Not recorded:** the post-filter's version and settings. The file name says "nofallback"; the agent hasn't guessed
+  what that names (plan, M1 gate question 1).
+- **Imported by the agent:** production log 2.
+
+## 4. 2026-12-08 — Production started
+
+- **What:** "Let's get started with the brief at https://claude.ai/artifact/EXWYnfXsZ7iNfn2zBUwHgR#2ed23344-265e. The
+  planning chat, which you'll also have to archive is at
+  https://claude.ai/share/3ff4413a-644a-49e3-8b4a-7e1c826dceac. The song and stems are at ~/Downloads/chapter-one*,
+  which come from https://suno.com/s/gswKlQcRqul92lM8 (which you'll also have to archive). See the sibling projects,
+  which you can look but not touch, at the parent directory for general structure and how to get started. (Another
+  project, Sugar Push, is currently running, but is only using part of the CPU and minimal memory so it mostly
+  shouldn't get in your way.)"
+- **Why:** Start of production (setup and M1). The session's model was set to Fable 5.2 by the human.

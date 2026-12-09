@@ -1,0 +1,360 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 540
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Head,DejaVu Sans,30,&H00FFFFFF,&H0,&H0,&H0,1,0,0,0,100,100,0,0,1,0,0,7,40,40,30,1
+Style: Body,DejaVu Sans,22,&H00DDDDDD,&H0,&H0,&H0,0,0,0,0,100,100,0,0,1,0,0,7,40,40,110,1
+Style: Meta,DejaVu Sans Mono,16,&H00999999,&H0,&H0,&H0,0,0,0,0,100,100,0,0,1,0,0,9,40,40,34,1
+Style: Lyric,DejaVu Sans,28,&H0080FFFF,&H0,&H0,&H0,0,1,0,0,100,100,0,0,1,0,0,2,40,40,70,1
+Style: Fx,DejaVu Sans Mono,18,&H006060FF,&H0,&H0,&H0,1,0,0,0,100,100,0,0,1,0,0,1,40,40,24,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.00,Head,,0,0,0,,{\c&H00C8C8C8&}1  {\fs18}OUTSIDE (Blender, plain) · Opening bookend and Overture
+Dialogue: 0,0:00:00.00,0:00:04.00,Meta,,0,0,0,,0.00–4.00 (4.00 s)
+Dialogue: 0,0:00:00.00,0:00:04.00,Body,,0,0,0,,Rendered: a wide shot of library LP bins, every sleeve\Ninvented, in room tone. The Suno screen is saved for the run-\Nout groove (shot 78b).\N\N{\fs16\c&H00888888&}cut on: Hard cut
+Dialogue: 0,0:00:04.00,0:00:08.00,Head,,0,0,0,,{\c&H00C8C8C8&}2  {\fs18}OUTSIDE (Blender, plain) · Opening bookend and Overture
+Dialogue: 0,0:00:04.00,0:00:08.00,Meta,,0,0,0,,4.00–8.00 (4.00 s)
+Dialogue: 0,0:00:04.00,0:00:08.00,Body,,0,0,0,,Rendered: the sleeves in one bin tip forward one by one until\Nthe album rises out of it on its own. Sleeve-flick sounds.\N\N{\fs16\c&H00888888&}cut on: The first note of the swell
+Dialogue: 0,0:00:08.00,0:00:24.54,Head,,0,0,0,,{\c&H0050B4FF&}3  {\fs18}WORLD (Blender, painted) · Opening bookend and Overture
+Dialogue: 0,0:00:08.00,0:00:24.54,Meta,,0,0,0,,8.00–24.54 (16.54 s)  song 0.00
+Dialogue: 0,0:00:08.00,0:00:24.54,Body,,0,0,0,,Push in on the painted cover. It's a frame rendered from the\N3D world, so as the camera closes in, the flat print gives way\Nto depth.\N\N{\fs16\c&H00888888&}cut on: No cut: the move continues into 4
+Dialogue: 0,0:00:24.54,0:00:33.83,Head,,0,0,0,,{\c&H0050B4FF&}4  {\fs18}WORLD (Blender, painted) · Opening bookend and Overture
+Dialogue: 0,0:00:24.54,0:00:33.83,Meta,,0,0,0,,24.54–33.83 (9.29 s)  song 16.54
+Dialogue: 0,0:00:24.54,0:00:33.83,Body,,0,0,0,,The same move, now inside the world, crossing the valley\Ntoward the tower. Narration: "This is a story in five\Nchapters. It is usually read in one."\N\N{\fs16\c&H00888888&}cut on: The chime
+Dialogue: 0,0:00:33.83,0:00:37.08,Head,,0,0,0,,{\c&H0050B4FF&}5  {\fs18}WORLD (Blender, painted) · Opening bookend and Overture
+Dialogue: 0,0:00:33.83,0:00:37.08,Meta,,0,0,0,,33.83–37.08 (3.25 s)  song 25.83
+Dialogue: 0,0:00:33.83,0:00:37.08,Body,,0,0,0,,The book on the lectern opens to a page that reads CHAPTER\NONE. Chime, then "Chapter One."\N\N{\fs16\c&H00888888&}cut on: The riff's first downbeat
+Dialogue: 0,0:00:37.08,0:00:39.88,Head,,0,0,0,,{\c&H0050B4FF&}6  {\fs18}WORLD (Blender, painted) · Opening bookend and Overture
+Dialogue: 0,0:00:37.08,0:00:39.88,Meta,,0,0,0,,37.08–39.88 (2.79 s)  song 29.08
+Dialogue: 0,0:00:37.08,0:00:39.88,Body,,0,0,0,,The tower from below, with painted clouds racing through the\N3D sky.\N\N{\fs16\c&H00888888&}cut on: Downbeat, 4 bars in
+Dialogue: 0,0:00:39.88,0:00:43.00,Head,,0,0,0,,{\c&H0050B4FF&}7  {\fs18}WORLD (Blender, painted) · Opening bookend and Overture
+Dialogue: 0,0:00:39.88,0:00:43.00,Meta,,0,0,0,,39.88–43.00 (3.12 s)  song 31.88
+Dialogue: 0,0:00:39.88,0:00:43.00,Body,,0,0,0,,The camera climbs the spiral stair inside the tower.\N\N{\fs16\c&H00888888&}cut on: Downbeat, 4 bars on
+Dialogue: 0,0:00:43.00,0:00:46.04,Head,,0,0,0,,{\c&H0050B4FF&}8  {\fs18}WORLD (Blender, painted) · Opening bookend and Overture
+Dialogue: 0,0:00:43.00,0:00:46.04,Meta,,0,0,0,,43.00–46.04 (3.04 s)  song 35.00
+Dialogue: 0,0:00:43.00,0:00:46.04,Body,,0,0,0,,Through a high window into the tower library: shelves, the\Nlectern, and the Author, a painted card figure, turning to\Ncamera.\N\N{\fs16\c&H00888888&}cut on: The twelve-string comes in
+Dialogue: 0,0:00:46.04,0:00:50.75,Head,,0,0,0,,{\c&H0050B4FF&}9  {\fs18}WORLD (Blender, painted) · Chapter One
+Dialogue: 0,0:00:46.04,0:00:50.75,Meta,,0,0,0,,46.04–50.75 (4.71 s)  song 38.04
+Dialogue: 0,0:00:46.04,0:00:50.75,Body,,0,0,0,,The Author at the lectern during the twelve-string intro.\N\N{\fs16\c&H00888888&}cut on: The first sung word
+Dialogue: 0,0:00:50.75,0:00:56.04,Head,,0,0,0,,{\c&H0050B4FF&}10  {\fs18}WORLD (Blender, painted) · Chapter One
+Dialogue: 0,0:00:50.75,0:00:56.04,Meta,,0,0,0,,50.75–56.04 (5.29 s)  song 42.75
+Dialogue: 0,0:00:50.75,0:00:56.04,Body,,0,0,0,,"Hear the tale of a crystal stone": the crystal pops up off\Nthe page, glowing on its plinth.\N\N{\fs16\c&H00888888&}cut on: "world"
+Dialogue: 0,0:00:56.04,0:01:00.12,Head,,0,0,0,,{\c&H0078E678&}11  {\fs18}CODE (Remotion) · Chapter One
+Dialogue: 0,0:00:56.04,0:01:00.12,Meta,,0,0,0,,56.04–60.12 (4.08 s)  song 48.04
+Dialogue: 0,0:00:56.04,0:01:00.12,Body,,0,0,0,,Insert: stamp PALANTIR · 2003 · NAMED IT, with the thump on\Nthe downbeat.\N\N{\fs16\c&H00888888&}cut on: "of a hall"
+Dialogue: 0,0:01:00.12,0:01:01.88,Head,,0,0,0,,{\c&H0050B4FF&}12  {\fs18}WORLD (Blender, painted) · Chapter One
+Dialogue: 0,0:01:00.12,0:01:01.88,Meta,,0,0,0,,60.12–61.88 (1.75 s)  song 52.12
+Dialogue: 0,0:01:00.12,0:01:01.88,Body,,0,0,0,,Pop-up: a hall of gold unfolds beneath a paper hill.\N\N{\fs16\c&H00888888&}cut on: "beneath"
+Dialogue: 0,0:01:01.88,0:01:04.29,Head,,0,0,0,,{\c&H0078E678&}13  {\fs18}CODE (Remotion) · Chapter One
+Dialogue: 0,0:01:01.88,0:01:04.29,Meta,,0,0,0,,61.88–64.29 (2.42 s)  song 53.88
+Dialogue: 0,0:01:01.88,0:01:04.29,Body,,0,0,0,,Stamp EREBOR · 2026 · NAMED IT.\N\N{\fs16\c&H00888888&}cut on: "a mirror-realm"
+Dialogue: 0,0:01:04.29,0:01:05.58,Head,,0,0,0,,{\c&H0050B4FF&}14  {\fs18}WORLD (Blender, painted) · Chapter One
+Dialogue: 0,0:01:04.29,0:01:05.58,Meta,,0,0,0,,64.29–65.58 (1.29 s)  song 56.29
+Dialogue: 0,0:01:04.29,0:01:05.58,Body,,0,0,0,,Pop-up: a mirror-world unfolds out of the book, reflecting the\Nlibrary around it.\N\N{\fs16\c&H00888888&}cut on: "unfurled"
+Dialogue: 0,0:01:05.58,0:01:09.71,Head,,0,0,0,,{\c&H0078E678&}15  {\fs18}CODE (Remotion) · Chapter One
+Dialogue: 0,0:01:05.58,0:01:09.71,Meta,,0,0,0,,65.58–69.71 (4.12 s)  song 57.58
+Dialogue: 0,0:01:05.58,0:01:09.71,Body,,0,0,0,,Stamp META · 2021 · NAMED IT.\N\N{\fs16\c&H00888888&}cut on: "of a voice"
+Dialogue: 0,0:01:09.71,0:01:15.46,Head,,0,0,0,,{\c&H0050B4FF&}16  {\fs18}WORLD (Blender, painted) · Chapter One
+Dialogue: 0,0:01:09.71,0:01:15.46,Meta,,0,0,0,,69.71–75.46 (5.75 s)  song 61.71
+Dialogue: 0,0:01:09.71,0:01:15.46,Body,,0,0,0,,Pop-up: a pane of glass rises off the page, with a voice drawn\Nas light inside it.\N\N{\fs16\c&H00888888&}cut on: "friend"
+Dialogue: 0,0:01:15.46,0:01:18.62,Head,,0,0,0,,{\c&H0078E678&}17  {\fs18}CODE (Remotion) · Chapter One
+Dialogue: 0,0:01:15.46,0:01:18.62,Meta,,0,0,0,,75.46–78.62 (3.17 s)  song 67.46
+Dialogue: 0,0:01:15.46,0:01:18.62,Body,,0,0,0,,Stamp "HER" · 2024 · CITED IT (DISPUTED).\N\N{\fs16\c&H00888888&}cut on: "The wonders"
+Dialogue: 0,0:01:18.62,0:01:23.42,Head,,0,0,0,,{\c&H0050B4FF&}18  {\fs18}WORLD (Blender, painted) · Chapter One
+Dialogue: 0,0:01:18.62,0:01:23.42,Meta,,0,0,0,,78.62–83.42 (4.79 s)  song 70.62
+Dialogue: 0,0:01:18.62,0:01:23.42,Body,,0,0,0,,The Author sings to camera: "The wonders all come in chapter\None."\N\N{\fs16\c&H00888888&}cut on: "The warnings"
+Dialogue: 0,0:01:23.42,0:01:26.92,Head,,0,0,0,,{\c&H0050B4FF&}19  {\fs18}WORLD (Blender, painted) · Chapter One
+Dialogue: 0,0:01:23.42,0:01:26.92,Meta,,0,0,0,,83.42–86.92 (3.50 s)  song 75.42
+Dialogue: 0,0:01:23.42,0:01:26.92,Body,,0,0,0,,"The warnings come at the end": tilt down the book's edge past\Nthe thick, unread back half. The ribbon sits at chapter one.\N\N{\fs16\c&H00888888&}cut on: The last word's release
+Dialogue: 0,0:01:26.92,0:01:28.50,Head,,0,0,0,,{\c&H0050B4FF&}20  {\fs18}WORLD (Blender, painted) · Chapter One
+Dialogue: 0,0:01:26.92,0:01:28.50,Meta,,0,0,0,,86.92–88.50 (1.58 s)  song 78.92
+Dialogue: 0,0:01:26.92,0:01:28.50,Body,,0,0,0,,Hold as the Founder's shadow falls across the page.\N\N{\fs16\c&H00888888&}cut on: The Hammond riff's first downbeat
+Dialogue: 0,0:01:28.50,0:01:32.17,Head,,0,0,0,,{\c&H0050B4FF&}21  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:28.50,0:01:32.17,Meta,,0,0,0,,88.50–92.17 (3.67 s)  song 80.50
+Dialogue: 0,0:01:28.50,0:01:32.17,Body,,0,0,0,,The tower door bursts open, and the Founder and the Engineers\Nmarch in on the Hammond riff.\N\N{\fs16\c&H00888888&}cut on: "We climbed the stair"
+Dialogue: 0,0:01:32.17,0:01:36.12,Head,,0,0,0,,{\c&H0050B4FF&}22  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:32.17,0:01:36.12,Meta,,0,0,0,,92.17–96.12 (3.96 s)  song 84.17
+Dialogue: 0,0:01:32.17,0:01:36.12,Body,,0,0,0,,They march in lockstep up the same spiral stair the camera\Nclimbed in the Overture.\N\N{\fs16\c&H00888888&}cut on: "we saw the crystal"
+Dialogue: 0,0:01:36.12,0:01:38.67,Head,,0,0,0,,{\c&H0050B4FF&}23  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:36.12,0:01:38.67,Meta,,0,0,0,,96.12–98.67 (2.54 s)  song 88.12
+Dialogue: 0,0:01:36.12,0:01:38.67,Body,,0,0,0,,The Founder's face, lit from below by the crystal.\N\N{\fs16\c&H00888888&}cut on: "(Chapter one!)"
+Dialogue: 0,0:01:38.67,0:01:41.83,Head,,0,0,0,,{\c&H0050B4FF&}24  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:38.67,0:01:41.83,Meta,,0,0,0,,98.67–101.83 (3.17 s)  song 90.67
+Dialogue: 0,0:01:38.67,0:01:41.83,Body,,0,0,0,,A row of identical Engineers shouts "Chapter one!"\N\N{\fs16\c&H00888888&}cut on: "and every marvel"
+Dialogue: 0,0:01:41.83,0:01:48.17,Head,,0,0,0,,{\c&H0050B4FF&}25  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:41.83,0:01:48.17,Meta,,0,0,0,,101.83–108.17 (6.33 s)  song 93.83
+Dialogue: 0,0:01:41.83,0:01:48.17,Body,,0,0,0,,The pop-up wonders fold flat into boxes with price tags and\Nline up on a shelf.\N\N{\fs16\c&H00888888&}cut on: "(Chapter one!)"
+Dialogue: 0,0:01:48.17,0:01:51.17,Head,,0,0,0,,{\c&H0050B4FF&}26  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:48.17,0:01:51.17,Meta,,0,0,0,,108.17–111.17 (3.00 s)  song 100.17
+Dialogue: 0,0:01:48.17,0:01:51.17,Body,,0,0,0,,The Engineers shout again, closer.\N\N{\fs16\c&H00888888&}cut on: "We'll take the name"
+Dialogue: 0,0:01:51.17,0:01:54.33,Head,,0,0,0,,{\c&H0050B4FF&}27  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:51.17,0:01:54.33,Meta,,0,0,0,,111.17–114.33 (3.17 s)  song 103.17
+Dialogue: 0,0:01:51.17,0:01:54.33,Body,,0,0,0,,The Founder lifts the crystal off its plinth.\N\N{\fs16\c&H00888888&}cut on: "we'll take the golden hall"
+Dialogue: 0,0:01:54.33,0:01:56.75,Head,,0,0,0,,{\c&H0050B4FF&}28  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:54.33,0:01:56.75,Meta,,0,0,0,,114.33–116.75 (2.42 s)  song 106.33
+Dialogue: 0,0:01:54.33,0:01:56.75,Body,,0,0,0,,Gold pours through an unmarked vault door.\N\N{\fs16\c&H00888888&}cut on: "and hand the book"
+Dialogue: 0,0:01:56.75,0:02:00.46,Head,,0,0,0,,{\c&H0050B4FF&}29  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:01:56.75,0:02:00.46,Meta,,0,0,0,,116.75–120.46 (3.71 s)  song 108.75
+Dialogue: 0,0:01:56.75,0:02:00.46,Body,,0,0,0,,Books fly to a long row of tiny new hires: The Lord of the\NRings, The Hobbit, Snow Crash and Ready Player One, each with\Nits real title and author, and each about as thick as a\Npamphlet. The Lord of the Rings is a single folded sheet.\N\N{\fs16\c&H00888888&}cut on: "just chapter one"
+Dialogue: 0,0:02:00.46,0:02:02.83,Head,,0,0,0,,{\c&H0050B4FF&}30  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:02:00.46,0:02:02.83,Meta,,0,0,0,,120.46–122.83 (2.38 s)  song 112.46
+Dialogue: 0,0:02:00.46,0:02:02.83,Body,,0,0,0,,Close-up: a hire opens Ready Player One. It's one page, headed\NCHAPTER ONE.\N\N{\fs16\c&H00888888&}cut on: "that's all"
+Dialogue: 0,0:02:02.83,0:02:05.04,Head,,0,0,0,,{\c&H0078E678&}31  {\fs18}CODE (Remotion) · The Founders' Oath
+Dialogue: 0,0:02:02.83,0:02:05.04,Meta,,0,0,0,,122.83–125.04 (2.21 s)  song 114.83
+Dialogue: 0,0:02:02.83,0:02:05.04,Body,,0,0,0,,Stamp OCULUS · 2015 · HANDED IT OUT.\N\N{\fs16\c&H00888888&}cut on: "(That's all!)"
+Dialogue: 0,0:02:05.04,0:02:08.08,Head,,0,0,0,,{\c&H0050B4FF&}32  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:02:05.04,0:02:08.08,Meta,,0,0,0,,125.04–128.08 (3.04 s)  song 117.04
+Dialogue: 0,0:02:05.04,0:02:08.08,Body,,0,0,0,,The Engineers salute.\N\N{\fs16\c&H00888888&}cut on: The downbeat after the shout
+Dialogue: 0,0:02:08.08,0:02:11.21,Head,,0,0,0,,{\c&H0050B4FF&}33  {\fs18}WORLD (Blender, painted) · The Founders' Oath
+Dialogue: 0,0:02:08.08,0:02:11.21,Meta,,0,0,0,,128.08–131.21 (3.12 s)  song 120.08
+Dialogue: 0,0:02:08.08,0:02:11.21,Body,,0,0,0,,Instrumental: banners unfurl down the tower, and the Founder\Nlooks out over the valley from a window. Cut every 4 bars, or\Ndrop this shot if the Oath ends sooner.\N\N{\fs16\c&H00888888&}cut on: The music dropping to sparse
+Dialogue: 0,0:02:11.21,0:02:16.54,Head,,0,0,0,,{\c&H0050B4FF&}34  {\fs18}WORLD (Blender, painted) · Turn the Page
+Dialogue: 0,0:02:11.21,0:02:16.54,Meta,,0,0,0,,131.21–136.54 (5.33 s)  song 123.21
+Dialogue: 0,0:02:11.21,0:02:16.54,Body,,0,0,0,,The Author alone with the book in the empty library. Chime.\N\N{\fs16\c&H00888888&}cut on: "But turn the page"
+Dialogue: 0,0:02:16.54,0:02:18.12,Head,,0,0,0,,{\c&H0050B4FF&}35  {\fs18}WORLD (Blender, painted) · Turn the Page
+Dialogue: 0,0:02:16.54,0:02:18.12,Meta,,0,0,0,,136.54–138.12 (1.58 s)  song 128.54
+Dialogue: 0,0:02:16.54,0:02:18.12,Body,,0,0,0,,The Author's hand turns the page, which starts to curl.\N\N{\fs16\c&H00888888&}cut on: "the stone looks back"
+Dialogue: 0,0:02:18.12,0:02:25.29,Head,,0,0,0,,{\c&H0050B4FF&}36  {\fs18}WORLD (Blender, painted) · Turn the Page
+Dialogue: 0,0:02:18.12,0:02:25.29,Meta,,0,0,0,,138.12–145.29 (7.17 s)  song 130.12
+Dialogue: 0,0:02:18.12,0:02:25.29,Body,,0,0,0,,The crystal fills with hundreds of tiny lit windows, each with\Nsomeone looking out.\N\N{\fs16\c&H00888888&}cut on: "the gold beneath"
+Dialogue: 0,0:02:25.29,0:02:32.04,Head,,0,0,0,,{\c&H0050B4FF&}37  {\fs18}WORLD (Blender, painted) · Turn the Page
+Dialogue: 0,0:02:25.29,0:02:32.04,Meta,,0,0,0,,145.29–152.04 (6.75 s)  song 137.29
+Dialogue: 0,0:02:25.29,0:02:32.04,Body,,0,0,0,,Coins shift as a coil of scales moves beneath the gold.\N\N{\fs16\c&H00888888&}cut on: "the mirror-realm"
+Dialogue: 0,0:02:32.04,0:02:38.00,Head,,0,0,0,,{\c&H0050B4FF&}38  {\fs18}WORLD (Blender, painted) · Turn the Page
+Dialogue: 0,0:02:32.04,0:02:38.00,Meta,,0,0,0,,152.04–158.00 (5.96 s)  song 144.04
+Dialogue: 0,0:02:32.04,0:02:38.00,Body,,0,0,0,,Figures in a bright mirror-world; through the window behind\Nthem, the painted valley burns.\N\N{\fs16\c&H00888888&}cut on: "the voice inside"
+Dialogue: 0,0:02:38.00,0:02:45.67,Head,,0,0,0,,{\c&H0050B4FF&}39  {\fs18}WORLD (Blender, painted) · Turn the Page
+Dialogue: 0,0:02:38.00,0:02:45.67,Meta,,0,0,0,,158.00–165.67 (7.67 s)  song 150.00
+Dialogue: 0,0:02:38.00,0:02:45.67,Body,,0,0,0,,The light in the glass drifts up and out of frame, leaving the\Npane dark.\N\N{\fs16\c&H00888888&}cut on: "No spoilers!"
+Dialogue: 0,0:02:45.67,0:02:47.29,Head,,0,0,0,,{\c&H0050B4FF&}40  {\fs18}WORLD (Blender, painted) · Turn the Page
+Dialogue: 0,0:02:45.67,0:02:47.29,Meta,,0,0,0,,165.67–167.29 (1.62 s)  song 157.67
+Dialogue: 0,0:02:45.67,0:02:47.29,Body,,0,0,0,,The Founder's hand slams the book shut and the ribbon snaps\Nback to chapter one, with the slam on the shout.\N\N{\fs16\c&H00888888&}cut on: "(No spoilers!)"
+Dialogue: 0,0:02:47.29,0:02:49.75,Head,,0,0,0,,{\c&H0050B4FF&}41  {\fs18}WORLD (Blender, painted) · Turn the Page
+Dialogue: 0,0:02:47.29,0:02:49.75,Meta,,0,0,0,,167.29–169.75 (2.46 s)  song 159.29
+Dialogue: 0,0:02:47.29,0:02:49.75,Body,,0,0,0,,The Engineers shout it back.\N\N{\fs16\c&H00888888&}cut on: Hard stop, then Launch's first downbeat
+Dialogue: 0,0:02:49.75,0:02:51.83,Head,,0,0,0,,{\c&H0050B4FF&}42  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:02:49.75,0:02:51.83,Meta,,0,0,0,,169.75–171.83 (2.08 s)  song 161.75
+Dialogue: 0,0:02:49.75,0:02:51.83,Body,,0,0,0,,Keynote constellations draw themselves in brushstrokes across\Nthe 3D sky over the tower.\N\N{\fs16\c&H00888888&}cut on: "Disruptio!"
+Dialogue: 0,0:02:51.83,0:02:54.96,Head,,0,0,0,,{\c&H0078E678&}43  {\fs18}CODE (Remotion) · Launch
+Dialogue: 0,0:02:51.83,0:02:54.96,Meta,,0,0,0,,171.83–174.96 (3.12 s)  song 163.83
+Dialogue: 0,0:02:51.83,0:02:54.96,Body,,0,0,0,,DISRUPTIO in illuminated-manuscript lettering.\N\N{\fs16\c&H00888888&}cut on: "Synergia!"
+Dialogue: 0,0:02:54.96,0:02:58.21,Head,,0,0,0,,{\c&H0078E678&}44  {\fs18}CODE (Remotion) · Launch
+Dialogue: 0,0:02:54.96,0:02:58.21,Meta,,0,0,0,,174.96–178.21 (3.25 s)  song 166.96
+Dialogue: 0,0:02:54.96,0:02:58.21,Body,,0,0,0,,SYNERGIA.\N\N{\fs16\c&H00888888&}cut on: "Velocitas!"
+Dialogue: 0,0:02:58.21,0:03:01.75,Head,,0,0,0,,{\c&H0078E678&}45  {\fs18}CODE (Remotion) · Launch
+Dialogue: 0,0:02:58.21,0:03:01.75,Meta,,0,0,0,,178.21–181.75 (3.54 s)  song 170.21
+Dialogue: 0,0:02:58.21,0:03:01.75,Body,,0,0,0,,VELOCITAS.\N\N{\fs16\c&H00888888&}cut on: "Scala!"
+Dialogue: 0,0:03:01.75,0:03:07.08,Head,,0,0,0,,{\c&H0078E678&}46  {\fs18}CODE (Remotion) · Launch
+Dialogue: 0,0:03:01.75,0:03:07.08,Meta,,0,0,0,,181.75–187.08 (5.33 s)  song 173.75
+Dialogue: 0,0:03:01.75,0:03:07.08,Body,,0,0,0,,SCALA, its letters spiraling up the tower stair.\N\N{\fs16\c&H00888888&}cut on: The spoken line
+Dialogue: 0,0:03:07.08,0:03:12.42,Head,,0,0,0,,{\c&H0050B4FF&}47  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:03:07.08,0:03:12.42,Meta,,0,0,0,,187.08–192.42 (5.33 s)  song 179.08
+Dialogue: 0,0:03:07.08,0:03:12.42,Body,,0,0,0,,The Founder spotlit on a stage at the top of the tower, before\Na giant slide of the book's cover reading INSPIRED BY A\NCLASSIC. "Available today."\N\N{\fs16\c&H00888888&}cut on: The chant returns
+Dialogue: 0,0:03:12.42,0:03:15.25,Head,,0,0,0,,{\c&H0050B4FF&}48  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:03:12.42,0:03:15.25,Meta,,0,0,0,,192.42–195.25 (2.83 s)  song 184.42
+Dialogue: 0,0:03:12.42,0:03:15.25,Body,,0,0,0,,Rows of Engineers chanting like monks, holding candles.\N\N{\fs16\c&H00888888&}cut on: The solo's first note
+Dialogue: 0,0:03:15.25,0:03:21.62,Head,,0,0,0,,{\c&H0050B4FF&}49  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:03:15.25,0:03:21.62,Meta,,0,0,0,,195.25–201.62 (6.38 s)  song 187.25
+Dialogue: 0,0:03:15.25,0:03:21.62,Body,,0,0,0,,Solo: a painted synthesizer under a spotlight.\N\N{\fs16\c&H00888888&}cut on: Downbeat, 4 bars on
+Dialogue: 0,0:03:21.62,0:03:28.04,Head,,0,0,0,,{\c&H0050B4FF&}50  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:03:21.62,0:03:28.04,Meta,,0,0,0,,201.62–208.04 (6.42 s)  song 193.62
+Dialogue: 0,0:03:21.62,0:03:28.04,Body,,0,0,0,,Solo: queues of tiny figures winding down the valley.\N\N{\fs16\c&H00888888&}cut on: Downbeat, 4 bars on
+Dialogue: 0,0:03:28.04,0:03:31.21,Head,,0,0,0,,{\c&H0050B4FF&}51  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:03:28.04,0:03:31.21,Meta,,0,0,0,,208.04–211.21 (3.17 s)  song 200.04
+Dialogue: 0,0:03:28.04,0:03:31.21,Body,,0,0,0,,Solo: a number climbing on a banner.\N\N{\fs16\c&H00888888&}cut on: Downbeat, 4 bars on
+Dialogue: 0,0:03:31.21,0:03:34.46,Head,,0,0,0,,{\c&H0050B4FF&}52  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:03:31.21,0:03:34.46,Meta,,0,0,0,,211.21–214.46 (3.25 s)  song 203.21
+Dialogue: 0,0:03:31.21,0:03:34.46,Body,,0,0,0,,Solo: crystals coming off a conveyor belt.\N\N{\fs16\c&H00888888&}cut on: Downbeat, 4 bars on
+Dialogue: 0,0:03:34.46,0:03:40.83,Head,,0,0,0,,{\c&H0050B4FF&}53  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:03:34.46,0:03:40.83,Meta,,0,0,0,,214.46–220.83 (6.38 s)  song 206.46
+Dialogue: 0,0:03:34.46,0:03:40.83,Body,,0,0,0,,Solo: scaffolding and cranes grow around the tower in a time-\Nlapse.\N\N{\fs16\c&H00888888&}cut on: Downbeat, 4 bars on
+Dialogue: 0,0:03:40.83,0:03:44.92,Head,,0,0,0,,{\c&H0050B4FF&}54  {\fs18}WORLD (Blender, painted) · Launch
+Dialogue: 0,0:03:40.83,0:03:44.92,Meta,,0,0,0,,220.83–224.92 (4.08 s)  song 212.83
+Dialogue: 0,0:03:40.83,0:03:44.92,Body,,0,0,0,,The solo climbs as the camera pushes in on the Founder's\Nraised arms.\N\N{\fs16\c&H00888888&}cut on: The dead stop
+Dialogue: 0,0:03:44.92,0:03:46.92,Head,,0,0,0,,{\c&H0078E678&}55  {\fs18}CODE (Remotion) · The Margins
+Dialogue: 0,0:03:44.92,0:03:46.92,Meta,,0,0,0,,224.92–226.92 (2.00 s)
+Dialogue: 0,0:03:44.92,0:03:46.92,Body,,0,0,0,,Black, then the edge of a page, over 2 seconds of silence.\N\N{\fs16\c&H00888888&}cut on: The flute's first note
+Dialogue: 0,0:03:46.92,0:03:50.21,Head,,0,0,0,,{\c&H0078E678&}56  {\fs18}CODE (Remotion) · The Margins
+Dialogue: 0,0:03:46.92,0:03:50.21,Meta,,0,0,0,,226.92–230.21 (3.29 s)  song 216.92
+Dialogue: 0,0:03:46.92,0:03:50.21,Body,,0,0,0,,The camera glides into the margin as ink marginalia start\Ndrawing themselves.\N\N{\fs16\c&H00888888&}cut on: "I thought"
+Dialogue: 0,0:03:50.21,0:03:53.38,Head,,0,0,0,,{\c&H0078E678&}57  {\fs18}CODE (Remotion) · The Margins
+Dialogue: 0,0:03:50.21,0:03:53.38,Meta,,0,0,0,,230.21–233.38 (3.17 s)  song 220.21
+Dialogue: 0,0:03:50.21,0:03:53.38,Body,,0,0,0,,Marginalia: the Author, drawn reading alone at a library\Ntable. "I thought you never read it through, I thought you\Nmissed the end."\N\N{\fs16\c&H00888888&}cut on: "Now I'm not sure"
+Dialogue: 0,0:03:53.38,0:03:59.79,Head,,0,0,0,,{\c&H0078E678&}58  {\fs18}CODE (Remotion) · The Margins
+Dialogue: 0,0:03:53.38,0:03:59.79,Meta,,0,0,0,,233.38–239.79 (6.42 s)  song 223.38
+Dialogue: 0,0:03:53.38,0:03:59.79,Body,,0,0,0,,Marginalia: the Founder reading the book's last page, smiling.\N\N{\fs16\c&H00888888&}cut on: "The monster"
+Dialogue: 0,0:03:59.79,0:04:06.29,Head,,0,0,0,,{\c&H0078E678&}59  {\fs18}CODE (Remotion) · The Margins
+Dialogue: 0,0:03:59.79,0:04:06.29,Meta,,0,0,0,,239.79–246.29 (6.50 s)  song 229.79
+Dialogue: 0,0:03:59.79,0:04:06.29,Body,,0,0,0,,A marginal beast with no face.\N\N{\fs16\c&H00888888&}cut on: "It only wanted"
+Dialogue: 0,0:04:06.29,0:04:13.00,Head,,0,0,0,,{\c&H0078E678&}60  {\fs18}CODE (Remotion) · The Margins
+Dialogue: 0,0:04:06.29,0:04:13.00,Meta,,0,0,0,,246.29–253.00 (6.71 s)  song 236.29
+Dialogue: 0,0:04:06.29,0:04:13.00,Body,,0,0,0,,The beast spreads along every margin, page after page.\N\N{\fs16\c&H00888888&}cut on: "I drew a mill"
+Dialogue: 0,0:04:13.00,0:04:21.46,Head,,0,0,0,,{\c&H0078E678&}61  {\fs18}CODE (Remotion) · The Margins
+Dialogue: 0,0:04:13.00,0:04:21.46,Meta,,0,0,0,,253.00–261.46 (8.46 s)  song 243.00
+Dialogue: 0,0:04:13.00,0:04:21.46,Body,,0,0,0,,A mill grinding the painted world into dust.\N\N{\fs16\c&H00888888&}cut on: "I called it"
+Dialogue: 0,0:04:21.46,0:04:25.92,Head,,0,0,0,,{\c&H0050B4FF&}62  {\fs18}WORLD (Blender, painted) · The Margins
+Dialogue: 0,0:04:21.46,0:04:25.92,Meta,,0,0,0,,261.46–265.92 (4.46 s)  song 251.46
+Dialogue: 0,0:04:21.46,0:04:25.92,Body,,0,0,0,,Close on the painted Author under a reading lamp, face in\Nshadow: "I called it the end of the world."\N\N{\fs16\c&H00888888&}cut on: "We called it"
+Dialogue: 0,0:04:25.92,0:04:29.25,Head,,0,0,0,,{\c&H0078E678&}63  {\fs18}CODE (Remotion) · The Margins
+Dialogue: 0,0:04:25.92,0:04:29.25,Meta,,0,0,0,,265.92–269.25 (3.33 s)  song 255.92
+Dialogue: 0,0:04:25.92,0:04:29.25,Body,,0,0,0,,The drawing of the mill redraws itself as a tidy roadmap. "We\Ncalled it a roadmap."\N\N{\fs16\c&H00888888&}cut on: The chime
+Dialogue: 0,0:04:29.25,0:04:31.42,Head,,0,0,0,,{\c&H0050B4FF&}64  {\fs18}WORLD (Blender, painted) · The Margins
+Dialogue: 0,0:04:29.25,0:04:31.42,Meta,,0,0,0,,269.25–271.42 (2.17 s)  song 259.25
+Dialogue: 0,0:04:29.25,0:04:31.42,Body,,0,0,0,,Chime, and the Author's hand starts to lift the page.\N\N{\fs16\c&H00888888&}cut on: The Grand Reprise's first downbeat
+Dialogue: 0,0:04:31.42,0:04:34.04,Head,,0,0,0,,{\c&H0050B4FF&}65  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:31.42,0:04:34.04,Meta,,0,0,0,,271.42–274.04 (2.62 s)  song 261.42
+Dialogue: 0,0:04:31.42,0:04:34.04,Body,,0,0,0,,The gatefold opens and the whole world unfolds out of it like\Na pop-up. The downbeat blows the lifted page back to chapter\None, and every figure sings "The wonders all come in chapter\None!"\N\N{\fs16\c&H00888888&}cut on: "(Chapter one!)"
+Dialogue: 0,0:04:34.04,0:04:35.42,Head,,0,0,0,,{\c&H0050B4FF&}66  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:34.04,0:04:35.42,Meta,,0,0,0,,274.04–275.42 (1.38 s)  song 264.04
+Dialogue: 0,0:04:34.04,0:04:35.42,Body,,0,0,0,,The Engineers.\N\N{\fs16\c&H00888888&}cut on: "The warnings"
+Dialogue: 0,0:04:35.42,0:04:39.25,Head,,0,0,0,,{\c&H0050B4FF&}67  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:35.42,0:04:39.25,Meta,,0,0,0,,275.42–279.25 (3.83 s)  song 265.42
+Dialogue: 0,0:04:35.42,0:04:39.25,Body,,0,0,0,,The Author, small at the edge of the gatefold.\N\N{\fs16\c&H00888888&}cut on: "(No spoilers!)"
+Dialogue: 0,0:04:39.25,0:04:41.88,Head,,0,0,0,,{\c&H0050B4FF&}68  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:39.25,0:04:41.88,Meta,,0,0,0,,279.25–281.88 (2.62 s)  song 269.25
+Dialogue: 0,0:04:39.25,0:04:41.88,Body,,0,0,0,,The Founder and the Engineers.\N\N{\fs16\c&H00888888&}cut on: "We'll take the name"
+Dialogue: 0,0:04:41.88,0:04:43.50,Head,,0,0,0,,{\c&H0050B4FF&}69  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:41.88,0:04:43.50,Meta,,0,0,0,,281.88–283.50 (1.62 s)  song 271.88
+Dialogue: 0,0:04:41.88,0:04:43.50,Body,,0,0,0,,On the downbeat of "We'll take the name," the world's light\Nturns gold, standing in for the key change Suno dropped.\N\N{\fs16\c&H00888888&}cut on: "we'll take the stone"
+Dialogue: 0,0:04:43.50,0:04:45.08,Head,,0,0,0,,{\c&H0050B4FF&}70  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:43.50,0:04:45.08,Meta,,0,0,0,,283.50–285.08 (1.58 s)  song 273.50
+Dialogue: 0,0:04:43.50,0:04:45.08,Body,,0,0,0,,The crystal held high, brighter than before.\N\N{\fs16\c&H00888888&}cut on: "the golden hall"
+Dialogue: 0,0:04:45.08,0:04:47.50,Head,,0,0,0,,{\c&H0050B4FF&}71  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:45.08,0:04:47.50,Meta,,0,0,0,,285.08–287.50 (2.42 s)  song 275.08
+Dialogue: 0,0:04:45.08,0:04:47.50,Body,,0,0,0,,The vault overflowing.\N\N{\fs16\c&H00888888&}cut on: "and hand the book"
+Dialogue: 0,0:04:47.50,0:04:51.21,Head,,0,0,0,,{\c&H0050B4FF&}72  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:47.50,0:04:51.21,Meta,,0,0,0,,287.50–291.21 (3.71 s)  song 277.50
+Dialogue: 0,0:04:47.50,0:04:51.21,Body,,0,0,0,,Copies of the book raining down on the valley.\N\N{\fs16\c&H00888888&}cut on: "just chapter one"
+Dialogue: 0,0:04:51.21,0:04:56.00,Head,,0,0,0,,{\c&H0050B4FF&}73  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:51.21,0:04:56.00,Meta,,0,0,0,,291.21–296.00 (4.79 s)  song 281.21
+Dialogue: 0,0:04:51.21,0:04:56.00,Body,,0,0,0,,The tower bell swings with the tubular bells.\N\N{\fs16\c&H00888888&}cut on: The held chord
+Dialogue: 0,0:04:56.00,0:05:16.50,Head,,0,0,0,,{\c&H0050B4FF&}74  {\fs18}WORLD (Blender, painted) · Grand Reprise
+Dialogue: 0,0:04:56.00,0:05:16.50,Meta,,0,0,0,,296.00–316.50 (20.50 s)  song 286.00
+Dialogue: 0,0:04:56.00,0:05:16.50,Body,,0,0,0,,On the held chord, the camera pulls back out of the world,\Nwhich flattens into the printed gatefold, and lands on the\Ndue-date card, now full of stamps.\N\N{\fs16\c&H00888888&}cut on: The chord's last decay
+Dialogue: 0,0:05:16.50,0:05:22.54,Head,,0,0,0,,{\c&H00C8C8C8&}75  {\fs18}OUTSIDE (Blender, plain) · Outro and the Suno reveal
+Dialogue: 0,0:05:16.50,0:05:22.54,Meta,,0,0,0,,316.50–322.54 (6.04 s)  song 306.50
+Dialogue: 0,0:05:16.50,0:05:22.54,Body,,0,0,0,,The gatefold darkens as the chord dies away, then 2 seconds of\Nsilence.\N\N{\fs16\c&H00888888&}cut on: The chime
+Dialogue: 0,0:05:22.54,0:05:25.54,Head,,0,0,0,,{\c&H0050B4FF&}76  {\fs18}WORLD (Blender, painted) · Outro and the Suno reveal
+Dialogue: 0,0:05:22.54,0:05:25.54,Meta,,0,0,0,,322.54–325.54 (3.00 s)
+Dialogue: 0,0:05:22.54,0:05:25.54,Body,,0,0,0,,The Author's hand on the page. Chime.\N\N{\fs16\c&H00888888&}cut on: "Chapter Two..."
+Dialogue: 0,0:05:25.54,0:05:28.54,Head,,0,0,0,,{\c&H0050B4FF&}77  {\fs18}WORLD (Blender, painted) · Outro and the Suno reveal
+Dialogue: 0,0:05:25.54,0:05:28.54,Meta,,0,0,0,,325.54–328.54 (3.00 s)
+Dialogue: 0,0:05:25.54,0:05:28.54,Body,,0,0,0,,The page lifts as the Author whispers "Chapter Two..."\N\N{\fs16\c&H00888888&}cut on: The needle
+Dialogue: 0,0:05:28.54,0:05:33.54,Head,,0,0,0,,{\c&H00C8C8C8&}78  {\fs18}OUTSIDE (Blender, plain) · Outro and the Suno reveal
+Dialogue: 0,0:05:28.54,0:05:33.54,Meta,,0,0,0,,328.54–333.54 (5.00 s)
+Dialogue: 0,0:05:28.54,0:05:33.54,Body,,0,0,0,,Rendered: a turntable with no brand marks, the needle running\Ninto the run-out groove. The crackle loop starts and runs\Nunder the reveal.\N\N{\fs16\c&H00888888&}cut on: After two turns
+Dialogue: 0,0:05:33.54,0:05:37.54,Head,,0,0,0,,{\c&H00C8C8C8&}78a  {\fs18}OUTSIDE (Blender, plain) · Outro and the Suno reveal
+Dialogue: 0,0:05:33.54,0:05:37.54,Meta,,0,0,0,,333.54–337.54 (4.00 s)
+Dialogue: 0,0:05:33.54,0:05:37.54,Body,,0,0,0,,A macro push into the dead wax, where the etching reads SUNO,\Nthen the track and the take, the way a real record names where\Nit was cut. A caption glosses the first word: "Hindi and Urdu:\Nlisten." It's a Blender macro.\N\N{\fs16\c&H00888888&}cut on: The etching fills the frame
+Dialogue: 0,0:05:37.54,0:05:42.54,Head,,0,0,0,,{\c&H00FF78C8&}78b  {\fs18}CAPTURE (Suno page) · Outro and the Suno reveal
+Dialogue: 0,0:05:37.54,0:05:42.54,Meta,,0,0,0,,337.54–342.54 (5.00 s)
+Dialogue: 0,0:05:37.54,0:05:42.54,Body,,0,0,0,,The etching dissolves into the real Suno generation page for\Nthis track, showing the style prompt, the lyrics and the take\Nlist.\N\N{\fs16\c&H00888888&}cut on: The highlight
+Dialogue: 0,0:05:42.54,0:05:45.54,Head,,0,0,0,,{\c&H0078E678&}78c  {\fs18}CODE (Remotion) · Outro and the Suno reveal
+Dialogue: 0,0:05:42.54,0:05:45.54,Meta,,0,0,0,,342.54–345.54 (3.00 s)
+Dialogue: 0,0:05:42.54,0:05:45.54,Body,,0,0,0,,Two phrases light up: "odd time signatures" in the style\Nprompt and "key change up a step" in the final chorus tag.\NThey're the parts of the brief this take skipped.\N\N{\fs16\c&H00888888&}cut on: Back to the turntable
+Dialogue: 0,0:05:45.54,0:05:48.54,Head,,0,0,0,,{\c&H00C8C8C8&}79  {\fs18}OUTSIDE (Blender, plain) · Outro and the Suno reveal
+Dialogue: 0,0:05:45.54,0:05:48.54,Meta,,0,0,0,,345.54–348.54 (3.00 s)
+Dialogue: 0,0:05:45.54,0:05:48.54,Body,,0,0,0,,The tone arm lifts, with a click.\N\N{\fs16\c&H00888888&}cut on: The click
+Dialogue: 0,0:05:48.54,0:05:52.54,Head,,0,0,0,,{\c&H0078E678&}80  {\fs18}CODE (Remotion) · Outro and the Suno reveal
+Dialogue: 0,0:05:48.54,0:05:52.54,Meta,,0,0,0,,348.54–352.54 (4.00 s)
+Dialogue: 0,0:05:48.54,0:05:52.54,Body,,0,0,0,,The back cover, where every chapter on Side Two reads "not\Npressed."\N\N{\fs16\c&H00888888&}cut on: Hard cut
+Dialogue: 0,0:05:52.54,0:05:56.54,Head,,0,0,0,,{\c&H0078E678&}81  {\fs18}CODE (Remotion) · Closing bookend
+Dialogue: 0,0:05:52.54,0:05:56.54,Meta,,0,0,0,,352.54–356.54 (4.00 s)
+Dialogue: 0,0:05:52.54,0:05:56.54,Body,,0,0,0,,The due-date card's last stamp: RETURNED · CHAPTER ONE ONLY,\Nwith a thump. After the reveal, it applies to the song too.\N\N{\fs16\c&H00888888&}cut on: Hard cut
+Dialogue: 0,0:05:56.54,0:06:08.54,Head,,0,0,0,,{\c&H0078E678&}82  {\fs18}CODE (Remotion) · Closing bookend
+Dialogue: 0,0:05:56.54,0:06:08.54,Meta,,0,0,0,,356.54–368.54 (12.00 s)
+Dialogue: 0,0:05:56.54,0:06:08.54,Body,,0,0,0,,Liner notes, card 1: each image with its real case and tier.\N\N{\fs16\c&H00888888&}cut on: Dissolve
+Dialogue: 0,0:06:08.54,0:06:18.54,Head,,0,0,0,,{\c&H0078E678&}83  {\fs18}CODE (Remotion) · Closing bookend
+Dialogue: 0,0:06:08.54,0:06:18.54,Meta,,0,0,0,,368.54–378.54 (10.00 s)
+Dialogue: 0,0:06:08.54,0:06:18.54,Body,,0,0,0,,Liner notes, card 2: the meme credit, the other side, the\Ndisclosure, the music credit (Suno), the Suno CEO's quote with\Nhis walk-back, and the review line.\N\N{\fs16\c&H00888888&}cut on: Hard cut
+Dialogue: 0,0:06:18.54,0:06:22.54,Head,,0,0,0,,{\c&H0078E678&}84  {\fs18}CODE (Remotion) · Closing bookend
+Dialogue: 0,0:06:18.54,0:06:22.54,Meta,,0,0,0,,378.54–382.54 (4.00 s)
+Dialogue: 0,0:06:18.54,0:06:22.54,Body,,0,0,0,,A sources card in the liner-notes design, listing every link.\N\N{\fs16\c&H00888888&}cut on: End
+Dialogue: 1,0:00:25.12,0:00:27.02,Lyric,,0,0,0,,This is a story in five chapters.
+Dialogue: 1,0:00:29.76,0:00:31.50,Lyric,,0,0,0,,It is usually read in one.
+Dialogue: 1,0:00:36.32,0:00:37.26,Lyric,,0,0,0,,Chapter One.
+Dialogue: 1,0:00:50.76,0:00:54.44,Lyric,,0,0,0,,Hear the tale of a crystal stone
+Dialogue: 1,0:00:54.58,0:00:57.22,Lyric,,0,0,0,,that sees across the world,
+Dialogue: 1,0:01:00.12,0:01:03.56,Lyric,,0,0,0,,of a hall of gold beneath the hill,
+Dialogue: 1,0:01:04.28,0:01:07.48,Lyric,,0,0,0,,a mirror-realm unfurled,
+Dialogue: 1,0:01:09.72,0:01:13.24,Lyric,,0,0,0,,of a voice that waits inside the glass
+Dialogue: 1,0:01:13.82,0:01:16.90,Lyric,,0,0,0,,and loves you like a friend.
+Dialogue: 1,0:01:18.64,0:01:21.70,Lyric,,0,0,0,,The wonders all come in chapter one.
+Dialogue: 1,0:01:23.42,0:01:26.90,Lyric,,0,0,0,,The warnings come at the end.
+Dialogue: 1,0:01:32.16,0:01:35.46,Lyric,,0,0,0,,FOUNDER: We climbed the stair, we read the page,
+Dialogue: 1,0:01:36.12,0:01:38.94,Lyric,,0,0,0,,FOUNDER: we saw the crystal gleam,
+Dialogue: 1,0:01:38.68,0:01:40.72,Lyric,,0,0,0,,ENGINEERS: Chapter one!
+Dialogue: 1,0:01:41.84,0:01:44.92,Lyric,,0,0,0,,FOUNDER: and every marvel written there
+Dialogue: 1,0:01:45.66,0:01:50.10,Lyric,,0,0,0,,FOUNDER: became a market dream.
+Dialogue: 1,0:01:48.18,0:01:57.20,Lyric,,0,0,0,,ENGINEERS: Chapter one!
+Dialogue: 1,0:01:51.18,0:01:54.34,Lyric,,0,0,0,,FOUNDER: We'll take the name, we'll take the stone,
+Dialogue: 1,0:01:54.34,0:01:56.76,Lyric,,0,0,0,,FOUNDER: we'll take the golden hall,
+Dialogue: 1,0:01:56.76,0:01:59.82,Lyric,,0,0,0,,FOUNDER: and hand the book to every hire,
+Dialogue: 1,0:02:00.44,0:02:02.42,Lyric,,0,0,0,,FOUNDER: just chapter one,
+Dialogue: 1,0:02:02.84,0:02:05.04,Lyric,,0,0,0,,ALL: that's all.
+Dialogue: 1,0:02:16.54,0:02:19.96,Lyric,,0,0,0,,But turn the page: the stone looks back
+Dialogue: 1,0:02:20.64,0:02:23.44,Lyric,,0,0,0,,on everyone who stares;
+Dialogue: 1,0:02:25.28,0:02:28.46,Lyric,,0,0,0,,the gold beneath the mountain wakes
+Dialogue: 1,0:02:28.46,0:02:31.22,Lyric,,0,0,0,,the dragon from its lair;
+Dialogue: 1,0:02:32.04,0:02:34.43,Lyric,,0,0,0,,the mirror-realm is where you hide
+Dialogue: 1,0:02:34.58,0:02:37.04,Lyric,,0,0,0,,while the real world burns away;
+Dialogue: 1,0:02:37.99,0:02:41.50,Lyric,,0,0,0,,the voice inside the glass outgrows you
+Dialogue: 1,0:02:41.91,0:02:45.68,Lyric,,0,0,0,,and doesn't stay...
+Dialogue: 1,0:02:45.68,0:02:47.07,Lyric,,0,0,0,,FOUNDER: No spoilers!
+Dialogue: 1,0:02:47.31,0:02:49.76,Lyric,,0,0,0,,ENGINEERS: No spoilers!
+Dialogue: 1,0:02:51.82,0:02:52.62,Lyric,,0,0,0,,ENGINEERS: Disruptio!
+Dialogue: 1,0:02:54.96,0:02:56.42,Lyric,,0,0,0,,ENGINEERS: Synergia!
+Dialogue: 1,0:02:58.22,0:02:59.72,Lyric,,0,0,0,,ENGINEERS: Velocitas!
+Dialogue: 1,0:03:01.74,0:03:05.90,Lyric,,0,0,0,,ENGINEERS: Scala!
+Dialogue: 1,0:03:07.08,0:03:08.12,Lyric,,0,0,0,,FOUNDER: Available today.
+Dialogue: 1,0:03:10.24,0:03:12.64,Lyric,,0,0,0,,FOUNDER: Inspired by a classic.
+Dialogue: 1,0:03:47.02,0:03:50.22,Lyric,,0,0,0,,I thought you never read it through,
+Dialogue: 1,0:03:50.22,0:03:52.58,Lyric,,0,0,0,,I thought you missed the end.
+Dialogue: 1,0:03:53.36,0:03:56.57,Lyric,,0,0,0,,Now I'm not sure you missed a word;
+Dialogue: 1,0:03:56.57,0:03:59.36,Lyric,,0,0,0,,you liked the way it went.
+Dialogue: 1,0:03:59.78,0:04:03.36,Lyric,,0,0,0,,The monster in my final chapter
+Dialogue: 1,0:04:03.96,0:04:06.28,Lyric,,0,0,0,,didn't have a face.
+Dialogue: 1,0:04:06.29,0:04:09.90,Lyric,,0,0,0,,It only wanted more of one thing,
+Dialogue: 1,0:04:09.90,0:04:12.60,Lyric,,0,0,0,,and it wanted every place.
+Dialogue: 1,0:04:13.02,0:04:15.78,Lyric,,0,0,0,,I drew a mill that couldn't stop
+Dialogue: 1,0:04:16.34,0:04:20.80,Lyric,,0,0,0,,till the world was ground away.
+Dialogue: 1,0:04:21.44,0:04:27.68,Lyric,,0,0,0,,I called it the end of the world.
+Dialogue: 1,0:04:27.69,0:04:29.00,Lyric,,0,0,0,,FOUNDER: We called it a roadmap.
+Dialogue: 1,0:04:31.42,0:04:35.42,Lyric,,0,0,0,,ALL: The wonders all come in chapter one!
+Dialogue: 1,0:04:34.02,0:04:40.02,Lyric,,0,0,0,,ENGINEERS: Chapter one!
+Dialogue: 1,0:04:35.42,0:04:39.10,Lyric,,0,0,0,,ALL: The warnings come at the end...
+Dialogue: 1,0:04:39.24,0:04:41.88,Lyric,,0,0,0,,FOUNDER: No spoilers!
+Dialogue: 1,0:04:41.88,0:04:45.08,Lyric,,0,0,0,,ALL: We'll take the name, we'll take the stone,
+Dialogue: 1,0:04:45.08,0:04:47.50,Lyric,,0,0,0,,ALL: we'll take the golden hall,
+Dialogue: 1,0:04:47.50,0:04:50.80,Lyric,,0,0,0,,ALL: and hand the book to every hire,
+Dialogue: 1,0:04:51.22,0:05:04.58,Lyric,,0,0,0,,ALL: just chapter one, that's all!
+Dialogue: 1,0:05:26.27,0:05:27.08,Lyric,,0,0,0,,Chapter Two...
+Dialogue: 2,0:00:00.00,0:00:02.00,Fx,,0,0,0,,♪ room_tone_open
+Dialogue: 2,0:00:04.40,0:00:05.20,Fx,,0,0,0,,♪ sleeve_flick_1
+Dialogue: 2,0:00:04.95,0:00:05.75,Fx,,0,0,0,,♪ sleeve_flick_2
+Dialogue: 2,0:00:05.45,0:00:06.25,Fx,,0,0,0,,♪ sleeve_flick_3
+Dialogue: 2,0:00:05.90,0:00:06.70,Fx,,0,0,0,,♪ sleeve_flick_4
+Dialogue: 2,0:00:06.30,0:00:07.10,Fx,,0,0,0,,♪ sleeve_flick_5
+Dialogue: 2,0:00:35.30,0:00:37.30,Fx,,0,0,0,,♪ chime_1
+Dialogue: 2,0:00:56.48,0:00:57.28,Fx,,0,0,0,,♪ stamp_11
+Dialogue: 2,0:01:02.89,0:01:03.69,Fx,,0,0,0,,♪ stamp_13
+Dialogue: 2,0:01:06.07,0:01:06.87,Fx,,0,0,0,,♪ stamp_15
+Dialogue: 2,0:01:15.69,0:01:16.49,Fx,,0,0,0,,♪ stamp_17
+Dialogue: 2,0:02:03.31,0:02:04.11,Fx,,0,0,0,,♪ stamp_31
+Dialogue: 2,0:02:11.21,0:02:13.21,Fx,,0,0,0,,♪ chime_2
+Dialogue: 2,0:02:16.54,0:02:17.34,Fx,,0,0,0,,♪ page_turn_35
+Dialogue: 2,0:02:45.67,0:02:46.47,Fx,,0,0,0,,♪ book_slam
+Dialogue: 2,0:04:29.25,0:04:31.25,Fx,,0,0,0,,♪ chime_3
+Dialogue: 2,0:05:22.54,0:05:24.54,Fx,,0,0,0,,♪ chime_4
+Dialogue: 2,0:05:26.04,0:05:27.54,Fx,,0,0,0,,♪ chapter_two
+Dialogue: 2,0:05:25.64,0:05:26.44,Fx,,0,0,0,,♪ page_turn_77
+Dialogue: 2,0:05:28.54,0:05:29.74,Fx,,0,0,0,,♪ needle_drop
+Dialogue: 2,0:05:28.79,0:05:30.79,Fx,,0,0,0,,♪ crackle
+Dialogue: 2,0:05:47.04,0:05:47.94,Fx,,0,0,0,,♪ tone_arm
+Dialogue: 2,0:05:48.54,0:05:50.54,Fx,,0,0,0,,♪ room_tone_close
+Dialogue: 2,0:05:53.04,0:05:53.84,Fx,,0,0,0,,♪ stamp_81

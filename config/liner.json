@@ -1,0 +1,174 @@
+{
+ "_doc": "The liner notes (shots 82-84), verbatim from the brief (rev 67, Liner notes): each image in the song with its real case and evidence tier, the notes under the table, and every source link the brief gives. text is what the cards print; sources are the brief's links for that row (shot 84 lists every link). Nothing here is checked yet: M7 fact-checks every row against its page and runs the cross-lab audit; the brief's 'Facts to verify' are in verify. The Suno CEO's quote never appears without his walk-back (brief, Done when).",
+ "cards": {
+  "82": "each image with its real case and tier",
+  "83": "the meme credit, the other side, the disclosure, the music credit (Suno), the Suno CEO's quote with his walk-back, and the review line",
+  "84": "a sources card listing every link"
+ },
+ "rows": [
+  {
+   "id": "palantir",
+   "image": "A crystal stone that sees across the world",
+   "case": "Palantir (2003), named by Peter Thiel after Tolkien's seeing stones. Its co-founders describe the stones as tools for good and the name as a reminder not to misuse it.",
+   "tier": "Named it",
+   "sources": [
+    {
+     "text": "tools for good",
+     "url": "https://www.weforum.org/podcasts/meet-the-leader/episodes/palantir-alex-karp-saying-yes-thinking-differently/"
+    },
+    {
+     "text": "a reminder not to misuse it",
+     "url": "https://blog.joelonsdale.com/p/did-palantirs-founders-consider-the"
+    }
+   ]
+  },
+  {
+   "id": "erebor",
+   "image": "A hall of gold beneath the hill",
+   "case": "Erebor, a bank named after the mountain in The Hobbit. It received its national charter in February 2026.",
+   "tier": "Named it",
+   "sources": [
+    {
+     "text": "Erebor",
+     "url": "https://thepaypers.com/fintech/news/erebor-bank-eyes-usd-8-bln-valuation-after-deposit-surge"
+    }
+   ]
+  },
+  {
+   "id": "meta",
+   "image": "A mirror-realm",
+   "case": "Facebook renamed itself Meta in October 2021 around the \"metaverse,\" a term coined in Snow Crash (1992). Stephenson says he had no involvement.",
+   "tier": "Named it",
+   "sources": [
+    {
+     "text": "Stephenson says he had no involvement.",
+     "url": "https://www.businessinsider.nl/the-creator-of-the-term-metaverse-wants-people-to-know-he-has-nothing-to-do-with-facebooks-meta-plans/"
+    }
+   ]
+  },
+  {
+   "id": "her",
+   "image": "A voice inside the glass",
+   "case": "OpenAI's CEO posted \"her\" on May 13, 2024, the day GPT-4o launched. Johansson says she had declined to voice ChatGPT; OpenAI says the Sky actor was cast before any outreach.",
+   "tier": "Cited it (disputed)",
+   "sources": [
+    {
+     "text": "Johansson says she had declined to voice ChatGPT; OpenAI says the Sky actor was cast before any outreach.",
+     "url": "https://www.npr.org/2024/05/20/1252495087/openai-scarlett-johansson-ai-voice"
+    }
+   ]
+  },
+  {
+   "id": "oculus",
+   "image": "The book for every hire",
+   "case": "New Oculus employees were given Ready Player One, a dystopian novel.",
+   "tier": "Handed it out",
+   "sources": [
+    {
+     "text": "New Oculus employees were given ",
+     "url": "https://uk.news.yahoo.com/facebook-gives-oculus-employees-dystopian-192100000.html"
+    },
+    {
+     "text": "Ready Player One",
+     "url": "https://uk.news.yahoo.com/facebook-gives-oculus-employees-dystopian-192100000.html"
+    }
+   ]
+  },
+  {
+   "id": "spacex",
+   "image": "Ships from a kinder book (optional)",
+   "case": "SpaceX drone ships are named after ships in Iain M. Banks's Culture novels, which depict a socialist utopia.",
+   "tier": "Named it",
+   "sources": [
+    {
+     "text": "named after ships in Iain M. Banks's Culture novels",
+     "url": "https://lithub.com/elon-musk-just-doesnt-understand-the-sci-fi-visions-of-iain-m-banks"
+    }
+   ],
+   "in_video": false,
+   "why": "optional row: the ships half-verse is not in the take"
+  },
+  {
+   "id": "suno",
+   "image": "The record itself",
+   "case": "Suno generated this track. Its name means \"listen\" in Hindi. A critic has compared Suno to the versificator, the machine in Nineteen Eighty-Four that writes the proles' songs.",
+   "tier": "Compared to it",
+   "sources": [
+    {
+     "text": "Its name means \"listen\" in Hindi.",
+     "url": "https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft"
+    },
+    {
+     "text": "compared Suno to the versificator",
+     "url": "https://thetrichordist.com/tag/george-orwell/"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "label": "The meme",
+   "text": "\"Don't Create the Torment Nexus\" comes from Alex Blechman's tweet of November 8, 2021.",
+   "sources": [
+    {
+     "text": "Alex Blechman's tweet of November 8, 2021",
+     "url": "https://quoteinvestigator.com/?p=447502"
+    }
+   ]
+  },
+  {
+   "label": "The other side",
+   "text": "Noah Smith argues there are few real cases of founders mistaking a warning for a roadmap. Charles Stross argues they read their childhood science fiction's ideology correctly.",
+   "sources": [
+    {
+     "text": "Noah Smith",
+     "url": "https://www.noahpinion.blog/p/in-defense-of-science-fiction"
+    },
+    {
+     "text": "Charles Stross",
+     "url": "https://www.scientificamerican.com/article/tech-billionaires-need-to-stop-trying-to-make-the-science-fiction-they-grew-up-on-real/"
+    }
+   ]
+  },
+  {
+   "label": "Suno's CEO (card 2)",
+   "text": "in January 2025 he said \"It's not really enjoyable to make music now.\" In 2026 he said he wished he had chosen different words. Always show the two together.",
+   "sources": [
+    {
+     "text": "\"It's not really enjoyable to make music now.\"",
+     "url": "https://techradar.com/pro/its-not-really-enjoyable-to-make-music-now-quote-of-the-day-by-ceo-of-ai-music-generator-suno-mikey-shulman-a-faux-pas-with-serious-ramifications"
+    },
+    {
+     "text": "wished he had chosen different words",
+     "url": "https://routenote.com/blog/?p=107440"
+    }
+   ]
+  },
+  {
+   "label": "Disclosure",
+   "text": "AI-generated satire. Lyrics drafted by Claude, a model made by Anthropic. Anthropic's CEO titled his 2024 essay \"Machines of Loving Grace\" after a Brautigan poem that has been read both as utopian and as ironic. The creator worked at Microsoft from 2014 to 2017. Microsoft named Cortana after Halo's AI, and Halo 5 (2015) made her the villain.",
+   "sources": [
+    {
+     "text": "read both as utopian and as ironic",
+     "url": "https://en.wikipedia.org/wiki/All_Watched_Over_by_Machines_of_Loving_Grace"
+    },
+    {
+     "text": "named Cortana after Halo's AI",
+     "url": "https://www.nbcnews.com/tech/mobile/why-microsoft-named-its-siri-rival-cortana-after-halo-character-n71056"
+    }
+   ]
+  },
+  {
+   "label": "Review",
+   "text": "checked for bias by a model from another lab: [model, date].",
+   "sources": []
+  }
+ ],
+ "verify": [
+  "Erebor's current status",
+  "Any legal developments in the Johansson and Sky dispute",
+  "The Oculus stamp year: Cline said in 2015 that Oculus treated the book as required reading, and Business Insider reported the handout in 2016",
+  "The tweet date: Quote Investigator gives both November 8 and November 28, but the tweet's timestamp says November 8",
+  "Credit Blechman, and consider asking him first"
+ ]
+}

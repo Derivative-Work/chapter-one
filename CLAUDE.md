@@ -1,0 +1,81 @@
+# Chapter One (The Torment Nexus Suite)
+
+A 1970s prog-rock concept album "based on" *Don't Create the Torment Nexus*, the fictional novel from Alex Blechman's
+2021 tweet. The sleeve lists five chapters and the band only ever plays Chapter One: the founders didn't skip the
+book, they read the first chapter, where the wonders are, and stopped. The video is a library's copy of the LP: a
+gatefold with a due-date card whose every stamp is a documented date, and inside the gatefold a painted world built in
+3D in Blender that the camera can enter. **Flat when it's an object, deep when you're inside the story.** The record
+admits where it came from in its run-out groove (the Suno reveal). The agent does the production; the human approves
+at each milestone gate (M1–M7), picks takes, and supplies what the agent can't reach (Suno, the capture of the Suno
+page, an optional vocal, audits in other labs' apps).
+
+**Start here:** the brief is the Claude Doc (private to the creator) https://claude.ai/artifact/EXWYnfXsZ7iNfn2zBUwHgR
+(doc `6d895347-fb1b-4575-b2e6-8dc7672f4c4e`, one tab, body `ab02f6fb-3eef`): concept, style prompt, lyrics, video,
+shot list 1–84 with 78a–78c (87 shots), production plan, liner notes, production notes. Read it with the docs tools,
+not a web fetch; `docs/brief.md` is a plain-text mirror (`scripts/mirror_brief.py`). The planning chat is captured in
+`docs/planning_chat/`, the Suno take in `docs/suno/`, the milestone status and open questions in `docs/plan.md`. Then
+read the latest entries of `log/production_log.md` and `log/human_interventions.md`.
+
+- **Conflict of interest:** Claude drafted the lyrics and the brief and makes the video; Anthropic is one of the
+  companies this genre of criticism is about (its CEO's essay title is in the disclosure). The creator worked at
+  Microsoft from 2014 to 2017 (Cortana is in the disclosure). M7's audit is by another lab's model; any audit finding
+  Claude rejects goes to the human.
+- **Guardrails (brief):** the cast is invented archetypes (the Author, the Founder, the Engineers): no CEO named or
+  impersonated, no lookalike of a real executive or of Scarlett Johansson, no generated voice resembling her. Real
+  names appear only as plain stamp text on the due-date card and in the liner notes, never as logos. **Keep away from
+  Middle-earth:** no Tolkien names, wording or imagery, no black spire, lone-mountain silhouette, rings, eye or
+  hobbit-like figures, nothing like the films; the crystal is a generic orb on a plinth; the dragon is coils under
+  gold, never a head. No real album cover, no cover style tied to one artist, no band logo, and none of the keyboard
+  trio's signatures the track resembles (knives in an organ, a stage rug, a gong, an armoured creature). No stills
+  from *Her*, *Ready Player One* or *Minority Report*. Real book titles (shots 29, 30) in plain type on original
+  covers only. No artist, band or album name in any prompt.
+- **No painted text:** every word on screen comes from code and reads from `config/stamps.json` and
+  `config/liner.json`; prompt every page, spine, banner, slide and card blank. Reject any generated take with an
+  identifiable face, a real logo, malformed hands or any text.
+- **The Suno screen** appears nowhere before shot 78b (not in the thumbnail or the vertical cut) and is the only
+  element that isn't rendered: a real capture, never a recreated interface. The Suno CEO's quote never appears
+  without his walk-back.
+- **Audio:** the take is `audio/song/chapter-one-suno.wav` (329.96 s; the brief planned 420 s), with its 12 Suno
+  Studio stems and the human's post-filtered copy on the same timeline. Two timelines: **song time** (the take) and
+  **edit time** (the video; `config/edl.json`: 8 s pre-roll, 2 s inserted before The Margins, the coda dropped). The
+  master is never time-stretched; cuts on bar lines only. `timing/map.json` (`scripts/timing_map.py`) is the one
+  timing source: shots, lines, words, added sounds and the grid in edit seconds and 24 fps frames. The lyrics as sung
+  and the bar lines are drafts until the M1 gate. The added sounds are code-made placeholders (decisions 6).
+- **Licence:** like the rest of the series, MIT code (`LICENSE`) and CC BY-NC-SA 4.0 video and assets
+  (`LICENSE-media.md`), to be confirmed (decisions 2).
+- **Logs:** `log/production_log.md` gets one entry per generation, render or analysis step, with the command and output
+  paths. Every human action goes in `log/human_interventions.md`. Anything the generator changed goes in
+  `log/ai_changes.md`; deviations from the brief and open choices go in `log/decisions.md`. Every prompt and seed
+  verbatim in `log/prompts/`; auditor outputs verbatim in `log/audits/`. Nothing is deleted: rejects go to `archive/`.
+  One git commit per logged step. A contact sheet for every render goes to `review/<shot>.jpg`, an orbit render for
+  every set to `review/sets/<set>.mp4`.
+- **Seeds:** every random process, in Blender and in Remotion, reads its seed from `config/seeds.json`; main 1108.
+- **Shot IDs** (1–84, 78a–78c) never change: inserts take a letter suffix, removals retire their ID. Types: W the
+  painted world (57), O outside objects rendered plainly (6), K code in Remotion (23), R the capture (1).
+- **Driving Blender:** headless `bpy` scripts in `blender/` (Blender 5.2). After every change to a set, render a
+  preview and look at it before moving on: a script that runs without errors isn't proof the shot is right. Use
+  Brushstroke Tools or Grease Pencil, not hand-built geometry-node trees. Figures are flat cards: no rigs, no lip sync.
+  Fallback for any set that won't come together: a projection-painted plate with a camera move.
+- **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
+  any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).
+- **Sibling projects** in `~/Projects` are reference only: read them for method, never modify them.
+  `../sitting-on-it` has the latest setup, logging and Remotion conventions and the ComfyUI stills pipeline
+  (`scripts/comfy_client.py`, `stills.py`, `contact_sheet.py`: copy them at M3); `../sugar-push`, `../press-create` and
+  `../all-systems-operational` the Blender sets and headless render scripts.
+- **Tools:** Python steps run on this repo's `.venv` (`uv sync`; torch 2.8 cu128, WhisperX 3.8.6; WhisperX needs
+  `NLTK_DATA=$PWD/.venv/nltk_data`). Captures use Puppeteer (`npm ci`; Chrome from `~/.cache/puppeteer`). Blender
+  5.2 (`blender`), ComfyUI in `~/ComfyUI` (FLUX.2 [dev]) and WhisperX need the RTX 5090.
+
+## Shared machine: memory plan
+
+One RTX 5090 and 38 GB of RAM serve every project. Check the others are idle (`nvidia-smi`, `ps`, `uptime`;
+`scripts/wait_idle.sh`) before anything heavy, and never run two heavy jobs at once. ComfyUI will fill RAM: earlier
+projects saw 32–33 GB held at idle and batches stopped for low memory.
+
+1. **Before a batch:** check `free -h`, `nvidia-smi` and `df -h ~`. Nothing else on the GPU, no training run.
+2. **Start ComfyUI fresh** for the batch and record its PID.
+3. **One process, one job at a time.** Never point a second script at the same ComfyUI queue.
+4. **One model at a time.** Free the models (`POST /free`) between stages.
+5. **Sample RAM, swap and VRAM every 2 s** to `log/render_logs/`, and log the peak.
+6. **Make batches resumable** (skip existing takes), so a stopped batch restarts with the same command.
+7. **Afterwards:** free the models and stop the server by its PID. Confirm RAM is back to its idle level.

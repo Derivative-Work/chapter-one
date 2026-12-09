@@ -1,0 +1,1667 @@
+{
+ "model": "large-v3",
+ "stem": "audio/song/chapter-one-suno.wav",
+ "whisperx": null,
+ "segments": [
+  {
+   "start": 17.119,
+   "end": 19.362,
+   "text": "This is a story in five chapters.",
+   "words": [
+    {
+     "w": "This",
+     "start": 17.119,
+     "end": 17.32,
+     "score": 0.74
+    },
+    {
+     "w": "is",
+     "start": 17.4,
+     "end": 17.5,
+     "score": 0.419
+    },
+    {
+     "w": "a",
+     "start": 17.52,
+     "end": 17.54,
+     "score": 0.134
+    },
+    {
+     "w": "story",
+     "start": 17.64,
+     "end": 18.12,
+     "score": 0.901
+    },
+    {
+     "w": "in",
+     "start": 18.16,
+     "end": 18.281,
+     "score": 0.607
+    },
+    {
+     "w": "five",
+     "start": 18.401,
+     "end": 18.721,
+     "score": 0.913
+    },
+    {
+     "w": "chapters.",
+     "start": 18.821,
+     "end": 19.362,
+     "score": 0.843
+    }
+   ]
+  },
+  {
+   "start": 21.784,
+   "end": 23.366,
+   "text": "It is usually read in one.",
+   "words": [
+    {
+     "w": "It",
+     "start": 21.784,
+     "end": 21.864,
+     "score": 0.922
+    },
+    {
+     "w": "is",
+     "start": 21.944,
+     "end": 22.024,
+     "score": 0.707
+    },
+    {
+     "w": "usually",
+     "start": 22.164,
+     "end": 22.545,
+     "score": 0.814
+    },
+    {
+     "w": "read",
+     "start": 22.665,
+     "end": 22.905,
+     "score": 0.896
+    },
+    {
+     "w": "in",
+     "start": 22.945,
+     "end": 23.025,
+     "score": 0.812
+    },
+    {
+     "w": "one.",
+     "start": 23.225,
+     "end": 23.366,
+     "score": 0.989
+    }
+   ]
+  },
+  {
+   "start": 28.331,
+   "end": 29.071,
+   "text": "Chapter One",
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 28.331,
+     "end": 28.771,
+     "score": 0.874
+    },
+    {
+     "w": "One",
+     "start": 28.971,
+     "end": 29.071,
+     "score": 0.971
+    }
+   ]
+  },
+  {
+   "start": 42.862,
+   "end": 51.508,
+   "text": "Hear the tale of a crystal stone that sees across the world.",
+   "words": [
+    {
+     "w": "Hear",
+     "start": 42.862,
+     "end": 43.182,
+     "score": 0.628
+    },
+    {
+     "w": "the",
+     "start": 43.222,
+     "end": 43.322,
+     "score": 0.977
+    },
+    {
+     "w": "tale",
+     "start": 43.402,
+     "end": 44.043,
+     "score": 0.847
+    },
+    {
+     "w": "of",
+     "start": 44.123,
+     "end": 44.223,
+     "score": 0.885
+    },
+    {
+     "w": "a",
+     "start": 44.283,
+     "end": 44.323,
+     "score": 0.937
+    },
+    {
+     "w": "crystal",
+     "start": 44.403,
+     "end": 45.023,
+     "score": 0.848
+    },
+    {
+     "w": "stone",
+     "start": 45.124,
+     "end": 45.804,
+     "score": 0.826
+    },
+    {
+     "w": "that",
+     "start": 45.824,
+     "end": 46.725,
+     "score": 0.631
+    },
+    {
+     "w": "sees",
+     "start": 46.825,
+     "end": 47.265,
+     "score": 0.875
+    },
+    {
+     "w": "across",
+     "start": 47.345,
+     "end": 47.785,
+     "score": 0.786
+    },
+    {
+     "w": "the",
+     "start": 47.845,
+     "end": 47.985,
+     "score": 0.799
+    },
+    {
+     "w": "world.",
+     "start": 48.065,
+     "end": 51.508,
+     "score": 0.728
+    }
+   ]
+  },
+  {
+   "start": 52.128,
+   "end": 60.954,
+   "text": "Of a hall of gold beneath the hill, a mirror realm unfurled.",
+   "words": [
+    {
+     "w": "Of",
+     "start": 52.128,
+     "end": 52.228,
+     "score": 0.803
+    },
+    {
+     "w": "a",
+     "start": 52.308,
+     "end": 52.348,
+     "score": 0.872
+    },
+    {
+     "w": "hall",
+     "start": 52.428,
+     "end": 52.868,
+     "score": 0.906
+    },
+    {
+     "w": "of",
+     "start": 52.908,
+     "end": 52.949,
+     "score": 0.735
+    },
+    {
+     "w": "gold",
+     "start": 53.049,
+     "end": 53.769,
+     "score": 0.725
+    },
+    {
+     "w": "beneath",
+     "start": 53.869,
+     "end": 54.309,
+     "score": 0.813
+    },
+    {
+     "w": "the",
+     "start": 54.449,
+     "end": 54.59,
+     "score": 0.912
+    },
+    {
+     "w": "hill,",
+     "start": 54.65,
+     "end": 55.09,
+     "score": 0.891
+    },
+    {
+     "w": "a",
+     "start": 56.311,
+     "end": 56.371,
+     "score": 0.941
+    },
+    {
+     "w": "mirror",
+     "start": 56.431,
+     "end": 56.931,
+     "score": 0.674
+    },
+    {
+     "w": "realm",
+     "start": 56.991,
+     "end": 57.411,
+     "score": 0.473
+    },
+    {
+     "w": "unfurled.",
+     "start": 57.551,
+     "end": 60.954,
+     "score": 0.736
+    }
+   ]
+  },
+  {
+   "start": 61.734,
+   "end": 67.798,
+   "text": "Of a voice that waits inside the glass and loves you like a friend.",
+   "words": [
+    {
+     "w": "Of",
+     "start": 61.734,
+     "end": 61.834,
+     "score": 0.824
+    },
+    {
+     "w": "a",
+     "start": 61.934,
+     "end": 61.974,
+     "score": 0.882
+    },
+    {
+     "w": "voice",
+     "start": 62.054,
+     "end": 62.395,
+     "score": 0.906
+    },
+    {
+     "w": "that",
+     "start": 62.455,
+     "end": 62.595,
+     "score": 0.65
+    },
+    {
+     "w": "waits",
+     "start": 62.655,
+     "end": 62.975,
+     "score": 0.593
+    },
+    {
+     "w": "inside",
+     "start": 63.175,
+     "end": 64.016,
+     "score": 0.74
+    },
+    {
+     "w": "the",
+     "start": 64.036,
+     "end": 64.156,
+     "score": 0.416
+    },
+    {
+     "w": "glass",
+     "start": 64.236,
+     "end": 64.696,
+     "score": 0.508
+    },
+    {
+     "w": "and",
+     "start": 65.877,
+     "end": 65.957,
+     "score": 0.331
+    },
+    {
+     "w": "loves",
+     "start": 66.037,
+     "end": 66.397,
+     "score": 0.882
+    },
+    {
+     "w": "you",
+     "start": 66.437,
+     "end": 66.697,
+     "score": 0.929
+    },
+    {
+     "w": "like",
+     "start": 66.837,
+     "end": 67.138,
+     "score": 0.87
+    },
+    {
+     "w": "a",
+     "start": 67.218,
+     "end": 67.318,
+     "score": 0.667
+    },
+    {
+     "w": "friend.",
+     "start": 67.498,
+     "end": 67.798,
+     "score": 0.531
+    }
+   ]
+  },
+  {
+   "start": 70.642,
+   "end": 96.519,
+   "text": "The wonders all come in Chapter One The warnings come at the end We climbed the stair We read the page We saw the crystal gleam Chapter One And every marvel written there",
+   "words": [
+    {
+     "w": "The",
+     "start": 70.642,
+     "end": 70.802,
+     "score": 0.521
+    },
+    {
+     "w": "wonders",
+     "start": 70.842,
+     "end": 71.443,
+     "score": 0.846
+    },
+    {
+     "w": "all",
+     "start": 71.603,
+     "end": 71.783,
+     "score": 0.922
+    },
+    {
+     "w": "come",
+     "start": 71.843,
+     "end": 72.063,
+     "score": 0.751
+    },
+    {
+     "w": "in",
+     "start": 72.183,
+     "end": 72.283,
+     "score": 0.669
+    },
+    {
+     "w": "Chapter",
+     "start": 72.383,
+     "end": 72.984,
+     "score": 0.717
+    },
+    {
+     "w": "One",
+     "start": 73.184,
+     "end": 73.504,
+     "score": 0.623
+    },
+    {
+     "w": "The",
+     "start": 75.445,
+     "end": 75.565,
+     "score": 0.486
+    },
+    {
+     "w": "warnings",
+     "start": 75.625,
+     "end": 76.126,
+     "score": 0.678
+    },
+    {
+     "w": "come",
+     "start": 76.226,
+     "end": 76.626,
+     "score": 0.719
+    },
+    {
+     "w": "at",
+     "start": 76.726,
+     "end": 76.786,
+     "score": 0.353
+    },
+    {
+     "w": "the",
+     "start": 76.866,
+     "end": 77.246,
+     "score": 0.716
+    },
+    {
+     "w": "end",
+     "start": 78.547,
+     "end": 78.667,
+     "score": 0.373
+    },
+    {
+     "w": "We",
+     "start": 78.887,
+     "end": 81.289,
+     "score": 0.85
+    },
+    {
+     "w": "climbed",
+     "start": 81.669,
+     "end": 84.671,
+     "score": 0.655
+    },
+    {
+     "w": "the",
+     "start": 84.711,
+     "end": 84.871,
+     "score": 0.655
+    },
+    {
+     "w": "stair",
+     "start": 84.931,
+     "end": 85.391,
+     "score": 0.695
+    },
+    {
+     "w": "We",
+     "start": 85.772,
+     "end": 85.952,
+     "score": 0.7
+    },
+    {
+     "w": "read",
+     "start": 86.032,
+     "end": 86.512,
+     "score": 0.626
+    },
+    {
+     "w": "the",
+     "start": 86.592,
+     "end": 86.792,
+     "score": 0.632
+    },
+    {
+     "w": "page",
+     "start": 86.852,
+     "end": 87.173,
+     "score": 0.547
+    },
+    {
+     "w": "We",
+     "start": 88.133,
+     "end": 88.273,
+     "score": 0.711
+    },
+    {
+     "w": "saw",
+     "start": 88.333,
+     "end": 88.714,
+     "score": 0.667
+    },
+    {
+     "w": "the",
+     "start": 88.734,
+     "end": 88.814,
+     "score": 0.309
+    },
+    {
+     "w": "crystal",
+     "start": 88.954,
+     "end": 89.654,
+     "score": 0.704
+    },
+    {
+     "w": "gleam",
+     "start": 89.714,
+     "end": 90.355,
+     "score": 0.635
+    },
+    {
+     "w": "Chapter",
+     "start": 90.735,
+     "end": 92.376,
+     "score": 0.774
+    },
+    {
+     "w": "One",
+     "start": 92.496,
+     "end": 92.576,
+     "score": 0.19
+    },
+    {
+     "w": "And",
+     "start": 92.756,
+     "end": 92.976,
+     "score": 0.482
+    },
+    {
+     "w": "every",
+     "start": 93.056,
+     "end": 93.977,
+     "score": 0.538
+    },
+    {
+     "w": "marvel",
+     "start": 94.197,
+     "end": 95.518,
+     "score": 0.501
+    },
+    {
+     "w": "written",
+     "start": 95.558,
+     "end": 96.058,
+     "score": 0.498
+    },
+    {
+     "w": "there",
+     "start": 96.118,
+     "end": 96.519,
+     "score": 0.551
+    }
+   ]
+  },
+  {
+   "start": 103.197,
+   "end": 104.218,
+   "text": "We'll take the name.",
+   "words": [
+    {
+     "w": "We'll",
+     "start": 103.197,
+     "end": 103.337,
+     "score": 0.136
+    },
+    {
+     "w": "take",
+     "start": 103.397,
+     "end": 103.638,
+     "score": 0.45
+    },
+    {
+     "w": "the",
+     "start": 103.778,
+     "end": 103.958,
+     "score": 0.594
+    },
+    {
+     "w": "name.",
+     "start": 103.998,
+     "end": 104.218,
+     "score": 0.264
+    }
+   ]
+  },
+  {
+   "start": 104.779,
+   "end": 106.001,
+   "text": "We'll take the stone.",
+   "words": [
+    {
+     "w": "We'll",
+     "start": 104.779,
+     "end": 104.939,
+     "score": 0.148
+    },
+    {
+     "w": "take",
+     "start": 104.959,
+     "end": 105.18,
+     "score": 0.447
+    },
+    {
+     "w": "the",
+     "start": 105.34,
+     "end": 105.46,
+     "score": 0.387
+    },
+    {
+     "w": "stone.",
+     "start": 105.5,
+     "end": 106.001,
+     "score": 0.584
+    }
+   ]
+  },
+  {
+   "start": 106.381,
+   "end": 108.604,
+   "text": "We'll take the golden hall.",
+   "words": [
+    {
+     "w": "We'll",
+     "start": 106.381,
+     "end": 106.501,
+     "score": 0.099
+    },
+    {
+     "w": "take",
+     "start": 106.541,
+     "end": 106.801,
+     "score": 0.495
+    },
+    {
+     "w": "the",
+     "start": 106.962,
+     "end": 107.082,
+     "score": 0.397
+    },
+    {
+     "w": "golden",
+     "start": 107.162,
+     "end": 107.743,
+     "score": 0.163
+    },
+    {
+     "w": "hall.",
+     "start": 107.803,
+     "end": 108.604,
+     "score": 0.562
+    }
+   ]
+  },
+  {
+   "start": 109.144,
+   "end": 110.826,
+   "text": "And hand the book to every hire.",
+   "words": [
+    {
+     "w": "And",
+     "start": 109.144,
+     "end": 109.285,
+     "score": 0.41
+    },
+    {
+     "w": "hand",
+     "start": 109.365,
+     "end": 109.485,
+     "score": 0.253
+    },
+    {
+     "w": "the",
+     "start": 109.545,
+     "end": 109.705,
+     "score": 0.419
+    },
+    {
+     "w": "book",
+     "start": 109.725,
+     "end": 110.146,
+     "score": 0.721
+    },
+    {
+     "w": "to",
+     "start": 110.306,
+     "end": 110.366,
+     "score": 0.248
+    },
+    {
+     "w": "every",
+     "start": 110.386,
+     "end": 110.526,
+     "score": 0.141
+    },
+    {
+     "w": "hire.",
+     "start": 110.566,
+     "end": 110.826,
+     "score": 0.331
+    }
+   ]
+  },
+  {
+   "start": 110.866,
+   "end": 112.809,
+   "text": "Chapter one.",
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 110.866,
+     "end": 111.387,
+     "score": 0.485
+    },
+    {
+     "w": "one.",
+     "start": 112.669,
+     "end": 112.809,
+     "score": 0.288
+    }
+   ]
+  },
+  {
+   "start": 112.869,
+   "end": 113.75,
+   "text": "That's all.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 112.869,
+     "end": 113.47,
+     "score": 0.666
+    },
+    {
+     "w": "all.",
+     "start": 113.53,
+     "end": 113.75,
+     "score": 0.503
+    }
+   ]
+  },
+  {
+   "start": 114.871,
+   "end": 115.993,
+   "text": "That's all.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 114.871,
+     "end": 115.292,
+     "score": 0.641
+    },
+    {
+     "w": "all.",
+     "start": 115.632,
+     "end": 115.993,
+     "score": 0.682
+    }
+   ]
+  },
+  {
+   "start": 128.738,
+   "end": 154.774,
+   "text": "Turn the page, the stone looks back On everyone who stares The gold beneath the mountain wakes The dragon from its lair The mirror realm is where you hide While the real world burns away The voice inside the glass outgrows you And doesn't stare",
+   "words": [
+    {
+     "w": "Turn",
+     "start": 128.738,
+     "end": 129.078,
+     "score": 0.805
+    },
+    {
+     "w": "the",
+     "start": 129.158,
+     "end": 129.238,
+     "score": 0.935
+    },
+    {
+     "w": "page,",
+     "start": 129.318,
+     "end": 129.819,
+     "score": 0.905
+    },
+    {
+     "w": "the",
+     "start": 130.039,
+     "end": 130.199,
+     "score": 0.601
+    },
+    {
+     "w": "stone",
+     "start": 130.279,
+     "end": 130.679,
+     "score": 0.692
+    },
+    {
+     "w": "looks",
+     "start": 130.739,
+     "end": 130.999,
+     "score": 0.879
+    },
+    {
+     "w": "back",
+     "start": 131.12,
+     "end": 131.48,
+     "score": 0.942
+    },
+    {
+     "w": "On",
+     "start": 132.641,
+     "end": 132.761,
+     "score": 0.826
+    },
+    {
+     "w": "everyone",
+     "start": 132.861,
+     "end": 133.581,
+     "score": 0.832
+    },
+    {
+     "w": "who",
+     "start": 133.681,
+     "end": 133.961,
+     "score": 0.908
+    },
+    {
+     "w": "stares",
+     "start": 134.041,
+     "end": 134.842,
+     "score": 0.755
+    },
+    {
+     "w": "The",
+     "start": 135.702,
+     "end": 137.043,
+     "score": 0.702
+    },
+    {
+     "w": "gold",
+     "start": 137.484,
+     "end": 138.004,
+     "score": 0.728
+    },
+    {
+     "w": "beneath",
+     "start": 138.084,
+     "end": 138.844,
+     "score": 0.656
+    },
+    {
+     "w": "the",
+     "start": 139.105,
+     "end": 139.265,
+     "score": 0.397
+    },
+    {
+     "w": "mountain",
+     "start": 139.285,
+     "end": 139.585,
+     "score": 0.274
+    },
+    {
+     "w": "wakes",
+     "start": 139.645,
+     "end": 140.085,
+     "score": 0.743
+    },
+    {
+     "w": "The",
+     "start": 140.445,
+     "end": 140.586,
+     "score": 0.495
+    },
+    {
+     "w": "dragon",
+     "start": 140.626,
+     "end": 141.306,
+     "score": 0.789
+    },
+    {
+     "w": "from",
+     "start": 141.406,
+     "end": 141.706,
+     "score": 0.676
+    },
+    {
+     "w": "its",
+     "start": 141.786,
+     "end": 141.986,
+     "score": 0.848
+    },
+    {
+     "w": "lair",
+     "start": 142.046,
+     "end": 142.747,
+     "score": 0.656
+    },
+    {
+     "w": "The",
+     "start": 144.048,
+     "end": 144.148,
+     "score": 0.754
+    },
+    {
+     "w": "mirror",
+     "start": 144.248,
+     "end": 144.588,
+     "score": 0.678
+    },
+    {
+     "w": "realm",
+     "start": 144.648,
+     "end": 145.008,
+     "score": 0.568
+    },
+    {
+     "w": "is",
+     "start": 145.088,
+     "end": 145.188,
+     "score": 0.606
+    },
+    {
+     "w": "where",
+     "start": 145.248,
+     "end": 145.629,
+     "score": 0.573
+    },
+    {
+     "w": "you",
+     "start": 145.669,
+     "end": 145.809,
+     "score": 0.573
+    },
+    {
+     "w": "hide",
+     "start": 146.269,
+     "end": 146.529,
+     "score": 0.585
+    },
+    {
+     "w": "While",
+     "start": 146.609,
+     "end": 146.789,
+     "score": 0.281
+    },
+    {
+     "w": "the",
+     "start": 146.829,
+     "end": 146.95,
+     "score": 0.561
+    },
+    {
+     "w": "real",
+     "start": 147.03,
+     "end": 147.35,
+     "score": 0.843
+    },
+    {
+     "w": "world",
+     "start": 147.41,
+     "end": 147.73,
+     "score": 0.523
+    },
+    {
+     "w": "burns",
+     "start": 147.83,
+     "end": 148.23,
+     "score": 0.505
+    },
+    {
+     "w": "away",
+     "start": 148.31,
+     "end": 148.931,
+     "score": 0.814
+    },
+    {
+     "w": "The",
+     "start": 149.991,
+     "end": 150.112,
+     "score": 0.549
+    },
+    {
+     "w": "voice",
+     "start": 150.192,
+     "end": 150.552,
+     "score": 0.686
+    },
+    {
+     "w": "inside",
+     "start": 150.692,
+     "end": 150.932,
+     "score": 0.327
+    },
+    {
+     "w": "the",
+     "start": 150.992,
+     "end": 151.372,
+     "score": 0.588
+    },
+    {
+     "w": "glass",
+     "start": 151.412,
+     "end": 151.913,
+     "score": 0.603
+    },
+    {
+     "w": "outgrows",
+     "start": 152.153,
+     "end": 152.753,
+     "score": 0.523
+    },
+    {
+     "w": "you",
+     "start": 152.813,
+     "end": 153.233,
+     "score": 0.691
+    },
+    {
+     "w": "And",
+     "start": 153.334,
+     "end": 153.634,
+     "score": 0.301
+    },
+    {
+     "w": "doesn't",
+     "start": 153.814,
+     "end": 154.314,
+     "score": 0.24
+    },
+    {
+     "w": "stare",
+     "start": 154.434,
+     "end": 154.774,
+     "score": 0.466
+    }
+   ]
+  },
+  {
+   "start": 179.074,
+   "end": 183.918,
+   "text": "Available today Inspired by a classic",
+   "words": [
+    {
+     "w": "Available",
+     "start": 179.074,
+     "end": 179.554,
+     "score": 0.867
+    },
+    {
+     "w": "today",
+     "start": 179.594,
+     "end": 179.955,
+     "score": 0.801
+    },
+    {
+     "w": "Inspired",
+     "start": 182.256,
+     "end": 182.837,
+     "score": 0.936
+    },
+    {
+     "w": "by",
+     "start": 183.137,
+     "end": 183.297,
+     "score": 0.876
+    },
+    {
+     "w": "a",
+     "start": 183.337,
+     "end": 183.357,
+     "score": 0.653
+    },
+    {
+     "w": "classic",
+     "start": 183.477,
+     "end": 183.918,
+     "score": 0.918
+    }
+   ]
+  },
+  {
+   "start": 217.028,
+   "end": 232.762,
+   "text": "I thought you never read it through I thought you missed the end Now I'm not sure you missed a word You liked the way it went The monster in my final chapter",
+   "words": [
+    {
+     "w": "I",
+     "start": 217.028,
+     "end": 217.088,
+     "score": 0.709
+    },
+    {
+     "w": "thought",
+     "start": 217.148,
+     "end": 217.448,
+     "score": 0.847
+    },
+    {
+     "w": "you",
+     "start": 217.549,
+     "end": 217.789,
+     "score": 0.857
+    },
+    {
+     "w": "never",
+     "start": 217.989,
+     "end": 218.389,
+     "score": 0.876
+    },
+    {
+     "w": "read",
+     "start": 218.609,
+     "end": 219.01,
+     "score": 0.938
+    },
+    {
+     "w": "it",
+     "start": 219.07,
+     "end": 219.11,
+     "score": 0.452
+    },
+    {
+     "w": "through",
+     "start": 219.31,
+     "end": 219.61,
+     "score": 0.838
+    },
+    {
+     "w": "I",
+     "start": 220.211,
+     "end": 220.291,
+     "score": 0.758
+    },
+    {
+     "w": "thought",
+     "start": 220.331,
+     "end": 220.631,
+     "score": 0.978
+    },
+    {
+     "w": "you",
+     "start": 220.731,
+     "end": 220.992,
+     "score": 0.885
+    },
+    {
+     "w": "missed",
+     "start": 221.152,
+     "end": 221.452,
+     "score": 0.837
+    },
+    {
+     "w": "the",
+     "start": 221.572,
+     "end": 221.752,
+     "score": 0.862
+    },
+    {
+     "w": "end",
+     "start": 221.932,
+     "end": 222.173,
+     "score": 0.903
+    },
+    {
+     "w": "Now",
+     "start": 223.354,
+     "end": 223.594,
+     "score": 0.906
+    },
+    {
+     "w": "I'm",
+     "start": 223.654,
+     "end": 223.754,
+     "score": 0.312
+    },
+    {
+     "w": "not",
+     "start": 223.814,
+     "end": 224.014,
+     "score": 0.977
+    },
+    {
+     "w": "sure",
+     "start": 224.154,
+     "end": 224.715,
+     "score": 0.585
+    },
+    {
+     "w": "you",
+     "start": 224.775,
+     "end": 224.995,
+     "score": 0.855
+    },
+    {
+     "w": "missed",
+     "start": 225.175,
+     "end": 225.535,
+     "score": 0.78
+    },
+    {
+     "w": "a",
+     "start": 225.656,
+     "end": 225.736,
+     "score": 0.618
+    },
+    {
+     "w": "word",
+     "start": 225.776,
+     "end": 226.196,
+     "score": 0.861
+    },
+    {
+     "w": "You",
+     "start": 226.576,
+     "end": 226.736,
+     "score": 0.932
+    },
+    {
+     "w": "liked",
+     "start": 226.797,
+     "end": 227.037,
+     "score": 0.84
+    },
+    {
+     "w": "the",
+     "start": 227.157,
+     "end": 227.317,
+     "score": 0.89
+    },
+    {
+     "w": "way",
+     "start": 227.397,
+     "end": 227.817,
+     "score": 0.858
+    },
+    {
+     "w": "it",
+     "start": 227.958,
+     "end": 228.058,
+     "score": 0.976
+    },
+    {
+     "w": "went",
+     "start": 228.158,
+     "end": 228.558,
+     "score": 0.859
+    },
+    {
+     "w": "The",
+     "start": 229.779,
+     "end": 229.899,
+     "score": 0.645
+    },
+    {
+     "w": "monster",
+     "start": 229.979,
+     "end": 230.6,
+     "score": 0.931
+    },
+    {
+     "w": "in",
+     "start": 230.72,
+     "end": 230.86,
+     "score": 0.82
+    },
+    {
+     "w": "my",
+     "start": 230.98,
+     "end": 231.24,
+     "score": 0.947
+    },
+    {
+     "w": "final",
+     "start": 231.38,
+     "end": 232.101,
+     "score": 0.775
+    },
+    {
+     "w": "chapter",
+     "start": 232.161,
+     "end": 232.762,
+     "score": 0.781
+    }
+   ]
+  },
+  {
+   "start": 233.975,
+   "end": 238.717,
+   "text": "We called it a road map.",
+   "words": [
+    {
+     "w": "We",
+     "start": 233.975,
+     "end": 234.415,
+     "score": 0.68
+    },
+    {
+     "w": "called",
+     "start": 234.555,
+     "end": 234.915,
+     "score": 0.484
+    },
+    {
+     "w": "it",
+     "start": 235.356,
+     "end": 235.576,
+     "score": 0.729
+    },
+    {
+     "w": "a",
+     "start": 236.276,
+     "end": 236.416,
+     "score": 0.586
+    },
+    {
+     "w": "road",
+     "start": 236.436,
+     "end": 237.016,
+     "score": 0.634
+    },
+    {
+     "w": "map.",
+     "start": 237.437,
+     "end": 238.717,
+     "score": 0.722
+    }
+   ]
+  },
+  {
+   "start": 261.408,
+   "end": 263.989,
+   "text": "The wonders all come in chapter one.",
+   "words": [
+    {
+     "w": "The",
+     "start": 261.408,
+     "end": 261.528,
+     "score": 0.253
+    },
+    {
+     "w": "wonders",
+     "start": 261.608,
+     "end": 262.228,
+     "score": 0.656
+    },
+    {
+     "w": "all",
+     "start": 262.369,
+     "end": 262.529,
+     "score": 0.826
+    },
+    {
+     "w": "come",
+     "start": 262.629,
+     "end": 262.889,
+     "score": 0.498
+    },
+    {
+     "w": "in",
+     "start": 262.949,
+     "end": 263.109,
+     "score": 0.798
+    },
+    {
+     "w": "chapter",
+     "start": 263.209,
+     "end": 263.549,
+     "score": 0.63
+    },
+    {
+     "w": "one.",
+     "start": 263.709,
+     "end": 263.989,
+     "score": 0.734
+    }
+   ]
+  },
+  {
+   "start": 264.029,
+   "end": 265.43,
+   "text": "Chapter one.",
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 264.029,
+     "end": 264.63,
+     "score": 0.652
+    },
+    {
+     "w": "one.",
+     "start": 264.83,
+     "end": 265.43,
+     "score": 0.705
+    }
+   ]
+  },
+  {
+   "start": 265.45,
+   "end": 269.192,
+   "text": "The warnings come at the end.",
+   "words": [
+    {
+     "w": "The",
+     "start": 265.45,
+     "end": 265.57,
+     "score": 0.176
+    },
+    {
+     "w": "warnings",
+     "start": 265.67,
+     "end": 266.231,
+     "score": 0.76
+    },
+    {
+     "w": "come",
+     "start": 266.431,
+     "end": 266.851,
+     "score": 0.623
+    },
+    {
+     "w": "at",
+     "start": 266.871,
+     "end": 266.911,
+     "score": 0.032
+    },
+    {
+     "w": "the",
+     "start": 267.591,
+     "end": 268.972,
+     "score": 0.834
+    },
+    {
+     "w": "end.",
+     "start": 269.032,
+     "end": 269.192,
+     "score": 0.391
+    }
+   ]
+  },
+  {
+   "start": 269.252,
+   "end": 270.833,
+   "text": "No spoilers!",
+   "words": [
+    {
+     "w": "No",
+     "start": 269.252,
+     "end": 269.533,
+     "score": 0.736
+    },
+    {
+     "w": "spoilers!",
+     "start": 269.553,
+     "end": 270.833,
+     "score": 0.617
+    }
+   ]
+  },
+  {
+   "start": 271.854,
+   "end": 273.155,
+   "text": "We'll take the name.",
+   "words": [
+    {
+     "w": "We'll",
+     "start": 271.854,
+     "end": 272.054,
+     "score": 0.384
+    },
+    {
+     "w": "take",
+     "start": 272.074,
+     "end": 272.474,
+     "score": 0.538
+    },
+    {
+     "w": "the",
+     "start": 272.514,
+     "end": 272.654,
+     "score": 0.434
+    },
+    {
+     "w": "name.",
+     "start": 272.714,
+     "end": 273.155,
+     "score": 0.621
+    }
+   ]
+  },
+  {
+   "start": 273.475,
+   "end": 274.475,
+   "text": "We'll take the stone.",
+   "words": [
+    {
+     "w": "We'll",
+     "start": 273.475,
+     "end": 273.655,
+     "score": 0.354
+    },
+    {
+     "w": "take",
+     "start": 273.675,
+     "end": 274.015,
+     "score": 0.62
+    },
+    {
+     "w": "the",
+     "start": 274.075,
+     "end": 274.195,
+     "score": 0.581
+    },
+    {
+     "w": "stone.",
+     "start": 274.215,
+     "end": 274.475,
+     "score": 0.308
+    }
+   ]
+  },
+  {
+   "start": 275.036,
+   "end": 277.337,
+   "text": "We'll take the golden hall.",
+   "words": [
+    {
+     "w": "We'll",
+     "start": 275.036,
+     "end": 275.236,
+     "score": 0.375
+    },
+    {
+     "w": "take",
+     "start": 275.276,
+     "end": 275.656,
+     "score": 0.669
+    },
+    {
+     "w": "the",
+     "start": 275.696,
+     "end": 275.816,
+     "score": 0.537
+    },
+    {
+     "w": "golden",
+     "start": 275.896,
+     "end": 276.677,
+     "score": 0.624
+    },
+    {
+     "w": "hall.",
+     "start": 277.097,
+     "end": 277.337,
+     "score": 0.456
+    }
+   ]
+  },
+  {
+   "start": 277.497,
+   "end": 280.479,
+   "text": "And hand the book to every hire.",
+   "words": [
+    {
+     "w": "And",
+     "start": 277.497,
+     "end": 277.657,
+     "score": 0.527
+    },
+    {
+     "w": "hand",
+     "start": 277.817,
+     "end": 278.057,
+     "score": 0.339
+    },
+    {
+     "w": "the",
+     "start": 278.077,
+     "end": 278.197,
+     "score": 0.253
+    },
+    {
+     "w": "book",
+     "start": 278.658,
+     "end": 278.858,
+     "score": 0.442
+    },
+    {
+     "w": "to",
+     "start": 279.038,
+     "end": 279.298,
+     "score": 0.733
+    },
+    {
+     "w": "every",
+     "start": 279.418,
+     "end": 279.858,
+     "score": 0.783
+    },
+    {
+     "w": "hire.",
+     "start": 279.938,
+     "end": 280.479,
+     "score": 0.631
+    }
+   ]
+  },
+  {
+   "start": 281.239,
+   "end": 282.46,
+   "text": "Just chapter one.",
+   "words": [
+    {
+     "w": "Just",
+     "start": 281.239,
+     "end": 281.519,
+     "score": 0.792
+    },
+    {
+     "w": "chapter",
+     "start": 281.619,
+     "end": 282.24,
+     "score": 0.78
+    },
+    {
+     "w": "one.",
+     "start": 282.34,
+     "end": 282.46,
+     "score": 0.479
+    }
+   ]
+  },
+  {
+   "start": 310.822,
+   "end": 311.336,
+   "text": "Chapter 2",
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 310.822,
+     "end": 311.213,
+     "score": 0.976
+    },
+    {
+     "w": "2",
+     "start": 311.316,
+     "end": 311.336,
+     "score": 0.657
+    }
+   ]
+  }
+ ]
+}

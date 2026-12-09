@@ -1,0 +1,102 @@
+# Chapter One (The Torment Nexus Suite): lyrics as sung in Suno's take "The Torment Nexus Suite: Chapter One"
+# (clip 320986f5-…, 329.96 s). A DRAFT until the human's listen (docs/plan.md, M1 gate). Base: the lyrics as pasted
+# into Suno (lyrics/as_pasted.txt = the brief's paste-ready block).
+# Evidence: WhisperX on the lead and backing stems and the song (timing/whisper_{lead,backing,song}.json) and a second
+# pass on the passages the first skipped (production log 4).
+# "# " lines are notes. Each line starts with who sings it: "a| " the Author (tenor; spoken where noted), "f| " the
+# Founder (baritone), "e| " the Engineers (choir), "x| " everyone. A "~" after the letter ("e~| ") means the line is
+# aligned on the backing-vocal stem, where only the choir sounds; every other line is aligned on the lead stem.
+# Section names are the brief's movements. Alignment windows are in config/timing.json.
+
+[Overture]
+# Instrumental from 0 s. Spoken, 17.1-23.4 s and 28.3 s. The chime of the brief's lyrics was never pasted: it is
+# added in post, between "read in one." and "Chapter One."
+a| This is a story in five chapters.
+a| It is usually read in one.
+a| Chapter One.
+
+[Chapter One]
+a| Hear the tale of a crystal stone
+a| that sees across the world,
+a| of a hall of gold beneath the hill,
+a| a mirror-realm unfurled,
+# The choir doubles these two lines and "The warnings come at the end" (backing stem, 61.7-67.4 and 75.4-79.7 s).
+a| of a voice that waits inside the glass
+a| and loves you like a friend.
+a| The wonders all come in chapter one.
+a| The warnings come at the end.
+
+[The Founders' Oath]
+f| We climbed the stair, we read the page,
+f| we saw the crystal gleam,
+e~| Chapter one!
+f| and every marvel written there
+f| became a market dream.
+e~| Chapter one!
+# The choir doubles "We'll take ... golden hall" (backing stem).
+f| We'll take the name, we'll take the stone,
+f| we'll take the golden hall,
+# CHECK: "the book" (pasted; heard on the song) or "a book" (heard on the lead stem), 108.8-111.5 s.
+f| and hand the book to every hire,
+# CHECK: 112.5-117.5 s. Pasted: "just chapter one, that's all." then "(That's all!)". Heard: "Chapter one" 112.9-114.5
+# with no clear "just", then "that's all" once on the lead (114.9-117) with the choir on it (backing, 114.9-116).
+# Drafted as the Founder's line with the choir joining on "that's all"; no separate answer.
+f| just chapter one,
+x| that's all.
+
+[Turn the Page]
+# The chime that opens this movement in the brief was never pasted: added in post.
+a| But turn the page: the stone looks back
+a| on everyone who stares;
+a| the gold beneath the mountain wakes
+a| the dragon from its lair;
+# The choir doubles these two lines (backing stem, 144.0-148.3 s).
+a| the mirror-realm is where you hide
+a| while the real world burns away;
+a| the voice inside the glass outgrows you
+# CHECK: "stay" (pasted) heard as "stare" in all three passes, 154.2-155.5 s.
+a| and doesn't stay...
+f| No spoilers!
+e| No spoilers!
+
+[Launch]
+# The chant is sung once, a word every bar (163.8-177 s). The pasted lyrics have it twice: the second chant, after the
+# spoken line, is not in the take (AI changes 2). The solo runs from about 184 to 217 s.
+e| Disruptio!
+e| Synergia!
+e| Velocitas!
+e| Scala!
+f| Available today.
+f| Inspired by a classic.
+
+[The Margins]
+a| I thought you never read it through,
+a| I thought you missed the end.
+a| Now I'm not sure you missed a word;
+a| you liked the way it went.
+# The choir doubles "The monster ... face" and "till the world was ground away" (backing stem).
+a| The monster in my final chapter
+a| didn't have a face.
+a| It only wanted more of one thing,
+a| and it wanted every place.
+a| I drew a mill that couldn't stop
+a| till the world was ground away.
+a| I called it the end of the world.
+# CHECK: spoken, 257.7-259 s; "called" heard as "call" on the lead stem.
+f| We called it a roadmap.
+
+[Grand Reprise]
+x| The wonders all come in chapter one!
+# CHECK: the answer overlaps the end of the line (about 264.0-265.4 s; heard on the song pass only).
+e~| Chapter one!
+x| The warnings come at the end...
+f| No spoilers!
+x| We'll take the name, we'll take the stone,
+x| we'll take the golden hall,
+x| and hand the book to every hire,
+x| just chapter one, that's all!
+
+[Outro]
+# The last chord decays from about 306 s. "Chapter Two..." at 310.8 s; the band comes back in under the second word
+# and plays an 18 s coda that the lyrics never asked for, to the end of the file at 329.96 s (AI changes 3).
+a| Chapter Two...

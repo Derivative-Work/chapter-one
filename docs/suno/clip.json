@@ -1,0 +1,173 @@
+{
+ "status": "complete",
+ "title": "The Torment Nexus Suite: Chapter One",
+ "play_count": 175,
+ "upvote_count": 1,
+ "allow_comments": true,
+ "is_verified": false,
+ "id": "320986f5-d92b-4db6-a7f8-70fc4b7b7ec5",
+ "entity_type": "song_schema",
+ "video_url": "",
+ "audio_url": "https://studio-api.prod.suno.com/api/forbidden",
+ "media_urls": [
+  {
+   "url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/320986f5-d92b-4db6-a7f8-70fc4b7b7ec5.m4a",
+   "content_type": "m4a-opus",
+   "delivery": "progressive",
+   "encoding": "1.0.0"
+  }
+ ],
+ "image_url": "https://cdn2.suno.ai/image_320986f5-d92b-4db6-a7f8-70fc4b7b7ec5.jpeg",
+ "image_large_url": "https://cdn2.suno.ai/image_large_320986f5-d92b-4db6-a7f8-70fc4b7b7ec5.jpeg",
+ "major_model_version": "v6",
+ "model_name": "chirp-hawk",
+ "metadata": {
+  "tags": "1970s symphonic progressive rock, analog tape warmth and wide stereo; Mellotron strings and choir, Hammond through a rotating speaker, featured Minimoog lead, twelve-string acoustic guitar, flute, melodic pick bass, tubular bells and glockenspiel; high clear male tenor and gritty male baritone with stacked hook harmonies and layered octave doubles, choral chants; dramatic tempo, key and meter shifts, odd-time passages, pastoral folk opening into bombastic ensemble peaks across a seven-part suite.",
+  "prompt": "$b3",
+  "type": "gen",
+  "duration": 329.96,
+  "refund_credits": false,
+  "stream": true,
+  "make_instrumental": false,
+  "control_sliders": {
+   "aug_creativity": 1
+  },
+  "can_remix": true,
+  "is_remix": false,
+  "priority": 10,
+  "has_stem": true,
+  "video_is_stale": true,
+  "uses_latest_model": true,
+  "model_badges": {
+   "songcard": {
+    "display_name": "V6",
+    "light": {
+     "text_color": "FD429C",
+     "background_color": "0000004D",
+     "border_color": "00000000"
+    },
+    "dark": {
+     "text_color": "FD429C",
+     "background_color": "0000004D",
+     "border_color": "00000000"
+    }
+   },
+   "songrow": {
+    "display_name": "V6",
+    "light": {
+     "text_color": "FD429C",
+     "text_color_gradient": [
+      "FD429C",
+      "FF5126"
+     ],
+     "background_color": "00000000",
+     "border_color": "00000000"
+    },
+    "dark": {
+     "text_color": "FD429C",
+     "text_color_gradient": [
+      "FD429C",
+      "FF5126"
+     ],
+     "background_color": "00000000",
+     "border_color": "00000000"
+    }
+   }
+  },
+  "image_config": {
+   "use_image_config_template": true,
+   "id": "scribbles",
+   "default_cover_style": "brand_refresh"
+  },
+  "is_mumble": false
+ },
+ "is_liked": false,
+ "user_id": "b136ba79-b707-4129-8a0f-c20e3d41f767",
+ "display_name": "Derivative Work",
+ "handle": "derivativework",
+ "is_handle_updated": false,
+ "avatar_image_url": "https://cdn2.suno.ai/image_9bd3501a-1684-4bd8-ac0f-d3f0b88a4fa3.jpeg",
+ "is_trashed": false,
+ "is_hidden": false,
+ "created_at": "2026-11-23T14:23:22.756Z",
+ "updated_at": "2026-11-26T13:12:01.066Z",
+ "is_public": false,
+ "is_persona_root": false,
+ "is_following_creator": false,
+ "albums": [],
+ "ownership": {
+  "ownership_reason": "subscribed"
+ },
+ "explicit": false,
+ "comment_count": 0,
+ "flag_count": 0,
+ "display_tags": "symphonic progressive rock, pastoral, bombastic",
+ "can_download_remix": true,
+ "is_contest_clip": false,
+ "has_hook": false,
+ "batch_index": 0,
+ "action_config": {
+  "actions": [
+   {
+    "action_type": "add_to_playlist",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "like_song",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "share_song",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "dislike_song",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "report_song",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "remove_from_playlist",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "play_next",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "add_to_queue",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "playback",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "remix_extend",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "remix_cover",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "remix_reuse_style",
+    "disabled": false,
+    "visible": true
+   }
+  ]
+ }
+}

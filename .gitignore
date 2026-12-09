@@ -1,0 +1,56 @@
+# Large files: excluded from git, listed in MANIFEST.sha256 (scripts/manifest.sh), published separately.
+audio/
+renders/
+assets/gen/
+# The human's screen capture of the Suno generation page (shots 78b, 78c): checked for the account name, email and
+# payment details before anything is published (brief, What you supply).
+assets/capture/
+edit/*
+# The edit list and the draft captions are text, generated from the configs: kept in git.
+!edit/audio_edl.md
+!edit/captions_draft.srt
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aif
+*.aiff
+*.zip
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.blend
+*.blend1
+
+# Regenerable: never archived; versions and regen commands are logged instead.
+frames/
+**/frames/
+cache/
+**/__pycache__/
+.venv/
+node_modules/
+models/
+*.pt
+*.safetensors
+*.gguf
+
+# Capture dumps: regenerate with scripts/fetch_*.mjs. The clip record and lyrics (suno_clip.py) and the chat
+# snapshot JSON and Markdown are kept; the raw page dumps and API responses are not.
+docs/suno/resp_*.json
+docs/suno/page.html
+docs/planning_chat/planning_chat.html
+
+# Review stills (large): in the manifest; the contact sheets (review/*.jpg) stay in git
+review/**/*.png
+archive/**/*.png
+# Remotion build output
+out/
+remotion/public/gen/
+
+# Release staging: hard links and tar parts of files in the manifest
+release/
+
+# Working material from the agent's sessions (measurement scripts, trial outputs): local only, never committed or
+# published, and not in the manifest.
+scratch/

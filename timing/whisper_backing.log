@@ -1,0 +1,42 @@
+/home/antiai-aiclub/Projects/chapter-one/.venv/lib/python3.12/site-packages/pyannote/audio/core/io.py:50: UserWarning: 
+torchcodec is not installed correctly so built-in audio decoding will fail. Solutions are:
+* use audio preloaded in-memory as a {'waveform': (channel, time) torch.Tensor, 'sample_rate': int} dictionary;
+* fix torchcodec installation. Error message was:
+
+Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6 and 7.
+          2. The PyTorch version (2.8.0+cu128) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 7: libavutil.so.59: cannot open shared object file: No such file or directory
+FFmpeg version 6: libavutil.so.58: cannot open shared object file: No such file or directory
+FFmpeg version 5: libavutil.so.57: cannot open shared object file: No such file or directory
+FFmpeg version 4: libavutil.so.56: cannot open shared object file: No such file or directory
+[end of libtorchcodec loading traceback].
+  warnings.warn(
+2026-12-08 22:20:56 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
+Lightning automatically upgraded your loaded checkpoint from v1.5.4 to v2.6.6. To apply the upgrade to your files permanently, run `python -m lightning.pytorch.utilities.upgrade_checkpoint .venv/lib/python3.12/site-packages/whisperx/assets/pytorch_model.bin`
+/home/antiai-aiclub/Projects/chapter-one/.venv/lib/python3.12/site-packages/pyannote/audio/utils/reproducibility.py:72: ReproducibilityWarning: TensorFloat-32 (TF32) has been disabled as it might lead to reproducibility issues and lower accuracy.
+It can be re-enabled by calling
+   >>> import torch
+   >>> torch.backends.cuda.matmul.allow_tf32 = True
+   >>> torch.backends.cudnn.allow_tf32 = True
+See https://github.com/pyannote/pyannote-audio/issues/1370 for more details.
+
+  warnings.warn(
+[  61.71 -   79.75] Of a voice that waits inside the glass And loves you like a friend The warnings come at the end
+[  90.68 -  115.31] Chapter One Chapter One We'll take the name We'll take the stone We'll take the golden hall Chapter One That's all
+[ 144.04 -  148.88] The Mirror Realm is where you hide while the real world burns away.
+[ 159.73 -  164.10] Inspired by a classic.
+[ 229.76 -  235.60] The monster in my final chapter didn't have a face.
+[ 246.41 -  250.88] The world was going away.
+[ 261.39 -  269.50] The wonders all come in chapter one, wanting to come at the end.
+[ 271.84 -  277.30] We'll take the name, we'll take the stone, we'll take the golden hall.
+[ 281.23 -  282.51] Just chapter one.
+elapsed 6.82 s, peak RSS 4612040 kB

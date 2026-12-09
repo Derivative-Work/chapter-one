@@ -1,0 +1,61 @@
+/home/antiai-aiclub/Projects/chapter-one/.venv/lib/python3.12/site-packages/pyannote/audio/core/io.py:50: UserWarning: 
+torchcodec is not installed correctly so built-in audio decoding will fail. Solutions are:
+* use audio preloaded in-memory as a {'waveform': (channel, time) torch.Tensor, 'sample_rate': int} dictionary;
+* fix torchcodec installation. Error message was:
+
+Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6 and 7.
+          2. The PyTorch version (2.8.0+cu128) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 7: libavutil.so.59: cannot open shared object file: No such file or directory
+FFmpeg version 6: libavutil.so.58: cannot open shared object file: No such file or directory
+FFmpeg version 5: libavutil.so.57: cannot open shared object file: No such file or directory
+FFmpeg version 4: libavutil.so.56: cannot open shared object file: No such file or directory
+[end of libtorchcodec loading traceback].
+  warnings.warn(
+2026-12-08 22:21:03 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
+Lightning automatically upgraded your loaded checkpoint from v1.5.4 to v2.6.6. To apply the upgrade to your files permanently, run `python -m lightning.pytorch.utilities.upgrade_checkpoint .venv/lib/python3.12/site-packages/whisperx/assets/pytorch_model.bin`
+/home/antiai-aiclub/Projects/chapter-one/.venv/lib/python3.12/site-packages/pyannote/audio/utils/reproducibility.py:72: ReproducibilityWarning: TensorFloat-32 (TF32) has been disabled as it might lead to reproducibility issues and lower accuracy.
+It can be re-enabled by calling
+   >>> import torch
+   >>> torch.backends.cuda.matmul.allow_tf32 = True
+   >>> torch.backends.cudnn.allow_tf32 = True
+See https://github.com/pyannote/pyannote-audio/issues/1370 for more details.
+
+  warnings.warn(
+[  17.12 -   19.36] This is a story in five chapters.
+[  21.78 -   23.37] It is usually read in one.
+[  28.33 -   29.07] Chapter One
+[  42.86 -   51.51] Hear the tale of a crystal stone that sees across the world.
+[  52.13 -   60.95] Of a hall of gold beneath the hill, a mirror realm unfurled.
+[  61.73 -   67.80] Of a voice that waits inside the glass and loves you like a friend.
+[  70.64 -   96.52] The wonders all come in Chapter One The warnings come at the end We climbed the stair We read the page We saw the crystal gleam Chapter One And every marvel written there
+[ 103.20 -  104.22] We'll take the name.
+[ 104.78 -  106.00] We'll take the stone.
+[ 106.38 -  108.60] We'll take the golden hall.
+[ 109.14 -  110.83] And hand the book to every hire.
+[ 110.87 -  112.81] Chapter one.
+[ 112.87 -  113.75] That's all.
+[ 114.87 -  115.99] That's all.
+[ 128.74 -  154.77] Turn the page, the stone looks back On everyone who stares The gold beneath the mountain wakes The dragon from its lair The mirror realm is where you hide While the real world burns away The voice inside the glass outgrows you And doesn't stare
+[ 179.07 -  183.92] Available today Inspired by a classic
+[ 217.03 -  232.76] I thought you never read it through I thought you missed the end Now I'm not sure you missed a word You liked the way it went The monster in my final chapter
+[ 233.97 -  238.72] We called it a road map.
+[ 261.41 -  263.99] The wonders all come in chapter one.
+[ 264.03 -  265.43] Chapter one.
+[ 265.45 -  269.19] The warnings come at the end.
+[ 269.25 -  270.83] No spoilers!
+[ 271.85 -  273.15] We'll take the name.
+[ 273.48 -  274.48] We'll take the stone.
+[ 275.04 -  277.34] We'll take the golden hall.
+[ 277.50 -  280.48] And hand the book to every hire.
+[ 281.24 -  282.46] Just chapter one.
+[ 310.82 -  311.34] Chapter 2
+elapsed 7.42 s, peak RSS 4615368 kB

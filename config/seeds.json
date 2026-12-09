@@ -1,0 +1,5 @@
+{
+ "_doc": "Every random process, in Blender and in Remotion, reads its seed from here by name (brief, look layer). Main video seed 1108, for the date of the tweet (8 November). Named seeds are offsets from main so they stay distinct.",
+ "main": 1108,
+ "sfx": 1109
+}

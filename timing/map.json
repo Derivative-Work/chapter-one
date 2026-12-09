@@ -1,0 +1,6698 @@
+{
+ "_doc": "Edit time = the video's timeline (s, and frames at 24 fps) unless a key says song. Made by scripts/timing_map.py; see its docstring for the inputs. The lyrics are a draft until the human's listen and the bar lines are estimates (timing/bars.json): the M1 gate checks both.",
+ "master": {
+  "path": "audio/song/chapter-one-suno.wav",
+  "sha256": "3a1079ae59875977472aa77f9d816783bea82118d2e4fbd34e11b83719c4870d",
+  "duration": 329.96
+ },
+ "fps": 24,
+ "duration": 382.5417,
+ "frames": 9181,
+ "segments": [
+  {
+   "id": "preroll",
+   "type": "silence",
+   "edit_start": 0.0,
+   "why": "shots 1 and 2: library room tone and sleeve flicks before the first note",
+   "dur": 8.0,
+   "edit_end": 8.0
+  },
+  {
+   "id": "song_a",
+   "type": "song",
+   "edit_start": 8.0,
+   "why": "the Overture to the end of the Launch solo, uncut; the solo's ring-out is stopped dead just before the Author's first word (217.02 s)",
+   "song_from": 0.0,
+   "song_to": 216.9,
+   "dur": 216.9,
+   "fade_in_ms": 0,
+   "fade_out_ms": 60,
+   "edit_end": 224.9
+  },
+  {
+   "id": "stop",
+   "type": "silence",
+   "edit_start": 224.9,
+   "why": "the brief's 2 s of silence before The Margins (shot 55)",
+   "dur": 2.0,
+   "edit_end": 226.9
+  },
+  {
+   "id": "song_b",
+   "type": "song",
+   "edit_start": 226.9,
+   "why": "The Margins to the last chord's decay; faded to silence before 'Chapter Two' and the coda the take adds",
+   "song_from": 216.9,
+   "song_to": 310.55,
+   "dur": 93.65,
+   "fade_in_ms": 20,
+   "fade_out_ms": 1500,
+   "edit_end": 320.55
+  },
+  {
+   "id": "silence_before_chime",
+   "type": "silence",
+   "edit_start": 320.55,
+   "why": "the brief's 2 s of silence before the last chime",
+   "dur": 2.0,
+   "edit_end": 322.55
+  },
+  {
+   "id": "tail",
+   "type": "silence",
+   "edit_start": 322.55,
+   "why": "the last chime, the whisper, the run-out groove and the closing bookend: added sounds only",
+   "dur": 59.9917,
+   "to_end_of_shot": "84",
+   "edit_end": 382.5417
+  }
+ ],
+ "dropped": [
+  {
+   "song_s": [
+    310.55,
+    329.96
+   ],
+   "why": "the take brings the band back in under 'Two' (311.0 s) and plays an 18 s coda. The brief's record runs out before Chapter Two, so the coda is cut and the whisper comes from the lead-vocal stem (decisions 7; gate question)"
+  }
+ ],
+ "sections": [
+  {
+   "name": "Opening bookend and Overture",
+   "start": 0.0,
+   "start_frame": 0,
+   "first_shot": "1",
+   "end": 46.0417,
+   "end_frame": 1105,
+   "last_shot": "8"
+  },
+  {
+   "name": "Chapter One",
+   "start": 46.0417,
+   "start_frame": 1105,
+   "first_shot": "9",
+   "end": 88.5,
+   "end_frame": 2124,
+   "last_shot": "20"
+  },
+  {
+   "name": "The Founders' Oath",
+   "start": 88.5,
+   "start_frame": 2124,
+   "first_shot": "21",
+   "end": 131.2083,
+   "end_frame": 3149,
+   "last_shot": "33"
+  },
+  {
+   "name": "Turn the Page",
+   "start": 131.2083,
+   "start_frame": 3149,
+   "first_shot": "34",
+   "end": 169.75,
+   "end_frame": 4074,
+   "last_shot": "41"
+  },
+  {
+   "name": "Launch",
+   "start": 169.75,
+   "start_frame": 4074,
+   "first_shot": "42",
+   "end": 224.9167,
+   "end_frame": 5398,
+   "last_shot": "54"
+  },
+  {
+   "name": "The Margins",
+   "start": 224.9167,
+   "start_frame": 5398,
+   "first_shot": "55",
+   "end": 271.4167,
+   "end_frame": 6514,
+   "last_shot": "64"
+  },
+  {
+   "name": "Grand Reprise",
+   "start": 271.4167,
+   "start_frame": 6514,
+   "first_shot": "65",
+   "end": 316.5,
+   "end_frame": 7596,
+   "last_shot": "74"
+  },
+  {
+   "name": "Outro and the Suno reveal",
+   "start": 316.5,
+   "start_frame": 7596,
+   "first_shot": "75",
+   "end": 352.5417,
+   "end_frame": 8461,
+   "last_shot": "80"
+  },
+  {
+   "name": "Closing bookend",
+   "start": 352.5417,
+   "start_frame": 8461,
+   "first_shot": "81",
+   "end": 382.5417,
+   "end_frame": 9181,
+   "last_shot": "84"
+  }
+ ],
+ "shots": [
+  {
+   "id": "1",
+   "section": "Opening bookend and Overture",
+   "type": "O",
+   "start_frame": 0,
+   "end_frame": 96,
+   "frames": 96,
+   "start": 0.0,
+   "end": 4.0,
+   "dur": 4.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "0:00–0:04",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 4.0
+   },
+   "shot": "Rendered: a wide shot of library LP bins, every sleeve invented, in room tone. The Suno screen is saved for the run-out groove (shot 78b)."
+  },
+  {
+   "id": "2",
+   "section": "Opening bookend and Overture",
+   "type": "O",
+   "start_frame": 96,
+   "end_frame": 192,
+   "frames": 96,
+   "start": 4.0,
+   "end": 8.0,
+   "dur": 4.0,
+   "song_start": null,
+   "song_end": 0.0,
+   "brief_time": "0:04–0:08",
+   "cut_on": "The first note of the swell",
+   "cut": {
+    "segment_start": "song_a",
+    "note": "the first note of the swell: song 0.0"
+   },
+   "shot": "Rendered: the sleeves in one bin tip forward one by one until the album rises out of it on its own. Sleeve-flick sounds."
+  },
+  {
+   "id": "3",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "start_frame": 192,
+   "end_frame": 589,
+   "frames": 397,
+   "start": 8.0,
+   "end": 24.5417,
+   "dur": 16.5417,
+   "song_start": 0.0,
+   "song_end": 16.542,
+   "brief_time": "0:08–0:18",
+   "cut_on": "No cut: the move continues into 4",
+   "cut": {
+    "line": "Overture|0",
+    "offset_s": -0.6,
+    "note": "no cut in the brief: the move continues; the boundary is where the narration starts"
+   },
+   "shot": "Push in on the painted cover. It's a frame rendered from the 3D world, so as the camera closes in, the flat print gives way to depth."
+  },
+  {
+   "id": "4",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "start_frame": 589,
+   "end_frame": 812,
+   "frames": 223,
+   "start": 24.5417,
+   "end": 33.8333,
+   "dur": 9.2917,
+   "song_start": 16.542,
+   "song_end": 25.833,
+   "brief_time": "0:18–0:27",
+   "cut_on": "The chime",
+   "cut": {
+    "bar_near": 25.82,
+    "note": "the brief cuts on the chime; the take has tubular bells at 24-28 s, so the chime sits in the gap at 27.3 s and the cut on the bar line before it (decisions 5)"
+   },
+   "shot": "The same move, now inside the world, crossing the valley toward the tower. Narration: \"This is a story in five chapters. It is usually read in one.\""
+  },
+  {
+   "id": "5",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "start_frame": 812,
+   "end_frame": 890,
+   "frames": 78,
+   "start": 33.8333,
+   "end": 37.0833,
+   "dur": 3.25,
+   "song_start": 25.833,
+   "song_end": 29.083,
+   "brief_time": "0:27–0:31",
+   "cut_on": "The riff's first downbeat",
+   "cut": {
+    "bar_near": 29.1,
+    "note": "the riff enters on this bar (song level +10 dB at 29.2 s)"
+   },
+   "shot": "The book on the lectern opens to a page that reads CHAPTER ONE. Chime, then \"Chapter One.\""
+  },
+  {
+   "id": "6",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "start_frame": 890,
+   "end_frame": 957,
+   "frames": 67,
+   "start": 37.0833,
+   "end": 39.875,
+   "dur": 2.7917,
+   "song_start": 29.083,
+   "song_end": 31.875,
+   "brief_time": "0:31–0:38",
+   "cut_on": "Downbeat, 4 bars in",
+   "cut": {
+    "bar_near": 31.86
+   },
+   "shot": "The tower from below, with painted clouds racing through the 3D sky."
+  },
+  {
+   "id": "7",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "start_frame": 957,
+   "end_frame": 1032,
+   "frames": 75,
+   "start": 39.875,
+   "end": 43.0,
+   "dur": 3.125,
+   "song_start": 31.875,
+   "song_end": 35.0,
+   "brief_time": "0:38–0:45",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 35.02
+   },
+   "shot": "The camera climbs the spiral stair inside the tower."
+  },
+  {
+   "id": "8",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "start_frame": 1032,
+   "end_frame": 1105,
+   "frames": 73,
+   "start": 43.0,
+   "end": 46.0417,
+   "dur": 3.0417,
+   "song_start": 35.0,
+   "song_end": 38.042,
+   "brief_time": "0:45–0:53",
+   "cut_on": "The twelve-string comes in",
+   "cut": {
+    "bar_near": 38.06,
+    "note": "the brief cuts where the twelve-string comes in; in the take the riff runs to the first word"
+   },
+   "shot": "Through a high window into the tower library: shelves, the lectern, and the Author, a painted card figure, turning to camera."
+  },
+  {
+   "id": "9",
+   "section": "Chapter One",
+   "type": "W",
+   "start_frame": 1105,
+   "end_frame": 1218,
+   "frames": 113,
+   "start": 46.0417,
+   "end": 50.75,
+   "dur": 4.7083,
+   "song_start": 38.042,
+   "song_end": 42.75,
+   "brief_time": "0:53–0:59",
+   "cut_on": "The first sung word",
+   "cut": {
+    "line": "Chapter One|0"
+   },
+   "shot": "The Author at the lectern during the twelve-string intro."
+  },
+  {
+   "id": "10",
+   "section": "Chapter One",
+   "type": "W",
+   "start_frame": 1218,
+   "end_frame": 1345,
+   "frames": 127,
+   "start": 50.75,
+   "end": 56.0417,
+   "dur": 5.2917,
+   "song_start": 42.75,
+   "song_end": 48.042,
+   "brief_time": "0:59–1:09",
+   "cut_on": "\"world\"",
+   "cut": {
+    "word": [
+     "Chapter One|1",
+     4
+    ]
+   },
+   "shot": "\"Hear the tale of a crystal stone\": the crystal pops up off the page, glowing on its plinth."
+  },
+  {
+   "id": "11",
+   "section": "Chapter One",
+   "type": "K",
+   "start_frame": 1345,
+   "end_frame": 1443,
+   "frames": 98,
+   "start": 56.0417,
+   "end": 60.125,
+   "dur": 4.0833,
+   "song_start": 48.042,
+   "song_end": 52.125,
+   "brief_time": "1:09–1:12",
+   "cut_on": "\"of a hall\"",
+   "cut": {
+    "line": "Chapter One|2"
+   },
+   "shot": "Insert: stamp PALANTIR · 2003 · NAMED IT, with the thump on the downbeat."
+  },
+  {
+   "id": "12",
+   "section": "Chapter One",
+   "type": "W",
+   "start_frame": 1443,
+   "end_frame": 1485,
+   "frames": 42,
+   "start": 60.125,
+   "end": 61.875,
+   "dur": 1.75,
+   "song_start": 52.125,
+   "song_end": 53.875,
+   "brief_time": "1:12–1:15",
+   "cut_on": "\"beneath\"",
+   "cut": {
+    "word": [
+     "Chapter One|2",
+     5
+    ]
+   },
+   "shot": "Pop-up: a hall of gold unfolds beneath a paper hill."
+  },
+  {
+   "id": "13",
+   "section": "Chapter One",
+   "type": "K",
+   "start_frame": 1485,
+   "end_frame": 1543,
+   "frames": 58,
+   "start": 61.875,
+   "end": 64.2917,
+   "dur": 2.4167,
+   "song_start": 53.875,
+   "song_end": 56.292,
+   "brief_time": "1:15–1:18",
+   "cut_on": "\"a mirror-realm\"",
+   "cut": {
+    "line": "Chapter One|3"
+   },
+   "shot": "Stamp EREBOR · 2026 · NAMED IT."
+  },
+  {
+   "id": "14",
+   "section": "Chapter One",
+   "type": "W",
+   "start_frame": 1543,
+   "end_frame": 1574,
+   "frames": 31,
+   "start": 64.2917,
+   "end": 65.5833,
+   "dur": 1.2917,
+   "song_start": 56.292,
+   "song_end": 57.583,
+   "brief_time": "1:18–1:21",
+   "cut_on": "\"unfurled\"",
+   "cut": {
+    "word": [
+     "Chapter One|3",
+     2
+    ]
+   },
+   "shot": "Pop-up: a mirror-world unfolds out of the book, reflecting the library around it."
+  },
+  {
+   "id": "15",
+   "section": "Chapter One",
+   "type": "K",
+   "start_frame": 1574,
+   "end_frame": 1673,
+   "frames": 99,
+   "start": 65.5833,
+   "end": 69.7083,
+   "dur": 4.125,
+   "song_start": 57.583,
+   "song_end": 61.708,
+   "brief_time": "1:21–1:24",
+   "cut_on": "\"of a voice\"",
+   "cut": {
+    "line": "Chapter One|4"
+   },
+   "shot": "Stamp META · 2021 · NAMED IT."
+  },
+  {
+   "id": "16",
+   "section": "Chapter One",
+   "type": "W",
+   "start_frame": 1673,
+   "end_frame": 1811,
+   "frames": 138,
+   "start": 69.7083,
+   "end": 75.4583,
+   "dur": 5.75,
+   "song_start": 61.708,
+   "song_end": 67.458,
+   "brief_time": "1:24–1:34",
+   "cut_on": "\"friend\"",
+   "cut": {
+    "word": [
+     "Chapter One|5",
+     5
+    ]
+   },
+   "shot": "Pop-up: a pane of glass rises off the page, with a voice drawn as light inside it."
+  },
+  {
+   "id": "17",
+   "section": "Chapter One",
+   "type": "K",
+   "start_frame": 1811,
+   "end_frame": 1887,
+   "frames": 76,
+   "start": 75.4583,
+   "end": 78.625,
+   "dur": 3.1667,
+   "song_start": 67.458,
+   "song_end": 70.625,
+   "brief_time": "1:34–1:37",
+   "cut_on": "\"The wonders\"",
+   "cut": {
+    "line": "Chapter One|6"
+   },
+   "shot": "Stamp \"HER\" · 2024 · CITED IT (DISPUTED)."
+  },
+  {
+   "id": "18",
+   "section": "Chapter One",
+   "type": "W",
+   "start_frame": 1887,
+   "end_frame": 2002,
+   "frames": 115,
+   "start": 78.625,
+   "end": 83.4167,
+   "dur": 4.7917,
+   "song_start": 70.625,
+   "song_end": 75.417,
+   "brief_time": "1:37–1:43",
+   "cut_on": "\"The warnings\"",
+   "cut": {
+    "line": "Chapter One|7"
+   },
+   "shot": "The Author sings to camera: \"The wonders all come in chapter one.\""
+  },
+  {
+   "id": "19",
+   "section": "Chapter One",
+   "type": "W",
+   "start_frame": 2002,
+   "end_frame": 2086,
+   "frames": 84,
+   "start": 83.4167,
+   "end": 86.9167,
+   "dur": 3.5,
+   "song_start": 75.417,
+   "song_end": 78.917,
+   "brief_time": "1:43–1:50",
+   "cut_on": "The last word's release",
+   "cut": {
+    "line_end": "Chapter One|7"
+   },
+   "shot": "\"The warnings come at the end\": tilt down the book's edge past the thick, unread back half. The ribbon sits at chapter one."
+  },
+  {
+   "id": "20",
+   "section": "Chapter One",
+   "type": "W",
+   "start_frame": 2086,
+   "end_frame": 2124,
+   "frames": 38,
+   "start": 86.9167,
+   "end": 88.5,
+   "dur": 1.5833,
+   "song_start": 78.917,
+   "song_end": 80.5,
+   "brief_time": "1:50–1:53",
+   "cut_on": "The Hammond riff's first downbeat",
+   "cut": {
+    "bar_near": 80.48,
+    "note": "estimated: no clear organ entry in the stems; the bar line before 'We climbed'"
+   },
+   "shot": "Hold as the Founder's shadow falls across the page."
+  },
+  {
+   "id": "21",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2124,
+   "end_frame": 2212,
+   "frames": 88,
+   "start": 88.5,
+   "end": 92.1667,
+   "dur": 3.6667,
+   "song_start": 80.5,
+   "song_end": 84.167,
+   "brief_time": "1:53–1:57",
+   "cut_on": "\"We climbed the stair\"",
+   "cut": {
+    "line": "The Founders' Oath|0"
+   },
+   "shot": "The tower door bursts open, and the Founder and the Engineers march in on the Hammond riff."
+  },
+  {
+   "id": "22",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2212,
+   "end_frame": 2307,
+   "frames": 95,
+   "start": 92.1667,
+   "end": 96.125,
+   "dur": 3.9583,
+   "song_start": 84.167,
+   "song_end": 88.125,
+   "brief_time": "1:57–2:02",
+   "cut_on": "\"we saw the crystal\"",
+   "cut": {
+    "line": "The Founders' Oath|1"
+   },
+   "shot": "They march in lockstep up the same spiral stair the camera climbed in the Overture."
+  },
+  {
+   "id": "23",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2307,
+   "end_frame": 2368,
+   "frames": 61,
+   "start": 96.125,
+   "end": 98.6667,
+   "dur": 2.5417,
+   "song_start": 88.125,
+   "song_end": 90.667,
+   "brief_time": "2:02–2:06",
+   "cut_on": "\"(Chapter one!)\"",
+   "cut": {
+    "line": "The Founders' Oath|2"
+   },
+   "shot": "The Founder's face, lit from below by the crystal."
+  },
+  {
+   "id": "24",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2368,
+   "end_frame": 2444,
+   "frames": 76,
+   "start": 98.6667,
+   "end": 101.8333,
+   "dur": 3.1667,
+   "song_start": 90.667,
+   "song_end": 93.833,
+   "brief_time": "2:06–2:08",
+   "cut_on": "\"and every marvel\"",
+   "cut": {
+    "line": "The Founders' Oath|3"
+   },
+   "shot": "A row of identical Engineers shouts \"Chapter one!\""
+  },
+  {
+   "id": "25",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2444,
+   "end_frame": 2596,
+   "frames": 152,
+   "start": 101.8333,
+   "end": 108.1667,
+   "dur": 6.3333,
+   "song_start": 93.833,
+   "song_end": 100.167,
+   "brief_time": "2:08–2:16",
+   "cut_on": "\"(Chapter one!)\"",
+   "cut": {
+    "line": "The Founders' Oath|5"
+   },
+   "shot": "The pop-up wonders fold flat into boxes with price tags and line up on a shelf."
+  },
+  {
+   "id": "26",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2596,
+   "end_frame": 2668,
+   "frames": 72,
+   "start": 108.1667,
+   "end": 111.1667,
+   "dur": 3.0,
+   "song_start": 100.167,
+   "song_end": 103.167,
+   "brief_time": "2:16–2:18",
+   "cut_on": "\"We'll take the name\"",
+   "cut": {
+    "line": "The Founders' Oath|6"
+   },
+   "shot": "The Engineers shout again, closer."
+  },
+  {
+   "id": "27",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2668,
+   "end_frame": 2744,
+   "frames": 76,
+   "start": 111.1667,
+   "end": 114.3333,
+   "dur": 3.1667,
+   "song_start": 103.167,
+   "song_end": 106.333,
+   "brief_time": "2:18–2:22",
+   "cut_on": "\"we'll take the golden hall\"",
+   "cut": {
+    "line": "The Founders' Oath|7"
+   },
+   "shot": "The Founder lifts the crystal off its plinth."
+  },
+  {
+   "id": "28",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2744,
+   "end_frame": 2802,
+   "frames": 58,
+   "start": 114.3333,
+   "end": 116.75,
+   "dur": 2.4167,
+   "song_start": 106.333,
+   "song_end": 108.75,
+   "brief_time": "2:22–2:26",
+   "cut_on": "\"and hand the book\"",
+   "cut": {
+    "line": "The Founders' Oath|8"
+   },
+   "shot": "Gold pours through an unmarked vault door."
+  },
+  {
+   "id": "29",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2802,
+   "end_frame": 2891,
+   "frames": 89,
+   "start": 116.75,
+   "end": 120.4583,
+   "dur": 3.7083,
+   "song_start": 108.75,
+   "song_end": 112.458,
+   "brief_time": "2:26–2:30",
+   "cut_on": "\"just chapter one\"",
+   "cut": {
+    "line": "The Founders' Oath|9"
+   },
+   "shot": "Books fly to a long row of tiny new hires: The Lord of the Rings, The Hobbit, Snow Crash and Ready Player One, each with its real title and author, and each about as thick as a pamphlet. The Lord of the Rings is a single folded sheet."
+  },
+  {
+   "id": "30",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 2891,
+   "end_frame": 2948,
+   "frames": 57,
+   "start": 120.4583,
+   "end": 122.8333,
+   "dur": 2.375,
+   "song_start": 112.458,
+   "song_end": 114.833,
+   "brief_time": "2:30–2:33",
+   "cut_on": "\"that's all\"",
+   "cut": {
+    "line": "The Founders' Oath|10"
+   },
+   "shot": "Close-up: a hire opens Ready Player One. It's one page, headed CHAPTER ONE."
+  },
+  {
+   "id": "31",
+   "section": "The Founders' Oath",
+   "type": "K",
+   "start_frame": 2948,
+   "end_frame": 3001,
+   "frames": 53,
+   "start": 122.8333,
+   "end": 125.0417,
+   "dur": 2.2083,
+   "song_start": 114.833,
+   "song_end": 117.042,
+   "brief_time": "2:33–2:36",
+   "cut_on": "\"(That's all!)\"",
+   "cut": {
+    "line_end": "The Founders' Oath|10",
+    "note": "the take has no separate '(That's all!)': the choir joins the Founder's 'that's all', so the stamp sits on it"
+   },
+   "shot": "Stamp OCULUS · 2015 · HANDED IT OUT."
+  },
+  {
+   "id": "32",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 3001,
+   "end_frame": 3074,
+   "frames": 73,
+   "start": 125.0417,
+   "end": 128.0833,
+   "dur": 3.0417,
+   "song_start": 117.042,
+   "song_end": 120.083,
+   "brief_time": "2:36–2:38",
+   "cut_on": "The downbeat after the shout",
+   "cut": {
+    "bar_near": 120.07,
+    "note": "the synth enters at 119.0 s; first bar line of the tail"
+   },
+   "shot": "The Engineers salute."
+  },
+  {
+   "id": "33",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "start_frame": 3074,
+   "end_frame": 3149,
+   "frames": 75,
+   "start": 128.0833,
+   "end": 131.2083,
+   "dur": 3.125,
+   "song_start": 120.083,
+   "song_end": 123.208,
+   "brief_time": "2:38–2:53",
+   "cut_on": "The music dropping to sparse",
+   "cut": {
+    "bar_near": 123.23,
+    "note": "the tail is 11.5 s (117.0-128.5), shared with shot 34; the music doesn't drop to sparse"
+   },
+   "shot": "Instrumental: banners unfurl down the tower, and the Founder looks out over the valley from a window. Cut every 4 bars, or drop this shot if the Oath ends sooner."
+  },
+  {
+   "id": "34",
+   "section": "Turn the Page",
+   "type": "W",
+   "start_frame": 3149,
+   "end_frame": 3277,
+   "frames": 128,
+   "start": 131.2083,
+   "end": 136.5417,
+   "dur": 5.3333,
+   "song_start": 123.208,
+   "song_end": 128.542,
+   "brief_time": "2:53–2:57",
+   "cut_on": "\"But turn the page\"",
+   "cut": {
+    "line": "Turn the Page|0"
+   },
+   "shot": "The Author alone with the book in the empty library. Chime."
+  },
+  {
+   "id": "35",
+   "section": "Turn the Page",
+   "type": "W",
+   "start_frame": 3277,
+   "end_frame": 3315,
+   "frames": 38,
+   "start": 136.5417,
+   "end": 138.125,
+   "dur": 1.5833,
+   "song_start": 128.542,
+   "song_end": 130.125,
+   "brief_time": "2:57–3:01",
+   "cut_on": "\"the stone looks back\"",
+   "cut": {
+    "word": [
+     "Turn the Page|0",
+     4
+    ]
+   },
+   "shot": "The Author's hand turns the page, which starts to curl."
+  },
+  {
+   "id": "36",
+   "section": "Turn the Page",
+   "type": "W",
+   "start_frame": 3315,
+   "end_frame": 3487,
+   "frames": 172,
+   "start": 138.125,
+   "end": 145.2917,
+   "dur": 7.1667,
+   "song_start": 130.125,
+   "song_end": 137.292,
+   "brief_time": "3:01–3:08",
+   "cut_on": "\"the gold beneath\"",
+   "cut": {
+    "line": "Turn the Page|2"
+   },
+   "shot": "The crystal fills with hundreds of tiny lit windows, each with someone looking out."
+  },
+  {
+   "id": "37",
+   "section": "Turn the Page",
+   "type": "W",
+   "start_frame": 3487,
+   "end_frame": 3649,
+   "frames": 162,
+   "start": 145.2917,
+   "end": 152.0417,
+   "dur": 6.75,
+   "song_start": 137.292,
+   "song_end": 144.042,
+   "brief_time": "3:08–3:15",
+   "cut_on": "\"the mirror-realm\"",
+   "cut": {
+    "line": "Turn the Page|4"
+   },
+   "shot": "Coins shift as a coil of scales moves beneath the gold."
+  },
+  {
+   "id": "38",
+   "section": "Turn the Page",
+   "type": "W",
+   "start_frame": 3649,
+   "end_frame": 3792,
+   "frames": 143,
+   "start": 152.0417,
+   "end": 158.0,
+   "dur": 5.9583,
+   "song_start": 144.042,
+   "song_end": 150.0,
+   "brief_time": "3:15–3:22",
+   "cut_on": "\"the voice inside\"",
+   "cut": {
+    "line": "Turn the Page|6"
+   },
+   "shot": "Figures in a bright mirror-world; through the window behind them, the painted valley burns."
+  },
+  {
+   "id": "39",
+   "section": "Turn the Page",
+   "type": "W",
+   "start_frame": 3792,
+   "end_frame": 3976,
+   "frames": 184,
+   "start": 158.0,
+   "end": 165.6667,
+   "dur": 7.6667,
+   "song_start": 150.0,
+   "song_end": 157.667,
+   "brief_time": "3:22–3:29",
+   "cut_on": "\"No spoilers!\"",
+   "cut": {
+    "line": "Turn the Page|8"
+   },
+   "shot": "The light in the glass drifts up and out of frame, leaving the pane dark."
+  },
+  {
+   "id": "40",
+   "section": "Turn the Page",
+   "type": "W",
+   "start_frame": 3976,
+   "end_frame": 4015,
+   "frames": 39,
+   "start": 165.6667,
+   "end": 167.2917,
+   "dur": 1.625,
+   "song_start": 157.667,
+   "song_end": 159.292,
+   "brief_time": "3:29–3:31",
+   "cut_on": "\"(No spoilers!)\"",
+   "cut": {
+    "line": "Turn the Page|9"
+   },
+   "shot": "The Founder's hand slams the book shut and the ribbon snaps back to chapter one, with the slam on the shout."
+  },
+  {
+   "id": "41",
+   "section": "Turn the Page",
+   "type": "W",
+   "start_frame": 4015,
+   "end_frame": 4074,
+   "frames": 59,
+   "start": 167.2917,
+   "end": 169.75,
+   "dur": 2.4583,
+   "song_start": 159.292,
+   "song_end": 161.75,
+   "brief_time": "3:31–3:33",
+   "cut_on": "Hard stop, then Launch's first downbeat",
+   "cut": {
+    "song_s": 161.75,
+    "note": "Launch's first downbeat: drum hit and synth entry at 161.75 s, after a 1.5 s break in the drums; no audio cut needed"
+   },
+   "shot": "The Engineers shout it back."
+  },
+  {
+   "id": "42",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 4074,
+   "end_frame": 4124,
+   "frames": 50,
+   "start": 169.75,
+   "end": 171.8333,
+   "dur": 2.0833,
+   "song_start": 161.75,
+   "song_end": 163.833,
+   "brief_time": "3:33–3:37",
+   "cut_on": "\"Disruptio!\"",
+   "cut": {
+    "line": "Launch|0"
+   },
+   "shot": "Keynote constellations draw themselves in brushstrokes across the 3D sky over the tower."
+  },
+  {
+   "id": "43",
+   "section": "Launch",
+   "type": "K",
+   "start_frame": 4124,
+   "end_frame": 4199,
+   "frames": 75,
+   "start": 171.8333,
+   "end": 174.9583,
+   "dur": 3.125,
+   "song_start": 163.833,
+   "song_end": 166.958,
+   "brief_time": "3:37–3:39",
+   "cut_on": "\"Synergia!\"",
+   "cut": {
+    "line": "Launch|1"
+   },
+   "shot": "DISRUPTIO in illuminated-manuscript lettering."
+  },
+  {
+   "id": "44",
+   "section": "Launch",
+   "type": "K",
+   "start_frame": 4199,
+   "end_frame": 4277,
+   "frames": 78,
+   "start": 174.9583,
+   "end": 178.2083,
+   "dur": 3.25,
+   "song_start": 166.958,
+   "song_end": 170.208,
+   "brief_time": "3:39–3:41",
+   "cut_on": "\"Velocitas!\"",
+   "cut": {
+    "line": "Launch|2"
+   },
+   "shot": "SYNERGIA."
+  },
+  {
+   "id": "45",
+   "section": "Launch",
+   "type": "K",
+   "start_frame": 4277,
+   "end_frame": 4362,
+   "frames": 85,
+   "start": 178.2083,
+   "end": 181.75,
+   "dur": 3.5417,
+   "song_start": 170.208,
+   "song_end": 173.75,
+   "brief_time": "3:41–3:43",
+   "cut_on": "\"Scala!\"",
+   "cut": {
+    "line": "Launch|3"
+   },
+   "shot": "VELOCITAS."
+  },
+  {
+   "id": "46",
+   "section": "Launch",
+   "type": "K",
+   "start_frame": 4362,
+   "end_frame": 4490,
+   "frames": 128,
+   "start": 181.75,
+   "end": 187.0833,
+   "dur": 5.3333,
+   "song_start": 173.75,
+   "song_end": 179.083,
+   "brief_time": "3:43–3:46",
+   "cut_on": "The spoken line",
+   "cut": {
+    "line": "Launch|4"
+   },
+   "shot": "SCALA, its letters spiraling up the tower stair."
+  },
+  {
+   "id": "47",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 4490,
+   "end_frame": 4618,
+   "frames": 128,
+   "start": 187.0833,
+   "end": 192.4167,
+   "dur": 5.3333,
+   "song_start": 179.083,
+   "song_end": 184.417,
+   "brief_time": "3:46–3:52",
+   "cut_on": "The chant returns",
+   "cut": {
+    "bar_near": 184.44,
+    "note": "the brief cuts when the chant returns; the take drops the second chant, so the cut is the solo's first note (synth enters 184.0-184.5 s)"
+   },
+   "shot": "The Founder spotlit on a stage at the top of the tower, before a giant slide of the book's cover reading INSPIRED BY A CLASSIC. \"Available today.\""
+  },
+  {
+   "id": "48",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 4618,
+   "end_frame": 4686,
+   "frames": 68,
+   "start": 192.4167,
+   "end": 195.25,
+   "dur": 2.8333,
+   "song_start": 184.417,
+   "song_end": 187.25,
+   "brief_time": "3:52–4:00",
+   "cut_on": "The solo's first note",
+   "cut": {
+    "bar_near": 187.25,
+    "note": "moved: the monks sit on the solo's first bar, before the drums come in at 187.5 s"
+   },
+   "shot": "Rows of Engineers chanting like monks, holding candles."
+  },
+  {
+   "id": "49",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 4686,
+   "end_frame": 4839,
+   "frames": 153,
+   "start": 195.25,
+   "end": 201.625,
+   "dur": 6.375,
+   "song_start": 187.25,
+   "song_end": 193.625,
+   "brief_time": "4:00–4:08",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 193.63
+   },
+   "shot": "Solo: a painted synthesizer under a spotlight."
+  },
+  {
+   "id": "50",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 4839,
+   "end_frame": 4993,
+   "frames": 154,
+   "start": 201.625,
+   "end": 208.0417,
+   "dur": 6.4167,
+   "song_start": 193.625,
+   "song_end": 200.042,
+   "brief_time": "4:08–4:16",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 200.04
+   },
+   "shot": "Solo: queues of tiny figures winding down the valley."
+  },
+  {
+   "id": "51",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 4993,
+   "end_frame": 5069,
+   "frames": 76,
+   "start": 208.0417,
+   "end": 211.2083,
+   "dur": 3.1667,
+   "song_start": 200.042,
+   "song_end": 203.208,
+   "brief_time": "4:16–4:24",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 203.22
+   },
+   "shot": "Solo: a number climbing on a banner."
+  },
+  {
+   "id": "52",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 5069,
+   "end_frame": 5147,
+   "frames": 78,
+   "start": 211.2083,
+   "end": 214.4583,
+   "dur": 3.25,
+   "song_start": 203.208,
+   "song_end": 206.458,
+   "brief_time": "4:24–4:32",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 206.45
+   },
+   "shot": "Solo: crystals coming off a conveyor belt."
+  },
+  {
+   "id": "53",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 5147,
+   "end_frame": 5300,
+   "frames": 153,
+   "start": 214.4583,
+   "end": 220.8333,
+   "dur": 6.375,
+   "song_start": 206.458,
+   "song_end": 212.833,
+   "brief_time": "4:32–4:40",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 212.83
+   },
+   "shot": "Solo: scaffolding and cranes grow around the tower in a time-lapse."
+  },
+  {
+   "id": "54",
+   "section": "Launch",
+   "type": "W",
+   "start_frame": 5300,
+   "end_frame": 5398,
+   "frames": 98,
+   "start": 220.8333,
+   "end": 224.9167,
+   "dur": 4.0833,
+   "song_start": 212.833,
+   "song_end": null,
+   "brief_time": "4:40–4:48",
+   "cut_on": "The dead stop",
+   "cut": {
+    "segment_end": "song_a",
+    "note": "the dead stop: the solo rings out from 216.5 s; cut at 216.90 s, before the voice"
+   },
+   "shot": "The solo climbs as the camera pushes in on the Founder's raised arms."
+  },
+  {
+   "id": "55",
+   "section": "The Margins",
+   "type": "K",
+   "start_frame": 5398,
+   "end_frame": 5446,
+   "frames": 48,
+   "start": 224.9167,
+   "end": 226.9167,
+   "dur": 2.0,
+   "song_start": null,
+   "song_end": 216.917,
+   "brief_time": "4:48–4:50",
+   "cut_on": "The flute's first note",
+   "cut": {
+    "segment_start": "song_b",
+    "note": "2 s of inserted silence"
+   },
+   "shot": "Black, then the edge of a page, over 2 seconds of silence."
+  },
+  {
+   "id": "56",
+   "section": "The Margins",
+   "type": "K",
+   "start_frame": 5446,
+   "end_frame": 5525,
+   "frames": 79,
+   "start": 226.9167,
+   "end": 230.2083,
+   "dur": 3.2917,
+   "song_start": 216.917,
+   "song_end": 220.208,
+   "brief_time": "4:50–4:56",
+   "cut_on": "\"I thought\"",
+   "cut": {
+    "line": "The Margins|1",
+    "note": "the take has no flute introduction: the voice enters at once, so 56 takes the first line and 57 the second"
+   },
+   "shot": "The camera glides into the margin as ink marginalia start drawing themselves."
+  },
+  {
+   "id": "57",
+   "section": "The Margins",
+   "type": "K",
+   "start_frame": 5525,
+   "end_frame": 5601,
+   "frames": 76,
+   "start": 230.2083,
+   "end": 233.375,
+   "dur": 3.1667,
+   "song_start": 220.208,
+   "song_end": 223.375,
+   "brief_time": "4:56–5:03",
+   "cut_on": "\"Now I'm not sure\"",
+   "cut": {
+    "line": "The Margins|2"
+   },
+   "shot": "Marginalia: the Author, drawn reading alone at a library table. \"I thought you never read it through, I thought you missed the end.\""
+  },
+  {
+   "id": "58",
+   "section": "The Margins",
+   "type": "K",
+   "start_frame": 5601,
+   "end_frame": 5755,
+   "frames": 154,
+   "start": 233.375,
+   "end": 239.7917,
+   "dur": 6.4167,
+   "song_start": 223.375,
+   "song_end": 229.792,
+   "brief_time": "5:03–5:10",
+   "cut_on": "\"The monster\"",
+   "cut": {
+    "line": "The Margins|4"
+   },
+   "shot": "Marginalia: the Founder reading the book's last page, smiling."
+  },
+  {
+   "id": "59",
+   "section": "The Margins",
+   "type": "K",
+   "start_frame": 5755,
+   "end_frame": 5911,
+   "frames": 156,
+   "start": 239.7917,
+   "end": 246.2917,
+   "dur": 6.5,
+   "song_start": 229.792,
+   "song_end": 236.292,
+   "brief_time": "5:10–5:16",
+   "cut_on": "\"It only wanted\"",
+   "cut": {
+    "line": "The Margins|6"
+   },
+   "shot": "A marginal beast with no face."
+  },
+  {
+   "id": "60",
+   "section": "The Margins",
+   "type": "K",
+   "start_frame": 5911,
+   "end_frame": 6072,
+   "frames": 161,
+   "start": 246.2917,
+   "end": 253.0,
+   "dur": 6.7083,
+   "song_start": 236.292,
+   "song_end": 243.0,
+   "brief_time": "5:16–5:23",
+   "cut_on": "\"I drew a mill\"",
+   "cut": {
+    "line": "The Margins|8"
+   },
+   "shot": "The beast spreads along every margin, page after page."
+  },
+  {
+   "id": "61",
+   "section": "The Margins",
+   "type": "K",
+   "start_frame": 6072,
+   "end_frame": 6275,
+   "frames": 203,
+   "start": 253.0,
+   "end": 261.4583,
+   "dur": 8.4583,
+   "song_start": 243.0,
+   "song_end": 251.458,
+   "brief_time": "5:23–5:31",
+   "cut_on": "\"I called it\"",
+   "cut": {
+    "line": "The Margins|10"
+   },
+   "shot": "A mill grinding the painted world into dust."
+  },
+  {
+   "id": "62",
+   "section": "The Margins",
+   "type": "W",
+   "start_frame": 6275,
+   "end_frame": 6382,
+   "frames": 107,
+   "start": 261.4583,
+   "end": 265.9167,
+   "dur": 4.4583,
+   "song_start": 251.458,
+   "song_end": 255.917,
+   "brief_time": "5:31–5:37",
+   "cut_on": "\"We called it\"",
+   "cut": {
+    "song_s": 255.9,
+    "note": "after 'world.' (the word's end is not clear on the stem; estimate)"
+   },
+   "shot": "Close on the painted Author under a reading lamp, face in shadow: \"I called it the end of the world.\""
+  },
+  {
+   "id": "63",
+   "section": "The Margins",
+   "type": "K",
+   "start_frame": 6382,
+   "end_frame": 6462,
+   "frames": 80,
+   "start": 265.9167,
+   "end": 269.25,
+   "dur": 3.3333,
+   "song_start": 255.917,
+   "song_end": 259.25,
+   "brief_time": "5:37–5:42",
+   "cut_on": "The chime",
+   "cut": {
+    "song_s": 259.25,
+    "note": "the chime, just after 'roadmap.' ends (259.0 s)"
+   },
+   "shot": "The drawing of the mill redraws itself as a tidy roadmap. \"We called it a roadmap.\""
+  },
+  {
+   "id": "64",
+   "section": "The Margins",
+   "type": "W",
+   "start_frame": 6462,
+   "end_frame": 6514,
+   "frames": 52,
+   "start": 269.25,
+   "end": 271.4167,
+   "dur": 2.1667,
+   "song_start": 259.25,
+   "song_end": 261.417,
+   "brief_time": "5:42–5:48",
+   "cut_on": "The Grand Reprise's first downbeat",
+   "cut": {
+    "line": "Grand Reprise|0"
+   },
+   "shot": "Chime, and the Author's hand starts to lift the page."
+  },
+  {
+   "id": "65",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6514,
+   "end_frame": 6577,
+   "frames": 63,
+   "start": 271.4167,
+   "end": 274.0417,
+   "dur": 2.625,
+   "song_start": 261.417,
+   "song_end": 264.042,
+   "brief_time": "5:48–5:53",
+   "cut_on": "\"(Chapter one!)\"",
+   "cut": {
+    "line": "Grand Reprise|1"
+   },
+   "shot": "The gatefold opens and the whole world unfolds out of it like a pop-up. The downbeat blows the lifted page back to chapter one, and every figure sings \"The wonders all come in chapter one!\""
+  },
+  {
+   "id": "66",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6577,
+   "end_frame": 6610,
+   "frames": 33,
+   "start": 274.0417,
+   "end": 275.4167,
+   "dur": 1.375,
+   "song_start": 264.042,
+   "song_end": 265.417,
+   "brief_time": "5:53–5:55",
+   "cut_on": "\"The warnings\"",
+   "cut": {
+    "line": "Grand Reprise|2"
+   },
+   "shot": "The Engineers."
+  },
+  {
+   "id": "67",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6610,
+   "end_frame": 6702,
+   "frames": 92,
+   "start": 275.4167,
+   "end": 279.25,
+   "dur": 3.8333,
+   "song_start": 265.417,
+   "song_end": 269.25,
+   "brief_time": "5:55–5:59",
+   "cut_on": "\"(No spoilers!)\"",
+   "cut": {
+    "line": "Grand Reprise|3"
+   },
+   "shot": "The Author, small at the edge of the gatefold."
+  },
+  {
+   "id": "68",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6702,
+   "end_frame": 6765,
+   "frames": 63,
+   "start": 279.25,
+   "end": 281.875,
+   "dur": 2.625,
+   "song_start": 269.25,
+   "song_end": 271.875,
+   "brief_time": "5:59–6:01",
+   "cut_on": "\"We'll take the name\"",
+   "cut": {
+    "line": "Grand Reprise|4"
+   },
+   "shot": "The Founder and the Engineers."
+  },
+  {
+   "id": "69",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6765,
+   "end_frame": 6804,
+   "frames": 39,
+   "start": 281.875,
+   "end": 283.5,
+   "dur": 1.625,
+   "song_start": 271.875,
+   "song_end": 273.5,
+   "brief_time": "6:01–6:05",
+   "cut_on": "\"we'll take the stone\"",
+   "cut": {
+    "word": [
+     "Grand Reprise|4",
+     4
+    ]
+   },
+   "shot": "On the downbeat of \"We'll take the name,\" the world's light turns gold, standing in for the key change Suno dropped."
+  },
+  {
+   "id": "70",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6804,
+   "end_frame": 6842,
+   "frames": 38,
+   "start": 283.5,
+   "end": 285.0833,
+   "dur": 1.5833,
+   "song_start": 273.5,
+   "song_end": 275.083,
+   "brief_time": "6:05–6:10",
+   "cut_on": "\"the golden hall\"",
+   "cut": {
+    "line": "Grand Reprise|5"
+   },
+   "shot": "The crystal held high, brighter than before."
+  },
+  {
+   "id": "71",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6842,
+   "end_frame": 6900,
+   "frames": 58,
+   "start": 285.0833,
+   "end": 287.5,
+   "dur": 2.4167,
+   "song_start": 275.083,
+   "song_end": 277.5,
+   "brief_time": "6:10–6:14",
+   "cut_on": "\"and hand the book\"",
+   "cut": {
+    "line": "Grand Reprise|6"
+   },
+   "shot": "The vault overflowing."
+  },
+  {
+   "id": "72",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6900,
+   "end_frame": 6989,
+   "frames": 89,
+   "start": 287.5,
+   "end": 291.2083,
+   "dur": 3.7083,
+   "song_start": 277.5,
+   "song_end": 281.208,
+   "brief_time": "6:14–6:18",
+   "cut_on": "\"just chapter one\"",
+   "cut": {
+    "line": "Grand Reprise|7"
+   },
+   "shot": "Copies of the book raining down on the valley."
+  },
+  {
+   "id": "73",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 6989,
+   "end_frame": 7104,
+   "frames": 115,
+   "start": 291.2083,
+   "end": 296.0,
+   "dur": 4.7917,
+   "song_start": 281.208,
+   "song_end": 286.0,
+   "brief_time": "6:18–6:24",
+   "cut_on": "The held chord",
+   "cut": {
+    "song_s": 286.0,
+    "note": "the held chord: the drums stop at 286.0 s"
+   },
+   "shot": "The tower bell swings with the tubular bells."
+  },
+  {
+   "id": "74",
+   "section": "Grand Reprise",
+   "type": "W",
+   "start_frame": 7104,
+   "end_frame": 7596,
+   "frames": 492,
+   "start": 296.0,
+   "end": 316.5,
+   "dur": 20.5,
+   "song_start": 286.0,
+   "song_end": 306.5,
+   "brief_time": "6:24–6:40",
+   "cut_on": "The chord's last decay",
+   "cut": {
+    "song_s": 306.5,
+    "note": "the chord starts to decay (a last drum fill at 296.5-298.5 s)"
+   },
+   "shot": "On the held chord, the camera pulls back out of the world, which flattens into the printed gatefold, and lands on the due-date card, now full of stamps."
+  },
+  {
+   "id": "75",
+   "section": "Outro and the Suno reveal",
+   "type": "O",
+   "start_frame": 7596,
+   "end_frame": 7741,
+   "frames": 145,
+   "start": 316.5,
+   "end": 322.5417,
+   "dur": 6.0417,
+   "song_start": 306.5,
+   "song_end": null,
+   "brief_time": "6:40–6:45",
+   "cut_on": "The chime",
+   "cut": {
+    "segment_end": "silence_before_chime",
+    "note": "the decay, faded to silence by 310.55 s, then 2 s of silence"
+   },
+   "shot": "The gatefold darkens as the chord dies away, then 2 seconds of silence."
+  },
+  {
+   "id": "76",
+   "section": "Outro and the Suno reveal",
+   "type": "W",
+   "start_frame": 7741,
+   "end_frame": 7813,
+   "frames": 72,
+   "start": 322.5417,
+   "end": 325.5417,
+   "dur": 3.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "6:45–6:48",
+   "cut_on": "\"Chapter Two...\"",
+   "cut": {
+    "dur_s": 3.0
+   },
+   "shot": "The Author's hand on the page. Chime."
+  },
+  {
+   "id": "77",
+   "section": "Outro and the Suno reveal",
+   "type": "W",
+   "start_frame": 7813,
+   "end_frame": 7885,
+   "frames": 72,
+   "start": 325.5417,
+   "end": 328.5417,
+   "dur": 3.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "6:48–6:51",
+   "cut_on": "The needle",
+   "cut": {
+    "dur_s": 3.0
+   },
+   "shot": "The page lifts as the Author whispers \"Chapter Two...\""
+  },
+  {
+   "id": "78",
+   "section": "Outro and the Suno reveal",
+   "type": "O",
+   "start_frame": 7885,
+   "end_frame": 8005,
+   "frames": 120,
+   "start": 328.5417,
+   "end": 333.5417,
+   "dur": 5.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "6:51–6:56",
+   "cut_on": "After two turns",
+   "cut": {
+    "dur_s": 5.0
+   },
+   "shot": "Rendered: a turntable with no brand marks, the needle running into the run-out groove. The crackle loop starts and runs under the reveal."
+  },
+  {
+   "id": "78a",
+   "section": "Outro and the Suno reveal",
+   "type": "O",
+   "start_frame": 8005,
+   "end_frame": 8101,
+   "frames": 96,
+   "start": 333.5417,
+   "end": 337.5417,
+   "dur": 4.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "6:56–7:00",
+   "cut_on": "The etching fills the frame",
+   "cut": {
+    "dur_s": 4.0
+   },
+   "shot": "A macro push into the dead wax, where the etching reads SUNO, then the track and the take, the way a real record names where it was cut. A caption glosses the first word: \"Hindi and Urdu: listen.\" It's a Blender macro."
+  },
+  {
+   "id": "78b",
+   "section": "Outro and the Suno reveal",
+   "type": "R",
+   "start_frame": 8101,
+   "end_frame": 8221,
+   "frames": 120,
+   "start": 337.5417,
+   "end": 342.5417,
+   "dur": 5.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "7:00–7:05",
+   "cut_on": "The highlight",
+   "cut": {
+    "dur_s": 5.0
+   },
+   "shot": "The etching dissolves into the real Suno generation page for this track, showing the style prompt, the lyrics and the take list."
+  },
+  {
+   "id": "78c",
+   "section": "Outro and the Suno reveal",
+   "type": "K",
+   "start_frame": 8221,
+   "end_frame": 8293,
+   "frames": 72,
+   "start": 342.5417,
+   "end": 345.5417,
+   "dur": 3.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "7:05–7:08",
+   "cut_on": "Back to the turntable",
+   "cut": {
+    "dur_s": 3.0
+   },
+   "shot": "Two phrases light up: \"odd time signatures\" in the style prompt and \"key change up a step\" in the final chorus tag. They're the parts of the brief this take skipped."
+  },
+  {
+   "id": "79",
+   "section": "Outro and the Suno reveal",
+   "type": "O",
+   "start_frame": 8293,
+   "end_frame": 8365,
+   "frames": 72,
+   "start": 345.5417,
+   "end": 348.5417,
+   "dur": 3.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "7:08–7:11",
+   "cut_on": "The click",
+   "cut": {
+    "dur_s": 3.0
+   },
+   "shot": "The tone arm lifts, with a click."
+  },
+  {
+   "id": "80",
+   "section": "Outro and the Suno reveal",
+   "type": "K",
+   "start_frame": 8365,
+   "end_frame": 8461,
+   "frames": 96,
+   "start": 348.5417,
+   "end": 352.5417,
+   "dur": 4.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "7:11–7:15",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 4.0
+   },
+   "shot": "The back cover, where every chapter on Side Two reads \"not pressed.\""
+  },
+  {
+   "id": "81",
+   "section": "Closing bookend",
+   "type": "K",
+   "start_frame": 8461,
+   "end_frame": 8557,
+   "frames": 96,
+   "start": 352.5417,
+   "end": 356.5417,
+   "dur": 4.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "7:15–7:19",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 4.0
+   },
+   "shot": "The due-date card's last stamp: RETURNED · CHAPTER ONE ONLY, with a thump. After the reveal, it applies to the song too."
+  },
+  {
+   "id": "82",
+   "section": "Closing bookend",
+   "type": "K",
+   "start_frame": 8557,
+   "end_frame": 8845,
+   "frames": 288,
+   "start": 356.5417,
+   "end": 368.5417,
+   "dur": 12.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "7:19–7:31",
+   "cut_on": "Dissolve",
+   "cut": {
+    "dur_s": 12.0
+   },
+   "shot": "Liner notes, card 1: each image with its real case and tier."
+  },
+  {
+   "id": "83",
+   "section": "Closing bookend",
+   "type": "K",
+   "start_frame": 8845,
+   "end_frame": 9085,
+   "frames": 240,
+   "start": 368.5417,
+   "end": 378.5417,
+   "dur": 10.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "7:31–7:41",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 10.0
+   },
+   "shot": "Liner notes, card 2: the meme credit, the other side, the disclosure, the music credit (Suno), the Suno CEO's quote with his walk-back, and the review line."
+  },
+  {
+   "id": "84",
+   "section": "Closing bookend",
+   "type": "K",
+   "start_frame": 9085,
+   "end_frame": 9181,
+   "frames": 96,
+   "start": 378.5417,
+   "end": 382.5417,
+   "dur": 4.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "7:41–7:45",
+   "cut_on": "End",
+   "cut": {
+    "dur_s": 4.0
+   },
+   "shot": "A sources card in the liner-notes design, listing every link."
+  }
+ ],
+ "sounds": [
+  {
+   "id": "room_tone_open",
+   "source": "room_tone",
+   "edit_start": 0.0,
+   "dur": 10.0,
+   "frame": 0,
+   "in_shot": "1",
+   "gain_db": 0,
+   "fade_out_s": 2.5
+  },
+  {
+   "id": "sleeve_flick_1",
+   "source": "sleeve_flick",
+   "edit_start": 4.4,
+   "dur": 0.3,
+   "frame": 106,
+   "in_shot": "2",
+   "gain_db": 0
+  },
+  {
+   "id": "sleeve_flick_2",
+   "source": "sleeve_flick",
+   "edit_start": 4.95,
+   "dur": 0.3,
+   "frame": 119,
+   "in_shot": "2",
+   "gain_db": -1
+  },
+  {
+   "id": "sleeve_flick_3",
+   "source": "sleeve_flick",
+   "edit_start": 5.45,
+   "dur": 0.3,
+   "frame": 131,
+   "in_shot": "2",
+   "gain_db": 0
+  },
+  {
+   "id": "sleeve_flick_4",
+   "source": "sleeve_flick",
+   "edit_start": 5.9,
+   "dur": 0.3,
+   "frame": 142,
+   "in_shot": "2",
+   "gain_db": -2
+  },
+  {
+   "id": "sleeve_flick_5",
+   "source": "sleeve_flick",
+   "edit_start": 6.3,
+   "dur": 0.3,
+   "frame": 151,
+   "in_shot": "2",
+   "gain_db": 0
+  },
+  {
+   "id": "chime_1",
+   "source": "chime",
+   "edit_start": 35.3,
+   "dur": 3.0,
+   "frame": 847,
+   "in_shot": "5",
+   "gain_db": 0,
+   "why": "between the take's tubular bells and 'Chapter One.' (28.32 s)",
+   "song_time": 27.3
+  },
+  {
+   "id": "stamp_11",
+   "source": "stamp_thump",
+   "edit_start": 56.483,
+   "dur": 0.45,
+   "frame": 1356,
+   "in_shot": "11",
+   "gain_db": -4,
+   "song_time": 48.483
+  },
+  {
+   "id": "stamp_13",
+   "source": "stamp_thump",
+   "edit_start": 62.892,
+   "dur": 0.45,
+   "frame": 1509,
+   "in_shot": "13",
+   "gain_db": -4,
+   "song_time": 54.892
+  },
+  {
+   "id": "stamp_15",
+   "source": "stamp_thump",
+   "edit_start": 66.073,
+   "dur": 0.45,
+   "frame": 1586,
+   "in_shot": "15",
+   "gain_db": -4,
+   "song_time": 58.073
+  },
+  {
+   "id": "stamp_17",
+   "source": "stamp_thump",
+   "edit_start": 75.686,
+   "dur": 0.45,
+   "frame": 1816,
+   "in_shot": "17",
+   "gain_db": -4,
+   "song_time": 67.686
+  },
+  {
+   "id": "stamp_31",
+   "source": "stamp_thump",
+   "edit_start": 123.31,
+   "dur": 0.45,
+   "frame": 2959,
+   "in_shot": "31",
+   "gain_db": -4,
+   "song_time": 115.31
+  },
+  {
+   "id": "chime_2",
+   "source": "chime",
+   "edit_start": 131.2083,
+   "dur": 3.0,
+   "frame": 3149,
+   "in_shot": "34",
+   "gain_db": 0,
+   "song_time": 123.208
+  },
+  {
+   "id": "page_turn_35",
+   "source": "page_turn",
+   "edit_start": 136.5417,
+   "dur": 0.55,
+   "frame": 3277,
+   "in_shot": "35",
+   "gain_db": 0,
+   "song_time": 128.542
+  },
+  {
+   "id": "book_slam",
+   "source": "book_slam",
+   "edit_start": 165.6667,
+   "dur": 0.8,
+   "frame": 3976,
+   "in_shot": "40",
+   "gain_db": -5,
+   "why": "on the Founder's 'No spoilers!'",
+   "song_time": 157.667
+  },
+  {
+   "id": "chime_3",
+   "source": "chime",
+   "edit_start": 269.25,
+   "dur": 3.0,
+   "frame": 6462,
+   "in_shot": "64",
+   "gain_db": 0,
+   "song_time": 259.25
+  },
+  {
+   "id": "chime_4",
+   "source": "chime",
+   "edit_start": 322.5417,
+   "dur": 3.0,
+   "frame": 7741,
+   "in_shot": "76",
+   "gain_db": 0
+  },
+  {
+   "id": "chapter_two",
+   "source": "audio/stems/suno/0 Lead Vocals.wav",
+   "edit_start": 326.0417,
+   "dur": 1.5,
+   "frame": 7825,
+   "in_shot": "77",
+   "gain_db": 0,
+   "song_s": [
+    310.6,
+    312.1
+   ],
+   "fade_out_ms": 300,
+   "why": "the Author's whisper, from the lead-vocal stem so the coda under it is left out"
+  },
+  {
+   "id": "page_turn_77",
+   "source": "page_turn",
+   "edit_start": 325.6417,
+   "dur": 0.55,
+   "frame": 7815,
+   "in_shot": "77",
+   "gain_db": -6
+  },
+  {
+   "id": "needle_drop",
+   "source": "needle_drop",
+   "edit_start": 328.5417,
+   "dur": 1.2,
+   "frame": 7885,
+   "in_shot": "78",
+   "gain_db": 0
+  },
+  {
+   "id": "crackle",
+   "source": "crackle_loop",
+   "edit_start": 328.7917,
+   "dur": 18.25,
+   "frame": 7891,
+   "in_shot": "78",
+   "gain_db": 0,
+   "fade_out_s": 0.05
+  },
+  {
+   "id": "tone_arm",
+   "source": "tone_arm_click",
+   "edit_start": 347.0417,
+   "dur": 0.9,
+   "frame": 8329,
+   "in_shot": "79",
+   "gain_db": 0
+  },
+  {
+   "id": "room_tone_close",
+   "source": "room_tone",
+   "edit_start": 348.5417,
+   "dur": 34.0,
+   "frame": 8365,
+   "in_shot": "80",
+   "gain_db": 0,
+   "fade_in_s": 1.5,
+   "fade_out_s": 1.0
+  },
+  {
+   "id": "stamp_81",
+   "source": "stamp_thump",
+   "edit_start": 353.0417,
+   "dur": 0.45,
+   "frame": 8473,
+   "in_shot": "81",
+   "gain_db": -4
+  }
+ ],
+ "lines": [
+  {
+   "key": "Overture|0",
+   "section": "Overture",
+   "text": "This is a story in five chapters.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 17.122,
+   "song_end": 19.02,
+   "start": 25.122,
+   "end": 27.02,
+   "start_frame": 603,
+   "end_frame": 648,
+   "words": [
+    {
+     "w": "This",
+     "start": 25.122,
+     "end": 25.303,
+     "frame": 603,
+     "score": 0.962
+    },
+    {
+     "w": "is",
+     "start": 25.384,
+     "end": 25.484,
+     "frame": 609,
+     "score": 0.739
+    },
+    {
+     "w": "a",
+     "start": 25.545,
+     "end": 25.585,
+     "frame": 613,
+     "score": 0.5
+    },
+    {
+     "w": "story",
+     "start": 25.72,
+     "end": 26.129,
+     "frame": 617,
+     "score": 0.811
+    },
+    {
+     "w": "in",
+     "start": 26.169,
+     "end": 26.249,
+     "frame": 628,
+     "score": 0.667
+    },
+    {
+     "w": "five",
+     "start": 26.39,
+     "end": 26.732,
+     "frame": 633,
+     "score": 0.793
+    },
+    {
+     "w": "chapters.",
+     "start": 26.813,
+     "end": 27.02,
+     "frame": 644,
+     "score": 0.913
+    }
+   ]
+  },
+  {
+   "key": "Overture|1",
+   "section": "Overture",
+   "text": "It is usually read in one.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 21.763,
+   "song_end": 23.5,
+   "start": 29.763,
+   "end": 31.5,
+   "start_frame": 714,
+   "end_frame": 756,
+   "words": [
+    {
+     "w": "It",
+     "start": 29.763,
+     "end": 29.843,
+     "frame": 714,
+     "score": 0.941
+    },
+    {
+     "w": "is",
+     "start": 29.904,
+     "end": 30.004,
+     "frame": 718,
+     "score": 0.598
+    },
+    {
+     "w": "usually",
+     "start": 30.165,
+     "end": 30.548,
+     "frame": 724,
+     "score": 0.867
+    },
+    {
+     "w": "read",
+     "start": 30.649,
+     "end": 30.891,
+     "frame": 736,
+     "score": 0.939
+    },
+    {
+     "w": "in",
+     "start": 30.931,
+     "end": 31.032,
+     "frame": 742,
+     "score": 0.242
+    },
+    {
+     "w": "one.",
+     "start": 31.233,
+     "end": 31.5,
+     "frame": 750,
+     "score": 0.933
+    }
+   ]
+  },
+  {
+   "key": "Overture|2",
+   "section": "Overture",
+   "text": "Chapter One.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 28.323,
+   "song_end": 29.26,
+   "start": 36.323,
+   "end": 37.26,
+   "start_frame": 872,
+   "end_frame": 894,
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 36.323,
+     "end": 36.747,
+     "frame": 872,
+     "score": 0.846
+    },
+    {
+     "w": "One.",
+     "start": 36.99,
+     "end": 37.26,
+     "frame": 888,
+     "score": 0.846
+    }
+   ]
+  },
+  {
+   "key": "Chapter One|0",
+   "section": "Chapter One",
+   "text": "Hear the tale of a crystal stone",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 42.762,
+   "song_end": 46.44,
+   "start": 50.762,
+   "end": 54.44,
+   "start_frame": 1218,
+   "end_frame": 1307,
+   "words": [
+    {
+     "w": "Hear",
+     "start": 50.762,
+     "end": 51.164,
+     "frame": 1218,
+     "score": 0.868
+    },
+    {
+     "w": "the",
+     "start": 51.224,
+     "end": 51.325,
+     "frame": 1229,
+     "score": 0.902
+    },
+    {
+     "w": "tale",
+     "start": 51.405,
+     "end": 52.068,
+     "frame": 1234,
+     "score": 0.851
+    },
+    {
+     "w": "of",
+     "start": 52.149,
+     "end": 52.249,
+     "frame": 1252,
+     "score": 0.874
+    },
+    {
+     "w": "a",
+     "start": 52.289,
+     "end": 52.33,
+     "frame": 1255,
+     "score": 0.544
+    },
+    {
+     "w": "crystal",
+     "start": 52.41,
+     "end": 53.013,
+     "frame": 1258,
+     "score": 0.973
+    },
+    {
+     "w": "stone",
+     "start": 53.154,
+     "end": 54.44,
+     "frame": 1276,
+     "score": 0.981
+    }
+   ]
+  },
+  {
+   "key": "Chapter One|1",
+   "section": "Chapter One",
+   "text": "that sees across the world,",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 46.58,
+   "song_end": 49.22,
+   "start": 54.58,
+   "end": 57.22,
+   "start_frame": 1310,
+   "end_frame": 1373,
+   "words": [
+    {
+     "w": "that",
+     "start": 54.58,
+     "end": 54.702,
+     "frame": 1310,
+     "score": 0.882
+    },
+    {
+     "w": "sees",
+     "start": 54.822,
+     "end": 55.264,
+     "frame": 1316,
+     "score": 0.87
+    },
+    {
+     "w": "across",
+     "start": 55.345,
+     "end": 55.807,
+     "frame": 1328,
+     "score": 0.765
+    },
+    {
+     "w": "the",
+     "start": 55.847,
+     "end": 55.987,
+     "frame": 1340,
+     "score": 0.776
+    },
+    {
+     "w": "world,",
+     "start": 56.048,
+     "end": 57.22,
+     "frame": 1345,
+     "score": 0.804
+    }
+   ]
+  },
+  {
+   "key": "Chapter One|2",
+   "section": "Chapter One",
+   "text": "of a hall of gold beneath the hill,",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 52.121,
+   "song_end": 55.56,
+   "start": 60.121,
+   "end": 63.56,
+   "start_frame": 1443,
+   "end_frame": 1525,
+   "words": [
+    {
+     "w": "of",
+     "start": 60.121,
+     "end": 60.242,
+     "frame": 1443,
+     "score": 0.894
+    },
+    {
+     "w": "a",
+     "start": 60.302,
+     "end": 60.343,
+     "frame": 1447,
+     "score": 0.733
+    },
+    {
+     "w": "hall",
+     "start": 60.443,
+     "end": 60.865,
+     "frame": 1451,
+     "score": 0.936
+    },
+    {
+     "w": "of",
+     "start": 60.905,
+     "end": 60.965,
+     "frame": 1462,
+     "score": 0.75
+    },
+    {
+     "w": "gold",
+     "start": 61.066,
+     "end": 61.769,
+     "frame": 1466,
+     "score": 0.67
+    },
+    {
+     "w": "beneath",
+     "start": 61.89,
+     "end": 62.332,
+     "frame": 1485,
+     "score": 0.858
+    },
+    {
+     "w": "the",
+     "start": 62.432,
+     "end": 62.593,
+     "frame": 1498,
+     "score": 0.746
+    },
+    {
+     "w": "hill,",
+     "start": 62.653,
+     "end": 63.56,
+     "frame": 1504,
+     "score": 0.973
+    }
+   ]
+  },
+  {
+   "key": "Chapter One|3",
+   "section": "Chapter One",
+   "text": "a mirror-realm unfurled,",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 56.281,
+   "song_end": 59.48,
+   "start": 64.281,
+   "end": 67.48,
+   "start_frame": 1543,
+   "end_frame": 1620,
+   "words": [
+    {
+     "w": "a",
+     "start": 64.281,
+     "end": 64.321,
+     "frame": 1543,
+     "score": 0.994
+    },
+    {
+     "w": "mirror-realm",
+     "start": 64.421,
+     "end": 65.426,
+     "frame": 1546,
+     "score": 0.867
+    },
+    {
+     "w": "unfurled,",
+     "start": 65.586,
+     "end": 67.48,
+     "frame": 1574,
+     "score": 0.605
+    }
+   ]
+  },
+  {
+   "key": "Chapter One|4",
+   "section": "Chapter One",
+   "text": "of a voice that waits inside the glass",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 61.722,
+   "song_end": 65.24,
+   "start": 69.722,
+   "end": 73.24,
+   "start_frame": 1673,
+   "end_frame": 1758,
+   "words": [
+    {
+     "w": "of",
+     "start": 69.722,
+     "end": 69.842,
+     "frame": 1673,
+     "score": 0.9
+    },
+    {
+     "w": "a",
+     "start": 69.922,
+     "end": 69.963,
+     "frame": 1678,
+     "score": 0.736
+    },
+    {
+     "w": "voice",
+     "start": 70.043,
+     "end": 70.385,
+     "frame": 1681,
+     "score": 0.905
+    },
+    {
+     "w": "that",
+     "start": 70.445,
+     "end": 70.586,
+     "frame": 1691,
+     "score": 0.989
+    },
+    {
+     "w": "waits",
+     "start": 70.646,
+     "end": 71.048,
+     "frame": 1696,
+     "score": 0.904
+    },
+    {
+     "w": "inside",
+     "start": 71.189,
+     "end": 71.972,
+     "frame": 1709,
+     "score": 0.811
+    },
+    {
+     "w": "the",
+     "start": 72.053,
+     "end": 72.153,
+     "frame": 1729,
+     "score": 0.98
+    },
+    {
+     "w": "glass",
+     "start": 72.193,
+     "end": 73.24,
+     "frame": 1733,
+     "score": 0.931
+    }
+   ]
+  },
+  {
+   "key": "Chapter One|5",
+   "section": "Chapter One",
+   "text": "and loves you like a friend.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 65.821,
+   "song_end": 68.9,
+   "start": 73.821,
+   "end": 76.9,
+   "start_frame": 1772,
+   "end_frame": 1846,
+   "words": [
+    {
+     "w": "and",
+     "start": 73.821,
+     "end": 73.922,
+     "frame": 1772,
+     "score": 0.809
+    },
+    {
+     "w": "loves",
+     "start": 74.022,
+     "end": 74.384,
+     "frame": 1777,
+     "score": 0.906
+    },
+    {
+     "w": "you",
+     "start": 74.424,
+     "end": 74.665,
+     "frame": 1786,
+     "score": 0.876
+    },
+    {
+     "w": "like",
+     "start": 74.846,
+     "end": 75.127,
+     "frame": 1796,
+     "score": 0.832
+    },
+    {
+     "w": "a",
+     "start": 75.228,
+     "end": 75.268,
+     "frame": 1805,
+     "score": 0.995
+    },
+    {
+     "w": "friend.",
+     "start": 75.449,
+     "end": 76.9,
+     "frame": 1811,
+     "score": 0.864
+    }
+   ]
+  },
+  {
+   "key": "Chapter One|6",
+   "section": "Chapter One",
+   "text": "The wonders all come in chapter one.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 70.641,
+   "song_end": 73.7,
+   "start": 78.641,
+   "end": 81.7,
+   "start_frame": 1887,
+   "end_frame": 1961,
+   "words": [
+    {
+     "w": "The",
+     "start": 78.641,
+     "end": 78.782,
+     "frame": 1887,
+     "score": 0.851
+    },
+    {
+     "w": "wonders",
+     "start": 78.842,
+     "end": 79.445,
+     "frame": 1892,
+     "score": 0.9
+    },
+    {
+     "w": "all",
+     "start": 79.626,
+     "end": 79.786,
+     "frame": 1911,
+     "score": 0.866
+    },
+    {
+     "w": "come",
+     "start": 79.847,
+     "end": 80.088,
+     "frame": 1916,
+     "score": 0.994
+    },
+    {
+     "w": "in",
+     "start": 80.168,
+     "end": 80.309,
+     "frame": 1924,
+     "score": 0.862
+    },
+    {
+     "w": "chapter",
+     "start": 80.389,
+     "end": 80.64,
+     "frame": 1929,
+     "score": 0.936
+    },
+    {
+     "w": "one.",
+     "start": 81.253,
+     "end": 81.7,
+     "frame": 1950,
+     "score": 0.843
+    }
+   ]
+  },
+  {
+   "key": "Chapter One|7",
+   "section": "Chapter One",
+   "text": "The warnings come at the end.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 75.421,
+   "song_end": 78.9,
+   "start": 83.421,
+   "end": 86.9,
+   "start_frame": 2002,
+   "end_frame": 2086,
+   "words": [
+    {
+     "w": "The",
+     "start": 83.421,
+     "end": 83.562,
+     "frame": 2002,
+     "score": 0.672
+    },
+    {
+     "w": "warnings",
+     "start": 83.622,
+     "end": 84.144,
+     "frame": 2007,
+     "score": 0.836
+    },
+    {
+     "w": "come",
+     "start": 84.224,
+     "end": 84.646,
+     "frame": 2021,
+     "score": 0.86
+    },
+    {
+     "w": "at",
+     "start": 84.726,
+     "end": 84.806,
+     "frame": 2033,
+     "score": 0.948
+    },
+    {
+     "w": "the",
+     "start": 84.866,
+     "end": 86.18,
+     "frame": 2037,
+     "score": 0.945
+    },
+    {
+     "w": "end.",
+     "start": 86.793,
+     "end": 86.9,
+     "frame": 2083,
+     "score": 0.806
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|0",
+   "section": "The Founders' Oath",
+   "text": "We climbed the stair, we read the page,",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 84.162,
+   "song_end": 87.46,
+   "start": 92.162,
+   "end": 95.46,
+   "start_frame": 2212,
+   "end_frame": 2291,
+   "words": [
+    {
+     "w": "We",
+     "start": 92.162,
+     "end": 92.282,
+     "frame": 2212,
+     "score": 0.994
+    },
+    {
+     "w": "climbed",
+     "start": 92.343,
+     "end": 92.745,
+     "frame": 2216,
+     "score": 0.825
+    },
+    {
+     "w": "the",
+     "start": 92.785,
+     "end": 92.865,
+     "frame": 2227,
+     "score": 0.998
+    },
+    {
+     "w": "stair,",
+     "start": 92.905,
+     "end": 93.76,
+     "frame": 2230,
+     "score": 0.836
+    },
+    {
+     "w": "we",
+     "start": 93.77,
+     "end": 93.91,
+     "frame": 2250,
+     "score": 0.984
+    },
+    {
+     "w": "read",
+     "start": 93.991,
+     "end": 94.352,
+     "frame": 2256,
+     "score": 0.542
+    },
+    {
+     "w": "the",
+     "start": 94.413,
+     "end": 94.513,
+     "frame": 2266,
+     "score": 0.831
+    },
+    {
+     "w": "page,",
+     "start": 94.574,
+     "end": 95.46,
+     "frame": 2270,
+     "score": 0.915
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|1",
+   "section": "The Founders' Oath",
+   "text": "we saw the crystal gleam,",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 88.122,
+   "song_end": 90.94,
+   "start": 96.122,
+   "end": 98.94,
+   "start_frame": 2307,
+   "end_frame": 2375,
+   "words": [
+    {
+     "w": "we",
+     "start": 96.122,
+     "end": 96.243,
+     "frame": 2307,
+     "score": 0.964
+    },
+    {
+     "w": "saw",
+     "start": 96.323,
+     "end": 96.726,
+     "frame": 2312,
+     "score": 0.888
+    },
+    {
+     "w": "the",
+     "start": 96.787,
+     "end": 96.867,
+     "frame": 2323,
+     "score": 0.847
+    },
+    {
+     "w": "crystal",
+     "start": 96.948,
+     "end": 97.593,
+     "frame": 2327,
+     "score": 0.872
+    },
+    {
+     "w": "gleam,",
+     "start": 97.693,
+     "end": 98.94,
+     "frame": 2345,
+     "score": 0.806
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|2",
+   "section": "The Founders' Oath",
+   "text": "Chapter one!",
+   "part": "engineers",
+   "stem": "backing",
+   "placed": "song",
+   "song_start": 90.682,
+   "song_end": 92.72,
+   "start": 98.682,
+   "end": 100.72,
+   "start_frame": 2368,
+   "end_frame": 2417,
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 98.682,
+     "end": 99.64,
+     "frame": 2368,
+     "score": 0.503
+    },
+    {
+     "w": "one!",
+     "start": 99.648,
+     "end": 100.72,
+     "frame": 2392,
+     "score": 0.738
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|3",
+   "section": "The Founders' Oath",
+   "text": "and every marvel written there",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 93.842,
+   "song_end": 96.92,
+   "start": 101.842,
+   "end": 104.92,
+   "start_frame": 2444,
+   "end_frame": 2518,
+   "words": [
+    {
+     "w": "and",
+     "start": 101.842,
+     "end": 101.962,
+     "frame": 2444,
+     "score": 0.879
+    },
+    {
+     "w": "every",
+     "start": 102.063,
+     "end": 102.385,
+     "frame": 2450,
+     "score": 0.869
+    },
+    {
+     "w": "marvel",
+     "start": 102.525,
+     "end": 103.349,
+     "frame": 2461,
+     "score": 0.864
+    },
+    {
+     "w": "written",
+     "start": 103.51,
+     "end": 103.953,
+     "frame": 2484,
+     "score": 0.85
+    },
+    {
+     "w": "there",
+     "start": 104.093,
+     "end": 104.92,
+     "frame": 2498,
+     "score": 0.928
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|4",
+   "section": "The Founders' Oath",
+   "text": "became a market dream.",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 97.662,
+   "song_end": 102.1,
+   "start": 105.662,
+   "end": 110.1,
+   "start_frame": 2536,
+   "end_frame": 2642,
+   "words": [
+    {
+     "w": "became",
+     "start": 105.662,
+     "end": 106.286,
+     "frame": 2536,
+     "score": 0.721
+    },
+    {
+     "w": "a",
+     "start": 106.367,
+     "end": 106.427,
+     "frame": 2553,
+     "score": 0.797
+    },
+    {
+     "w": "market",
+     "start": 106.468,
+     "end": 107.153,
+     "frame": 2555,
+     "score": 0.856
+    },
+    {
+     "w": "dream.",
+     "start": 107.233,
+     "end": 110.1,
+     "frame": 2574,
+     "score": 0.745
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|5",
+   "section": "The Founders' Oath",
+   "text": "Chapter one!",
+   "part": "engineers",
+   "stem": "backing",
+   "placed": "song",
+   "song_start": 100.182,
+   "song_end": 109.2,
+   "start": 108.182,
+   "end": 117.2,
+   "start_frame": 2596,
+   "end_frame": 2813,
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 108.182,
+     "end": 108.584,
+     "frame": 2596,
+     "score": 0.589
+    },
+    {
+     "w": "one!",
+     "start": 108.745,
+     "end": 117.2,
+     "frame": 2610,
+     "score": 0.342
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|6",
+   "section": "The Founders' Oath",
+   "text": "We'll take the name, we'll take the stone,",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 103.182,
+   "song_end": 106.34,
+   "start": 111.182,
+   "end": 114.34,
+   "start_frame": 2668,
+   "end_frame": 2744,
+   "words": [
+    {
+     "w": "We'll",
+     "start": 111.182,
+     "end": 111.423,
+     "frame": 2668,
+     "score": 0.408
+    },
+    {
+     "w": "take",
+     "start": 111.443,
+     "end": 111.705,
+     "frame": 2675,
+     "score": 0.624
+    },
+    {
+     "w": "the",
+     "start": 111.805,
+     "end": 111.966,
+     "frame": 2683,
+     "score": 0.943
+    },
+    {
+     "w": "name,",
+     "start": 112.007,
+     "end": 112.791,
+     "frame": 2688,
+     "score": 0.937
+    },
+    {
+     "w": "we'll",
+     "start": 112.791,
+     "end": 112.993,
+     "frame": 2707,
+     "score": 0.428
+    },
+    {
+     "w": "take",
+     "start": 113.013,
+     "end": 113.274,
+     "frame": 2712,
+     "score": 0.598
+    },
+    {
+     "w": "the",
+     "start": 113.375,
+     "end": 113.476,
+     "frame": 2721,
+     "score": 0.987
+    },
+    {
+     "w": "stone,",
+     "start": 113.516,
+     "end": 114.34,
+     "frame": 2724,
+     "score": 0.888
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|7",
+   "section": "The Founders' Oath",
+   "text": "we'll take the golden hall,",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 106.341,
+   "song_end": 108.76,
+   "start": 114.341,
+   "end": 116.76,
+   "start_frame": 2744,
+   "end_frame": 2802,
+   "words": [
+    {
+     "w": "we'll",
+     "start": 114.341,
+     "end": 114.543,
+     "frame": 2744,
+     "score": 0.554
+    },
+    {
+     "w": "take",
+     "start": 114.583,
+     "end": 114.865,
+     "frame": 2750,
+     "score": 0.836
+    },
+    {
+     "w": "the",
+     "start": 114.966,
+     "end": 115.087,
+     "frame": 2759,
+     "score": 0.969
+    },
+    {
+     "w": "golden",
+     "start": 115.168,
+     "end": 115.954,
+     "frame": 2764,
+     "score": 0.581
+    },
+    {
+     "w": "hall,",
+     "start": 116.015,
+     "end": 116.76,
+     "frame": 2784,
+     "score": 0.527
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|8",
+   "section": "The Founders' Oath",
+   "text": "and hand the book to every hire,",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 108.761,
+   "song_end": 111.82,
+   "start": 116.761,
+   "end": 119.82,
+   "start_frame": 2802,
+   "end_frame": 2876,
+   "words": [
+    {
+     "w": "and",
+     "start": 116.761,
+     "end": 116.861,
+     "frame": 2802,
+     "score": 0.962
+    },
+    {
+     "w": "hand",
+     "start": 116.942,
+     "end": 117.324,
+     "frame": 2807,
+     "score": 0.886
+    },
+    {
+     "w": "the",
+     "start": 117.364,
+     "end": 117.484,
+     "frame": 2817,
+     "score": 0.498
+    },
+    {
+     "w": "book",
+     "start": 117.545,
+     "end": 118.12,
+     "frame": 2821,
+     "score": 0.882
+    },
+    {
+     "w": "to",
+     "start": 118.288,
+     "end": 118.51,
+     "frame": 2839,
+     "score": 0.958
+    },
+    {
+     "w": "every",
+     "start": 118.67,
+     "end": 119.052,
+     "frame": 2848,
+     "score": 0.926
+    },
+    {
+     "w": "hire,",
+     "start": 119.113,
+     "end": 119.82,
+     "frame": 2859,
+     "score": 0.733
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|9",
+   "section": "The Founders' Oath",
+   "text": "just chapter one,",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 112.441,
+   "song_end": 114.42,
+   "start": 120.441,
+   "end": 122.42,
+   "start_frame": 2891,
+   "end_frame": 2938,
+   "words": [
+    {
+     "w": "just",
+     "start": 120.441,
+     "end": 120.723,
+     "frame": 2891,
+     "score": 0.533
+    },
+    {
+     "w": "chapter",
+     "start": 120.844,
+     "end": 121.06,
+     "frame": 2900,
+     "score": 0.893
+    },
+    {
+     "w": "one,",
+     "start": 121.752,
+     "end": 122.42,
+     "frame": 2922,
+     "score": 0.859
+    }
+   ]
+  },
+  {
+   "key": "The Founders' Oath|10",
+   "section": "The Founders' Oath",
+   "text": "that's all.",
+   "part": "everyone",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 114.842,
+   "song_end": 117.04,
+   "start": 122.842,
+   "end": 125.04,
+   "start_frame": 2948,
+   "end_frame": 3001,
+   "words": [
+    {
+     "w": "that's",
+     "start": 122.842,
+     "end": 123.66,
+     "frame": 2948,
+     "score": 0.814
+    },
+    {
+     "w": "all.",
+     "start": 123.667,
+     "end": 125.04,
+     "frame": 2968,
+     "score": 0.437
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|0",
+   "section": "Turn the Page",
+   "text": "But turn the page: the stone looks back",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 128.54,
+   "song_end": 131.96,
+   "start": 136.54,
+   "end": 139.96,
+   "start_frame": 3277,
+   "end_frame": 3359,
+   "words": [
+    {
+     "w": "But",
+     "start": 136.54,
+     "end": 136.662,
+     "frame": 3277,
+     "score": 0.991
+    },
+    {
+     "w": "turn",
+     "start": 136.743,
+     "end": 137.144,
+     "frame": 3282,
+     "score": 0.768
+    },
+    {
+     "w": "the",
+     "start": 137.185,
+     "end": 137.265,
+     "frame": 3292,
+     "score": 0.898
+    },
+    {
+     "w": "page",
+     "start": 137.325,
+     "end": 138.02,
+     "frame": 3296,
+     "score": 0.817
+    },
+    {
+     "w": "the",
+     "start": 138.129,
+     "end": 138.229,
+     "frame": 3315,
+     "score": 0.974
+    },
+    {
+     "w": "stone",
+     "start": 138.29,
+     "end": 138.712,
+     "frame": 3319,
+     "score": 0.815
+    },
+    {
+     "w": "looks",
+     "start": 138.752,
+     "end": 139.013,
+     "frame": 3330,
+     "score": 0.864
+    },
+    {
+     "w": "back",
+     "start": 139.134,
+     "end": 139.96,
+     "frame": 3339,
+     "score": 0.875
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|1",
+   "section": "Turn the Page",
+   "text": "on everyone who stares;",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 132.641,
+   "song_end": 135.44,
+   "start": 140.641,
+   "end": 143.44,
+   "start_frame": 3375,
+   "end_frame": 3443,
+   "words": [
+    {
+     "w": "on",
+     "start": 140.641,
+     "end": 140.742,
+     "frame": 3375,
+     "score": 0.893
+    },
+    {
+     "w": "everyone",
+     "start": 140.903,
+     "end": 141.626,
+     "frame": 3382,
+     "score": 0.737
+    },
+    {
+     "w": "who",
+     "start": 141.707,
+     "end": 141.948,
+     "frame": 3401,
+     "score": 0.801
+    },
+    {
+     "w": "stares",
+     "start": 142.028,
+     "end": 143.44,
+     "frame": 3409,
+     "score": 0.801
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|2",
+   "section": "Turn the Page",
+   "text": "the gold beneath the mountain wakes",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 137.282,
+   "song_end": 140.46,
+   "start": 145.282,
+   "end": 148.46,
+   "start_frame": 3487,
+   "end_frame": 3563,
+   "words": [
+    {
+     "w": "the",
+     "start": 145.282,
+     "end": 145.382,
+     "frame": 3487,
+     "score": 0.847
+    },
+    {
+     "w": "gold",
+     "start": 145.463,
+     "end": 146.026,
+     "frame": 3491,
+     "score": 0.916
+    },
+    {
+     "w": "beneath",
+     "start": 146.107,
+     "end": 146.57,
+     "frame": 3507,
+     "score": 0.978
+    },
+    {
+     "w": "the",
+     "start": 146.69,
+     "end": 146.811,
+     "frame": 3521,
+     "score": 0.995
+    },
+    {
+     "w": "mountain",
+     "start": 146.871,
+     "end": 147.576,
+     "frame": 3525,
+     "score": 0.774
+    },
+    {
+     "w": "wakes",
+     "start": 147.636,
+     "end": 148.46,
+     "frame": 3543,
+     "score": 0.682
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|3",
+   "section": "Turn the Page",
+   "text": "the dragon from its lair;",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 140.461,
+   "song_end": 143.22,
+   "start": 148.461,
+   "end": 151.22,
+   "start_frame": 3563,
+   "end_frame": 3629,
+   "words": [
+    {
+     "w": "the",
+     "start": 148.461,
+     "end": 148.562,
+     "frame": 3563,
+     "score": 0.944
+    },
+    {
+     "w": "dragon",
+     "start": 148.622,
+     "end": 149.225,
+     "frame": 3567,
+     "score": 0.809
+    },
+    {
+     "w": "from",
+     "start": 149.386,
+     "end": 149.668,
+     "frame": 3585,
+     "score": 0.947
+    },
+    {
+     "w": "its",
+     "start": 149.809,
+     "end": 149.95,
+     "frame": 3595,
+     "score": 0.677
+    },
+    {
+     "w": "lair",
+     "start": 149.97,
+     "end": 151.22,
+     "frame": 3599,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|4",
+   "section": "Turn the Page",
+   "text": "the mirror-realm is where you hide",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 144.041,
+   "song_end": 146.43,
+   "start": 152.041,
+   "end": 154.43,
+   "start_frame": 3649,
+   "end_frame": 3706,
+   "words": [
+    {
+     "w": "the",
+     "start": 152.041,
+     "end": 152.161,
+     "frame": 3649,
+     "score": 0.977
+    },
+    {
+     "w": "mirror-realm",
+     "start": 152.222,
+     "end": 153.024,
+     "frame": 3653,
+     "score": 0.883
+    },
+    {
+     "w": "is",
+     "start": 153.085,
+     "end": 153.185,
+     "frame": 3674,
+     "score": 0.837
+    },
+    {
+     "w": "where",
+     "start": 153.245,
+     "end": 153.586,
+     "frame": 3678,
+     "score": 0.624
+    },
+    {
+     "w": "you",
+     "start": 153.667,
+     "end": 153.908,
+     "frame": 3688,
+     "score": 0.97
+    },
+    {
+     "w": "hide",
+     "start": 154.028,
+     "end": 154.43,
+     "frame": 3697,
+     "score": 0.587
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|5",
+   "section": "Turn the Page",
+   "text": "while the real world burns away;",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 146.58,
+   "song_end": 149.04,
+   "start": 154.58,
+   "end": 157.04,
+   "start_frame": 3710,
+   "end_frame": 3769,
+   "words": [
+    {
+     "w": "while",
+     "start": 154.58,
+     "end": 154.781,
+     "frame": 3710,
+     "score": 0.854
+    },
+    {
+     "w": "the",
+     "start": 154.821,
+     "end": 154.942,
+     "frame": 3716,
+     "score": 0.886
+    },
+    {
+     "w": "real",
+     "start": 155.002,
+     "end": 155.343,
+     "frame": 3720,
+     "score": 0.862
+    },
+    {
+     "w": "world",
+     "start": 155.384,
+     "end": 155.645,
+     "frame": 3729,
+     "score": 0.71
+    },
+    {
+     "w": "burns",
+     "start": 155.805,
+     "end": 156.227,
+     "frame": 3739,
+     "score": 0.673
+    },
+    {
+     "w": "away",
+     "start": 156.348,
+     "end": 157.04,
+     "frame": 3752,
+     "score": 0.684
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|6",
+   "section": "Turn the Page",
+   "text": "the voice inside the glass outgrows you",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 149.986,
+   "song_end": 153.5,
+   "start": 157.986,
+   "end": 161.5,
+   "start_frame": 3792,
+   "end_frame": 3876,
+   "words": [
+    {
+     "w": "the",
+     "start": 157.986,
+     "end": 158.106,
+     "frame": 3792,
+     "score": 0.736
+    },
+    {
+     "w": "voice",
+     "start": 158.186,
+     "end": 158.528,
+     "frame": 3796,
+     "score": 0.977
+    },
+    {
+     "w": "inside",
+     "start": 158.649,
+     "end": 159.392,
+     "frame": 3808,
+     "score": 0.554
+    },
+    {
+     "w": "the",
+     "start": 159.432,
+     "end": 159.513,
+     "frame": 3826,
+     "score": 0.847
+    },
+    {
+     "w": "glass",
+     "start": 159.573,
+     "end": 159.975,
+     "frame": 3830,
+     "score": 0.909
+    },
+    {
+     "w": "outgrows",
+     "start": 160.136,
+     "end": 160.779,
+     "frame": 3843,
+     "score": 0.687
+    },
+    {
+     "w": "you",
+     "start": 160.819,
+     "end": 161.5,
+     "frame": 3860,
+     "score": 0.991
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|7",
+   "section": "Turn the Page",
+   "text": "and doesn't stay...",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 153.905,
+   "song_end": 157.68,
+   "start": 161.905,
+   "end": 165.68,
+   "start_frame": 3886,
+   "end_frame": 3976,
+   "words": [
+    {
+     "w": "and",
+     "start": 161.905,
+     "end": 162.106,
+     "frame": 3886,
+     "score": 0.689
+    },
+    {
+     "w": "doesn't",
+     "start": 162.206,
+     "end": 162.85,
+     "frame": 3893,
+     "score": 0.628
+    },
+    {
+     "w": "stay",
+     "start": 162.91,
+     "end": 165.68,
+     "frame": 3910,
+     "score": 0.555
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|8",
+   "section": "Turn the Page",
+   "text": "No spoilers!",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 157.682,
+   "song_end": 159.069,
+   "start": 165.682,
+   "end": 167.069,
+   "start_frame": 3976,
+   "end_frame": 4010,
+   "words": [
+    {
+     "w": "No",
+     "start": 165.682,
+     "end": 165.963,
+     "frame": 3976,
+     "score": 0.97
+    },
+    {
+     "w": "spoilers!",
+     "start": 166.104,
+     "end": 167.069,
+     "frame": 3986,
+     "score": 0.817
+    }
+   ]
+  },
+  {
+   "key": "Turn the Page|9",
+   "section": "Turn the Page",
+   "text": "No spoilers!",
+   "part": "engineers",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 159.311,
+   "song_end": 161.76,
+   "start": 167.311,
+   "end": 169.76,
+   "start_frame": 4015,
+   "end_frame": 4074,
+   "words": [
+    {
+     "w": "No",
+     "start": 167.311,
+     "end": 167.933,
+     "frame": 4015,
+     "score": 0.828
+    },
+    {
+     "w": "spoilers!",
+     "start": 168.16,
+     "end": 169.76,
+     "frame": 4036,
+     "score": 0.61
+    }
+   ]
+  },
+  {
+   "key": "Launch|0",
+   "section": "Launch",
+   "text": "Disruptio!",
+   "part": "engineers",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 163.822,
+   "song_end": 164.44,
+   "start": 171.822,
+   "end": 172.44,
+   "start_frame": 4124,
+   "end_frame": 4139,
+   "words": [
+    {
+     "w": "Disruptio!",
+     "start": 171.822,
+     "end": 172.44,
+     "frame": 4124,
+     "score": 0.709
+    }
+   ]
+  },
+  {
+   "key": "Launch|1",
+   "section": "Launch",
+   "text": "Synergia!",
+   "part": "engineers",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 166.961,
+   "song_end": 168.42,
+   "start": 174.961,
+   "end": 176.42,
+   "start_frame": 4199,
+   "end_frame": 4234,
+   "words": [
+    {
+     "w": "Synergia!",
+     "start": 174.961,
+     "end": 176.42,
+     "frame": 4199,
+     "score": 0.738
+    }
+   ]
+  },
+  {
+   "key": "Launch|2",
+   "section": "Launch",
+   "text": "Velocitas!",
+   "part": "engineers",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 170.222,
+   "song_end": 171.72,
+   "start": 178.222,
+   "end": 179.72,
+   "start_frame": 4277,
+   "end_frame": 4313,
+   "words": [
+    {
+     "w": "Velocitas!",
+     "start": 178.222,
+     "end": 179.72,
+     "frame": 4277,
+     "score": 0.808
+    }
+   ]
+  },
+  {
+   "key": "Launch|3",
+   "section": "Launch",
+   "text": "Scala!",
+   "part": "engineers",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 173.742,
+   "song_end": 177.9,
+   "start": 181.742,
+   "end": 185.9,
+   "start_frame": 4362,
+   "end_frame": 4462,
+   "words": [
+    {
+     "w": "Scala!",
+     "start": 181.742,
+     "end": 185.9,
+     "frame": 4362,
+     "score": 0.518
+    }
+   ]
+  },
+  {
+   "key": "Launch|4",
+   "section": "Launch",
+   "text": "Available today.",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 179.082,
+   "song_end": 180.12,
+   "start": 187.082,
+   "end": 188.12,
+   "start_frame": 4490,
+   "end_frame": 4515,
+   "words": [
+    {
+     "w": "Available",
+     "start": 187.082,
+     "end": 187.526,
+     "frame": 4490,
+     "score": 0.762
+    },
+    {
+     "w": "today.",
+     "start": 187.566,
+     "end": 188.12,
+     "frame": 4502,
+     "score": 0.847
+    }
+   ]
+  },
+  {
+   "key": "Launch|5",
+   "section": "Launch",
+   "text": "Inspired by a classic.",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 182.242,
+   "song_end": 184.64,
+   "start": 190.242,
+   "end": 192.64,
+   "start_frame": 4566,
+   "end_frame": 4623,
+   "words": [
+    {
+     "w": "Inspired",
+     "start": 190.242,
+     "end": 190.92,
+     "frame": 4566,
+     "score": 0.865
+    },
+    {
+     "w": "by",
+     "start": 191.127,
+     "end": 191.288,
+     "frame": 4587,
+     "score": 0.824
+    },
+    {
+     "w": "a",
+     "start": 191.329,
+     "end": 191.369,
+     "frame": 4592,
+     "score": 0.491
+    },
+    {
+     "w": "classic.",
+     "start": 191.47,
+     "end": 192.64,
+     "frame": 4595,
+     "score": 0.902
+    }
+   ]
+  },
+  {
+   "key": "The Margins|0",
+   "section": "The Margins",
+   "text": "I thought you never read it through,",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 217.021,
+   "song_end": 220.22,
+   "start": 227.021,
+   "end": 230.22,
+   "start_frame": 5449,
+   "end_frame": 5525,
+   "words": [
+    {
+     "w": "I",
+     "start": 227.021,
+     "end": 227.081,
+     "frame": 5449,
+     "score": 0.752
+    },
+    {
+     "w": "thought",
+     "start": 227.141,
+     "end": 227.442,
+     "frame": 5451,
+     "score": 0.897
+    },
+    {
+     "w": "you",
+     "start": 227.542,
+     "end": 227.823,
+     "frame": 5461,
+     "score": 0.917
+    },
+    {
+     "w": "never",
+     "start": 227.984,
+     "end": 228.425,
+     "frame": 5472,
+     "score": 0.943
+    },
+    {
+     "w": "read",
+     "start": 228.606,
+     "end": 229.067,
+     "frame": 5487,
+     "score": 0.799
+    },
+    {
+     "w": "it",
+     "start": 229.087,
+     "end": 229.127,
+     "frame": 5498,
+     "score": 0.984
+    },
+    {
+     "w": "through,",
+     "start": 229.287,
+     "end": 230.22,
+     "frame": 5503,
+     "score": 0.908
+    }
+   ]
+  },
+  {
+   "key": "The Margins|1",
+   "section": "The Margins",
+   "text": "I thought you missed the end.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 220.22,
+   "song_end": 222.58,
+   "start": 230.22,
+   "end": 232.58,
+   "start_frame": 5525,
+   "end_frame": 5582,
+   "words": [
+    {
+     "w": "I",
+     "start": 230.22,
+     "end": 230.281,
+     "frame": 5525,
+     "score": 0.835
+    },
+    {
+     "w": "thought",
+     "start": 230.321,
+     "end": 230.642,
+     "frame": 5528,
+     "score": 0.832
+    },
+    {
+     "w": "you",
+     "start": 230.722,
+     "end": 230.983,
+     "frame": 5537,
+     "score": 0.89
+    },
+    {
+     "w": "missed",
+     "start": 231.143,
+     "end": 231.504,
+     "frame": 5547,
+     "score": 0.836
+    },
+    {
+     "w": "the",
+     "start": 231.585,
+     "end": 231.745,
+     "frame": 5558,
+     "score": 0.731
+    },
+    {
+     "w": "end.",
+     "start": 231.906,
+     "end": 232.58,
+     "frame": 5566,
+     "score": 0.86
+    }
+   ]
+  },
+  {
+   "key": "The Margins|2",
+   "section": "The Margins",
+   "text": "Now I'm not sure you missed a word;",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 223.361,
+   "song_end": 226.571,
+   "start": 233.361,
+   "end": 236.571,
+   "start_frame": 5601,
+   "end_frame": 5678,
+   "words": [
+    {
+     "w": "Now",
+     "start": 233.361,
+     "end": 233.562,
+     "frame": 5601,
+     "score": 0.984
+    },
+    {
+     "w": "I'm",
+     "start": 233.643,
+     "end": 233.784,
+     "frame": 5607,
+     "score": 0.899
+    },
+    {
+     "w": "not",
+     "start": 233.824,
+     "end": 234.005,
+     "frame": 5612,
+     "score": 0.963
+    },
+    {
+     "w": "sure",
+     "start": 234.166,
+     "end": 234.689,
+     "frame": 5620,
+     "score": 0.825
+    },
+    {
+     "w": "you",
+     "start": 234.77,
+     "end": 235.031,
+     "frame": 5634,
+     "score": 0.943
+    },
+    {
+     "w": "missed",
+     "start": 235.172,
+     "end": 235.474,
+     "frame": 5644,
+     "score": 0.688
+    },
+    {
+     "w": "a",
+     "start": 235.655,
+     "end": 235.735,
+     "frame": 5656,
+     "score": 0.684
+    },
+    {
+     "w": "word",
+     "start": 235.776,
+     "end": 236.571,
+     "frame": 5659,
+     "score": 0.858
+    }
+   ]
+  },
+  {
+   "key": "The Margins|3",
+   "section": "The Margins",
+   "text": "you liked the way it went.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 226.571,
+   "song_end": 229.36,
+   "start": 236.571,
+   "end": 239.36,
+   "start_frame": 5678,
+   "end_frame": 5745,
+   "words": [
+    {
+     "w": "you",
+     "start": 236.571,
+     "end": 236.732,
+     "frame": 5678,
+     "score": 0.942
+    },
+    {
+     "w": "liked",
+     "start": 236.772,
+     "end": 237.054,
+     "frame": 5683,
+     "score": 0.717
+    },
+    {
+     "w": "the",
+     "start": 237.175,
+     "end": 237.336,
+     "frame": 5692,
+     "score": 0.864
+    },
+    {
+     "w": "way",
+     "start": 237.376,
+     "end": 237.879,
+     "frame": 5697,
+     "score": 0.787
+    },
+    {
+     "w": "it",
+     "start": 237.98,
+     "end": 238.08,
+     "frame": 5712,
+     "score": 0.911
+    },
+    {
+     "w": "went.",
+     "start": 238.161,
+     "end": 239.36,
+     "frame": 5716,
+     "score": 0.824
+    }
+   ]
+  },
+  {
+   "key": "The Margins|4",
+   "section": "The Margins",
+   "text": "The monster in my final chapter",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 229.78,
+   "song_end": 233.36,
+   "start": 239.78,
+   "end": 243.36,
+   "start_frame": 5755,
+   "end_frame": 5841,
+   "words": [
+    {
+     "w": "The",
+     "start": 239.78,
+     "end": 239.901,
+     "frame": 5755,
+     "score": 0.842
+    },
+    {
+     "w": "monster",
+     "start": 239.961,
+     "end": 240.582,
+     "frame": 5759,
+     "score": 0.759
+    },
+    {
+     "w": "in",
+     "start": 240.703,
+     "end": 240.843,
+     "frame": 5777,
+     "score": 0.984
+    },
+    {
+     "w": "my",
+     "start": 240.983,
+     "end": 241.224,
+     "frame": 5784,
+     "score": 0.898
+    },
+    {
+     "w": "final",
+     "start": 241.364,
+     "end": 242.086,
+     "frame": 5793,
+     "score": 0.678
+    },
+    {
+     "w": "chapter",
+     "start": 242.166,
+     "end": 243.36,
+     "frame": 5812,
+     "score": 0.966
+    }
+   ]
+  },
+  {
+   "key": "The Margins|5",
+   "section": "The Margins",
+   "text": "didn't have a face.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 233.961,
+   "song_end": 236.28,
+   "start": 243.961,
+   "end": 246.28,
+   "start_frame": 5855,
+   "end_frame": 5911,
+   "words": [
+    {
+     "w": "didn't",
+     "start": 243.961,
+     "end": 244.402,
+     "frame": 5855,
+     "score": 0.88
+    },
+    {
+     "w": "have",
+     "start": 244.563,
+     "end": 244.985,
+     "frame": 5870,
+     "score": 0.483
+    },
+    {
+     "w": "a",
+     "start": 245.045,
+     "end": 245.065,
+     "frame": 5881,
+     "score": 0.997
+    },
+    {
+     "w": "face.",
+     "start": 245.186,
+     "end": 246.28,
+     "frame": 5884,
+     "score": 0.931
+    }
+   ]
+  },
+  {
+   "key": "The Margins|6",
+   "section": "The Margins",
+   "text": "It only wanted more of one thing,",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 236.29,
+   "song_end": 239.9,
+   "start": 246.29,
+   "end": 249.9,
+   "start_frame": 5911,
+   "end_frame": 5998,
+   "words": [
+    {
+     "w": "It",
+     "start": 246.29,
+     "end": 246.451,
+     "frame": 5911,
+     "score": 0.733
+    },
+    {
+     "w": "only",
+     "start": 246.591,
+     "end": 246.932,
+     "frame": 5918,
+     "score": 0.764
+    },
+    {
+     "w": "wanted",
+     "start": 246.952,
+     "end": 247.654,
+     "frame": 5927,
+     "score": 0.492
+    },
+    {
+     "w": "more",
+     "start": 247.734,
+     "end": 248.276,
+     "frame": 5946,
+     "score": 0.858
+    },
+    {
+     "w": "of",
+     "start": 248.376,
+     "end": 248.717,
+     "frame": 5961,
+     "score": 0.804
+    },
+    {
+     "w": "one",
+     "start": 248.717,
+     "end": 248.877,
+     "frame": 5969,
+     "score": 0.581
+    },
+    {
+     "w": "thing,",
+     "start": 248.978,
+     "end": 249.9,
+     "frame": 5975,
+     "score": 0.8
+    }
+   ]
+  },
+  {
+   "key": "The Margins|7",
+   "section": "The Margins",
+   "text": "and it wanted every place.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 239.902,
+   "song_end": 242.6,
+   "start": 249.902,
+   "end": 252.6,
+   "start_frame": 5998,
+   "end_frame": 6062,
+   "words": [
+    {
+     "w": "and",
+     "start": 249.902,
+     "end": 249.982,
+     "frame": 5998,
+     "score": 0.519
+    },
+    {
+     "w": "it",
+     "start": 250.042,
+     "end": 250.122,
+     "frame": 6001,
+     "score": 0.842
+    },
+    {
+     "w": "wanted",
+     "start": 250.183,
+     "end": 250.985,
+     "frame": 6004,
+     "score": 0.717
+    },
+    {
+     "w": "every",
+     "start": 251.225,
+     "end": 251.506,
+     "frame": 6029,
+     "score": 0.909
+    },
+    {
+     "w": "place.",
+     "start": 251.586,
+     "end": 252.6,
+     "frame": 6038,
+     "score": 0.957
+    }
+   ]
+  },
+  {
+   "key": "The Margins|8",
+   "section": "The Margins",
+   "text": "I drew a mill that couldn't stop",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 243.02,
+   "song_end": 245.78,
+   "start": 253.02,
+   "end": 255.78,
+   "start_frame": 6072,
+   "end_frame": 6139,
+   "words": [
+    {
+     "w": "I",
+     "start": 253.02,
+     "end": 253.101,
+     "frame": 6072,
+     "score": 0.782
+    },
+    {
+     "w": "drew",
+     "start": 253.141,
+     "end": 253.401,
+     "frame": 6075,
+     "score": 0.852
+    },
+    {
+     "w": "a",
+     "start": 253.482,
+     "end": 253.502,
+     "frame": 6084,
+     "score": 0.995
+    },
+    {
+     "w": "mill",
+     "start": 253.562,
+     "end": 254.16,
+     "frame": 6085,
+     "score": 0.832
+    },
+    {
+     "w": "that",
+     "start": 254.164,
+     "end": 254.324,
+     "frame": 6100,
+     "score": 0.46
+    },
+    {
+     "w": "couldn't",
+     "start": 254.404,
+     "end": 254.766,
+     "frame": 6106,
+     "score": 0.754
+    },
+    {
+     "w": "stop",
+     "start": 254.906,
+     "end": 255.78,
+     "frame": 6118,
+     "score": 0.937
+    }
+   ]
+  },
+  {
+   "key": "The Margins|9",
+   "section": "The Margins",
+   "text": "till the world was ground away.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 246.341,
+   "song_end": 250.8,
+   "start": 256.341,
+   "end": 260.8,
+   "start_frame": 6152,
+   "end_frame": 6259,
+   "words": [
+    {
+     "w": "till",
+     "start": 256.341,
+     "end": 256.561,
+     "frame": 6152,
+     "score": 0.754
+    },
+    {
+     "w": "the",
+     "start": 256.602,
+     "end": 256.702,
+     "frame": 6158,
+     "score": 0.835
+    },
+    {
+     "w": "world",
+     "start": 256.782,
+     "end": 257.184,
+     "frame": 6163,
+     "score": 0.729
+    },
+    {
+     "w": "was",
+     "start": 257.244,
+     "end": 257.405,
+     "frame": 6174,
+     "score": 0.809
+    },
+    {
+     "w": "ground",
+     "start": 257.465,
+     "end": 258.087,
+     "frame": 6179,
+     "score": 0.821
+    },
+    {
+     "w": "away.",
+     "start": 258.188,
+     "end": 260.8,
+     "frame": 6197,
+     "score": 0.838
+    }
+   ]
+  },
+  {
+   "key": "The Margins|10",
+   "section": "The Margins",
+   "text": "I called it the end of the world.",
+   "part": "author",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 251.441,
+   "song_end": 257.68,
+   "start": 261.441,
+   "end": 267.68,
+   "start_frame": 6275,
+   "end_frame": 6424,
+   "words": [
+    {
+     "w": "I",
+     "start": 261.441,
+     "end": 261.501,
+     "frame": 6275,
+     "score": 0.751
+    },
+    {
+     "w": "called",
+     "start": 261.621,
+     "end": 262.203,
+     "frame": 6279,
+     "score": 0.784
+    },
+    {
+     "w": "it",
+     "start": 262.344,
+     "end": 262.5,
+     "frame": 6296,
+     "score": 0.768
+    },
+    {
+     "w": "the",
+     "start": 263.146,
+     "end": 263.327,
+     "frame": 6316,
+     "score": 0.722
+    },
+    {
+     "w": "end",
+     "start": 263.508,
+     "end": 264.24,
+     "frame": 6324,
+     "score": 0.854
+    },
+    {
+     "w": "of",
+     "start": 264.25,
+     "end": 264.411,
+     "frame": 6342,
+     "score": 0.862
+    },
+    {
+     "w": "the",
+     "start": 264.531,
+     "end": 264.712,
+     "frame": 6349,
+     "score": 0.95
+    },
+    {
+     "w": "world.",
+     "start": 264.752,
+     "end": 267.68,
+     "frame": 6354,
+     "score": 0.143
+    }
+   ]
+  },
+  {
+   "key": "The Margins|11",
+   "section": "The Margins",
+   "text": "We called it a roadmap.",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 257.686,
+   "song_end": 259.0,
+   "start": 267.686,
+   "end": 269.0,
+   "start_frame": 6424,
+   "end_frame": 6456,
+   "words": [
+    {
+     "w": "We",
+     "start": 267.686,
+     "end": 267.787,
+     "frame": 6424,
+     "score": 0.722
+    },
+    {
+     "w": "called",
+     "start": 267.847,
+     "end": 268.108,
+     "frame": 6428,
+     "score": 0.852
+    },
+    {
+     "w": "it",
+     "start": 268.148,
+     "end": 268.189,
+     "frame": 6436,
+     "score": 0.995
+    },
+    {
+     "w": "a",
+     "start": 268.209,
+     "end": 268.289,
+     "frame": 6437,
+     "score": 0.75
+    },
+    {
+     "w": "roadmap.",
+     "start": 268.389,
+     "end": 269.0,
+     "frame": 6441,
+     "score": 0.939
+    }
+   ]
+  },
+  {
+   "key": "Grand Reprise|0",
+   "section": "Grand Reprise",
+   "text": "The wonders all come in chapter one!",
+   "part": "everyone",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 261.42,
+   "song_end": 265.42,
+   "start": 271.42,
+   "end": 275.42,
+   "start_frame": 6514,
+   "end_frame": 6610,
+   "words": [
+    {
+     "w": "The",
+     "start": 271.42,
+     "end": 271.542,
+     "frame": 6514,
+     "score": 0.96
+    },
+    {
+     "w": "wonders",
+     "start": 271.622,
+     "end": 272.226,
+     "frame": 6519,
+     "score": 0.907
+    },
+    {
+     "w": "all",
+     "start": 272.407,
+     "end": 272.548,
+     "frame": 6538,
+     "score": 0.949
+    },
+    {
+     "w": "come",
+     "start": 272.628,
+     "end": 272.87,
+     "frame": 6543,
+     "score": 0.843
+    },
+    {
+     "w": "in",
+     "start": 272.97,
+     "end": 273.111,
+     "frame": 6551,
+     "score": 0.768
+    },
+    {
+     "w": "chapter",
+     "start": 273.212,
+     "end": 273.795,
+     "frame": 6557,
+     "score": 0.513
+    },
+    {
+     "w": "one!",
+     "start": 273.876,
+     "end": 275.42,
+     "frame": 6573,
+     "score": 0.652
+    }
+   ]
+  },
+  {
+   "key": "Grand Reprise|1",
+   "section": "Grand Reprise",
+   "text": "Chapter one!",
+   "part": "engineers",
+   "stem": "backing",
+   "placed": "song",
+   "song_start": 264.023,
+   "song_end": 270.02,
+   "start": 274.023,
+   "end": 280.02,
+   "start_frame": 6577,
+   "end_frame": 6720,
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 274.023,
+     "end": 274.873,
+     "frame": 6577,
+     "score": 0.684
+    },
+    {
+     "w": "one!",
+     "start": 274.873,
+     "end": 280.02,
+     "frame": 6597,
+     "score": 0.265
+    }
+   ]
+  },
+  {
+   "key": "Grand Reprise|2",
+   "section": "Grand Reprise",
+   "text": "The warnings come at the end...",
+   "part": "everyone",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 265.421,
+   "song_end": 269.099,
+   "start": 275.421,
+   "end": 279.099,
+   "start_frame": 6610,
+   "end_frame": 6698,
+   "words": [
+    {
+     "w": "The",
+     "start": 275.421,
+     "end": 275.541,
+     "frame": 6610,
+     "score": 0.509
+    },
+    {
+     "w": "warnings",
+     "start": 275.642,
+     "end": 276.225,
+     "frame": 6615,
+     "score": 0.752
+    },
+    {
+     "w": "come",
+     "start": 276.386,
+     "end": 277.411,
+     "frame": 6633,
+     "score": 0.536
+    },
+    {
+     "w": "at",
+     "start": 277.411,
+     "end": 277.592,
+     "frame": 6658,
+     "score": 0.819
+    },
+    {
+     "w": "the",
+     "start": 277.612,
+     "end": 278.315,
+     "frame": 6663,
+     "score": 0.701
+    },
+    {
+     "w": "end",
+     "start": 278.315,
+     "end": 279.099,
+     "frame": 6680,
+     "score": 0.542
+    }
+   ]
+  },
+  {
+   "key": "Grand Reprise|3",
+   "section": "Grand Reprise",
+   "text": "No spoilers!",
+   "part": "founder",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 269.241,
+   "song_end": 271.88,
+   "start": 279.241,
+   "end": 281.88,
+   "start_frame": 6702,
+   "end_frame": 6765,
+   "words": [
+    {
+     "w": "No",
+     "start": 279.241,
+     "end": 279.483,
+     "frame": 6702,
+     "score": 0.928
+    },
+    {
+     "w": "spoilers!",
+     "start": 279.564,
+     "end": 281.88,
+     "frame": 6710,
+     "score": 0.809
+    }
+   ]
+  },
+  {
+   "key": "Grand Reprise|4",
+   "section": "Grand Reprise",
+   "text": "We'll take the name, we'll take the stone,",
+   "part": "everyone",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 271.881,
+   "song_end": 275.08,
+   "start": 281.881,
+   "end": 285.08,
+   "start_frame": 6765,
+   "end_frame": 6842,
+   "words": [
+    {
+     "w": "We'll",
+     "start": 281.881,
+     "end": 282.081,
+     "frame": 6765,
+     "score": 0.442
+    },
+    {
+     "w": "take",
+     "start": 282.101,
+     "end": 282.382,
+     "frame": 6770,
+     "score": 0.697
+    },
+    {
+     "w": "the",
+     "start": 282.483,
+     "end": 282.663,
+     "frame": 6780,
+     "score": 0.921
+    },
+    {
+     "w": "name,",
+     "start": 282.703,
+     "end": 283.48,
+     "frame": 6785,
+     "score": 0.876
+    },
+    {
+     "w": "we'll",
+     "start": 283.486,
+     "end": 283.686,
+     "frame": 6804,
+     "score": 0.516
+    },
+    {
+     "w": "take",
+     "start": 283.706,
+     "end": 283.967,
+     "frame": 6809,
+     "score": 0.677
+    },
+    {
+     "w": "the",
+     "start": 284.067,
+     "end": 284.188,
+     "frame": 6818,
+     "score": 0.882
+    },
+    {
+     "w": "stone,",
+     "start": 284.228,
+     "end": 285.08,
+     "frame": 6821,
+     "score": 0.951
+    }
+   ]
+  },
+  {
+   "key": "Grand Reprise|5",
+   "section": "Grand Reprise",
+   "text": "we'll take the golden hall,",
+   "part": "everyone",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 275.081,
+   "song_end": 277.5,
+   "start": 285.081,
+   "end": 287.5,
+   "start_frame": 6842,
+   "end_frame": 6900,
+   "words": [
+    {
+     "w": "we'll",
+     "start": 285.081,
+     "end": 285.261,
+     "frame": 6842,
+     "score": 0.564
+    },
+    {
+     "w": "take",
+     "start": 285.281,
+     "end": 285.603,
+     "frame": 6847,
+     "score": 0.857
+    },
+    {
+     "w": "the",
+     "start": 285.683,
+     "end": 285.824,
+     "frame": 6856,
+     "score": 0.753
+    },
+    {
+     "w": "golden",
+     "start": 285.884,
+     "end": 286.667,
+     "frame": 6861,
+     "score": 0.74
+    },
+    {
+     "w": "hall,",
+     "start": 286.747,
+     "end": 287.5,
+     "frame": 6882,
+     "score": 0.937
+    }
+   ]
+  },
+  {
+   "key": "Grand Reprise|6",
+   "section": "Grand Reprise",
+   "text": "and hand the book to every hire,",
+   "part": "everyone",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 277.5,
+   "song_end": 280.8,
+   "start": 287.5,
+   "end": 290.8,
+   "start_frame": 6900,
+   "end_frame": 6979,
+   "words": [
+    {
+     "w": "and",
+     "start": 287.5,
+     "end": 287.601,
+     "frame": 6900,
+     "score": 0.872
+    },
+    {
+     "w": "hand",
+     "start": 287.661,
+     "end": 288.022,
+     "frame": 6904,
+     "score": 0.944
+    },
+    {
+     "w": "the",
+     "start": 288.082,
+     "end": 288.222,
+     "frame": 6914,
+     "score": 0.78
+    },
+    {
+     "w": "book",
+     "start": 288.262,
+     "end": 289.02,
+     "frame": 6918,
+     "score": 0.993
+    },
+    {
+     "w": "to",
+     "start": 289.024,
+     "end": 289.265,
+     "frame": 6937,
+     "score": 0.928
+    },
+    {
+     "w": "every",
+     "start": 289.445,
+     "end": 289.826,
+     "frame": 6947,
+     "score": 0.826
+    },
+    {
+     "w": "hire,",
+     "start": 289.887,
+     "end": 290.8,
+     "frame": 6957,
+     "score": 0.867
+    }
+   ]
+  },
+  {
+   "key": "Grand Reprise|7",
+   "section": "Grand Reprise",
+   "text": "just chapter one, that's all!",
+   "part": "everyone",
+   "stem": "lead",
+   "placed": "song",
+   "song_start": 281.22,
+   "song_end": 294.58,
+   "start": 291.22,
+   "end": 304.58,
+   "start_frame": 6989,
+   "end_frame": 7310,
+   "words": [
+    {
+     "w": "just",
+     "start": 291.22,
+     "end": 291.501,
+     "frame": 6989,
+     "score": 0.865
+    },
+    {
+     "w": "chapter",
+     "start": 291.622,
+     "end": 292.243,
+     "frame": 6999,
+     "score": 0.861
+    },
+    {
+     "w": "one,",
+     "start": 292.263,
+     "end": 294.891,
+     "frame": 7014,
+     "score": 0.618
+    },
+    {
+     "w": "that's",
+     "start": 294.891,
+     "end": 295.874,
+     "frame": 7077,
+     "score": 0.654
+    },
+    {
+     "w": "all!",
+     "start": 295.874,
+     "end": 304.58,
+     "frame": 7101,
+     "score": 0.177
+    }
+   ]
+  },
+  {
+   "key": "Outro|0",
+   "section": "Outro",
+   "text": "Chapter Two...",
+   "part": "author",
+   "stem": "lead",
+   "placed": "stem clip",
+   "song_start": 310.824,
+   "song_end": 311.64,
+   "start": 326.266,
+   "end": 327.082,
+   "start_frame": 7830,
+   "end_frame": 7850,
+   "words": [
+    {
+     "w": "Chapter",
+     "start": 326.266,
+     "end": 326.67,
+     "frame": 7830,
+     "score": 0.816
+    },
+    {
+     "w": "Two",
+     "start": 326.751,
+     "end": 327.082,
+     "frame": 7842,
+     "score": 0.999
+    }
+   ]
+  }
+ ],
+ "grid": {
+  "_doc": "Estimated bar lines (song time). Made by scripts/bars.py; see its docstring. Check by ear against audio/check/click_bars.wav.",
+  "pulse_median_s": 0.395,
+  "passages": [
+   {
+    "passage": "Overture: swell and narration",
+    "from_s": 0,
+    "to_s": 29.4,
+    "phase": 7,
+    "margin": 2.41,
+    "half_bar_twin_ratio": 0.15,
+    "mean_change_by_phase": [
+     0.035,
+     0.042,
+     0.027,
+     0.049,
+     0.078,
+     0.061,
+     0.136,
+     0.327
+    ],
+    "n_bars": 9
+   },
+   {
+    "passage": "Overture: riff",
+    "from_s": 29.4,
+    "to_s": 42.5,
+    "phase": 6,
+    "margin": 1.01,
+    "half_bar_twin_ratio": 0.25,
+    "mean_change_by_phase": [
+     0.133,
+     0.014,
+     0.033,
+     0.063,
+     0.049,
+     0.057,
+     0.134,
+     0.113
+    ],
+    "n_bars": 4
+   },
+   {
+    "passage": "Chapter One",
+    "from_s": 42.5,
+    "to_s": 80.5,
+    "phase": 0,
+    "margin": 2.4,
+    "half_bar_twin_ratio": 0.8,
+    "mean_change_by_phase": [
+     0.223,
+     0.034,
+     0.061,
+     0.059,
+     0.178,
+     0.046,
+     0.055,
+     0.093
+    ],
+    "n_bars": 12
+   },
+   {
+    "passage": "Oath: intro",
+    "from_s": 80.5,
+    "to_s": 84.0,
+    "phase": 0,
+    "margin": 2.0,
+    "half_bar_twin_ratio": 0.29,
+    "mean_change_by_phase": [
+     0.113,
+     0.029,
+     0.017,
+     0.037,
+     0.033,
+     0.028,
+     0.038,
+     0.056
+    ],
+    "n_bars": 1
+   },
+   {
+    "passage": "The Founders' Oath",
+    "from_s": 84.0,
+    "to_s": 117.2,
+    "phase": 0,
+    "margin": 1.64,
+    "half_bar_twin_ratio": 0.71,
+    "mean_change_by_phase": [
+     0.192,
+     0.016,
+     0.019,
+     0.07,
+     0.136,
+     0.033,
+     0.058,
+     0.117
+    ],
+    "n_bars": 10
+   },
+   {
+    "passage": "Oath: tail",
+    "from_s": 117.2,
+    "to_s": 128.4,
+    "phase": 4,
+    "margin": 2.35,
+    "half_bar_twin_ratio": 0.63,
+    "mean_change_by_phase": [
+     0.097,
+     0.058,
+     0.041,
+     0.066,
+     0.155,
+     0.061,
+     0.024,
+     0.048
+    ],
+    "n_bars": 3
+   },
+   {
+    "passage": "Turn the Page",
+    "from_s": 128.4,
+    "to_s": 161.9,
+    "phase": 0,
+    "margin": 4.34,
+    "half_bar_twin_ratio": 0.82,
+    "mean_change_by_phase": [
+     0.383,
+     0.013,
+     0.088,
+     0.055,
+     0.313,
+     0.068,
+     0.044,
+     0.064
+    ],
+    "n_bars": 10
+   },
+   {
+    "passage": "Launch: chant",
+    "from_s": 161.9,
+    "to_s": 184.7,
+    "phase": 5,
+    "margin": 1.74,
+    "half_bar_twin_ratio": 0.73,
+    "mean_change_by_phase": [
+     0.089,
+     0.119,
+     0.01,
+     0.093,
+     0.056,
+     0.162,
+     0.028,
+     0.048
+    ],
+    "n_bars": 7
+   },
+   {
+    "passage": "Launch: solo",
+    "from_s": 184.7,
+    "to_s": 216.9,
+    "phase": 4,
+    "margin": 1.0,
+    "half_bar_twin_ratio": 0.46,
+    "mean_change_by_phase": [
+     0.122,
+     0.176,
+     0.216,
+     0.215,
+     0.263,
+     0.262,
+     0.144,
+     0.216
+    ],
+    "n_bars": 10
+   },
+   {
+    "passage": "The Margins",
+    "from_s": 216.9,
+    "to_s": 260.5,
+    "phase": 5,
+    "margin": 5.58,
+    "half_bar_twin_ratio": 0.8,
+    "mean_change_by_phase": [
+     0.028,
+     0.181,
+     0.033,
+     0.023,
+     0.026,
+     0.227,
+     0.02,
+     0.041
+    ],
+    "n_bars": 13
+   },
+   {
+    "passage": "Grand Reprise",
+    "from_s": 260.5,
+    "to_s": 287.0,
+    "phase": 2,
+    "margin": 2.45,
+    "half_bar_twin_ratio": 0.93,
+    "mean_change_by_phase": [
+     0.018,
+     0.027,
+     0.183,
+     0.016,
+     0.026,
+     0.075,
+     0.169,
+     0.034
+    ],
+    "n_bars": 8
+   },
+   {
+    "passage": "Last chord",
+    "from_s": 287.0,
+    "to_s": 310.7,
+    "phase": 2,
+    "margin": 8.2,
+    "half_bar_twin_ratio": 0.85,
+    "mean_change_by_phase": [
+     0.011,
+     0.014,
+     0.173,
+     0.021,
+     0.004,
+     0.008,
+     0.147,
+     0.014
+    ],
+    "n_bars": 7
+   },
+   {
+    "passage": "Coda",
+    "from_s": 310.7,
+    "to_s": 329.96,
+    "phase": 4,
+    "margin": 1.37,
+    "half_bar_twin_ratio": 0.47,
+    "mean_change_by_phase": [
+     0.105,
+     0.041,
+     0.098,
+     0.164,
+     0.225,
+     0.005,
+     0.01,
+     0.013
+    ],
+    "n_bars": 6
+   }
+  ],
+  "bars": [
+   {
+    "song_s": 3.251,
+    "s": 11.251,
+    "frame": 270,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 6.432,
+    "s": 14.432,
+    "frame": 346,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 9.683,
+    "s": 17.683,
+    "frame": 424,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 12.887,
+    "s": 20.887,
+    "frame": 501,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 16.068,
+    "s": 24.068,
+    "frame": 578,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 19.342,
+    "s": 27.342,
+    "frame": 656,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 22.593,
+    "s": 30.593,
+    "frame": 734,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 25.821,
+    "s": 33.821,
+    "frame": 812,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 29.095,
+    "s": 37.095,
+    "frame": 890,
+    "passage": "Overture: swell and narration"
+   },
+   {
+    "song_s": 31.858,
+    "s": 39.858,
+    "frame": 957,
+    "passage": "Overture: riff"
+   },
+   {
+    "song_s": 35.016,
+    "s": 43.016,
+    "frame": 1032,
+    "passage": "Overture: riff"
+   },
+   {
+    "song_s": 38.058,
+    "s": 46.058,
+    "frame": 1105,
+    "passage": "Overture: riff"
+   },
+   {
+    "song_s": 41.215,
+    "s": 49.215,
+    "frame": 1181,
+    "passage": "Overture: riff"
+   },
+   {
+    "song_s": 45.279,
+    "s": 53.279,
+    "frame": 1279,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 48.483,
+    "s": 56.483,
+    "frame": 1356,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 51.664,
+    "s": 59.664,
+    "frame": 1432,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 54.892,
+    "s": 62.892,
+    "frame": 1509,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 58.073,
+    "s": 66.073,
+    "frame": 1586,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 61.254,
+    "s": 69.254,
+    "frame": 1662,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 64.482,
+    "s": 72.482,
+    "frame": 1740,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 67.686,
+    "s": 75.686,
+    "frame": 1816,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 70.891,
+    "s": 78.891,
+    "frame": 1893,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 74.072,
+    "s": 82.072,
+    "frame": 1970,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 77.276,
+    "s": 85.276,
+    "frame": 2047,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 80.48,
+    "s": 88.48,
+    "frame": 2124,
+    "passage": "Chapter One"
+   },
+   {
+    "song_s": 83.638,
+    "s": 91.638,
+    "frame": 2199,
+    "passage": "Oath: intro"
+   },
+   {
+    "song_s": 86.819,
+    "s": 94.819,
+    "frame": 2276,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 90.001,
+    "s": 98.001,
+    "frame": 2352,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 93.158,
+    "s": 101.158,
+    "frame": 2428,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 96.316,
+    "s": 104.316,
+    "frame": 2504,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 99.498,
+    "s": 107.498,
+    "frame": 2580,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 102.655,
+    "s": 110.655,
+    "frame": 2656,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 105.813,
+    "s": 113.813,
+    "frame": 2732,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 108.994,
+    "s": 116.994,
+    "frame": 2808,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 112.152,
+    "s": 120.152,
+    "frame": 2884,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 115.31,
+    "s": 123.31,
+    "frame": 2959,
+    "passage": "The Founders' Oath"
+   },
+   {
+    "song_s": 120.07,
+    "s": 128.07,
+    "frame": 3074,
+    "passage": "Oath: tail"
+   },
+   {
+    "song_s": 123.228,
+    "s": 131.228,
+    "frame": 3149,
+    "passage": "Oath: tail"
+   },
+   {
+    "song_s": 126.409,
+    "s": 134.409,
+    "frame": 3226,
+    "passage": "Oath: tail"
+   },
+   {
+    "song_s": 131.146,
+    "s": 139.146,
+    "frame": 3340,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 134.351,
+    "s": 142.351,
+    "frame": 3416,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 137.532,
+    "s": 145.532,
+    "frame": 3493,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 140.69,
+    "s": 148.69,
+    "frame": 3569,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 143.871,
+    "s": 151.871,
+    "frame": 3645,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 147.052,
+    "s": 155.052,
+    "frame": 3721,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 150.233,
+    "s": 158.233,
+    "frame": 3798,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 153.437,
+    "s": 161.437,
+    "frame": 3874,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 156.735,
+    "s": 164.735,
+    "frame": 3954,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 159.8,
+    "s": 167.8,
+    "frame": 4027,
+    "passage": "Turn the Page"
+   },
+   {
+    "song_s": 165.071,
+    "s": 173.071,
+    "frame": 4154,
+    "passage": "Launch: chant"
+   },
+   {
+    "song_s": 168.275,
+    "s": 176.275,
+    "frame": 4231,
+    "passage": "Launch: chant"
+   },
+   {
+    "song_s": 171.479,
+    "s": 179.479,
+    "frame": 4307,
+    "passage": "Launch: chant"
+   },
+   {
+    "song_s": 174.707,
+    "s": 182.707,
+    "frame": 4385,
+    "passage": "Launch: chant"
+   },
+   {
+    "song_s": 177.935,
+    "s": 185.935,
+    "frame": 4462,
+    "passage": "Launch: chant"
+   },
+   {
+    "song_s": 181.209,
+    "s": 189.209,
+    "frame": 4541,
+    "passage": "Launch: chant"
+   },
+   {
+    "song_s": 184.436,
+    "s": 192.436,
+    "frame": 4618,
+    "passage": "Launch: chant"
+   },
+   {
+    "song_s": 187.246,
+    "s": 195.246,
+    "frame": 4686,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 190.427,
+    "s": 198.427,
+    "frame": 4762,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 193.631,
+    "s": 201.631,
+    "frame": 4839,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 196.836,
+    "s": 204.836,
+    "frame": 4916,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 200.04,
+    "s": 208.04,
+    "frame": 4993,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 203.221,
+    "s": 211.221,
+    "frame": 5069,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 206.449,
+    "s": 214.449,
+    "frame": 5147,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 209.63,
+    "s": 217.63,
+    "frame": 5223,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 212.834,
+    "s": 220.834,
+    "frame": 5300,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 216.038,
+    "s": 224.038,
+    "frame": 5377,
+    "passage": "Launch: solo"
+   },
+   {
+    "song_s": 219.614,
+    "s": 229.614,
+    "frame": 5511,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 222.819,
+    "s": 232.819,
+    "frame": 5588,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 226.023,
+    "s": 236.023,
+    "frame": 5665,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 229.227,
+    "s": 239.227,
+    "frame": 5741,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 232.432,
+    "s": 242.432,
+    "frame": 5818,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 235.636,
+    "s": 245.636,
+    "frame": 5895,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 238.84,
+    "s": 248.84,
+    "frame": 5972,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 242.045,
+    "s": 252.045,
+    "frame": 6049,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 245.249,
+    "s": 255.249,
+    "frame": 6126,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 248.454,
+    "s": 258.454,
+    "frame": 6203,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 251.611,
+    "s": 261.611,
+    "frame": 6279,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 254.816,
+    "s": 264.816,
+    "frame": 6356,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 257.974,
+    "s": 267.974,
+    "frame": 6431,
+    "passage": "The Margins"
+   },
+   {
+    "song_s": 263.268,
+    "s": 273.268,
+    "frame": 6558,
+    "passage": "Grand Reprise"
+   },
+   {
+    "song_s": 266.519,
+    "s": 276.519,
+    "frame": 6636,
+    "passage": "Grand Reprise"
+   },
+   {
+    "song_s": 269.723,
+    "s": 279.723,
+    "frame": 6713,
+    "passage": "Grand Reprise"
+   },
+   {
+    "song_s": 272.951,
+    "s": 282.951,
+    "frame": 6791,
+    "passage": "Grand Reprise"
+   },
+   {
+    "song_s": 276.132,
+    "s": 286.132,
+    "frame": 6867,
+    "passage": "Grand Reprise"
+   },
+   {
+    "song_s": 279.313,
+    "s": 289.313,
+    "frame": 6944,
+    "passage": "Grand Reprise"
+   },
+   {
+    "song_s": 282.494,
+    "s": 292.494,
+    "frame": 7020,
+    "passage": "Grand Reprise"
+   },
+   {
+    "song_s": 285.675,
+    "s": 295.675,
+    "frame": 7096,
+    "passage": "Grand Reprise"
+   },
+   {
+    "song_s": 288.879,
+    "s": 298.879,
+    "frame": 7173,
+    "passage": "Last chord"
+   },
+   {
+    "song_s": 292.084,
+    "s": 302.084,
+    "frame": 7250,
+    "passage": "Last chord"
+   },
+   {
+    "song_s": 295.265,
+    "s": 305.265,
+    "frame": 7326,
+    "passage": "Last chord"
+   },
+   {
+    "song_s": 298.423,
+    "s": 308.423,
+    "frame": 7402,
+    "passage": "Last chord"
+   },
+   {
+    "song_s": 301.627,
+    "s": 311.627,
+    "frame": 7479,
+    "passage": "Last chord"
+   },
+   {
+    "song_s": 304.832,
+    "s": 314.832,
+    "frame": 7556,
+    "passage": "Last chord"
+   },
+   {
+    "song_s": 308.152,
+    "s": 318.152,
+    "frame": 7636,
+    "passage": "Last chord"
+   }
+  ],
+  "pulses_edit_s": [
+   8.395,
+   8.813,
+   9.231,
+   9.649,
+   10.067,
+   10.461,
+   10.856,
+   11.251,
+   11.646,
+   12.04,
+   12.435,
+   12.83,
+   13.224,
+   13.619,
+   14.014,
+   14.432,
+   14.85,
+   15.245,
+   15.663,
+   16.057,
+   16.475,
+   16.87,
+   17.265,
+   17.683,
+   18.101,
+   18.495,
+   18.89,
+   19.308,
+   19.703,
+   20.098,
+   20.492,
+   20.887,
+   21.282,
+   21.677,
+   22.095,
+   22.489,
+   22.884,
+   23.279,
+   23.673,
+   24.068,
+   24.486,
+   24.904,
+   25.322,
+   25.74,
+   26.158,
+   26.553,
+   26.947,
+   27.342,
+   27.76,
+   28.178,
+   28.596,
+   29.014,
+   29.409,
+   29.804,
+   30.198,
+   30.593,
+   30.988,
+   31.382,
+   31.777,
+   32.172,
+   32.567,
+   32.985,
+   33.379,
+   33.821,
+   34.239,
+   34.657,
+   35.074,
+   35.492,
+   35.887,
+   36.282,
+   36.677,
+   37.095,
+   37.513,
+   37.907,
+   38.302,
+   38.697,
+   39.092,
+   39.486,
+   39.858,
+   40.253,
+   40.647,
+   41.042,
+   41.437,
+   41.831,
+   42.226,
+   42.621,
+   43.016,
+   43.434,
+   43.805,
+   44.177,
+   44.548,
+   44.92,
+   45.291,
+   45.663,
+   46.058,
+   46.429,
+   46.824,
+   47.242,
+   47.613,
+   48.031,
+   48.403,
+   48.821,
+   49.215,
+   49.61,
+   50.028,
+   50.423,
+   50.841,
+   51.259,
+   51.677,
+   52.095,
+   52.489,
+   52.884,
+   53.279,
+   53.697,
+   54.092,
+   54.486,
+   54.881,
+   55.276,
+   55.671,
+   56.065,
+   56.483,
+   56.878,
+   57.273,
+   57.691,
+   58.085,
+   58.48,
+   58.875,
+   59.27,
+   59.664,
+   60.082,
+   60.477,
+   60.895,
+   61.29,
+   61.708,
+   62.102,
+   62.497,
+   62.892,
+   63.287,
+   63.681,
+   64.076,
+   64.471,
+   64.889,
+   65.284,
+   65.678,
+   66.073,
+   66.491,
+   66.863,
+   67.281,
+   67.675,
+   68.07,
+   68.488,
+   68.883,
+   69.254,
+   69.672,
+   70.09,
+   70.485,
+   70.88,
+   71.298,
+   71.692,
+   72.087,
+   72.482,
+   72.877,
+   73.271,
+   73.689,
+   74.084,
+   74.479,
+   74.873,
+   75.291,
+   75.686,
+   76.081,
+   76.476,
+   76.894,
+   77.288,
+   77.683,
+   78.078,
+   78.473,
+   78.891,
+   79.285,
+   79.68,
+   80.098,
+   80.493,
+   80.887,
+   81.282,
+   81.654,
+   82.072,
+   82.49,
+   82.884,
+   83.302,
+   83.697,
+   84.092,
+   84.487,
+   84.904,
+   85.276,
+   85.671,
+   86.065,
+   86.483,
+   86.878,
+   87.273,
+   87.668,
+   88.086,
+   88.48,
+   88.875,
+   89.247,
+   89.665,
+   90.059,
+   90.454,
+   90.849,
+   91.244,
+   91.638,
+   92.033,
+   92.451,
+   92.846,
+   93.24,
+   93.635,
+   94.03,
+   94.425,
+   94.819,
+   95.214,
+   95.609,
+   96.027,
+   96.398,
+   96.793,
+   97.188,
+   97.606,
+   98.001,
+   98.395,
+   98.79,
+   99.185,
+   99.58,
+   99.974,
+   100.369,
+   100.764,
+   101.158,
+   101.553,
+   101.948,
+   102.366,
+   102.761,
+   103.155,
+   103.527,
+   103.945,
+   104.316,
+   104.711,
+   105.106,
+   105.524,
+   105.919,
+   106.313,
+   106.685,
+   107.103,
+   107.498,
+   107.892,
+   108.287,
+   108.682,
+   109.076,
+   109.471,
+   109.866,
+   110.261,
+   110.655,
+   111.05,
+   111.445,
+   111.84,
+   112.234,
+   112.629,
+   113.024,
+   113.419,
+   113.813,
+   114.231,
+   114.603,
+   115.021,
+   115.416,
+   115.81,
+   116.182,
+   116.577,
+   116.994,
+   117.389,
+   117.784,
+   118.179,
+   118.573,
+   118.968,
+   119.363,
+   119.758,
+   120.152,
+   120.547,
+   120.942,
+   121.337,
+   121.731,
+   122.126,
+   122.521,
+   122.916,
+   123.31,
+   123.705,
+   124.1,
+   124.495,
+   124.889,
+   125.307,
+   125.702,
+   126.097,
+   126.491,
+   126.886,
+   127.281,
+   127.676,
+   128.07,
+   128.465,
+   128.86,
+   129.255,
+   129.649,
+   130.067,
+   130.439,
+   130.857,
+   131.228,
+   131.646,
+   132.041,
+   132.436,
+   132.83,
+   133.225,
+   133.62,
+   134.015,
+   134.409,
+   134.804,
+   135.199,
+   135.617,
+   136.012,
+   136.406,
+   136.778,
+   137.196,
+   137.591,
+   137.985,
+   138.357,
+   138.775,
+   139.146,
+   139.564,
+   139.936,
+   140.354,
+   140.748,
+   141.143,
+   141.538,
+   141.956,
+   142.351,
+   142.745,
+   143.14,
+   143.535,
+   143.93,
+   144.324,
+   144.719,
+   145.114,
+   145.532,
+   145.927,
+   146.321,
+   146.716,
+   147.111,
+   147.505,
+   147.9,
+   148.295,
+   148.69,
+   149.108,
+   149.479,
+   149.897,
+   150.292,
+   150.687,
+   151.081,
+   151.476,
+   151.871,
+   152.289,
+   152.684,
+   153.078,
+   153.473,
+   153.868,
+   154.262,
+   154.657,
+   155.052,
+   155.447,
+   155.841,
+   156.259,
+   156.654,
+   157.026,
+   157.444,
+   157.838,
+   158.233,
+   158.628,
+   159.023,
+   159.441,
+   159.835,
+   160.23,
+   160.625,
+   161.043,
+   161.437,
+   161.832,
+   162.227,
+   162.668,
+   163.063,
+   163.481,
+   163.899,
+   164.317,
+   164.735,
+   165.129,
+   165.547,
+   165.942,
+   166.29,
+   166.662,
+   167.033,
+   167.405,
+   167.8,
+   168.218,
+   168.659,
+   169.1,
+   169.495,
+   169.89,
+   170.284,
+   170.679,
+   171.074,
+   171.468,
+   171.863,
+   172.281,
+   172.676,
+   173.071,
+   173.489,
+   173.883,
+   174.278,
+   174.673,
+   175.091,
+   175.486,
+   175.88,
+   176.275,
+   176.693,
+   177.088,
+   177.482,
+   177.877,
+   178.272,
+   178.667,
+   179.085,
+   179.479,
+   179.874,
+   180.269,
+   180.687,
+   181.082,
+   181.476,
+   181.871,
+   182.289,
+   182.707,
+   183.125,
+   183.52,
+   183.914,
+   184.332,
+   184.727,
+   185.122,
+   185.54,
+   185.935,
+   186.352,
+   186.747,
+   187.165,
+   187.583,
+   188.001,
+   188.396,
+   188.814,
+   189.209,
+   189.626,
+   190.021,
+   190.439,
+   190.834,
+   191.229,
+   191.647,
+   192.018,
+   192.436,
+   192.854,
+   193.249,
+   193.644,
+   194.038,
+   194.433,
+   194.828,
+   195.246,
+   195.64,
+   196.035,
+   196.43,
+   196.848,
+   197.243,
+   197.637,
+   198.032,
+   198.427,
+   198.822,
+   199.24,
+   199.634,
+   200.052,
+   200.447,
+   200.842,
+   201.236,
+   201.631,
+   202.026,
+   202.421,
+   202.815,
+   203.233,
+   203.628,
+   204.023,
+   204.418,
+   204.836,
+   205.23,
+   205.625,
+   206.02,
+   206.438,
+   206.832,
+   207.227,
+   207.622,
+   208.04,
+   208.435,
+   208.829,
+   209.224,
+   209.642,
+   210.037,
+   210.432,
+   210.826,
+   211.221,
+   211.639,
+   212.034,
+   212.428,
+   212.846,
+   213.241,
+   213.636,
+   214.031,
+   214.449,
+   214.843,
+   215.238,
+   215.633,
+   216.028,
+   216.446,
+   216.84,
+   217.235,
+   217.63,
+   218.048,
+   218.442,
+   218.837,
+   219.232,
+   219.65,
+   220.045,
+   220.439,
+   220.834,
+   221.229,
+   221.647,
+   222.042,
+   222.436,
+   222.831,
+   223.226,
+   223.644,
+   224.038,
+   224.433,
+   224.828,
+   227.223,
+   227.641,
+   228.035,
+   228.43,
+   228.825,
+   229.22,
+   229.614,
+   230.032,
+   230.427,
+   230.845,
+   231.217,
+   231.634,
+   232.029,
+   232.401,
+   232.819,
+   233.237,
+   233.631,
+   234.026,
+   234.421,
+   234.816,
+   235.21,
+   235.628,
+   236.023,
+   236.418,
+   236.813,
+   237.23,
+   237.625,
+   238.02,
+   238.415,
+   238.809,
+   239.227,
+   239.622,
+   240.017,
+   240.435,
+   240.83,
+   241.224,
+   241.619,
+   242.037,
+   242.432,
+   242.826,
+   243.221,
+   243.639,
+   244.034,
+   244.429,
+   244.823,
+   245.241,
+   245.636,
+   246.031,
+   246.426,
+   246.844,
+   247.238,
+   247.633,
+   248.028,
+   248.422,
+   248.84,
+   249.235,
+   249.63,
+   250.025,
+   250.419,
+   250.837,
+   251.232,
+   251.627,
+   252.045,
+   252.44,
+   252.834,
+   253.229,
+   253.624,
+   254.019,
+   254.413,
+   254.831,
+   255.249,
+   255.644,
+   256.039,
+   256.433,
+   256.828,
+   257.246,
+   257.641,
+   258.059,
+   258.454,
+   258.848,
+   259.243,
+   259.638,
+   260.032,
+   260.45,
+   260.845,
+   261.24,
+   261.611,
+   262.006,
+   262.401,
+   262.796,
+   263.214,
+   263.632,
+   264.026,
+   264.421,
+   264.816,
+   265.211,
+   265.605,
+   266.0,
+   266.395,
+   266.789,
+   267.184,
+   267.579,
+   267.974,
+   268.368,
+   268.81,
+   269.228,
+   269.646,
+   270.04,
+   270.435,
+   270.83,
+   271.248,
+   271.642,
+   272.06,
+   272.455,
+   272.873,
+   273.268,
+   273.686,
+   274.081,
+   274.499,
+   274.893,
+   275.311,
+   275.706,
+   276.124,
+   276.519,
+   276.937,
+   277.331,
+   277.726,
+   278.121,
+   278.539,
+   278.934,
+   279.305,
+   279.723,
+   280.141,
+   280.536,
+   280.954,
+   281.348,
+   281.743,
+   282.138,
+   282.556,
+   282.951,
+   283.345,
+   283.74,
+   284.135,
+   284.53,
+   284.924,
+   285.319,
+   285.737,
+   286.132,
+   286.526,
+   286.921,
+   287.316,
+   287.711,
+   288.129,
+   288.523,
+   288.918,
+   289.313,
+   289.708,
+   290.102,
+   290.497,
+   290.892,
+   291.31,
+   291.704,
+   292.099,
+   292.494,
+   292.889,
+   293.283,
+   293.678,
+   294.073,
+   294.491,
+   294.886,
+   295.28,
+   295.675,
+   296.07,
+   296.488,
+   296.906,
+   297.3,
+   297.695,
+   298.09,
+   298.485,
+   298.879,
+   299.297,
+   299.692,
+   300.087,
+   300.482,
+   300.876,
+   301.271,
+   301.689,
+   302.084,
+   302.479,
+   302.873,
+   303.268,
+   303.663,
+   304.058,
+   304.452,
+   304.87,
+   305.265,
+   305.66,
+   306.054,
+   306.449,
+   306.844,
+   307.239,
+   307.633,
+   308.028,
+   308.423,
+   308.818,
+   309.212,
+   309.63,
+   310.025,
+   310.42,
+   310.815,
+   311.232,
+   311.627,
+   312.045,
+   312.44,
+   312.835,
+   313.229,
+   313.624,
+   314.019,
+   314.414,
+   314.832,
+   315.25,
+   315.667,
+   316.085,
+   316.503,
+   316.921,
+   317.316,
+   317.734,
+   318.152,
+   318.547,
+   318.941,
+   319.336,
+   319.731,
+   320.126,
+   320.52
+  ]
+ }
+}

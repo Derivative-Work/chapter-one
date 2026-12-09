@@ -1,0 +1,42 @@
+{
+ "_doc": "Placeholder post sounds synthesised by scripts/sfx_synth.py (seed config/seeds.json sfx).",
+ "chime_hz": 2349.32,
+ "files": {
+  "chime": {
+   "dur_s": 3.0,
+   "peak_dbfs": -9.0
+  },
+  "stamp_thump": {
+   "dur_s": 0.45,
+   "peak_dbfs": -6.0
+  },
+  "book_slam": {
+   "dur_s": 0.8,
+   "peak_dbfs": -3.0
+  },
+  "page_turn": {
+   "dur_s": 0.55,
+   "peak_dbfs": -18.0
+  },
+  "sleeve_flick": {
+   "dur_s": 0.3,
+   "peak_dbfs": -14.0
+  },
+  "needle_drop": {
+   "dur_s": 1.2,
+   "peak_dbfs": -8.0
+  },
+  "crackle_loop": {
+   "dur_s": 24.0,
+   "peak_dbfs": -14.0
+  },
+  "tone_arm_click": {
+   "dur_s": 0.9,
+   "peak_dbfs": -10.0
+  },
+  "room_tone": {
+   "dur_s": 11.0,
+   "peak_dbfs": -38.0
+  }
+ }
+}

@@ -1,0 +1,336 @@
+{
+ "_doc": "Inputs for scripts/align_lyrics.py and scripts/timing_map.py. Song time = the take's timeline (audio/song/chapter-one-suno.wav, 329.96 s; the stems and the post-filtered copy share it). Edit time = the video's timeline (config/edl.json).",
+ "master": "audio/song/chapter-one-suno.wav",
+ "stems": {
+  "lead": "audio/stems/suno/0 Lead Vocals.wav",
+  "backing": "audio/stems/suno/1 Backing Vocals.wav"
+ },
+ "fps": 24,
+ "beats": {
+  "_doc": "No project tempo. Pulse: librosa's beat tracker on the drums, percussion and bass stems (scripts/m0_audio_checks.py), about 152 per minute = eighth notes at 76 bpm. Bar lines are estimated per movement from where the harmony changes (scripts/timing_map.py); check them against audio/check/click_bars.wav.",
+  "from": "timing/m0_audio_checks.json",
+  "pulses_per_bar": 8
+ },
+ "line_windows": {
+  "_doc": "Alignment window (s, song time) for every line of lyrics/as_sung.txt, read off the WhisperX passes (timing/whisper_*.json, production log 4). Each line is force-aligned alone inside its window.",
+  "Overture": [
+   [
+    16.8,
+    19.9
+   ],
+   [
+    21.4,
+    24.2
+   ],
+   [
+    28.0,
+    30.0
+   ]
+  ],
+  "Chapter One": [
+   [
+    42.4,
+    46.4
+   ],
+   [
+    46.3,
+    50.8
+   ],
+   [
+    51.8,
+    56.1
+   ],
+   [
+    56.1,
+    60.8
+   ],
+   [
+    61.4,
+    65.6
+   ],
+   [
+    65.6,
+    69.8
+   ],
+   [
+    70.3,
+    74.9
+   ],
+   [
+    75.1,
+    80.6
+   ]
+  ],
+  "The Founders' Oath": [
+   [
+    83.8,
+    87.9
+   ],
+   [
+    87.9,
+    90.6
+   ],
+   [
+    90.4,
+    93.4
+   ],
+   [
+    93.5,
+    97.4
+   ],
+   [
+    97.4,
+    100.2
+   ],
+   [
+    99.9,
+    103.2
+   ],
+   [
+    102.9,
+    106.2
+   ],
+   [
+    106.2,
+    108.7
+   ],
+   [
+    108.6,
+    112.6
+   ],
+   [
+    112.3,
+    114.8
+   ],
+   [
+    114.6,
+    117.6
+   ]
+  ],
+  "Turn the Page": [
+   [
+    128.2,
+    132.5
+   ],
+   [
+    132.4,
+    136.4
+   ],
+   [
+    137.0,
+    140.3
+   ],
+   [
+    140.3,
+    143.7
+   ],
+   [
+    143.8,
+    146.55
+   ],
+   [
+    146.5,
+    148.95
+   ],
+   [
+    148.8,
+    153.1
+   ],
+   [
+    153.0,
+    156.8
+   ],
+   [
+    157.4,
+    159.25
+   ],
+   [
+    159.15,
+    162.2
+   ]
+  ],
+  "Launch": [
+   [
+    163.5,
+    166.7
+   ],
+   [
+    166.6,
+    169.95
+   ],
+   [
+    169.9,
+    173.4
+   ],
+   [
+    173.3,
+    178.2
+   ],
+   [
+    178.8,
+    181.2
+   ],
+   [
+    181.9,
+    185.2
+   ]
+  ],
+  "The Margins": [
+   [
+    216.7,
+    220.15
+   ],
+   [
+    220.1,
+    223.25
+   ],
+   [
+    223.2,
+    226.5
+   ],
+   [
+    226.45,
+    229.65
+   ],
+   [
+    229.6,
+    233.85
+   ],
+   [
+    233.8,
+    236.25
+   ],
+   [
+    236.15,
+    239.9
+   ],
+   [
+    239.2,
+    242.95
+   ],
+   [
+    242.9,
+    246.25
+   ],
+   [
+    246.2,
+    251.3
+   ],
+   [
+    251.2,
+    257.2
+   ],
+   [
+    256.4,
+    260.6
+   ]
+  ],
+  "Grand Reprise": [
+   [
+    261.2,
+    264.6
+   ],
+   [
+    263.8,
+    265.5
+   ],
+   [
+    265.3,
+    269.2
+   ],
+   [
+    269.1,
+    271.6
+   ],
+   [
+    271.6,
+    274.95
+   ],
+   [
+    274.9,
+    277.45
+   ],
+   [
+    277.4,
+    281.15
+   ],
+   [
+    281.1,
+    287.8
+   ]
+  ],
+  "Outro": [
+   [
+    310.5,
+    312.3
+   ]
+  ]
+ },
+ "bar_passages": [
+  [
+   "Overture: swell and narration",
+   0,
+   29.4
+  ],
+  [
+   "Overture: riff",
+   29.4,
+   42.5
+  ],
+  [
+   "Chapter One",
+   42.5,
+   80.5
+  ],
+  [
+   "Oath: intro",
+   80.5,
+   84.0
+  ],
+  [
+   "The Founders' Oath",
+   84.0,
+   117.2
+  ],
+  [
+   "Oath: tail",
+   117.2,
+   128.4
+  ],
+  [
+   "Turn the Page",
+   128.4,
+   161.9
+  ],
+  [
+   "Launch: chant",
+   161.9,
+   184.7
+  ],
+  [
+   "Launch: solo",
+   184.7,
+   216.9
+  ],
+  [
+   "The Margins",
+   216.9,
+   260.5
+  ],
+  [
+   "Grand Reprise",
+   260.5,
+   287.0
+  ],
+  [
+   "Last chord",
+   287.0,
+   310.7
+  ],
+  [
+   "Coda",
+   310.7,
+   329.96
+  ]
+ ]
+}
