@@ -285,3 +285,16 @@ and log are in `archive/m1_chime_fsharp_e_d/`.
   `chimes_in_context_master.wav` (the master at 13–31, 119.2–130.2, 255.2–266.2 and 300–318 s) and
   `chapter-one-edit-nofallback.m4a`.
 - `scripts/manifest.sh` → `MANIFEST.sha256`.
+
+## 15. 2026-12-08 — The chosen chime (A, G, D) in the master; M1 closed (CPU; GPU about 2 min)
+
+After human interventions 9. Entry 14's files are in `archive/m1_chime_a_g_e/`.
+
+- `config/edl.json` (`bell.notes`), `scripts/premix.py` rewritten to place pieces of the stem; `.venv/bin/python -I
+  scripts/premix.py` → `audio/sfx/bell_chime.wav` (1.83 s), `audio/mix/chapter-one-premix.wav` (peak −3.26 dBFS).
+  Onsets in premix minus take: 123.217, 123.612, 124.004 and 259.196, 259.593, 259.988 s.
+- `scripts/postfilter.sh` (music-deslop bb374a4, clean before and after; 57 and 56 s): the bare take's seven fallback
+  passages. `scripts/failure_map.py`: 110.1 s; F2 −23.5 dB, F6 −23.2 dB.
+- `scripts/timing_map.py`, `scripts/audio_edit.py nofallback` (−14.0 LUFS at −1.2 dBTP), `scripts/m1_review.py
+  nofallback` → `review/m1_slate_nofallback.mp4`; `review/listen/chapter-one-edit-nofallback.m4a`.
+- `scripts/manifest.sh` → `MANIFEST.sha256`.

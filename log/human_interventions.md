@@ -128,3 +128,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   Author sings The Margins. The licences are MIT for code and CC BY-NC-SA 4.0 for the video and assets (decisions 2
   settled).
 - **Why:** M1 gate.
+
+## 9. 2026-12-08 — M1 approved; go-ahead for M2 and M3
+
+- **What:** The human listened to the two chime options and answered: "Let's go with option B for the chimes. The bar
+  line fix makes sense. Move forward with M2." and, a few minutes later, "(and also M3)".
+- **The agent's reading:** the chime is A, G and the run's ringing D (decisions 17). The bar-line cuts are re-anchored
+  on drum onsets before M4, as proposed (decisions 16). The M1 gate is passed; M2 (look test) and M3 (paintings) start.
+- **Why:** M1 gate.

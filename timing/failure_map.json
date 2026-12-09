@@ -55,19 +55,19 @@
     139.3
    ],
    "dur_s": 10.8,
-   "artifact_db": -43.8,
-   "master_db": -20.1,
-   "relative_db": -23.7,
-   "model_change_relative_db": -23.6,
+   "artifact_db": -43.5,
+   "master_db": -20.0,
+   "relative_db": -23.5,
+   "model_change_relative_db": -23.4,
    "strongest_0.5s": {
     "song_s": 127.5,
-    "relative_db": -20.9
+    "relative_db": -20.6
    },
    "energy_percent": {
-    "under 1 kHz": 30.8,
+    "under 1 kHz": 31.1,
     "1-4 kHz": 50.4,
-    "4-10 kHz": 14.4,
-    "over 10 kHz": 4.4
+    "4-10 kHz": 14.2,
+    "over 10 kHz": 4.3
    },
    "lines": [
     "But turn the page: the stone looks back"
@@ -225,10 +225,10 @@
     "relative_db": -17.2
    },
    "energy_percent": {
-    "under 1 kHz": 41.5,
-    "1-4 kHz": 28.0,
-    "4-10 kHz": 23.8,
-    "over 10 kHz": 6.6
+    "under 1 kHz": 41.6,
+    "1-4 kHz": 28.1,
+    "4-10 kHz": 23.6,
+    "over 10 kHz": 6.7
    },
    "lines": [
     "The wonders all come in chapter one!",

@@ -1,0 +1,262 @@
+{
+ "_doc": "The audio edit list (brief, Audio; revised at the M1 gate, human interventions 5): how the take becomes the video's soundtrack. Edit time runs from the first frame of shot 1. The music is the whole take, uncut and never stretched, after 8 s of pre-roll. The chime is the take's own tubular bell (bell: three notes of its run of bells before 'Chapter One.', from the percussion stem), laid onto Suno's export at the song times in bells (scripts/premix.py) and post-filtered with it (scripts/postfilter.sh): masters are those post-filtered premixes. sounds are the non-musical sounds added after the post-filter, each at an anchor (a shot's start + offset_s, or the first bar or half-bar line in a stamp shot); they are placeholders made in code until the human supplies or approves sources (scripts/sfx_synth.py, decisions 6). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
+ "take": "audio/song/chapter-one-suno.wav",
+ "masters": {
+  "nofallback": "audio/mix/chapter-one-premix-m6f10k-nofallback.wav",
+  "fallback": "audio/mix/chapter-one-premix-m6f10k-fallback.wav",
+  "premix": "audio/mix/chapter-one-premix.wav"
+ },
+ "segments": [
+  {
+   "id": "preroll",
+   "type": "silence",
+   "dur_s": 8.0,
+   "why": "shots 1 and 2: library room tone and sleeve flicks before the first note"
+  },
+  {
+   "id": "song",
+   "type": "song",
+   "from": {
+    "song_s": 0.0
+   },
+   "to": {
+    "song_s": 329.96
+   },
+   "why": "the whole take, uncut: no stop before The Margins, and the take's ending kept, coda and all (human interventions 5)"
+  },
+  {
+   "id": "tail",
+   "type": "silence",
+   "to_end_of_shot": "84",
+   "why": "the run-out groove and the closing bookend: added sounds only"
+  }
+ ],
+ "dropped": [],
+ "sounds": [
+  {
+   "id": "room_tone_open",
+   "file": "room_tone",
+   "at": {
+    "shot": "1"
+   },
+   "dur_s": 10.0,
+   "fade_out_s": 2.5,
+   "gain_db": 0
+  },
+  {
+   "id": "sleeve_flick_1",
+   "file": "sleeve_flick",
+   "at": {
+    "shot": "2",
+    "offset_s": 0.4
+   }
+  },
+  {
+   "id": "sleeve_flick_2",
+   "file": "sleeve_flick",
+   "at": {
+    "shot": "2",
+    "offset_s": 0.95
+   },
+   "gain_db": -1
+  },
+  {
+   "id": "sleeve_flick_3",
+   "file": "sleeve_flick",
+   "at": {
+    "shot": "2",
+    "offset_s": 1.45
+   }
+  },
+  {
+   "id": "sleeve_flick_4",
+   "file": "sleeve_flick",
+   "at": {
+    "shot": "2",
+    "offset_s": 1.9
+   },
+   "gain_db": -2
+  },
+  {
+   "id": "sleeve_flick_5",
+   "file": "sleeve_flick",
+   "at": {
+    "shot": "2",
+    "offset_s": 2.3
+   }
+  },
+  {
+   "id": "stamp_11",
+   "file": "stamp_thump",
+   "at": {
+    "beat_after_shot": "11"
+   },
+   "gain_db": -4
+  },
+  {
+   "id": "stamp_13",
+   "file": "stamp_thump",
+   "at": {
+    "beat_after_shot": "13"
+   },
+   "gain_db": -4
+  },
+  {
+   "id": "stamp_15",
+   "file": "stamp_thump",
+   "at": {
+    "beat_after_shot": "15"
+   },
+   "gain_db": -4
+  },
+  {
+   "id": "stamp_17",
+   "file": "stamp_thump",
+   "at": {
+    "beat_after_shot": "17"
+   },
+   "gain_db": -4
+  },
+  {
+   "id": "stamp_31",
+   "file": "stamp_thump",
+   "at": {
+    "beat_after_shot": "31"
+   },
+   "gain_db": -4
+  },
+  {
+   "id": "page_turn_35",
+   "file": "page_turn",
+   "at": {
+    "shot": "35",
+    "offset_s": 0.0
+   }
+  },
+  {
+   "id": "book_slam",
+   "file": "book_slam",
+   "at": {
+    "shot": "40"
+   },
+   "why": "on the Founder's 'No spoilers!'",
+   "gain_db": -5
+  },
+  {
+   "id": "needle_drop",
+   "file": "needle_drop",
+   "at": {
+    "shot": "78"
+   }
+  },
+  {
+   "id": "crackle",
+   "file": "crackle_loop",
+   "at": {
+    "shot": "78",
+    "offset_s": 0.25
+   },
+   "until": {
+    "shot": "79",
+    "offset_s": 1.5
+   },
+   "fade_out_s": 0.05
+  },
+  {
+   "id": "tone_arm",
+   "file": "tone_arm_click",
+   "at": {
+    "shot": "79",
+    "offset_s": 1.5
+   }
+  },
+  {
+   "id": "room_tone_close",
+   "file": "room_tone",
+   "at": {
+    "shot": "80"
+   },
+   "until": {
+    "end": true
+   },
+   "fade_in_s": 1.5,
+   "fade_out_s": 1.0
+  },
+  {
+   "id": "stamp_81",
+   "file": "stamp_thump",
+   "at": {
+    "shot": "81",
+    "offset_s": 0.5
+   },
+   "gain_db": -4
+  }
+ ],
+ "loudness": {
+  "target_lufs": -14.0,
+  "max_true_peak_dbtp": -1.0,
+  "_doc": "The brief masters to -14 LUFS integrated. The draft applies one gain to the song segments (no limiter); the final master is M6's."
+ },
+ "default_master": "nofallback",
+ "bell": {
+  "_doc": "The chime: the first three notes of the take's own run of bells before 'Chapter One.', after its two pickup strikes (A, G, then E over the G still ringing; 24.52, 24.93 and 25.35 s), from the percussion stem, where the run sits alone. They are the part of the run that fits the G chord the chime is added over (human interventions 8); the run's last three notes, F sharp, E, D, sat over D in the take and are in archive/m1_chime_fsharp_e_d/. The clip ends where the run's next strike comes (25.756 s), so the last note is faded over 0.35 s. Each note is set on a pulse of the music where it is added (bells[].beats_s: the drum stem's onsets there, measured the same way as notes_s). The notes are moved, not stretched: each is cut 15 ms before the next one's strike and crossfaded over 10 ms (human interventions 7).",
+  "stems": [
+   "audio/stems/suno/6 Percussion.wav"
+  ],
+  "song_s": [
+   24.495,
+   25.741
+  ],
+  "onset_s": 24.524,
+  "fade_in_ms": 15,
+  "fade_out_s": 0.35,
+  "notes_s": [
+   24.524,
+   24.932,
+   25.351
+  ],
+  "xfade_ms": 10
+ },
+ "bells": [
+  {
+   "id": "chime_1",
+   "in_take": true,
+   "song_s": 24.49,
+   "gain_db": null,
+   "shot": "5",
+   "why": "not added: this is where the chime comes from. The take's own run of bells (24.49 to 27.9 s) rings before 'Chapter One.' (28.32 s); its first three notes are the chime where one is added"
+  },
+  {
+   "id": "chime_2",
+   "song_s": 123.205,
+   "gain_db": 9.0,
+   "shot": "34",
+   "why": "the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'; one note on each of the bar's first three pulses",
+   "beats_s": [
+    123.205,
+    123.608,
+    124.003
+   ]
+  },
+  {
+   "id": "chime_3",
+   "song_s": 259.184,
+   "gain_db": 9.0,
+   "shot": "64",
+   "why": "just after 'We called it a roadmap.' (ends 259.0 s); one note on each of the three pulses into the Reprise, the last on its pickup at 260.0 s",
+   "beats_s": [
+    259.184,
+    259.597,
+    259.987
+   ]
+  },
+  {
+   "id": "chime_4",
+   "song_s": 306.875,
+   "gain_db": null,
+   "shot": "76",
+   "why": "not added: the take has its own bells here, four strikes on the pulse from 306.88 to 308.11 s and two more at 308.98 and 309.89 s, in the last chord's decay before 'Chapter Two...' (human interventions 7)",
+   "in_take": true
+  }
+ ]
+}

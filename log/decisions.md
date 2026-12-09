@@ -231,3 +231,10 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   before M4, not now: re-anchor those cuts on drum-stem onsets, as the chime's notes were, and have the human check
   the clicks again then.
 - **Also settled:** insert 77a; the take's vocal on The Margins; the licences (decisions 2).
+
+## 17. 2026-12-08 — The chime is A, G and the run's ringing D (human)
+
+- The human chose option B (human interventions 9): the run's first two notes after the pickups (A, G) and its last
+  (D, ringing for a second), each on a pulse, +9 dB, at 123.2 and 259.2 s. `scripts/premix.py` now builds the chime
+  from pieces of the percussion stem (`config/edl.json` `bell.notes`). The A, G, E build is in `archive/m1_chime_a_g_e/`.
+- The seven fallback passages are still the bare take's. M1 is closed with this master.

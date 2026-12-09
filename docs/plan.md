@@ -7,7 +7,7 @@ M1 is approved; the Suno capture can be made at any point.
 | # | Milestone | Agent does | Human gate | Needs the GPU |
 | --- | --- | --- | --- | --- |
 | Setup | Done 2026-12-08 (production log 1–3) | Brief mirror, planning chat and Suno captures, the take, the post-filtered copy and 12 stems, audio checks, logs, licences | — | No |
-| M1 | **At the gate, fifth pass** (production log 4–14; answers in human interventions 5–8) | Transcripts and the lyrics as sung (confirmed); bar lines; the take's bell as the chime, post-filtered with the take; the failure map; the timing map with frame ranges for all 88 shots; the post sounds placed (placeholders) | Check the edit by ear: the questions below | WhisperX (done; under a minute) |
+| M1 | **Done** 2026-12-08 (production log 4–15; human interventions 5–9) | Transcripts and the lyrics as sung (confirmed); bar lines; the take's bell as the chime, post-filtered with the take; the failure map; the timing map with frame ranges for all 88 shots; the post sounds placed (placeholders) | Check the edit by ear: the questions below | WhisperX (done; under a minute) |
 | M2 | Look test | The Remotion wrapper and every K component on placeholders; one small set at final quality (the lectern with one pop-up) to settle the brushstrokes and the print fade | Approve the look and the card design | Blender |
 | M3 | Paintings | The concept cover first; then the projection paintings, the card figures and the pop-up illustrations; four takes each, contact sheets, every prompt and seed logged | Approve the concept cover; pick takes | FLUX.2 [dev] |
 | M4 | The world | Blockout, projection, brushstrokes, figures, pop-ups, simulations; the outside objects; the real cover rendered from the world's camera | Approve each set from its orbit render; the Suno capture delivered | Blender |
@@ -24,26 +24,19 @@ M1 is approved; the Suno capture can be made at any point.
   as sung are confirmed (human interventions 5).
 - **The music is the whole take, uncut:** 8 s of pre-roll, the take, then 54 s of run-out groove and closing bookend.
   Edit time is song time + 8 s.
-- **The master** is the take with the first three notes of its own run of bells added as the chime at two spots,
-  post-filtered without the fallback, kept for all seven failure passages (decisions 11, 13, 15, 16). No pitch shift, no added vocal.
+- **The master** is the take with three notes of its own run of bells (A, G and the ringing D) added as the chime at two spots,
+  post-filtered without the fallback, kept for all seven failure passages (decisions 11, 13, 15–17). No pitch shift, no added vocal.
 - **88 shots:** the brief's 87 and one insert, 77a, for the coda (decisions 10).
 - **Movements in the edit:** Opening and Overture 0:00–0:46, Chapter One 0:46–1:28, The Founders' Oath 1:28–2:11,
   Turn the Page 2:11–2:50, Launch 2:50–3:44, The Margins 3:44–4:29, Grand Reprise 4:29–5:14, Outro and the reveal
   5:14–6:02, Closing bookend 6:02–6:32.
 
-## M1 gate, fifth pass: for the human
+## M1 gate: passed 2026-12-08
 
-Answered on 2026-12-08 (human interventions 5–8): the master (no fallback, all seven passages), the ending, the
-lyrics, the dead stop, the short shots, the chime's source and timing, shot 78c's highlight, the placeholder sounds
-(fine for now; the human will supply better ones), no pitch shift, insert 77a, the take's vocal on The Margins, the
-licences.
-
-To listen (`review/listen/`, sent in the conversation): `chime_option_A_a_g_e_unfiltered.wav`,
-`chime_option_B_a_g_d_ringing_unfiltered.wav`, `chimes_in_context_master.wav`, `chapter-one-edit-nofallback.m4a`.
-
-1. **The chime's notes** (decisions 16): A, G, E from the start of the run (the draft, in the master), or A, G and
-   the run's ringing D (preview only)? Does either fit the chord?
-2. **Go-ahead for M2 and M3** on the GPU once the machine is free.
+Human interventions 5–9. Settled: the master (no fallback, all seven passages), the ending, the lyrics, no dead stop,
+the chime (A, G and the ringing D from the take's bells, on the pulse, added twice), shot 78c's highlight, no pitch
+shift, insert 77a, the take's vocal on The Margins, the licences. The human judges the short shots by eye at the
+animatic and will supply better non-musical sounds; the placeholders stand until then.
 
 Carried to M4: the bar lines in the opening drift by ear; the 17 cuts that follow bar lines get re-anchored on drum
 onsets before the animatic, and the clicks go back to the human (decisions 16).
