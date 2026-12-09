@@ -1,0 +1,197 @@
+[
+ {
+  "name": "look_0_depth_0_flat",
+  "comp": "LookDemo",
+  "frame": 0
+ },
+ {
+  "name": "look_1_depth_0.5",
+  "comp": "LookDemo",
+  "frame": 1
+ },
+ {
+  "name": "look_2_depth_1_inside",
+  "comp": "LookDemo",
+  "frame": 2
+ },
+ {
+  "name": "look_3_sleeve_wear",
+  "comp": "LookDemo",
+  "frame": 3
+ },
+ {
+  "name": "look_4_gold_relight",
+  "comp": "LookDemo",
+  "frame": 4
+ },
+ {
+  "name": "look_5_outro",
+  "comp": "LookDemo",
+  "frame": 5
+ },
+ {
+  "name": "look_6_none",
+  "comp": "LookDemo",
+  "frame": 6
+ },
+ {
+  "name": "k11_stamp",
+  "comp": "Edit",
+  "frame": 1366
+ },
+ {
+  "name": "k13_stamp",
+  "comp": "Edit",
+  "frame": 1519
+ },
+ {
+  "name": "k15_stamp",
+  "comp": "Edit",
+  "frame": 1596
+ },
+ {
+  "name": "k17_stamp",
+  "comp": "Edit",
+  "frame": 1826
+ },
+ {
+  "name": "k31_stamp",
+  "comp": "Edit",
+  "frame": 2969
+ },
+ {
+  "name": "k17_stamp_landing",
+  "comp": "Edit",
+  "frame": 1817
+ },
+ {
+  "name": "k74_card_full",
+  "comp": "CardFull",
+  "frame": 0
+ },
+ {
+  "name": "k43_lettering",
+  "comp": "Edit",
+  "frame": 4162
+ },
+ {
+  "name": "k44_lettering",
+  "comp": "Edit",
+  "frame": 4238
+ },
+ {
+  "name": "k45_lettering",
+  "comp": "Edit",
+  "frame": 4320
+ },
+ {
+  "name": "k46_lettering",
+  "comp": "Edit",
+  "frame": 4471
+ },
+ {
+  "name": "k55_page_edge",
+  "comp": "Edit",
+  "frame": 5400
+ },
+ {
+  "name": "k56_margin",
+  "comp": "Edit",
+  "frame": 5466
+ },
+ {
+  "name": "k57_margin",
+  "comp": "Edit",
+  "frame": 5542
+ },
+ {
+  "name": "k58_margin",
+  "comp": "Edit",
+  "frame": 5684
+ },
+ {
+  "name": "k59_margin",
+  "comp": "Edit",
+  "frame": 5840
+ },
+ {
+  "name": "k60_margin",
+  "comp": "Edit",
+  "frame": 6000
+ },
+ {
+  "name": "k61_margin",
+  "comp": "Edit",
+  "frame": 6197
+ },
+ {
+  "name": "k61_margin_early",
+  "comp": "Edit",
+  "frame": 6085
+ },
+ {
+  "name": "k63_margin_mid",
+  "comp": "Edit",
+  "frame": 6364
+ },
+ {
+  "name": "k63_margin",
+  "comp": "Edit",
+  "frame": 6410
+ },
+ {
+  "name": "k78c_highlight",
+  "comp": "Edit",
+  "frame": 8497
+ },
+ {
+  "name": "k80_back_cover",
+  "comp": "Edit",
+  "frame": 8658
+ },
+ {
+  "name": "k81_returned",
+  "comp": "Edit",
+  "frame": 8711
+ },
+ {
+  "name": "k82_liner_1",
+  "comp": "Edit",
+  "frame": 8956
+ },
+ {
+  "name": "k83_liner_2",
+  "comp": "Edit",
+  "frame": 9215
+ },
+ {
+  "name": "k84_sources",
+  "comp": "Edit",
+  "frame": 9369
+ },
+ {
+  "name": "caption_author",
+  "comp": "Edit",
+  "frame": 1263
+ },
+ {
+  "name": "caption_engineers",
+  "comp": "Edit",
+  "frame": 3318
+ },
+ {
+  "name": "w03_push_through_cover",
+  "comp": "Edit",
+  "frame": 391
+ },
+ {
+  "name": "w74_pull_back_end",
+  "comp": "Edit",
+  "frame": 7533
+ },
+ {
+  "name": "o75_darkening",
+  "comp": "Edit",
+  "frame": 7584
+ }
+]

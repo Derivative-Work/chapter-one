@@ -1,0 +1,102 @@
+{
+ "_doc": "Words on the sleeve and the cards that are not stamps (config/stamps.json) or liner notes (config/liner.json), verbatim from the brief (rev 67: Video, Shot list), so that no component types its own words. card_print says how the liner cards use config/liner.json: which rows and notes go on which card, the label each prints, and what is left off the card (an instruction in the brief's text, not card copy). For the human's eye at the M2 gate; facts are checked at M7.",
+ "band": "Overdue",
+ "album": "Don't Create the Torment Nexus",
+ "album_subtitle": "A Suite in Five Chapters",
+ "library_stamp": "Property of the Public Library",
+ "back_cover": {
+  "side_one": {
+   "label": "Side One",
+   "tracks": [
+    {
+     "title": "Chapter One",
+     "time": "7:00",
+     "_note": "the brief's running time; the take runs 5:30 (decisions 3). For the human: print 5:30?"
+    }
+   ]
+  },
+  "side_two": {
+   "label": "Side Two",
+   "mark": "not pressed",
+   "tracks": [
+    {
+     "chapter": "Chapter Two",
+     "title": "The Cost"
+    },
+    {
+     "chapter": "Chapter Three",
+     "title": "The Watchers Watched"
+    },
+    {
+     "chapter": "Chapter Four",
+     "title": "The Dragon Wakes"
+    },
+    {
+     "chapter": "Chapter Five",
+     "title": "The Warning"
+    }
+   ]
+  }
+ },
+ "etching_78a": {
+  "word": "SUNO",
+  "caption": "Hindi and Urdu: listen."
+ },
+ "slide_47": "INSPIRED BY A CLASSIC",
+ "chant_lines": [
+  "Launch|0",
+  "Launch|1",
+  "Launch|2",
+  "Launch|3"
+ ],
+ "card_print": {
+  "82": {
+   "rows": [
+    "palantir",
+    "erebor",
+    "meta",
+    "her",
+    "oculus"
+   ],
+   "columns": {
+    "image": "image",
+    "case": "case",
+    "tier": "tier"
+   },
+   "headers": [
+    "Image in the song",
+    "Real case",
+    "Tier"
+   ]
+  },
+  "83": {
+   "notes": [
+    {
+     "label": "The meme"
+    },
+    {
+     "label": "The other side"
+    },
+    {
+     "label": "Disclosure"
+    },
+    {
+     "row": "suno",
+     "label_from": "image"
+    },
+    {
+     "label": "Suno's CEO (card 2)",
+     "print_label": "Suno's CEO",
+     "omit": " Always show the two together."
+    },
+    {
+     "label": "Review"
+    }
+   ],
+   "_doc": "The suno row ('The record itself') is printed here as the brief's 'music credit (Suno)', beside the CEO's quote and walk-back, instead of on card 1."
+  },
+  "84": {
+   "all_links": true
+  }
+ }
+}

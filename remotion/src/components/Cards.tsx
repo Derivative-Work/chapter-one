@@ -1,0 +1,150 @@
+// The flat printed cards: the back cover (80), the liner notes (82, 83), the sources card (84) and the highlight over
+// the Suno page (78c). Words come from config/liner.json and config/sleeve.json; config/sleeve.json "card_print" says
+// which liner entries each card prints. The Suno CEO's quote and his walk-back are one note and are never split.
+import React from 'react';
+import {AbsoluteFill, interpolate, Easing} from 'remotion';
+import {H, LINER, LOOK, MONO, PAL, SANS, SERIF, SLEEVE, TYPE, W, clamp} from '../config';
+
+const paper: React.CSSProperties = {background: `linear-gradient(180deg, ${PAL.paper} 0%, ${PAL.paper_shade} 100%)`, color: PAL.ink, fontFamily: SERIF};
+const ROWS: Record<string, any> = Object.fromEntries(LINER.rows.map((r: any) => [r.id, r]));
+const NOTES: Record<string, any> = Object.fromEntries(LINER.notes.map((n: any) => [n.label, n]));
+const fadeIn = (local: number, at = 0) => interpolate(local, [at, at + 10], [0, 1], clamp);
+
+const Rule: React.FC<{w?: number}> = ({w = 2}) => <div style={{borderTop: `${w}px solid ${PAL.ink}`, opacity: 0.7}} />;
+
+export const BackCover: React.FC<{local: number; frames: number}> = ({local, frames}) => {
+  const B = SLEEVE.back_cover;
+  const s = interpolate(local, [0, frames], [1.0, 1.03], clamp);
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(160deg, #3a3566 0%, ${PAL.indigo} 55%, #1c1b3d 100%)`, color: PAL.paper, fontFamily: SERIF, transform: `scale(${s})`}}>
+      <div style={{position: 'absolute', left: 150, top: 96, right: 150}}>
+        <div style={{fontSize: 34, letterSpacing: 14, textTransform: 'uppercase', color: PAL.gold}}>{SLEEVE.band}</div>
+        <div style={{fontSize: 68, fontWeight: 700, marginTop: 10, lineHeight: 1.08}}>{SLEEVE.album}</div>
+        <div style={{fontSize: 36, marginTop: 8, opacity: 0.85}}>{SLEEVE.album_subtitle}</div>
+        <div style={{borderTop: `2px solid ${PAL.gold}`, marginTop: 34, opacity: 0.7}} />
+      </div>
+      <div style={{position: 'absolute', left: 150, top: 420, width: 700}}>
+        <div style={{fontSize: 30, letterSpacing: 8, textTransform: 'uppercase', color: PAL.gold, marginBottom: 22}}>{B.side_one.label}</div>
+        {B.side_one.tracks.map((t: any) => (
+          <div key={t.title} style={{display: 'flex', justifyContent: 'space-between', fontSize: 44, borderBottom: '1px dotted rgba(239,226,198,0.5)', paddingBottom: 8}}>
+            <span>{t.title}</span><span>{t.time}</span>
+          </div>
+        ))}
+      </div>
+      <div style={{position: 'absolute', left: 930, top: 420, width: 860}}>
+        <div style={{fontSize: 30, letterSpacing: 8, textTransform: 'uppercase', color: PAL.gold, marginBottom: 22}}>{B.side_two.label}</div>
+        {B.side_two.tracks.map((t: any, i: number) => {
+          const p = interpolate(local, [14 + i * 9, 17 + i * 9], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+          return (
+            <div key={t.title} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: 38, marginBottom: 26, whiteSpace: 'nowrap',
+              borderBottom: '1px dotted rgba(239,226,198,0.5)', paddingBottom: 8}}>
+              <span><span style={{opacity: 0.7, fontSize: 30}}>{t.chapter}</span>&ensp;{t.title}</span>
+              <span style={{fontFamily: TYPE, fontSize: 30, letterSpacing: 2, textTransform: 'uppercase', color: '#ff8d7d', border: '3px solid #ff8d7d',
+                padding: '5px 12px 0', borderRadius: 4, transform: `rotate(${i % 2 ? 2 : -2.5}deg) scale(${1.25 - 0.25 * p})`, opacity: p * 0.92, whiteSpace: 'nowrap'}}>{B.side_two.mark}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 150, bottom: 96, fontSize: 30, letterSpacing: 6, textTransform: 'uppercase', color: PAL.paper,
+        border: `3px solid ${PAL.paper}`, padding: '10px 20px 6px', opacity: 0.55, transform: 'rotate(-3deg)', fontWeight: 700}}>{SLEEVE.library_stamp}</div>
+    </AbsoluteFill>
+  );
+};
+
+export const LinerCard1: React.FC<{local: number}> = ({local}) => {
+  const C = SLEEVE.card_print['82'];
+  const cols = '440px 1fr 270px';
+  return (
+    <AbsoluteFill style={{...paper, padding: '0 100px', justifyContent: 'center'}}>
+      <div style={{display: 'grid', gridTemplateColumns: cols, columnGap: 44, fontSize: 25, letterSpacing: 4, textTransform: 'uppercase', fontWeight: 700, paddingBottom: 14}}>
+        {C.headers.map((h: string) => <div key={h}>{h}</div>)}
+      </div>
+      <Rule w={3} />
+      {C.rows.map((id: string, i: number) => {
+        const r = ROWS[id];
+        return (
+          <div key={id} style={{opacity: fadeIn(local, 4 + i * 10)}}>
+            <div style={{display: 'grid', gridTemplateColumns: cols, columnGap: 44, padding: '30px 0 28px', alignItems: 'start'}}>
+              <div style={{fontSize: 38, fontWeight: 700, lineHeight: 1.2}}>{r[C.columns.image]}</div>
+              <div style={{fontSize: 34, lineHeight: 1.28}}>{r[C.columns.case]}</div>
+              <div style={{fontFamily: TYPE, fontSize: 28, letterSpacing: 1.5, textTransform: 'uppercase', color: PAL.stamp_red, paddingTop: 8}}>{r[C.columns.tier]}</div>
+            </div>
+            <Rule w={1} />
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+export const LinerCard2: React.FC<{local: number}> = ({local}) => {
+  const C = SLEEVE.card_print['83'];
+  return (
+    <AbsoluteFill style={{...paper, padding: '0 130px', justifyContent: 'center'}}>
+      {C.notes.map((n: any, i: number) => {
+        const src = n.row ? ROWS[n.row] : NOTES[n.label];
+        const label: string = n.row ? src[n.label_from] : n.print_label ?? n.label;
+        let text: string = n.row ? src.case : src.text;
+        if (n.omit) text = text.replace(n.omit, '');
+        return (
+          <div key={i} style={{fontSize: 37, lineHeight: 1.3, marginBottom: 26, opacity: fadeIn(local, 4 + i * 8), paddingLeft: 40, textIndent: -40}}>
+            <span style={{fontWeight: 700}}>{label}:</span> {text}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** Every link in the liner notes (rows shown in the video, and the notes), once each, in the order they are cited. */
+export const allLinks = (): string[] => {
+  const out: string[] = [];
+  for (const r of [...LINER.rows.filter((x: any) => x.in_video !== false), ...LINER.notes]) for (const s of r.sources) if (!out.includes(s.url)) out.push(s.url);
+  return out;
+};
+
+export const SourcesCard: React.FC<{local: number}> = ({local}) => (
+  <AbsoluteFill style={{...paper, padding: '0 90px', justifyContent: 'center'}}>
+    <div style={{columnCount: 2, columnGap: 60, fontFamily: MONO, fontSize: 26, lineHeight: 1.25, opacity: fadeIn(local)}}>
+      {allLinks().map((u) => (
+        <div key={u} style={{marginBottom: 20, overflowWrap: 'anywhere', breakInside: 'avoid', paddingLeft: 24, textIndent: -24}}>{u.replace(/^https?:\/\//, '')}</div>
+      ))}
+    </div>
+  </AbsoluteFill>
+);
+
+/** A flat labelled stand-in for a shot that is not Remotion's (W, O) or not made yet (R: the human's capture). */
+export const Placeholder: React.FC<{shot: any}> = ({shot}) => {
+  const bg: Record<string, string> = {W: 'linear-gradient(160deg, #c9893a 0%, #7b4a3a 45%, #2c2a5e 100%)', O: 'linear-gradient(160deg, #8b8577, #55504a)', R: '#7d7d7d', K: PAL.paper};
+  const name: Record<string, string> = {W: 'WORLD (Blender, painted)', O: 'OUTSIDE (Blender, plain)', R: "CAPTURE (the human's; never recreated)", K: 'CODE'};
+  return (
+    <AbsoluteFill style={{background: bg[shot.type], color: '#fff', fontFamily: SANS, padding: 80}}>
+      <div style={{fontSize: 150, fontWeight: 800, lineHeight: 1}}>{shot.id}</div>
+      <div style={{fontSize: 34, fontWeight: 600, letterSpacing: 2, marginTop: 10}}>PLACEHOLDER · {name[shot.type]}</div>
+      <div style={{fontSize: 38, marginTop: 40, maxWidth: 1500, lineHeight: 1.3, textShadow: '0 1px 6px rgba(0,0,0,0.5)'}}>{shot.shot}</div>
+    </AbsoluteFill>
+  );
+};
+
+/** 78c: the two phrases light up, over the capture (a labelled grey stand-in until the human supplies it). */
+export const SunoHighlight: React.FC<{local: number; shot: any}> = ({local, shot}) => {
+  const HL = LOOK.highlight_78c;
+  return (
+    <AbsoluteFill>
+      <Placeholder shot={{...shot, type: 'R', id: '78b/c'}} />
+      {HL.items.map((it: any) => {
+        const [x, y, w, h] = it.box;
+        const p = interpolate(local, [it.at_f, it.at_f + 7], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+        return (
+          <React.Fragment key={it.phrase}>
+            {/* stand-in for the phrase on the page; the real capture has its own */}
+            <div style={{position: 'absolute', left: x, top: y, width: w, height: h, display: 'flex', alignItems: 'center', paddingLeft: 10,
+              fontFamily: SANS, fontSize: 34, color: '#1b1b1b', whiteSpace: 'nowrap', zIndex: 2}}>{it.phrase}</div>
+            <div style={{position: 'absolute', left: x - 6, top: y - 4, width: (w + 12) * p, height: h + 8, background: 'rgba(255,226,74,0.6)', borderRadius: 4}} />
+            <div style={{position: 'absolute', left: x - 6, top: y - 4, width: w + 12, height: h + 8, boxShadow: `0 0 ${28 * p}px ${8 * p}px rgba(255,226,74,${0.55 * p})`, borderRadius: 4}} />
+          </React.Fragment>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

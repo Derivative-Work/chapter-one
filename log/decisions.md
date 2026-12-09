@@ -238,3 +238,35 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   (D, ringing for a second), each on a pulse, +9 dB, at 123.2 and 259.2 s. `scripts/premix.py` now builds the chime
   from pieces of the percussion stem (`config/edl.json` `bell.notes`). The A, G, E build is in `archive/m1_chime_a_g_e/`.
 - The seven fallback passages are still the bare take's. M1 is closed with this master.
+
+## 18. 2026-12-09 — M2, the code half: the look wrapper and the K components (agent; for the human at the M2 gate)
+
+Built by a second agent session on the CPU while the paintings and the Blender set ran (production log 17). Its
+choices, for the human to approve or change:
+
+1. **The print finish is drawn over the frame**, not made from it: four fixed halftone screens, the red and blue
+   plates offset 1.6 px, a seeded still paper tooth, and a floor so black never goes below ink on paper. Full strength
+   at depth 0, 20% at depth 1 (`config/look.json`, one entry per shot for all 88; shaped so the timing map can take it
+   in). It is not a true halftone of the picture.
+2. **Sleeve wear is also drawn over the frame** (ring wear, scuffed corners, a blank sticker, a drifting glare). That
+   holds for head-on sleeve shots; where the sleeve moves (shots 1, 2) the wear belongs in Blender at M4.
+3. **Grades are named:** object, card, world, gold, outro, notes. Gold is the only one above full saturation. Shot 3
+   fades the depth in, 74 fades it out with the wear coming on, 75 darkens to the outro, 69–74 are gold.
+4. **The due-date card** is a portrait card in a pocket with one stamp per ruled row, each in a different ink. A stamp
+   lands on its thump's frame from the timing map and stays for every later shot.
+5. **The chant** is the sung word from the map in capitals, with a gilded initial and the rest in Uncial Antiqua (OFL),
+   over a starry sky standing in for the world's. The agent flags the typeface: uncial lettering is the brief's
+   illuminated manuscript, but it is also the kind of lettering fantasy film titles use, and the guardrail says
+   nothing like the films. A blackletter or a plain roman with a gilded initial are the alternatives.
+6. **Marginalia** are SVG paths drawn on by dash offset; 63 undraws the mill as the roadmap draws; 61's wheels turn and
+   dust falls. The drawings are crude placeholders, and the page's text block is blank rules.
+7. **Liner cards:** card 82 prints the five image rows; the Suno row is on card 83 as the music credit beside the CEO
+   note, with his quote and walk-back in one paragraph.
+8. **Captions** hold 6 frames past a line's end unless the next starts, and are off from 78a to 84. They are on during
+   43–46, so the chant word shows twice there.
+9. **Words not in the stamps or liner configs** (band, album, library stamp, back cover, the 78a etching and its
+   caption, the slide in 47) are in a new `config/sleeve.json`, taken from the brief.
+
+Open, for the human: no call number for the sticker and no heading for the due-date card are in the brief (both
+blank); the back cover prints the brief's "Chapter One 7:00" and the take is 5:30; the review line reads "[model,
+date]" until M7; the 78c boxes sit at placeholder positions until the real capture; shot 84 gives 4 s to 15 links.

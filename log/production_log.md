@@ -328,3 +328,28 @@ After human interventions 9. Pipeline copied from Sitting On It (`scripts/comfy_
   Blender Studio's Brushstroke Tools 1.2.3 (GPL-3.0-or-later) from extensions.blender.org into the user's Blender 5.2
   configuration, which the other projects share; it adds an add-on and changes nothing else. A probe
   (`scratch/bs/probe.py`) confirmed its surface fill runs headless.
+
+## 17. 2026-12-09 — M2, the code half: look wrapper, K components, review stills (CPU)
+
+Built by a second agent session (a fork of this one, CPU only, no commits of its own), checked by the first on both
+contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are decisions 18.
+
+- **Files:** `config/look.json`, `config/sleeve.json`, a `remotion` object of seed offsets in `config/seeds.json`;
+  `remotion/src/` (`index.ts`, `Root.tsx`, `config.ts`, `rand.ts`, `Fonts.tsx`, `Edit.tsx`, `LookDemo.tsx`,
+  `components/Look.tsx`, `DueDateCard.tsx`, `Lettering.tsx`, `Marginalia.tsx`, `Cards.tsx`, `Captions.tsx`);
+  `remotion/public/fonts/` (Old Standard TT, Special Elite, Inter and Courier Prime from the sibling projects, Uncial
+  Antiqua from Google Fonts' repository, all OFL, with licence texts and `SOURCES.md`).
+- **Commands:** `.venv/bin/python -I scripts/m2_stage_public.py` (links the edit's audio into `remotion/public/gen/`);
+  `node scripts/m2_stills.mjs` → 39 stills in `review/m2/*.png` and `stills.json` (about 1.5 min);
+  `.venv/bin/python -I scripts/m2_contact_sheet.py` → `review/m2/k_components.jpg`, `review/m2/look.jpg`;
+  `scripts/m2_clips.sh` → half-size clips with sound in `renders/m2/` (`stamps_10-17`, `lettering_43-46`,
+  `margins_55-64`, `outro_78c-84`). `npx tsc -p .` is clean.
+- **Compositions:** `Edit` (9,407 frames: every K shot at its frames through the wrapper, labelled placeholders for
+  W, O and R shots, captions, audio), `LookDemo` (the wrapper's states on a test plate), `CardFull`.
+- **Looked at and fixed by the fork:** washed-out stamps (bolder ink); SCALA read backwards on a full spiral (now a
+  half turn, left to right); RETURNED wider than the card; the 78c boxes over the placeholder's label; a wrapped
+  title, heavy ring wear and an overlapping sticker on the back cover; small type on the liner cards; a bare strip at
+  the left edge from the misregistration offset.
+- **Looked at by this session:** both sheets. Every stamp and card reads; every word comes from the configs; shot 78b
+  is a grey plate marked as a placeholder, not an interface. The print fade has only been seen on a test plate so far.
+- Not rendered: the whole 6:32 edit as one video.

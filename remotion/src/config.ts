@@ -1,0 +1,31 @@
+// Shared settings: the frame and the look (config/look.json), the seeds, the timing map, and every word on screen
+// (config/stamps.json, config/liner.json, config/sleeve.json). After Sitting On It's config.ts (same author, MIT).
+import look from '../../config/look.json';
+import seeds from '../../config/seeds.json';
+import tmap from '../../timing/map.json';
+import stamps from '../../config/stamps.json';
+import liner from '../../config/liner.json';
+import sleeve from '../../config/sleeve.json';
+
+export const LOOK = look as any;
+export const MAP = tmap as any;
+export const STAMPS = stamps as any;
+export const LINER = liner as any;
+export const SLEEVE = sleeve as any;
+export const PAL = LOOK.palette as Record<string, string>;
+export const W = LOOK.frame.width as number;
+export const H = LOOK.frame.height as number;
+export const FPS = LOOK.frame.fps as number;
+export const TOTAL_F = MAP.frames as number;
+const MAIN = (seeds as any).main as number;
+/** A named seed: main plus the offset in config/seeds.json "remotion". */
+export const seed = (name: string): number => MAIN + ((seeds as any).remotion[name] as number);
+export const SHOTS: Record<string, any> = Object.fromEntries(MAP.shots.map((s: any) => [s.id, s]));
+export const LINES: Record<string, any> = Object.fromEntries(MAP.lines.map((l: any) => [l.key, l]));
+export const SOUNDS: Record<string, any> = Object.fromEntries(MAP.sounds.map((s: any) => [s.id, s]));
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const SERIF = "'Old Standard TT', serif";
+export const TYPE = "'Special Elite', 'Courier Prime', monospace";
+export const MONO = "'Courier Prime', monospace";
+export const UNCIAL = "'Uncial Antiqua', 'Old Standard TT', serif";
+export const SANS = "'Inter', sans-serif";

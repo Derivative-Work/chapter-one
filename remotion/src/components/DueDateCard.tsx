@@ -1,0 +1,100 @@
+// The due-date card (brief: 'the only part of the video that contains real names'; plain stamp text, never logos).
+// Stamps come from config/stamps.json and land on the frame of their thump in the timing map (sounds stamp_<shot>).
+// A stamp that has landed stays on the card in every later shot. The card has no printed heading: the brief gives
+// none, and no component types its own words.
+import React from 'react';
+import {AbsoluteFill, interpolate, Easing} from 'remotion';
+import {H, PAL, SLEEVE, SOUNDS, STAMPS, TYPE, SERIF, W, clamp, seed} from '../config';
+import {hash} from '../rand';
+
+const CW = 1000; // card space
+const CH = 1500;
+const ROW0 = 250;
+const ROWH = 128;
+const ROWS = 9;
+const INKS = [PAL.stamp_red, PAL.stamp_blue, PAL.stamp_violet, PAL.stamp_black, PAL.stamp_green, PAL.stamp_red];
+const ALL = STAMPS.stamps as any[];
+export const stampFrame = (shot: string): number => SOUNDS[`stamp_${shot}`].frame as number;
+const rowY = (i: number) => ROW0 + ROWH * (i + 0.5);
+
+const Stamp: React.FC<{i: number; age: number}> = ({i, age}) => {
+  const s = ALL[i];
+  const last = s.tier === null; // RETURNED: bigger, boxed
+  const rot = (hash(seed('stamp_jitter'), 0, i) - 0.5) * (last ? 7 : 5);
+  const dx = (hash(seed('stamp_jitter'), 1, i) - 0.5) * 50;
+  const hit = interpolate(age, [0, 3], [1.14, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const size = last ? 50 : s.text.join('').length > 22 ? 41 : 48;
+  return (
+    <div style={{position: 'absolute', left: 0, width: CW, top: rowY(i) + (last ? 26 : 0), height: 0, display: 'flex',
+      justifyContent: 'center', alignItems: 'center'}}>
+      <div style={{transform: `translateX(${dx}px) rotate(${rot}deg) scale(${hit})`, fontFamily: TYPE, fontSize: size,
+        letterSpacing: last ? 3 : 1.5, color: INKS[i % INKS.length], whiteSpace: 'nowrap', filter: 'url(#card-ink)',
+        opacity: 0.96, fontWeight: 700, WebkitTextStroke: '0.6px currentColor', mixBlendMode: 'multiply', padding: last ? '14px 26px 6px' : 0,
+        border: last ? `5px double ${INKS[i % INKS.length]}` : 'none', borderRadius: 6}}>
+        {s.text.join(STAMPS.separator)}
+      </div>
+    </div>
+  );
+};
+
+/** frame: the edit's frame. focus: the shot whose stamp the camera is on ('full' = the whole card). */
+export const DueDateCard: React.FC<{frame: number; focus: string; local: number; frames: number}> = ({frame, focus, local, frames}) => {
+  const idx = ALL.findIndex((s) => s.shot === focus);
+  const last = idx >= 0 && ALL[idx].tier === null; // RETURNED: every stamp in frame
+  const full = idx < 0;
+  const land = idx >= 0 ? stampFrame(focus) : -1;
+  const age = frame - land;
+  const t = interpolate(local, [0, Math.max(1, frames - 1)], [0, 1], clamp);
+  const scale = full ? 0.68 + 0.02 * t : last ? 1.0 + 0.05 * t : 1.42 + 0.1 * t;
+  const cy = full ? CH / 2 - 20 : last ? 640 : rowY(idx);
+  const jolt = idx >= 0 && age >= 0 ? 7 * Math.exp(-age / 2.2) * Math.cos(age * 1.9) : 0;
+  // the rubber stamp's shadow coming down and lifting
+  const press = idx >= 0 ? interpolate(age, [-5, -1, 1, 6], [0, 0.4, 0.3, 0], clamp) : 0;
+  const pressScale = idx >= 0 ? interpolate(age, [-5, 0, 6], [1.5, 1, 1.5], clamp) : 1;
+  return (
+    <AbsoluteFill style={{backgroundColor: '#6b5a45'}}>
+      <svg width={0} height={0} style={{position: 'absolute'}}>
+        <defs>
+          <filter id="card-ink" x="-5%" y="-20%" width="110%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves={2} seed={seed('ink')} result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.72" result="holes" />
+            <feComposite in="SourceGraphic" in2="holes" operator="in" result="worn" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={2} seed={seed('ink') + 1} result="w" />
+            <feDisplacementMap in="worn" in2="w" scale={3} />
+          </filter>
+        </defs>
+      </svg>
+      {/* the inside of the sleeve */}
+      <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, #8a7458 0%, #5d4c39 80%)`}} />
+      <div style={{position: 'absolute', left: W / 2, top: H / 2 + jolt, width: 0, height: 0,
+        transform: `scale(${scale}) translate(${-CW / 2}px, ${-cy}px)`, transformOrigin: '0 0'}}>
+        {/* the pocket, glued to the sleeve */}
+        <div style={{position: 'absolute', left: -60, top: 880, width: CW + 120, height: 760, background: '#c9a66b',
+          boxShadow: '0 4px 14px rgba(0,0,0,0.4)', borderRadius: 4}} />
+        {/* the card */}
+        <div style={{position: 'absolute', left: 0, top: 0, width: CW, height: CH, background: `linear-gradient(180deg, ${PAL.paper} 0%, ${PAL.paper_shade} 100%)`,
+          boxShadow: '0 6px 18px rgba(0,0,0,0.45)', borderRadius: 5, transform: 'rotate(-0.6deg)', overflow: 'hidden'}}>
+          <div style={{position: 'absolute', left: 60, right: 60, top: 110, borderTop: `3px solid ${PAL.rust}`, opacity: 0.6}} />
+          <div style={{position: 'absolute', left: 60, right: 60, top: 122, borderTop: `1px solid ${PAL.rust}`, opacity: 0.6}} />
+          {Array.from({length: ROWS + 1}, (_, r) => (
+            <div key={r} style={{position: 'absolute', left: 60, right: 60, top: ROW0 + ROWH * r, borderTop: '1.5px solid #5f7fa3', opacity: 0.45}} />
+          ))}
+          <div style={{position: 'absolute', left: 60, top: ROW0, height: ROWH * ROWS, borderLeft: '1.5px solid #5f7fa3', opacity: 0.45}} />
+          <div style={{position: 'absolute', right: 60, top: ROW0, height: ROWH * ROWS, borderLeft: '1.5px solid #5f7fa3', opacity: 0.45}} />
+          {ALL.map((s, i) => (frame >= stampFrame(s.shot) ? <Stamp key={s.shot} i={i} age={frame - stampFrame(s.shot)} /> : null))}
+        </div>
+        {/* the pocket's front, over the card's foot, with the library's mark */}
+        <div style={{position: 'absolute', left: -60, top: 1180, width: CW + 120, height: 460, background: 'linear-gradient(180deg, #d2b077, #bd995e)',
+          boxShadow: '0 -3px 8px rgba(0,0,0,0.3)', borderRadius: 4, display: 'flex', justifyContent: 'center', paddingTop: 70}}>
+          <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 44, letterSpacing: 6, textTransform: 'uppercase', color: PAL.stamp_blue,
+            opacity: 0.6, filter: 'url(#card-ink)', transform: 'rotate(1.2deg)', mixBlendMode: 'multiply', height: 60}}>{SLEEVE.library_stamp}</div>
+        </div>
+        {/* the stamp coming down */}
+        {press > 0 ? (
+          <div style={{position: 'absolute', left: CW / 2 - 420, top: rowY(idx) - 60, width: 840, height: 120, background: '#1b1410',
+            opacity: press, filter: 'blur(14px)', transform: `scale(${pressScale})`, borderRadius: 16}} />
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};

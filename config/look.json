@@ -1,0 +1,604 @@
+{
+ "_doc": "The look layer (brief, 'The look layer'): the frame, the palette, the print finish, the sleeve wear, the grades, and one entry per shot. shots.<id>.depth is the brief's 'depth value per shot': 0 = a flat printed object, 1 = deep inside the painted world; the print finish runs at full strength at 0 and at print.inside (about 20%) at 1. A two-value depth or wear [from, to] moves over the shot (eased). wear is the sleeve wear (ring wear, scuffed corners, sticker, jacket glare), for sleeve shots only. grade names an entry of grades. Structured so scripts/timing_map.py can merge shots.<id> into timing/map.json later. Read by remotion/src/components/Look.tsx. M2 placeholders: every value here is for the human's eye at the M2 gate.",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24
+ },
+ "palette": {
+  "paper": "#efe2c6",
+  "paper_shade": "#dccba6",
+  "ink": "#2a2118",
+  "amber": "#d9953a",
+  "indigo": "#2c2a5e",
+  "gold": "#f2c14e",
+  "rust": "#a8452c",
+  "stamp_red": "#a3262a",
+  "stamp_blue": "#27408b",
+  "stamp_violet": "#5a2d82",
+  "stamp_black": "#27221f",
+  "stamp_green": "#1f5d45"
+ },
+ "print": {
+  "inside": 0.2,
+  "halftone_pitch_px": 7,
+  "halftone_opacity": 0.2,
+  "misregistration_px": 1.6,
+  "tooth_opacity": 0.34,
+  "black_floor": "#1d1712",
+  "black_floor_opacity": 0.9,
+  "paper_tint_opacity": 0.14
+ },
+ "wear": {
+  "ring_radius_frac": 0.46,
+  "ring_opacity": 0.14,
+  "corner_opacity": 0.5,
+  "glare_opacity": 0.16,
+  "glare_period_f": 220,
+  "sticker": {
+   "show": true,
+   "x": 1590,
+   "y": 56,
+   "w": 230,
+   "h": 140,
+   "_doc": "The call-number sticker: blank until a call number is given (not in the brief)."
+  }
+ },
+ "grades": {
+  "object": {
+   "_doc": "sleeve, bin, turntable",
+   "saturate": 0.92,
+   "brightness": 1.0,
+   "amber": 0.1,
+   "indigo": 0.1
+  },
+  "card": {
+   "_doc": "the due-date card, the margins, the lettering",
+   "saturate": 0.95,
+   "brightness": 1.0,
+   "amber": 0.08,
+   "indigo": 0.04
+  },
+  "world": {
+   "_doc": "inside the painting: warm amber lights, indigo shadows",
+   "saturate": 1.0,
+   "brightness": 1.0,
+   "amber": 0.16,
+   "indigo": 0.14
+  },
+  "gold": {
+   "_doc": "shot 69 on: the only fully saturated moment",
+   "saturate": 1.45,
+   "brightness": 1.06,
+   "amber": 0.34,
+   "indigo": 0.04
+  },
+  "outro": {
+   "_doc": "cooler and darker",
+   "saturate": 0.72,
+   "brightness": 0.84,
+   "amber": 0.0,
+   "indigo": 0.26
+  },
+  "notes": {
+   "_doc": "the liner notes and sources: plain",
+   "saturate": 0.9,
+   "brightness": 1.0,
+   "amber": 0.05,
+   "indigo": 0.03
+  }
+ },
+ "captions": {
+  "font_px": 44,
+  "bottom_px": 64,
+  "hold_f": 6,
+  "max_width_px": 1500,
+  "off_in_shots": [
+   "78a",
+   "78b",
+   "78c",
+   "80",
+   "81",
+   "82",
+   "83",
+   "84"
+  ]
+ },
+ "highlight_78c": {
+  "_doc": "The two phrases the brief lights up (brief shot 78c; decisions 14), with their boxes in frame pixels [x, y, w, h]. The boxes are placeholders: set them on the human's capture once it exists (M4).",
+  "plate": "placeholder",
+  "items": [
+   {
+    "phrase": "odd time signatures",
+    "where": "the style prompt",
+    "box": [
+     250,
+     520,
+     430,
+     52
+    ],
+    "at_f": 8
+   },
+   {
+    "phrase": "key change up a step",
+    "where": "the final chorus tag",
+    "box": [
+     1010,
+     760,
+     470,
+     52
+    ],
+    "at_f": 30
+   }
+  ]
+ },
+ "shots": {
+  "1": {
+   "depth": 0,
+   "wear": 1,
+   "grade": "object"
+  },
+  "2": {
+   "depth": 0,
+   "wear": 1,
+   "grade": "object"
+  },
+  "3": {
+   "depth": [
+    0,
+    0.7
+   ],
+   "wear": [
+    1,
+    0
+   ],
+   "grade": "world",
+   "note": "the push through the cover: the print fades as the camera enters"
+  },
+  "4": {
+   "depth": [
+    0.7,
+    1
+   ],
+   "wear": 0,
+   "grade": "world"
+  },
+  "5": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "6": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "7": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "8": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "9": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "10": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "11": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "12": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "13": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "14": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "15": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "16": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "17": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "18": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "19": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "20": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "21": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "22": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "23": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "24": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "25": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "26": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "27": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "28": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "29": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "30": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "31": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "32": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "33": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "34": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "35": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "36": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "37": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "38": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "39": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "40": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "41": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "42": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "43": {
+   "depth": 0.6,
+   "wear": 0,
+   "grade": "world",
+   "note": "lettering over the painted sky: flat words inside the world"
+  },
+  "44": {
+   "depth": 0.6,
+   "wear": 0,
+   "grade": "world",
+   "note": "lettering over the painted sky: flat words inside the world"
+  },
+  "45": {
+   "depth": 0.6,
+   "wear": 0,
+   "grade": "world",
+   "note": "lettering over the painted sky: flat words inside the world"
+  },
+  "46": {
+   "depth": 0.6,
+   "wear": 0,
+   "grade": "world",
+   "note": "lettering over the painted sky: flat words inside the world"
+  },
+  "47": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "48": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "49": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "50": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "51": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "52": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "53": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "54": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "55": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "56": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "57": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "58": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "59": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "60": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "61": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "62": {
+   "depth": 0.8,
+   "wear": 0,
+   "grade": "world",
+   "note": "the painted Author under the lamp, between margin shots"
+  },
+  "63": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "64": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "65": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "66": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "67": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "68": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "world"
+  },
+  "69": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "gold",
+   "grade_from": "world",
+   "note": "the relight lands on the downbeat of 'We'll take the name'"
+  },
+  "70": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "gold"
+  },
+  "71": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "gold"
+  },
+  "72": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "gold"
+  },
+  "73": {
+   "depth": 1,
+   "wear": 0,
+   "grade": "gold"
+  },
+  "74": {
+   "depth": [
+    1,
+    0
+   ],
+   "wear": [
+    0,
+    1
+   ],
+   "grade": "gold",
+   "grade_to": "object",
+   "note": "the pull back out: the world flattens into the printed gatefold"
+  },
+  "75": {
+   "depth": 0,
+   "wear": 1,
+   "grade": "object",
+   "grade_to": "outro",
+   "note": "the gatefold darkens"
+  },
+  "76": {
+   "depth": 0.8,
+   "wear": 0,
+   "grade": "outro"
+  },
+  "77": {
+   "depth": 0.8,
+   "wear": 0,
+   "grade": "outro"
+  },
+  "77a": {
+   "depth": 0.8,
+   "wear": 0,
+   "grade": "outro"
+  },
+  "78": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "outro"
+  },
+  "78a": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "outro"
+  },
+  "78b": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "outro"
+  },
+  "78c": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "outro"
+  },
+  "79": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "outro"
+  },
+  "80": {
+   "depth": 0,
+   "wear": 1,
+   "grade": "outro"
+  },
+  "81": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "card"
+  },
+  "82": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "notes"
+  },
+  "83": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "notes"
+  },
+  "84": {
+   "depth": 0,
+   "wear": 0,
+   "grade": "notes"
+  }
+ }
+}
