@@ -258,3 +258,10 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** in the opening (shots 5 to 8) the cuts go on the bass drum's downbeats. The later cuts,
   which the human did not fault and which moved a frame or less, stay as they are.
 - **Why:** carried from the M1 gate (bar lines).
+
+## 21. 2026-12-09 — The opening cuts approved
+
+- **What:** On the second opening click clip the human wrote: "Okay now it's good".
+- **The agent's reading:** the re-anchored cuts stand (production log 31, 32). The bar-line item carried from M1 is
+  closed.
+- **Why:** carried from the M1 gate.

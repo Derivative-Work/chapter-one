@@ -38,5 +38,5 @@ the chime (A, G and the ringing D from the take's bells, on the pulse, added twi
 shift, insert 77a, the take's vocal on The Margins, the licences. The human judges the short shots by eye at the
 animatic and will supply better non-musical sounds; the placeholders stand until then.
 
-Carried to M4: the bar lines in the opening drift by ear; the 17 cuts that follow bar lines get re-anchored on drum
-onsets before the animatic, and the clicks go back to the human (decisions 16).
+Done 2026-12-09 (production log 31, 32; human interventions 20, 21): the 17 cuts that followed estimated bar lines sit
+on played onsets, the four in the opening on the bass drum's downbeats; approved by ear by the human.
