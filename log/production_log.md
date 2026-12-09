@@ -745,3 +745,24 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   (19.9 GB), then `tag=rp5 frames=1,96` with the room at density 46 (19.0 GB) → `review/m4/library_repaint_p5.jpg`.
 - **Looked at:** the spines read as spines at both ends of the move; the lamp's edge is clean. Memory is 3 GB under
   the cap: a wider or longer move in this room will need coarser room strokes.
+
+## 44. 2026-12-09 — M4: the stair's climb (shot 7), repainted and projected (GPU, about 25 min in all)
+
+- **Why:** human interventions 26; decisions 24.
+- **Changed:** `blender/set_stair.py`: mode `plate` renders the plain key frame (camera mid-stair at 90°, 13 mm);
+  `paint=`/`clean=` project the repaint from that camera and animate the 22 mm climb. Two layers: the column takes the
+  repaint, the wall and steps a plate with the clean take behind the column (25.7 % of the picture).
+- **Runs:** `scripts/capped.sh 12 blender -b --python blender/set_stair.py -- plate res=1536x864 spp=32 tag=plate frames=1`
+  → `renders/m4/stair/plate_f0001.png`. Items `repaint_stair_s7` and `repaint_stair_s7_clean`
+  (`LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m4_repaint_stair ...--stage repaint_stair`, then `m4_repaint_stair_clean
+  ...--stage repaint_stair_clean`), two takes each → `review/m4/stair_repaints.jpg`, `review/m4/stair_clean_plates.jpg`.
+  Picks: repaint 1109 (warm column, layout kept line for line; 1108 is bluer); clean 1108 (1109 kept the column:
+  rejected). Preview `tag=rp1 frames=1,39,77` with a climb from 64° to 116° → `review/m4/stair_repaint_p1.jpg`: the
+  first frame looks beside and behind the key frame and smears. Climb changed to 90°–126° (two steps);
+  `scripts/capped.sh 22 blender -b --python blender/set_stair.py -- anim res=960x540 spp=24 tag=rpmove paint=assets/gen/stills/repaint_stair_s7/repaint_stair_s7_s1109.png clean=assets/gen/stills/repaint_stair_s7_clean/repaint_stair_s7_clean_s1108.png`
+  first at density 60 with 9 × 2 cm strokes (`archive/m4_stair_repaint_v1/`), then at density 88 with 6 × 1.4 cm
+  (440 s, peak 11.3 GB) → `renders/m4/stair/rpmove_*.png`, `review/m4/stair_repaint_move.mp4` and `.jpg`.
+- **Looked at:** frames 1, 39, 77: stone steps with amber light and indigo shadow, the steps and wall on their
+  geometry through the climb. Faults: the strokes whirl inside each stone block; the repaint leans to watercolour
+  with dark outlines, more than the library's; the column is only a sliver at the frame's left edge.
+- **Sent to the human** with the fixed library frames.

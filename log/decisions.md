@@ -391,3 +391,15 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   what the key frame did not see needs a second repaint from the move's end, blended. Repaints of neighbouring shots
   in one set can differ in colour (the two takes here do): each set needs one master repaint as a reference for the
   rest.
+
+## 25. 2026-12-09 — M4's review files: key frames and a move per set, not orbits (agent; to confirm with the human)
+
+- **Why:** with paint projected from a key camera (decisions 24) a set cannot be orbited: away from the key frame
+  there is no paint. The orbit renders of the library and stair (production log 36–38) showed the geometry, which the
+  human approved (human interventions 23).
+- **Instead:** each set is reviewed from its repainted key frames (`review/m4/<set>_repaints.jpg`), the plain render
+  each came from, and one move per key frame (`review/m4/<set>_repaint_move.mp4`). CLAUDE.md's orbit rule is reworded.
+- **Rules that came out of the first two sets:** the key frame is the shot's first and widest view and the camera
+  moves into it (behind or beside it nothing is painted: the stair's first climb started 26° before its key frame and
+  smeared); the key frame is rendered on a wider lens than the shot (13 mm for a 22 mm shot on the stair); the clean
+  plate is checked for the object really being gone (stair clean take 1109 kept the column).

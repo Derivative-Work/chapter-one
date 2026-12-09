@@ -1,6 +1,8 @@
 """M4, the spiral stair: a helix of real steps round a central column inside the round tower wall.
 
   blender -b --python blender/set_stair.py -- <still|orbit> [res=WxH] [spp=N] [tag=T] [q=0.55] [strokes=1] [frames=..]
+  blender -b --python blender/set_stair.py -- plate [res=WxH]             the plain key frame to repaint (decisions 24)
+  blender -b --python blender/set_stair.py -- <still|anim> paint=<repaint> clean=<clean plate> [frames=..]   shot 7's climb
 
 Design: the picked painting set_stair (a helix round a column, lamplit). Every surface is built (decisions 23): the
 wall is a cylinder with the library's stone painting, the column a cylinder, each step a wedge with a tread and a
@@ -17,7 +19,8 @@ from world_common import ROOT, Vector, bpy  # noqa: E402
 
 MODE, KV = wc.args()
 Q = float(KV.get("q", 0.55))
-S = wc.start("m4_stair", frames=144, strokes=KV.get("strokes", "1") == "1")
+PAINT, PLATE = KV.get("paint"), MODE == "plate"
+S = wc.start("m4_stair", frames=144, strokes=KV.get("strokes", "1") == "1" and not PAINT and not PLATE)
 R, R_COL = 2.2, 0.45  # the wall's inner face; the column
 N_TURN, TURNS, RISE = 18, 2, 0.172  # steps per turn, turns, metres per step
 N = N_TURN * TURNS
@@ -122,6 +125,38 @@ for f in range(1, S.frame_end + 2, 4):
     aim.keyframe_insert("location", frame=f)
 S.camera = cam
 
+# ---- the climb of shot 7, painted (decisions 24): the key frame is wider than the shot and sits mid-climb ----
+def pose(a):
+    return polar(a, 1.8, helix_z(a) + 1.6), polar(a + 62, 1.55, helix_z(a + 62) + 0.75)
+
+
+KEY_A, KEY_LENS, SHOT_LENS, CLIMB = 90, 13, 22, (90, 126)  # the climb starts at the key frame and moves into it: behind it nothing is painted
+if PLATE or PAINT:
+    cam.animation_data_clear()
+    aim.animation_data_clear()
+    cam.location, aim.location = pose(KEY_A)
+    cam.data.lens = KEY_LENS
+    S.frame_set(1)
+    bpy.context.view_layer.update()
+    pm, k = cam.matrix_world.copy(), KEY_LENS / cam.data.sensor_width
+if PAINT:
+    S.frame_end = int(KV.get("n", 77))  # shot 7 is 3.2 s
+    cam.data.lens = SHOT_LENS
+    for f in range(1, S.frame_end + 1, 4):
+        a = CLIMB[0] + (CLIMB[1] - CLIMB[0]) * (f - 1) / (S.frame_end - 1)
+        cam.location, aim.location = pose(a)
+        cam.keyframe_insert("location", frame=f)
+        aim.keyframe_insert("location", frame=f)
+    cams = wc.cam_matrices(cam, (1, S.frame_end // 2, S.frame_end))
+    wc.STROKES = KV.get("strokes", "1") == "1"
+    paint = wc.load(ROOT / PAINT)
+    col = wc.joined("column_front", [column], cuts=0)
+    room = wc.joined("room", [wall, steps])
+    plate = wc.room_plate(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [col], pm, k, ROOT / "assets/gen/cutouts/repaint_stair_room_plate.png")
+    wc.project_paint(room, plate, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 90, margin=0.75)
+    wc.project_paint(col, paint, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 91, margin=0.75)
+    wc.paint_light()
+
 wc.render_setup(KV)
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/stair.blend"))
-wc.render("anim" if MODE == "orbit" else "still", KV, ROOT / "renders/m4/stair", KV.get("tag", "p"))
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / ("renders/m4/stair_paint.blend" if PAINT else "renders/m4/stair.blend")))
+wc.render("anim" if MODE in ("orbit", "anim") else "still", KV, ROOT / "renders/m4/stair", KV.get("tag", "p"))

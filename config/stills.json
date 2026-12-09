@@ -516,6 +516,35 @@
    ],
    "_note": "the clean plate: what is behind the lectern and the lamp, for the surfaces they hide from the key camera (decisions 24)",
    "subject": "The reference picture exactly as it is, with two things painted out: the wooden lectern with its open book, and the hanging brass lamp with its chain. Where the lectern stood, continue the wooden floorboards, the stone wall and the bookcases behind it. Where the lamp hung, continue the stone wall and the dark beamed ceiling, keeping the warm glow on the wall. Everything else unchanged: the same round stone room from the same viewpoint, the same bookcases, the same arched window, the same brushwork and colours, an empty room"
+  },
+  "repaint_stair_s7": {
+   "stage": "repaint_stair",
+   "size": [
+    1536,
+    864
+   ],
+   "takes": 2,
+   "style": "set",
+   "refs": [
+    "renders/m4/stair/plate_f0001.png",
+    "set_stair"
+   ],
+   "_note": "shot 7's key frame (13 mm, mid-climb), repainted; projected by blender/set_stair.py",
+   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same spiral stair seen from the same viewpoint, the same round central stone column on the left, the same wedge-shaped steps winding up and away round it, each step in the same place and at the same size, and the same curved wall of large stone blocks on the right. The steps are worn pale stone, not wood. Paint the light as an illustrator would, in broad flat patches of colour with visible brushwork: warm amber lamplight falling from above on the upper wall and the edges of the steps, soft-edged painted shadows in deep indigo and violet under each step and down the wall, loose edges, nothing photographic and nothing computer-rendered. Use the brushwork and palette of the second reference picture"
+  },
+  "repaint_stair_s7_clean": {
+   "stage": "repaint_stair_clean",
+   "size": [
+    1536,
+    864
+   ],
+   "takes": 2,
+   "style": "set",
+   "refs": [
+    "assets/gen/stills/repaint_stair_s7/repaint_stair_s7_s1109.png"
+   ],
+   "_note": "the clean plate behind the column",
+   "subject": "The reference picture exactly as it is, with one thing painted out: the round stone column on the left. Where the column stood, continue the wedge-shaped stone steps to the left and the curved stone-block wall behind them, in the same indigo shadow and amber light. Everything else unchanged: the same spiral steps from the same viewpoint, the same curved wall on the right, the same brushwork and colours"
   }
  }
 }
