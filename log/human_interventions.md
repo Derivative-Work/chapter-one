@@ -112,3 +112,19 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   settled; `confirmed_by_ear` in the failure map stays empty, since the human didn't say which they heard). No pitch
   shift. The bar-line click track goes to the human in the conversation.
 - **Why:** M1 gate.
+
+## 8. 2026-12-08 — M1 gate, fourth pass answered
+
+- **What:** The human listened to the bar-line clicks, the chimes and the edit, and answered, in their words:
+  - "The barline clicks drift a little in the beginning -- how much does this actually matter for the next steps?"
+  - "Chimes are much better now time-wise, but I think I'd prefer if they matched the musical context better. See
+    about using the other section of the chimes instead so it matches the chord."
+  - "77a is good."
+  - "I'm good with the vocals from the take for The Margins."
+  - "Same licenses the previous songs is fine."
+- **The agent's reading:** the bar lines in the opening are off by ear; the agent answers what depends on them
+  (decisions 16) and changes nothing yet. The chime moves to the first part of the run of bells, which fits the G
+  chord at both spots (decisions 16). Insert 77a is approved as described. No vocal from the human: the take's
+  Author sings The Margins. The licences are MIT for code and CC BY-NC-SA 4.0 for the video and assets (decisions 2
+  settled).
+- **Why:** M1 gate.

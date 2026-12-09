@@ -37,7 +37,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   without his walk-back.
 - **Audio:** the take is `audio/song/chapter-one-suno.wav` (329.96 s; the brief planned 420 s), with its 12 Suno
   Studio stems. **The master** is `audio/mix/chapter-one-premix-m6f10k-nofallback.wav`: the take with its own
-  tubular bells (the last three notes of the run before "Chapter One.", from the percussion stem) added as the chime
+  tubular bells (the first three notes of the run before "Chapter One.", from the percussion stem) added as the chime
   at two spots, each note on a pulse (`scripts/premix.py`), then
   post-filtered with music-deslop M6f 10k without the fallback (`scripts/postfilter.sh`; run music-deslop in place,
   never modify it). Any change to the music is made before the post-filter. `timing/failure_map.json` lists the seven
@@ -46,7 +46,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   lines, words, chimes, added sounds and the grid in edit seconds and 24 fps frames. The lyrics as sung are confirmed;
   the bar lines are estimates. The non-musical sounds are code-made placeholders (decisions 6).
 - **Licence:** like the rest of the series, MIT code (`LICENSE`) and CC BY-NC-SA 4.0 video and assets
-  (`LICENSE-media.md`), to be confirmed (decisions 2).
+  (`LICENSE-media.md`), confirmed by the human (human interventions 8).
 - **Logs:** `log/production_log.md` gets one entry per generation, render or analysis step, with the command and output
   paths. Every human action goes in `log/human_interventions.md`. Anything the generator changed goes in
   `log/ai_changes.md`; deviations from the brief and open choices go in `log/decisions.md`. Every prompt and seed

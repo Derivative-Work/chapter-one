@@ -2,7 +2,7 @@
 
 The human asked for the chimes to be the take's tubular bells, pulled from the stems, and chose the run at about
 23-27 s (human interventions 5, 6). That run is a melody on the percussion stem, alone there, coming down to the
-tonic before "Chapter One."; its last three notes (config/edl.json "bell") are the chime. Where it is added, each
+tonic before "Chapter One."; three of its notes (config/edl.json "bell") are the chime. Where it is added, each
 note is set on a pulse of the music (bells[].beats_s; human interventions 7): the notes are moved, never stretched,
 each cut just before the next one's strike with a short crossfade. audio/sfx/bell_chime.wav is the clip as played.
 It is laid onto Suno's export at the song times in config/edl.json "bells" BEFORE the

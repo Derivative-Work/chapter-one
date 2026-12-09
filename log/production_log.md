@@ -260,3 +260,28 @@ logs are in `archive/m1_chime_unaligned/`.
   master, 1 s apart); `click_bars.m4a` (`audio/check/click_bars.wav` from production log 5 as AAC 256k: the take at
   −6 dB, a high click on each estimated bar line and a low one on the half bar); `chapter-one-edit-nofallback.m4a`.
 - `scripts/manifest.sh` → `MANIFEST.sha256`.
+
+## 14. 2026-12-08 — The chime from the run's first notes; rebuilt (CPU; GPU about 4 min)
+
+After human interventions 8. Entry 13's premix, post-filtered runs, edit, slate, listening files, failure map, config
+and log are in `archive/m1_chime_fsharp_e_d/`.
+
+- **Measuring** (inline; `librosa.feature.chroma_cqt` over 0.4 s after each strike on the percussion stem, and per
+  pulse on the take; `librosa.yin` on the bass stem): the strikes' strongest pitch classes are B/C, B, A, G, G with E,
+  A sharp with A, A, A, F sharp, E, D for the run and B, A, G, A, E, D for the take's bells at 306.9–309.9 s. The
+  take is on C then G at 24.5–25.7 s (bass C), on D from 25.7 s; at 123.2–124.4 s G, D, A, C, F over a G1 bass; at
+  259.2–260.4 s G and D with no bass; at 306.5–309.9 s A and D over a D1 bass. Onsets of the run's first notes:
+  24.524, 24.932, 25.351, next strike 25.756 s.
+- **Premix:** `config/edl.json` (`bell`), `.venv/bin/python -I scripts/premix.py` → `audio/sfx/bell_chime.wav`
+  (1.246 s, peak −20.2 dBFS before gain), `audio/mix/chapter-one-premix.wav` (peak −3.26 dBFS).
+- **Previews** (inline, before the post-filter; 119.2–130.2 s and 255.2–266.2 s): 
+  `review/listen/chime_option_A_a_g_e_unfiltered.wav` (the premix) and `chime_option_B_a_g_d_ringing_unfiltered.wav`
+  (A and G from the run's start, then its last D from 27.451 s, on the same beats, +9 dB).
+- **Post-filter:** `scripts/postfilter.sh` (music-deslop bb374a4, clean before and after; GPU idle before; 112 and
+  111 s, slower than before with another project on the CPU). The fallback run lists the bare take's seven passages.
+- **Failure map, edit, slate:** `scripts/failure_map.py` (110.1 s; F2 −23.7 dB, F6 −23.2 dB), `scripts/timing_map.py`,
+  `scripts/audio_edit.py nofallback` (−14.0 LUFS at −1.2 dBTP), `scripts/m1_review.py nofallback`.
+- **For the human's ear** (`review/listen/`, sent in the conversation): the two previews,
+  `chimes_in_context_master.wav` (the master at 13–31, 119.2–130.2, 255.2–266.2 and 300–318 s) and
+  `chapter-one-edit-nofallback.m4a`.
+- `scripts/manifest.sh` → `MANIFEST.sha256`.

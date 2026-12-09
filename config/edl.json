@@ -199,21 +199,21 @@
  },
  "default_master": "nofallback",
  "bell": {
-  "_doc": "The chime: the last three notes of the take's own run of bells before 'Chapter One.' (F sharp, E, D at 26.60, 27.02 and 27.42 s, ringing out by 28.4 s), from the percussion stem, where the run sits alone. The same three notes every time; each note is set on a pulse of the music where it is added (bells[].beats_s: the drum stem's onsets there, measured the same way as notes_s), because the run was played slower (a note every 0.42 s) than the song's pulse at those spots (0.40 s). The notes are moved, not stretched: each is cut 15 ms before the next one's strike and crossfaded over 10 ms (human interventions 7). The human chose this run (human interventions 6) over the lone strike at 16.04 s (archive/m1_bell_16s/).",
+  "_doc": "The chime: the first three notes of the take's own run of bells before 'Chapter One.', after its two pickup strikes (A, G, then E over the G still ringing; 24.52, 24.93 and 25.35 s), from the percussion stem, where the run sits alone. They are the part of the run that fits the G chord the chime is added over (human interventions 8); the run's last three notes, F sharp, E, D, sat over D in the take and are in archive/m1_chime_fsharp_e_d/. The clip ends where the run's next strike comes (25.756 s), so the last note is faded over 0.35 s. Each note is set on a pulse of the music where it is added (bells[].beats_s: the drum stem's onsets there, measured the same way as notes_s). The notes are moved, not stretched: each is cut 15 ms before the next one's strike and crossfaded over 10 ms (human interventions 7).",
   "stems": [
    "audio/stems/suno/6 Percussion.wav"
   ],
   "song_s": [
-   26.575,
-   28.45
+   24.495,
+   25.741
   ],
-  "onset_s": 26.605,
+  "onset_s": 24.524,
   "fade_in_ms": 15,
-  "fade_out_s": 0.25,
+  "fade_out_s": 0.35,
   "notes_s": [
-   26.605,
-   27.035,
-   27.451
+   24.524,
+   24.932,
+   25.351
   ],
   "xfade_ms": 10
  },
@@ -224,7 +224,7 @@
    "song_s": 24.49,
    "gain_db": null,
    "shot": "5",
-   "why": "not added: this is where the chime comes from. The take's own run of bells (24.49 to 27.9 s) rings before 'Chapter One.' (28.32 s); its last three notes are the chime everywhere else"
+   "why": "not added: this is where the chime comes from. The take's own run of bells (24.49 to 27.9 s) rings before 'Chapter One.' (28.32 s); its first three notes are the chime where one is added"
   },
   {
    "id": "chime_2",

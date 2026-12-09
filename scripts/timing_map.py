@@ -213,7 +213,7 @@ def main():
         fd = ", ".join(f"{k.split('_')[1]} {s[k]} ms" for k in ("fade_in_ms", "fade_out_ms") if s.get(k)) or "—"
         md.append(f"| `{s['id']}` | {tc(s['edit_start'])}–{tc(s['edit_end'])} | {st} | {s['dur']:.2f} | {fd} | {s['why']} |")
     md += ["", "## The chime", "",
-           "The take's own tubular bells: the last three notes of the run before \"Chapter One.\" (26.6-28.4 s), from the",
+           "The take's own tubular bells: the first three notes of the run before \"Chapter One.\" (24.5-25.7 s), from the",
            "percussion stem, laid onto the take before the post-filter, each note on a pulse (`scripts/premix.py`).", "",
            "| Chime | Song time | Edit time | Frame | In shot | Gain (dB) | Note |", "| --- | --- | --- | --- | --- | --- | --- |"]
     md += [f"| `{b['id']}` | {b['song_s']:.2f} | {tc(b['s'])} | {b['frame']} | {b['in_shot']} | "

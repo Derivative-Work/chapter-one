@@ -208,3 +208,26 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   own bells before "Chapter Two...". The seven fallback passages are still exactly the bare take's.
 - **Settled with this:** the no-fallback master for all seven passages; no pitch shift (the brief's optional
   intervention), so the take's missing key change stays missing.
+
+## 16. 2026-12-08 — The chime is the run's first three notes, which fit the chord; the bar lines wait (human; choice of notes by the agent)
+
+- **The chord:** where the chime is added, the take is on G: a G pedal in the bass with G, D, A, C and F above it at
+  2:03, and a bare G and D at 4:19 (chroma of the take and the bass stem's pitch, pulse by pulse; production log 14).
+  The run's last three notes, F sharp, E, D, were played over D in the take; over G the F sharp sits a semitone
+  under the root. That is the mismatch the human heard (human interventions 8).
+- **The run, note by note** (percussion stem): pickups B and C (23.9, 24.1 s); then A (24.52), G (24.93), E with the G
+  still ringing (25.35); then over the D chord a strike with A, B flat and D in it (25.76), A twice (26.0, 26.2),
+  F sharp, E, D. Its first part was played over C and G.
+- **The clip:** "the other section": A, G, E (24.495–25.741 s), all in the G chord or a step from its root, each note
+  on a pulse as in decisions 15, +9 dB. Its weakness: the run's next strike comes 0.4 s after the E, so the last note
+  is faded over 0.35 s and doesn't ring out. The earlier clip is in `archive/m1_chime_fsharp_e_d/`.
+- **An alternative, as a preview only** (`review/listen/chime_option_B_…`, not post-filtered): A, G, then the run's
+  last D, which rings for a second; D is the G chord's fifth. Option A in the same unfiltered form sits beside it.
+- The seven fallback passages are still the bare take's.
+- **The bar lines:** the human hears the clicks drift in the opening. Nothing in M2 (look test) or M3 (paintings)
+  reads the bar lines. At the animatic (M4) they place 17 of the 88 cuts; four are in the Overture (shots 5–8,
+  29.1–38.1 s), where production log 5 already called the bar phase a guess. The other 71 cuts follow sung words,
+  set times or fixed lengths. A cut a pulse off is 0.4 s, 9 or 10 frames, which shows on a riff. So the fix belongs
+  before M4, not now: re-anchor those cuts on drum-stem onsets, as the chime's notes were, and have the human check
+  the clicks again then.
+- **Also settled:** insert 77a; the take's vocal on The Margins; the licences (decisions 2).

@@ -55,19 +55,19 @@
     139.3
    ],
    "dur_s": 10.8,
-   "artifact_db": -44.1,
-   "master_db": -20.2,
-   "relative_db": -23.9,
-   "model_change_relative_db": -23.8,
+   "artifact_db": -43.8,
+   "master_db": -20.1,
+   "relative_db": -23.7,
+   "model_change_relative_db": -23.6,
    "strongest_0.5s": {
     "song_s": 127.5,
-    "relative_db": -20.4
+    "relative_db": -20.9
    },
    "energy_percent": {
-    "under 1 kHz": 31.1,
-    "1-4 kHz": 50.1,
-    "4-10 kHz": 14.3,
-    "over 10 kHz": 4.5
+    "under 1 kHz": 30.8,
+    "1-4 kHz": 50.4,
+    "4-10 kHz": 14.4,
+    "over 10 kHz": 4.4
    },
    "lines": [
     "But turn the page: the stone looks back"
@@ -225,9 +225,9 @@
     "relative_db": -17.2
    },
    "energy_percent": {
-    "under 1 kHz": 41.7,
-    "1-4 kHz": 28.2,
-    "4-10 kHz": 23.5,
+    "under 1 kHz": 41.5,
+    "1-4 kHz": 28.0,
+    "4-10 kHz": 23.8,
     "over 10 kHz": 6.6
    },
    "lines": [
