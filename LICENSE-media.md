@@ -8,7 +8,7 @@ Copyright 2026 Albert Armea.
 
 The code is under the MIT licence instead: see [LICENSE](LICENSE).
 
-This follows the rest of the series (decisions 2), for the human to confirm. Suno's record of the take gives its
+This follows the rest of the series (decisions 2), confirmed by the human (human interventions 8). Suno's record of the take gives its
 ownership reason as "subscribed" (a paid plan), so the free tier's terms, under which Suno owns the song, don't apply.
 
 ## What this covers

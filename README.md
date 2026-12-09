@@ -19,5 +19,4 @@ those are not yet checked (M7).
   changed: [`log/ai_changes.md`](log/ai_changes.md)
 - Timing and the audio edit: [`timing/map.json`](timing/map.json), [`edit/audio_edl.md`](edit/audio_edl.md)
 
-Code is MIT ([`LICENSE`](LICENSE)); the video and its assets are CC BY-NC-SA 4.0 ([`LICENSE-media.md`](LICENSE-media.md)),
-to be confirmed.
+Code is MIT ([`LICENSE`](LICENSE)); the video and its assets are CC BY-NC-SA 4.0 ([`LICENSE-media.md`](LICENSE-media.md)).
