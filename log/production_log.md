@@ -511,3 +511,16 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
 - **Preview:** `scripts/capped.sh 20 blender -b --python blender/m2_lectern.py -- still res=960x540 spp=32 tag=p8 strokes=1 frames=96 dens=70`
   → `renders/m2/lectern/p8_f0096.png` (112 s, peak RSS 12.6 GB). Looked at: the window bars, shelf edges and the
   lectern's boards are drawn lines now; the fan was still frizzy and got its own flow afterwards.
+
+## 28. 2026-12-09 — M2: the lectern set with line-following strokes, final stills and move (GPU, about 17 min)
+
+- **Command:** `scripts/capped.sh 22 scripts/m2_lectern.sh` → `renders/m2/lectern/final_f*.png`,
+  `move0001–0127.png`, `renders/m2/lectern_move.mp4`. The previous version's renders are in `renders/m2/lectern_v2/`,
+  its sheets in `archive/m2_lectern_v2/`.
+- **Memory:** lowest available RAM 21.0 GB, peak VRAM 7.4 GB.
+- **Sheets:** `review/m2/lectern.jpg` (frames 1, 48, 96, 127); frame 96 through the wrapper
+  (`node scripts/m2_stills.mjs plate_`) → `review/m2/lectern_look.jpg`.
+- **Looked at:** shelf edges, spines, window bars and the lectern's boards are drawn lines; the wall's stone courses
+  read; the fan's strokes run out from its hinge. Faults left: a grey-blue wedge at the top left corner of the
+  bookcase in frame 1 (where the painting crosses the room's corner); the crystal is still a pale, unstroked cutout;
+  the room is square and will be round at M4.
