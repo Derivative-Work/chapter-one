@@ -1,0 +1,48 @@
+{
+ "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale tower, river valley, no spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference.",
+ "model": {
+  "unet": "flux2_dev_fp8mixed.safetensors",
+  "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "steps": 28,
+  "guidance": 4.0,
+  "sampler": "euler"
+ },
+ "styles": {
+  "cover": "painted 1970s fantasy record sleeve illustration, gouache and airbrush on board, visible directional brushstrokes, soft airbrushed gradients in the sky, warm amber and deep indigo palette, matte, slightly faded print colours, square composition filling the whole image edge to edge, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
+  "set": "painted 1970s fantasy illustration, gouache and airbrush on board, visible directional brushstrokes that follow the forms, warm amber and deep indigo palette, matte, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
+  "paper": "flat cut-paper pop-up book illustration painted in gouache, visible brushstrokes, warm amber and deep indigo palette, the object alone and whole in the centre on a plain flat pale grey background, even light, no cast shadow, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame"
+ },
+ "items": {
+  "concept_cover": {
+   "stage": "cover",
+   "size": [
+    1440,
+    1440
+   ],
+   "takes": 4,
+   "style": "cover",
+   "subject": "A wide river valley at dusk under a huge sky that shades from amber at the horizon to deep indigo above, with a few long clouds. In the middle distance, on a low green rise beside the winding river, stands a tall round tower of pale honey-coloured stone with a rounded copper-green dome and a ring of arched windows near the top, warm light in the windows. Gentle rolling hills and scattered woods on both sides, no mountains. In the near foreground on a grassy ledge, large and close, a carved wooden lectern holds a big open book with completely blank cream pages and a red ribbon bookmark, and beside it a low plain stone plinth carries a smooth clear glass sphere the size of a melon that glows softly from within with pale golden light. No people, no animals"
+  },
+  "lt_library": {
+   "stage": "looktest",
+   "size": [
+    1920,
+    1088
+   ],
+   "takes": 4,
+   "style": "set",
+   "subject": "Interior of a round stone tower library at dusk: curved walls of pale honey-coloured stone lined with tall dark wooden bookshelves full of books with plain blank spines in muted reds, greens and blues, a tall arched window on the left showing an indigo evening sky, warm amber lamplight from a hanging brass lamp, a worn wooden floor with a wide empty space in the centre of the room. No people, no furniture in the centre"
+  },
+  "lt_popup_crystal": {
+   "stage": "looktest",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 4,
+   "style": "paper",
+   "subject": "A smooth clear glass sphere glowing from within with pale golden light, resting on a short plain square stone plinth with a simple stepped base, seen straight on from the front"
+  }
+ }
+}

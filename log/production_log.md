@@ -298,3 +298,33 @@ After human interventions 9. Entry 14's files are in `archive/m1_chime_a_g_e/`.
 - `scripts/timing_map.py`, `scripts/audio_edit.py nofallback` (−14.0 LUFS at −1.2 dBTP), `scripts/m1_review.py
   nofallback` → `review/m1_slate_nofallback.mp4`; `review/listen/chapter-one-edit-nofallback.m4a`.
 - `scripts/manifest.sh` → `MANIFEST.sha256`.
+
+## 16. 2026-12-09 — M3 begins: the concept cover and the look test's provisional paintings (GPU, 13 min)
+
+After human interventions 9. Pipeline copied from Sitting On It (`scripts/comfy_client.py`, `stills.py`,
+`contact_sheet.py`, `comfy_batch.sh`; same author, MIT), with this project's seeds and output prefix.
+
+- **Config:** `config/stills.json` (model, three styles, three items; prompts verbatim in `log/prompts/stills/`, one
+  row per take in `log/prompts/stills.md`), seeds `m3_stills` 1108–1111 in `config/seeds.json`. No artist, band,
+  album, film or book is named; every surface is prompted blank; the tower is pale stone with a green dome in a river
+  valley with no mountains (the Middle-earth guardrail).
+- **Batch:** `scripts/comfy_batch.sh m3_cover '.venv/bin/python -I scripts/stills.py --stage cover' '.venv/bin/python
+  -I scripts/stills.py --stage looktest'` → `assets/gen/stills/concept_cover/` (4 takes, 1440×1440, 57–74 s each),
+  `lt_library/` (4, 1920×1088) and `lt_popup_crystal/` (4, 1280×1280). FLUX.2 [dev], 28 steps, guidance 4.
+  Memory: lowest available RAM 28.1 GB, peak swap 7.4 GB, peak VRAM 31.3 GB; 32.4 GB available after the server
+  stopped (`log/render_logs/m3_cover_mem.log`). GPU idle before (291 MiB); another project was on the CPU only.
+- **Contact sheets:** `.venv/bin/python -I scripts/contact_sheet.py review/m3/concept_cover.jpg 560 concept_cover` and
+  `… review/m3/looktest.jpg 330 lt_library lt_popup_crystal`.
+- **The agent looked at both sheets.** Concept cover: all four show the tower, the valley, the lectern with a blank
+  open book and ribbon, and the glass sphere on a plain block; no text, no figures, no logo, nothing from the
+  guardrail list. They read smoother and more photographic than gouache; 1109 and 1110 leave the most sky. The pick
+  is the human's (gate). The look-test paintings are provisional, made before the cover is approved, and are
+  regenerated with the approved cover as reference: for M2 the agent uses `lt_library_s1109` (a wide empty wall and
+  floor) and `lt_popup_crystal_s1110` (a clean paper edge).
+- **Cutout:** `.venv/bin/python -I scripts/cutouts.py assets/gen/stills/lt_popup_crystal/lt_popup_crystal_s1110.png
+  lt_popup_crystal` → `assets/gen/cutouts/lt_popup_crystal.png` (664×946, RGBA; flood fill from the edges, largest
+  piece kept; first try left specks of ground, fixed by keeping one piece).
+- **Blender add-on:** `blender --online-mode --command extension install --sync --enable brushstroke_tools` installed
+  Blender Studio's Brushstroke Tools 1.2.3 (GPL-3.0-or-later) from extensions.blender.org into the user's Blender 5.2
+  configuration, which the other projects share; it adds an add-on and changes nothing else. A probe
+  (`scratch/bs/probe.py`) confirmed its surface fill runs headless.
