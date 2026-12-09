@@ -619,3 +619,15 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
 - **Looked at:** the room reads round; the bookcases stand as objects with sides and tops; the wall meets the floor at
   the skirting all the way round. Still to do: the light is too even (no amber pool, no indigo shadow), and the
   shelves are a flat picture on each case's front.
+
+## 36. 2026-12-09 — M4: the library's first orbit (GPU, 14 min)
+
+- **Changed:** fill 0.12, lamp 340 W, lens 18 mm, aim raised to 2.0 m so the lamp and ceiling are in frame.
+- **Command:** `scripts/capped.sh 20 blender -b --python blender/set_library.py -- orbit res=960x540 spp=24 tag=orbit q=0.55`
+  (842 s, peak 17.4 GB) → `renders/m4/library/orbit_0001–0144.png`, `renders/m4/library.blend`; encoded with ffmpeg
+  (libx264, crf 18) → `review/sets/library.mp4`; four frames in `review/m4/library_orbit.jpg`.
+- **Looked at:** frames 1, 37, 73, 109. Wall, skirting, floor, bookcases, window, ceiling and lamp all sit where the
+  geometry puts them from every side. Faults: the wall is one even yellow from floor to ceiling (no amber pool, no
+  indigo shadow, unlike the picked painting); the bookcase fronts are flat pictures; the cases are low for the room
+  (2.35 m under a 4.4 m ceiling); the window is small.
+- **Sent to the human** for the geometry.
