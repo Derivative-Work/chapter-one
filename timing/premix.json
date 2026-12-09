@@ -6,24 +6,31 @@
  "placed": [
   {
    "id": "chime_2",
-   "song_s": 123.228,
+   "song_s": 123.205,
    "gain_db": 9.0,
    "bell_db_first_0.5s": -24.1,
-   "song_db_there": -20.0
+   "song_db_there": -19.7,
+   "beats_s": [
+    123.205,
+    123.608,
+    124.003
+   ],
+   "added_from_s": 123.175,
+   "added_dur_s": 1.827
   },
   {
    "id": "chime_3",
-   "song_s": 259.25,
+   "song_s": 259.184,
    "gain_db": 9.0,
    "bell_db_first_0.5s": -24.1,
-   "song_db_there": -24.3
-  },
-  {
-   "id": "chime_4",
-   "song_s": 308.152,
-   "gain_db": 9.0,
-   "bell_db_first_0.5s": -24.1,
-   "song_db_there": -18.3
+   "song_db_there": -23.6,
+   "beats_s": [
+    259.184,
+    259.597,
+    259.987
+   ],
+   "added_from_s": 259.154,
+   "added_dur_s": 1.832
   }
  ],
  "premix_peak_dbfs": -3.26

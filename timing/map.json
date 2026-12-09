@@ -2117,33 +2117,33 @@
   },
   {
    "id": "chime_2",
-   "song_s": 123.228,
-   "s": 131.228,
+   "song_s": 123.205,
+   "s": 131.205,
    "frame": 3149,
    "in_shot": "34",
    "in_take": false,
    "gain_db": 9.0,
-   "why": "the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'"
+   "why": "the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'; one note on each of the bar's first three pulses"
   },
   {
    "id": "chime_3",
-   "song_s": 259.25,
-   "s": 267.25,
-   "frame": 6414,
+   "song_s": 259.184,
+   "s": 267.184,
+   "frame": 6412,
    "in_shot": "64",
    "in_take": false,
    "gain_db": 9.0,
-   "why": "just after 'We called it a roadmap.' (ends 259.0 s); its last note lands on the bar line before the Reprise (260.1 s)"
+   "why": "just after 'We called it a roadmap.' (ends 259.0 s); one note on each of the three pulses into the Reprise, the last on its pickup at 260.0 s"
   },
   {
    "id": "chime_4",
-   "song_s": 308.152,
-   "s": 316.152,
-   "frame": 7588,
+   "song_s": 306.875,
+   "s": 314.875,
+   "frame": 7557,
    "in_shot": "76",
-   "in_take": false,
-   "gain_db": 9.0,
-   "why": "a bar line in the last chord's decay, 2.7 s before 'Chapter Two...'; the band answers it with the coda"
+   "in_take": true,
+   "gain_db": null,
+   "why": "not added: the take has its own bells here, four strikes on the pulse from 306.88 to 308.11 s and two more at 308.98 and 309.89 s, in the last chord's decay before 'Chapter Two...' (human interventions 7)"
   }
  ],
  "lines": [

@@ -1,0 +1,287 @@
+{
+ "_doc": "Passages where music-deslop's fallback would step in on the premix (song time; edit time = +8 s). The master is the no-fallback run, so it carries the model's failing change there. artifact = no-fallback minus with-fallback. relative_db is against the master in the same span. confirmed_by_ear is the human's. Made by scripts/failure_map.py.",
+ "outside_regions_difference_db": -200.0,
+ "whole_song": {
+  "model_change_relative_db": -27.4
+ },
+ "total_s": 110.1,
+ "regions": [
+  {
+   "id": "F1",
+   "song_s": [
+    74.9,
+    83.1
+   ],
+   "edit_s": [
+    82.9,
+    91.1
+   ],
+   "dur_s": 8.2,
+   "artifact_db": -48.8,
+   "master_db": -20.9,
+   "relative_db": -27.9,
+   "model_change_relative_db": -26.8,
+   "strongest_0.5s": {
+    "song_s": 79.4,
+    "relative_db": -23.3
+   },
+   "energy_percent": {
+    "under 1 kHz": 20.4,
+    "1-4 kHz": 48.2,
+    "4-10 kHz": 23.7,
+    "over 10 kHz": 7.7
+   },
+   "lines": [
+    "The warnings come at the end."
+   ],
+   "shots": [
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "bells": [],
+   "confirmed_by_ear": null,
+   "clip_offset_s": 72.9
+  },
+  {
+   "id": "F2",
+   "song_s": [
+    120.5,
+    131.3
+   ],
+   "edit_s": [
+    128.5,
+    139.3
+   ],
+   "dur_s": 10.8,
+   "artifact_db": -43.9,
+   "master_db": -20.2,
+   "relative_db": -23.7,
+   "model_change_relative_db": -23.6,
+   "strongest_0.5s": {
+    "song_s": 127.5,
+    "relative_db": -20.5
+   },
+   "energy_percent": {
+    "under 1 kHz": 31.3,
+    "1-4 kHz": 50.5,
+    "4-10 kHz": 13.9,
+    "over 10 kHz": 4.3
+   },
+   "lines": [
+    "But turn the page: the stone looks back"
+   ],
+   "shots": [
+    "33",
+    "34",
+    "35",
+    "36"
+   ],
+   "bells": [
+    "chime_2"
+   ],
+   "confirmed_by_ear": null,
+   "clip_offset_s": 118.5
+  },
+  {
+   "id": "F3",
+   "song_s": [
+    172.5,
+    192.1
+   ],
+   "edit_s": [
+    180.5,
+    200.1
+   ],
+   "dur_s": 19.6,
+   "artifact_db": -42.5,
+   "master_db": -19.1,
+   "relative_db": -23.4,
+   "model_change_relative_db": -23.3,
+   "strongest_0.5s": {
+    "song_s": 176.0,
+    "relative_db": -18.7
+   },
+   "energy_percent": {
+    "under 1 kHz": 18.5,
+    "1-4 kHz": 25.9,
+    "4-10 kHz": 44.8,
+    "over 10 kHz": 10.8
+   },
+   "lines": [
+    "Scala!",
+    "Available today.",
+    "Inspired by a classic."
+   ],
+   "shots": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49"
+   ],
+   "bells": [],
+   "confirmed_by_ear": null,
+   "clip_offset_s": 170.5
+  },
+  {
+   "id": "F4",
+   "song_s": [
+    195.1,
+    215.2
+   ],
+   "edit_s": [
+    203.1,
+    223.2
+   ],
+   "dur_s": 20.1,
+   "artifact_db": -41.9,
+   "master_db": -17.0,
+   "relative_db": -24.9,
+   "model_change_relative_db": -24.8,
+   "strongest_0.5s": {
+    "song_s": 203.6,
+    "relative_db": -18.9
+   },
+   "energy_percent": {
+    "under 1 kHz": 21.4,
+    "1-4 kHz": 39.6,
+    "4-10 kHz": 31.5,
+    "over 10 kHz": 7.5
+   },
+   "lines": [],
+   "shots": [
+    "50",
+    "51",
+    "52",
+    "53",
+    "54"
+   ],
+   "bells": [],
+   "confirmed_by_ear": null,
+   "clip_offset_s": 193.1
+  },
+  {
+   "id": "F5",
+   "song_s": [
+    229.4,
+    248.5
+   ],
+   "edit_s": [
+    237.4,
+    256.5
+   ],
+   "dur_s": 19.1,
+   "artifact_db": -44.3,
+   "master_db": -16.8,
+   "relative_db": -27.5,
+   "model_change_relative_db": -26.6,
+   "strongest_0.5s": {
+    "song_s": 241.9,
+    "relative_db": -20.2
+   },
+   "energy_percent": {
+    "under 1 kHz": 19.0,
+    "1-4 kHz": 13.6,
+    "4-10 kHz": 50.4,
+    "over 10 kHz": 17.0
+   },
+   "lines": [
+    "The monster in my final chapter",
+    "didn't have a face.",
+    "It only wanted more of one thing,",
+    "and it wanted every place.",
+    "I drew a mill that couldn't stop",
+    "till the world was ground away."
+   ],
+   "shots": [
+    "58",
+    "59",
+    "60",
+    "61"
+   ],
+   "bells": [],
+   "confirmed_by_ear": null,
+   "clip_offset_s": 227.4
+  },
+  {
+   "id": "F6",
+   "song_s": [
+    259.8,
+    270.5
+   ],
+   "edit_s": [
+    267.8,
+    278.5
+   ],
+   "dur_s": 10.7,
+   "artifact_db": -41.7,
+   "master_db": -18.6,
+   "relative_db": -23.1,
+   "model_change_relative_db": -22.9,
+   "strongest_0.5s": {
+    "song_s": 263.8,
+    "relative_db": -17.2
+   },
+   "energy_percent": {
+    "under 1 kHz": 42.4,
+    "1-4 kHz": 28.2,
+    "4-10 kHz": 23.0,
+    "over 10 kHz": 6.5
+   },
+   "lines": [
+    "The wonders all come in chapter one!",
+    "Chapter one!",
+    "The warnings come at the end...",
+    "No spoilers!"
+   ],
+   "shots": [
+    "64",
+    "65",
+    "66",
+    "67",
+    "68"
+   ],
+   "bells": [],
+   "confirmed_by_ear": null,
+   "clip_offset_s": 257.8
+  },
+  {
+   "id": "F7",
+   "song_s": [
+    281.4,
+    303.0
+   ],
+   "edit_s": [
+    289.4,
+    311.0
+   ],
+   "dur_s": 21.6,
+   "artifact_db": -40.1,
+   "master_db": -15.4,
+   "relative_db": -24.7,
+   "model_change_relative_db": -24.6,
+   "strongest_0.5s": {
+    "song_s": 285.4,
+    "relative_db": -21.6
+   },
+   "energy_percent": {
+    "under 1 kHz": 44.6,
+    "1-4 kHz": 43.0,
+    "4-10 kHz": 10.8,
+    "over 10 kHz": 1.7
+   },
+   "lines": [
+    "just chapter one, that's all!"
+   ],
+   "shots": [
+    "73",
+    "74"
+   ],
+   "bells": [],
+   "confirmed_by_ear": null,
+   "clip_offset_s": 279.4
+  }
+ ]
+}

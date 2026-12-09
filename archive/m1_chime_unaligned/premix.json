@@ -1,0 +1,30 @@
+{
+ "bell": {
+  "dur_s": 1.875,
+  "peak_dbfs": -21.6
+ },
+ "placed": [
+  {
+   "id": "chime_2",
+   "song_s": 123.228,
+   "gain_db": 9.0,
+   "bell_db_first_0.5s": -24.1,
+   "song_db_there": -20.0
+  },
+  {
+   "id": "chime_3",
+   "song_s": 259.25,
+   "gain_db": 9.0,
+   "bell_db_first_0.5s": -24.1,
+   "song_db_there": -24.3
+  },
+  {
+   "id": "chime_4",
+   "song_s": 308.152,
+   "gain_db": 9.0,
+   "bell_db_first_0.5s": -24.1,
+   "song_db_there": -18.3
+  }
+ ],
+ "premix_peak_dbfs": -3.26
+}

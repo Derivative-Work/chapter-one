@@ -188,3 +188,23 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   is Suno's rewording of it. Shot 78c highlights "odd time signatures" in the style prompt and "key change up a step"
   in the final chorus tag, as the brief has it. What the real Suno page shows of the typed prompt is seen when the
   human makes the capture (M4); if it shows only the reworded one, the highlight is raised again then.
+
+## 15. 2026-12-08 — The added chimes sit on the pulse, note by note; the last chime is the take's own (human; method by the agent)
+
+- **Off the beat:** the run of bells was played slower than the song runs later: its last three notes are 0.430 and
+  0.416 s apart, and the pulse where the chime is added is 0.40 s. Laid on as one clip with its first note on the bar
+  line, the notes fell 28, 55 and 76 ms behind the drums at 2:03 and 71, 88 and 114 ms behind at 4:19 (production
+  log 13).
+- **The fix:** each note is set on a pulse, measured from the drum stem's onsets there with the same detector as the
+  notes: 123.205, 123.608 and 124.003 s, and 259.184, 259.597 and 259.987 s (the last is the pickup into the
+  Reprise). The notes are moved, not stretched: each is cut 15 ms before the next one's strike and crossfaded over
+  10 ms, so the first two ring 27 and 21 ms shorter (17 and 26 ms at 4:19). So "one clip every time" (decisions 13)
+  becomes the same three notes every time, with spacing that follows the music. Checked on the premix minus the
+  take: the notes' onsets land within 12 ms of the drums.
+- **The last chime** (was 308.15 s) is not added (human interventions 7). The take's percussion stem has bells
+  there: four strikes on the pulse from 306.88 to 308.11 s, then 308.98 and 309.89 s, in the held chord's decay.
+  Shots 75, 76 and 77 keep their cuts: 76 still starts on the bar line at 308.15 s, which is the fourth strike.
+- **So the chimes are:** 1, the take's run before "Chapter One."; 2 and 3, its last three notes, added; 4, the take's
+  own bells before "Chapter Two...". The seven fallback passages are still exactly the bare take's.
+- **Settled with this:** the no-fallback master for all seven passages; no pitch shift (the brief's optional
+  intervention), so the take's missing key change stays missing.

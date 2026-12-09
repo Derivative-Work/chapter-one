@@ -237,3 +237,26 @@ After human interventions 6. Entry 9's bell, premix, post-filtered runs, edits, 
   `F{1..7}_A_nofallback_then_B_fallback.wav` (8 s around each region's strongest half second: the master, 0.8 s of
   silence, the same span from the with-fallback run); `chapter-one-edit-nofallback.flac` (the whole edit, 16-bit).
 - `scripts/manifest.sh` → `MANIFEST.sha256`.
+
+## 13. 2026-12-08 — The chime's notes on the pulse, the last added chime removed; rebuilt (CPU; GPU about 2 min)
+
+After human interventions 7. Entry 12's premix, post-filtered runs, edits, slates, listening files, failure map and
+logs are in `archive/m1_chime_unaligned/`.
+
+- **Measuring** (inline; librosa onset detection, hop 128 at 48 kHz, on single stems): the chime's notes in the
+  percussion stem at 26.605, 27.035 and 27.451 s; drum onsets at 123.205, 123.608 and 124.003 s and at 259.184,
+  259.597 and 259.987 s; the take's own bells at 306.875, 307.283, 307.696, 308.112, 308.984 and 309.893 s.
+- **Premix:** `config/edl.json` (`bell.notes_s`, `bells[].beats_s`; chime 4 marked as the take's own), then
+  `.venv/bin/python -I scripts/premix.py` (new `on_beats`) → `audio/mix/chapter-one-premix.wav` (two chimes added,
+  +9 dB; peak −3.26 dBFS). Onsets in premix minus take: 123.217, 123.609, 124.004 and 259.196, 259.599, 259.988 s.
+- **Post-filter:** `scripts/postfilter.sh` (music-deslop bb374a4, clean before and after; GPU idle before) → both
+  runs (62 and 63 s). The fallback run lists the bare take's seven passages again.
+- **Failure map:** `scripts/failure_map.py`: 110.1 s; F2 −23.9 dB, F6 −23.2 dB, the rest as in entry 12.
+- **Edit and slate:** `scripts/timing_map.py`, `scripts/audio_edit.py nofallback` (−14.0 LUFS at −1.2 dBTP after
+  +2.0 dB), `scripts/m1_review.py nofallback`. 88 shots, 6:32.0. The with-fallback run is kept as a file, but no edit
+  or slate is made from it now that the master is settled.
+- **For the human's ear** (`review/listen/`, sent in the conversation):
+  `chimes_in_context_1_take_2_3_on_the_beat_4_take.wav` (13–31 s, 119.2–130.2 s, 255.2–266.2 s and 300–318 s of the
+  master, 1 s apart); `click_bars.m4a` (`audio/check/click_bars.wav` from production log 5 as AAC 256k: the take at
+  −6 dB, a high click on each estimated bar line and a low one on the half bar); `chapter-one-edit-nofallback.m4a`.
+- `scripts/manifest.sh` → `MANIFEST.sha256`.

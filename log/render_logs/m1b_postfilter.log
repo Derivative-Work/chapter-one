@@ -1,7 +1,7 @@
-music-deslop bb374a4 (0 uncommitted files); weights sha256 8ec6156dfdad3a95…; 2026-12-08T23:18:22-05:00
+music-deslop bb374a4 (0 uncommitted files); weights sha256 8ec6156dfdad3a95…; 2026-12-08T23:31:22-05:00
 == nofallback
 /home/antiai-aiclub/Projects/chapter-one/audio/mix/chapter-one-premix.wav -> /home/antiai-aiclub/Projects/chapter-one/audio/mix/chapter-one-premix-m6f10k-nofallback.wav (330.0 s, strength 1.0, latent null)
-elapsed 62.45 s, peak RSS 8277448 kB
+elapsed 61.53 s, peak RSS 8277912 kB
 == fallback
   fallback 1:14.9-1:23.1: model output was noisy there, passed through unprocessed
   fallback 2:00.5-2:11.3: model output was noisy there, passed through unprocessed
@@ -11,4 +11,4 @@ elapsed 62.45 s, peak RSS 8277448 kB
   fallback 4:19.8-4:30.5: model output was noisy there, passed through unprocessed
   fallback 4:41.4-5:03.0: model output was noisy there, passed through unprocessed
 /home/antiai-aiclub/Projects/chapter-one/audio/mix/chapter-one-premix.wav -> /home/antiai-aiclub/Projects/chapter-one/audio/mix/chapter-one-premix-m6f10k-fallback.wav (330.0 s, strength 1.0, latent null)
-elapsed 66.44 s, peak RSS 8340432 kB
+elapsed 63.37 s, peak RSS 8340368 kB

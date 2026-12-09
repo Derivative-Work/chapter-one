@@ -199,7 +199,7 @@
  },
  "default_master": "nofallback",
  "bell": {
-  "_doc": "The chime: the last three notes of the take's own run of bells before 'Chapter One.' (F sharp, E, D at 26.60, 27.02 and 27.42 s, ringing out by 28.4 s), from the percussion stem, where the run sits alone. The same clip every time. The human chose this run (human interventions 6) over the lone strike at 16.04 s (archive/m1_bell_16s/).",
+  "_doc": "The chime: the last three notes of the take's own run of bells before 'Chapter One.' (F sharp, E, D at 26.60, 27.02 and 27.42 s, ringing out by 28.4 s), from the percussion stem, where the run sits alone. The same three notes every time; each note is set on a pulse of the music where it is added (bells[].beats_s: the drum stem's onsets there, measured the same way as notes_s), because the run was played slower (a note every 0.42 s) than the song's pulse at those spots (0.40 s). The notes are moved, not stretched: each is cut 15 ms before the next one's strike and crossfaded over 10 ms (human interventions 7). The human chose this run (human interventions 6) over the lone strike at 16.04 s (archive/m1_bell_16s/).",
   "stems": [
    "audio/stems/suno/6 Percussion.wav"
   ],
@@ -207,9 +207,15 @@
    26.575,
    28.45
   ],
-  "onset_s": 26.6,
+  "onset_s": 26.605,
   "fade_in_ms": 15,
-  "fade_out_s": 0.25
+  "fade_out_s": 0.25,
+  "notes_s": [
+   26.605,
+   27.035,
+   27.451
+  ],
+  "xfade_ms": 10
  },
  "bells": [
   {
@@ -222,24 +228,35 @@
   },
   {
    "id": "chime_2",
-   "song_s": 123.228,
+   "song_s": 123.205,
    "gain_db": 9.0,
    "shot": "34",
-   "why": "the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'"
+   "why": "the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'; one note on each of the bar's first three pulses",
+   "beats_s": [
+    123.205,
+    123.608,
+    124.003
+   ]
   },
   {
    "id": "chime_3",
-   "song_s": 259.25,
+   "song_s": 259.184,
    "gain_db": 9.0,
    "shot": "64",
-   "why": "just after 'We called it a roadmap.' (ends 259.0 s); its last note lands on the bar line before the Reprise (260.1 s)"
+   "why": "just after 'We called it a roadmap.' (ends 259.0 s); one note on each of the three pulses into the Reprise, the last on its pickup at 260.0 s",
+   "beats_s": [
+    259.184,
+    259.597,
+    259.987
+   ]
   },
   {
    "id": "chime_4",
-   "song_s": 308.152,
-   "gain_db": 9.0,
+   "song_s": 306.875,
+   "gain_db": null,
    "shot": "76",
-   "why": "a bar line in the last chord's decay, 2.7 s before 'Chapter Two...'; the band answers it with the coda"
+   "why": "not added: the take has its own bells here, four strikes on the pulse from 306.88 to 308.11 s and two more at 308.98 and 309.89 s, in the last chord's decay before 'Chapter Two...' (human interventions 7)",
+   "in_take": true
   }
  ]
 }

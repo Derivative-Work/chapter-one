@@ -18,14 +18,14 @@ Music master: `audio/mix/chapter-one-premix-m6f10k-nofallback.wav` (the take wit
 ## The chime
 
 The take's own tubular bells: the last three notes of the run before "Chapter One." (26.6-28.4 s), from the
-percussion stem, laid onto the take before the post-filter (`scripts/premix.py`). One clip every time.
+percussion stem, laid onto the take before the post-filter, each note on a pulse (`scripts/premix.py`).
 
 | Chime | Song time | Edit time | Frame | In shot | Gain (dB) | Note |
 | --- | --- | --- | --- | --- | --- | --- |
 | `chime_1` | 24.49 | 0:32.49 | 780 | 5 | in the take | not added: this is where the chime comes from. The take's own run of bells (24.49 to 27.9 s) rings before 'Chapter One.' (28.32 s); its last three notes are the chime everywhere else |
-| `chime_2` | 123.23 | 2:11.23 | 3149 | 34 | 9.0 | the bar line where the Author is alone with the book, 5.3 s before 'But turn the page' |
-| `chime_3` | 259.25 | 4:27.25 | 6414 | 64 | 9.0 | just after 'We called it a roadmap.' (ends 259.0 s); its last note lands on the bar line before the Reprise (260.1 s) |
-| `chime_4` | 308.15 | 5:16.15 | 7588 | 76 | 9.0 | a bar line in the last chord's decay, 2.7 s before 'Chapter Two...'; the band answers it with the coda |
+| `chime_2` | 123.20 | 2:11.21 | 3149 | 34 | 9.0 | the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'; one note on each of the bar's first three pulses |
+| `chime_3` | 259.18 | 4:27.18 | 6412 | 64 | 9.0 | just after 'We called it a roadmap.' (ends 259.0 s); one note on each of the three pulses into the Reprise, the last on its pickup at 260.0 s |
+| `chime_4` | 306.88 | 5:14.88 | 7557 | 76 | in the take | not added: the take has its own bells here, four strikes on the pulse from 306.88 to 308.11 s and two more at 308.98 and 309.89 s, in the last chord's decay before 'Chapter Two...' (human interventions 7) |
 
 ## Added sounds
 

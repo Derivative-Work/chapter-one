@@ -214,7 +214,7 @@ def main():
         md.append(f"| `{s['id']}` | {tc(s['edit_start'])}–{tc(s['edit_end'])} | {st} | {s['dur']:.2f} | {fd} | {s['why']} |")
     md += ["", "## The chime", "",
            "The take's own tubular bells: the last three notes of the run before \"Chapter One.\" (26.6-28.4 s), from the",
-           "percussion stem, laid onto the take before the post-filter (`scripts/premix.py`). One clip every time.", "",
+           "percussion stem, laid onto the take before the post-filter, each note on a pulse (`scripts/premix.py`).", "",
            "| Chime | Song time | Edit time | Frame | In shot | Gain (dB) | Note |", "| --- | --- | --- | --- | --- | --- | --- |"]
     md += [f"| `{b['id']}` | {b['song_s']:.2f} | {tc(b['s'])} | {b['frame']} | {b['in_shot']} | "
            f"{'in the take' if b['in_take'] else b['gain_db']} | {b['why']} |" for b in bells]

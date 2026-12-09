@@ -97,3 +97,18 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   style prompt in Suno's record is Suno's own rewording (decisions 14). (4) The placeholders stand until the human's
   recordings; audio for checking goes to the human as files in the conversation (`review/listen/`).
 - **Why:** M1 gate.
+
+## 7. 2026-12-08 — M1 gate, third pass answered
+
+- **What:** The human listened to the chime, the failure passages and the edit, and answered, in their words:
+  - "Make sure that the first chime lands on the beat. The last one already has bells there, so it doesn't need the
+    added chime."
+  - "Let's keep the no fallback for all passages."
+  - "Then send me the barline clicks. I'm fine with the take without the key change."
+- **The agent's reading:** the three-note chime from the run of bells is accepted as the chime. "The first chime" is
+  the first one added (2:11.2 in the edit); the agent set each of its notes on a pulse and did the same for the other
+  added one, which was off the pulse by as much (decisions 15). The added chime before "Chapter Two..." is removed:
+  the take's own bells ring there. The master stays the no-fallback run for all seven passages (decisions 11 is
+  settled; `confirmed_by_ear` in the failure map stays empty, since the human didn't say which they heard). No pitch
+  shift. The bar-line click track goes to the human in the conversation.
+- **Why:** M1 gate.

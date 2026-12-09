@@ -38,7 +38,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
 - **Audio:** the take is `audio/song/chapter-one-suno.wav` (329.96 s; the brief planned 420 s), with its 12 Suno
   Studio stems. **The master** is `audio/mix/chapter-one-premix-m6f10k-nofallback.wav`: the take with its own
   tubular bells (the last three notes of the run before "Chapter One.", from the percussion stem) added as the chime
-  at three spots (`scripts/premix.py`), then
+  at two spots, each note on a pulse (`scripts/premix.py`), then
   post-filtered with music-deslop M6f 10k without the fallback (`scripts/postfilter.sh`; run music-deslop in place,
   never modify it). Any change to the music is made before the post-filter. `timing/failure_map.json` lists the seven
   passages where the fallback would step in. The music is the whole take, uncut and never stretched: **edit time =
