@@ -59,8 +59,8 @@
    "cut": {
     "note": "the riff enters on this bar (song level +10 dB at 29.2 s)",
     "was_bar_near": 29.1,
-    "song_s": 29.257,
-    "anchored_on": "rhythm stems"
+    "song_s": 29.263,
+    "anchored_on": "drum hit one bar before the first bass drum"
    }
   },
   {
@@ -72,8 +72,8 @@
    "cut_on": "Downbeat, 4 bars in",
    "cut": {
     "was_bar_near": 31.86,
-    "song_s": 32.055,
-    "anchored_on": "rhythm stems"
+    "song_s": 32.427,
+    "anchored_on": "bass drum"
    }
   },
   {
@@ -85,8 +85,8 @@
    "cut_on": "Downbeat, 4 bars on",
    "cut": {
     "was_bar_near": 35.02,
-    "song_s": 35.004,
-    "anchored_on": "rhythm stems"
+    "song_s": 35.602,
+    "anchored_on": "bass drum"
    }
   },
   {
@@ -99,8 +99,8 @@
    "cut": {
     "note": "the brief cuts where the twelve-string comes in; in the take the riff runs to the first word",
     "was_bar_near": 38.06,
-    "song_s": 37.814,
-    "anchored_on": "rhythm stems"
+    "song_s": 38.777,
+    "anchored_on": "one bar after the last bass drum (no drum plays here)"
    }
   },
   {

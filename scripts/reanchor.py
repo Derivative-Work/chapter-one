@@ -19,6 +19,13 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[1]
 WINDOW, HOP, SR = 0.30, 256, 22050
 STEMS = ["2 Drums", "6 Percussion", "3 Bass"]
+# The opening (human interventions 20): the rhythm-stem onsets there are the bass's pickups, which land before the
+# beat, and the estimated bar lines are about 0.6 s early. The downbeats are the bass drum's: two hits in the drum stem
+# (35-130 Hz band) at 32.427 and 35.602 s, one bar (3.175 s) apart. The bar before them has a drum hit at 29.263 s; the
+# bar after has no drum at all, so it is one bar on from the last hit (38.777 s; the fill that follows ends on 42.0 s,
+# one more bar on, which agrees).
+KICK = {"5": (29.263, "drum hit one bar before the first bass drum"), "6": (32.427, "bass drum"),
+        "7": (35.602, "bass drum"), "8": (38.777, "one bar after the last bass drum (no drum plays here)")}
 BARS = np.array([b["s"] for b in json.load(open(ROOT / "timing/bars.json"))["bars"]])
 
 
@@ -51,6 +58,10 @@ def main():
                 row.update(cut_s=round(best, 3), shift_ms=round((best - bar) * 1000), on=name,
                            strength=round(float(st[m][np.argmin(np.abs(t[m] - best))]), 2))
                 break
+        if shot["id"] in KICK:
+            t_k, why = KICK[shot["id"]]
+            row.update(cut_s=t_k, shift_ms=round((t_k - bar) * 1000), on=why)
+            row.pop("strength", None)
         rows.append(row)
         if "--write" in sys.argv:
             c.pop("bar_near", None)

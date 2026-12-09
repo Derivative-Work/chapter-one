@@ -249,3 +249,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   (v3 1109, stairs to be added at M4) and the cover as picked (v3 1110). All 26 are in `config/picks.json`. M3's gate
   is passed.
 - **Why:** M3 gate.
+
+## 20. 2026-12-09 — The opening cuts: on the bass drum, not the bass line
+
+- **What:** On the click track of the re-anchored cuts the human wrote: "Barline: at the opening one, most of them
+  are hitting early because they're tracking the bassline. Those are mostly pickups. Use the drums, particularly bass
+  drum hits, instead to time it."
+- **The agent's reading:** in the opening (shots 5 to 8) the cuts go on the bass drum's downbeats. The later cuts,
+  which the human did not fault and which moved a frame or less, stay as they are.
+- **Why:** carried from the M1 gate (bar lines).

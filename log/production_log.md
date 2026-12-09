@@ -562,3 +562,16 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   +197 ms, 8 −244 ms (the opening) and 54 +186 ms (the solo's end). The other 13 moved by a frame or less (0 to
   24 ms). Shot 55 (the page edge) is now 0.83 s, down from 1.0 s, because 54 ends later.
 - **Not checked by ear by the agent;** the clicks are with the human.
+
+## 32. 2026-12-09 — The opening cuts on the bass drum (CPU, 1 min)
+
+- **Why:** human interventions 20.
+- **Looked for:** bass-drum hits in the drum stem (35–130 Hz band) from 24 to 48 s. There are two before the verse,
+  at 32.427 and 35.602 s, one bar (3.175 s) apart; a drum hit at 29.263 s one bar before them; no drum at all one bar
+  after (38.777 s); then a fill that ends on 42.0 s, one more bar on. The estimated bar lines there were about 0.6 s
+  early.
+- **Changed:** `scripts/reanchor.py` (`KICK`): shot 5 cuts at 29.263 s, 6 at 32.427, 7 at 35.602, 8 at 38.777 (no
+  drum there: one bar on from the last hit). `OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/reanchor.py --write`,
+  `scripts/timing_map.py` → `config/shots.json`, `timing/reanchor.json`, `timing/map.json`,
+  `audio/check/click_cuts.wav` and the two `.m4a` copies. Shots 6, 7 and 8 are now a bar each (3.17, 3.17, 3.21 s).
+- **Not checked by ear by the agent;** the opening clip is with the human.

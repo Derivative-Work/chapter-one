@@ -63,10 +63,10 @@ Each shot ends at its cut. Brief time is the brief's target on the planned 7:00 
 | 3 | W | 0:08.00–0:24.54 | 192–589 | 16.54 | 0.00–16.54 | 0:08–0:18 | No cut: the move continues into 4 | no cut in the brief: the move continues; the boundary is where the narration starts |
 | 4 | W | 0:24.54–0:32.50 | 589–780 | 7.96 | 16.54–24.50 | 0:18–0:27 | The chime | the chime is the take's own bells (a run from 24.49 s, before 'Chapter One.' at 28.32 s); the cut is on its first strike (decisions 9) |
 | 5 | W | 0:32.50–0:37.25 | 780–894 | 4.75 | 24.50–29.25 | 0:27–0:31 | The riff's first downbeat | the riff enters on this bar (song level +10 dB at 29.2 s) |
-| 6 | W | 0:37.25–0:40.04 | 894–961 | 2.79 | 29.25–32.04 | 0:31–0:38 | Downbeat, 4 bars in |  |
-| 7 | W | 0:40.04–0:43.00 | 961–1032 | 2.96 | 32.04–35.00 | 0:38–0:45 | Downbeat, 4 bars on |  |
-| 8 | W | 0:43.00–0:45.83 | 1032–1100 | 2.83 | 35.00–37.83 | 0:45–0:53 | The twelve-string comes in | the brief cuts where the twelve-string comes in; in the take the riff runs to the first word |
-| 9 | W | 0:45.83–0:50.75 | 1100–1218 | 4.92 | 37.83–42.75 | 0:53–0:59 | The first sung word |  |
+| 6 | W | 0:37.25–0:40.42 | 894–970 | 3.17 | 29.25–32.42 | 0:31–0:38 | Downbeat, 4 bars in |  |
+| 7 | W | 0:40.42–0:43.58 | 970–1046 | 3.17 | 32.42–35.58 | 0:38–0:45 | Downbeat, 4 bars on |  |
+| 8 | W | 0:43.58–0:46.79 | 1046–1123 | 3.21 | 35.58–38.79 | 0:45–0:53 | The twelve-string comes in | the brief cuts where the twelve-string comes in; in the take the riff runs to the first word |
+| 9 | W | 0:46.79–0:50.75 | 1123–1218 | 3.96 | 38.79–42.75 | 0:53–0:59 | The first sung word |  |
 | 10 | W | 0:50.75–0:56.04 | 1218–1345 | 5.29 | 42.75–48.04 | 0:59–1:09 | "world" |  |
 | 11 | K | 0:56.04–1:00.12 | 1345–1443 | 4.08 | 48.04–52.12 | 1:09–1:12 | "of a hall" |  |
 | 12 | W | 1:00.12–1:01.88 | 1443–1485 | 1.75 | 52.12–53.88 | 1:12–1:15 | "beneath" |  |

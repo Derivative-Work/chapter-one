@@ -5,34 +5,30 @@
   {
    "shot": "5",
    "bar_s": 29.095,
-   "cut_s": 29.257,
-   "shift_ms": 162,
-   "on": "rhythm stems",
-   "strength": 1.1
+   "cut_s": 29.263,
+   "shift_ms": 168,
+   "on": "drum hit one bar before the first bass drum"
   },
   {
    "shot": "6",
    "bar_s": 31.858,
-   "cut_s": 32.055,
-   "shift_ms": 197,
-   "on": "rhythm stems",
-   "strength": 0.75
+   "cut_s": 32.427,
+   "shift_ms": 569,
+   "on": "bass drum"
   },
   {
    "shot": "7",
    "bar_s": 35.016,
-   "cut_s": 35.004,
-   "shift_ms": -12,
-   "on": "rhythm stems",
-   "strength": 1.74
+   "cut_s": 35.602,
+   "shift_ms": 586,
+   "on": "bass drum"
   },
   {
    "shot": "8",
    "bar_s": 38.058,
-   "cut_s": 37.814,
-   "shift_ms": -244,
-   "on": "rhythm stems",
-   "strength": 0.61
+   "cut_s": 38.777,
+   "shift_ms": 719,
+   "on": "one bar after the last bass drum (no drum plays here)"
   },
   {
    "shot": "20",
