@@ -1,10 +1,11 @@
 """M1 review: a slate video of the edit -> review/m1_slate_<master>.mp4 (960x540, 24 fps), and SRTs of the lyrics.
 
 Black frames with, for every shot, its number, type, section, edit and song time and the brief's description; the
-line being sung at the bottom; and a mark when an added sound starts. For checking the cuts, the added sounds and the
+line being sung at the bottom; a mark when an added sound or a chime starts; and a banner over the passages where
+the post-filter fails (timing/failure_map.json). For checking the cuts, the added sounds and the
 lyrics as sung against the audio before any picture exists (brief, M1 gate). Colours by type: W world, O outside,
 K code, R capture. Also writes edit/captions_draft.srt (the lyrics in edit time) for the same check.
-Usage: .venv/bin/python -I scripts/m1_review.py [suno|postfilter]      (CPU, about a minute)
+Usage: .venv/bin/python -I scripts/m1_review.py [nofallback|fallback|premix]      (CPU, about a minute)
 """
 import json
 import subprocess
@@ -27,7 +28,7 @@ def ts(t, sep="."):
 
 
 def main():
-    name = sys.argv[1] if len(sys.argv) > 1 else "suno"
+    name = sys.argv[1] if len(sys.argv) > 1 else json.load(open(ROOT / "config/edl.json"))["default_master"]
     ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 960", "PlayResY: 540", "WrapStyle: 2", "",
            "[V4+ Styles]",
            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
@@ -56,6 +57,15 @@ def main():
     for s in MAP["sounds"]:
         ass.append(f"Dialogue: 2,{ts(s['edit_start'])},{ts(s['edit_start'] + min(max(s['dur'], 0.8), 2.0))},Fx,,0,0,0,,"
                    f"♪ {s['id']}")
+    for b in MAP["bells"]:
+        ass.append(f"Dialogue: 2,{ts(b['s'])},{ts(b['s'] + 2.5)},Fx,,0,0,0,,♪ {b['id']} "
+                   f"({'the take\'s own bells' if b['in_take'] else 'the bell, added'})")
+    fm = ROOT / "timing/failure_map.json"
+    if fm.exists():
+        for r in json.load(open(fm))["regions"]:
+            ass.append(f"Dialogue: 3,{ts(r['edit_s'][0])},{ts(r['edit_s'][1])},Fx,,0,0,56,,{{\\c&H0030A0FF&}}{r['id']}: "
+                       f"post-filter failing here ({r['relative_db']} dB under the music"
+                       + ("; passed through in this master)" if name == "fallback" else ")"))
     (ROOT / "review").mkdir(exist_ok=True)
     p = ROOT / "review/m1_slate.ass"
     p.write_text("\n".join(ass) + "\n", encoding="utf-8")

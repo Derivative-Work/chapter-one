@@ -4,7 +4,7 @@ Reads timing/map.json (scripts/timing_map.py): the song segments are copied samp
 with their fades (never stretched), the added sounds are laid on top, and one gain brings the song to the brief's
 -14 LUFS integrated if the true peak allows (config/edl.json loudness; no limiter: the final master is M6's).
 Also writes a cut-check copy with a tick on every shot cut.
-Usage: .venv/bin/python -I scripts/audio_edit.py [suno|postfilter ...]      (CPU, a few seconds each)
+Usage: .venv/bin/python -I scripts/audio_edit.py [nofallback|fallback|premix ...]      (CPU, a few seconds each)
 """
 import json
 import re
@@ -95,7 +95,7 @@ def build(name):
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(EDL["masters"])
+    names = sys.argv[1:] or [n for n in EDL["masters"] if (ROOT / EDL["masters"][n]).exists()]
     res = {n: build(n) for n in names}
     p = ROOT / "timing/audio_edit.json"
     old = json.load(open(p)) if p.exists() else {}

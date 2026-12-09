@@ -1,5 +1,5 @@
 {
- "_doc": "The brief's shot list (rev 67), verbatim in brief_time, shot and cut_on. type: W the painted world (Blender), O outside objects (Blender, plain), K code (Remotion), R the Suno capture (brief, 'Generated, rendered and real'). cut = where the shot ENDS on this take, as an anchor that scripts/timing_map.py resolves: a lyric line's first word (line), a word (word: [line, index]), a line's end, an estimated bar line (bar_near, timing/bars.json), a measured song time (song_s), an edit-list segment's edge, or a length (dur_s, after the song). Each shot starts where the one before ends; shot 1 starts at edit time 0. IDs never change: inserts take a letter suffix, removals retire their ID.",
+ "_doc": "The brief's shot list (rev 67), verbatim in brief_time, shot and cut_on, with one insert, 77a (the take's coda; decisions 10). type: W the painted world (Blender), O outside objects (Blender, plain), K code (Remotion), R the Suno capture (brief, 'Generated, rendered and real'). cut = where the shot ENDS on this take, as an anchor that scripts/timing_map.py resolves: a lyric line's first word (line), a word (word: [line, index]), a line's end, an estimated bar line (bar_near, timing/bars.json), a measured song time (song_s), an edit-list segment's edge, or a length (dur_s, after the song). Each shot starts where the one before ends; shot 1 starts at edit time 0. IDs never change: inserts take a letter suffix, removals retire their ID.",
  "shots": [
   {
    "id": "1",
@@ -20,7 +20,7 @@
    "shot": "Rendered: the sleeves in one bin tip forward one by one until the album rises out of it on its own. Sleeve-flick sounds.",
    "cut_on": "The first note of the swell",
    "cut": {
-    "segment_start": "song_a",
+    "segment_start": "song",
     "note": "the first note of the swell: song 0.0"
    }
   },
@@ -45,8 +45,8 @@
    "shot": "The same move, now inside the world, crossing the valley toward the tower. Narration: \"This is a story in five chapters. It is usually read in one.\"",
    "cut_on": "The chime",
    "cut": {
-    "bar_near": 25.82,
-    "note": "the brief cuts on the chime; the take has tubular bells at 24-28 s, so the chime sits in the gap at 27.3 s and the cut on the bar line before it (decisions 5)"
+    "song_s": 24.49,
+    "note": "the chime is the take's own bells (a run from 24.49 s, before 'Chapter One.' at 28.32 s); the cut is on its first strike (decisions 9)"
    }
   },
   {
@@ -383,7 +383,7 @@
    "cut_on": "The music dropping to sparse",
    "cut": {
     "bar_near": 123.23,
-    "note": "the tail is 11.5 s (117.0-128.5), shared with shot 34; the music doesn't drop to sparse"
+    "note": "the tail is 11.5 s (117.0-128.5), shared with shot 34; the music doesn't drop to sparse; the chime (the take's bell) is added on this bar line"
    }
   },
   {
@@ -620,8 +620,8 @@
    "shot": "The solo climbs as the camera pushes in on the Founder's raised arms.",
    "cut_on": "The dead stop",
    "cut": {
-    "segment_end": "song_a",
-    "note": "the dead stop: the solo rings out from 216.5 s; cut at 216.90 s, before the voice"
+    "bar_near": 216.04,
+    "note": "no dead stop (human interventions 5): the solo rings out into the verse; the cut is the solo's last bar line"
    }
   },
   {
@@ -632,8 +632,8 @@
    "shot": "Black, then the edge of a page, over 2 seconds of silence.",
    "cut_on": "The flute's first note",
    "cut": {
-    "segment_start": "song_b",
-    "note": "2 s of inserted silence"
+    "line": "The Margins|0",
+    "note": "no inserted silence: black, then the page's edge, over the solo's ring-out (1 s)"
    }
   },
   {
@@ -724,7 +724,7 @@
    "cut_on": "The chime",
    "cut": {
     "song_s": 259.25,
-    "note": "the chime, just after 'roadmap.' ends (259.0 s)"
+    "note": "the chime (the take's bell, added at 259.25 s), just after 'roadmap.' ends (259.0 s)"
    }
   },
   {
@@ -861,8 +861,8 @@
    "shot": "The gatefold darkens as the chord dies away, then 2 seconds of silence.",
    "cut_on": "The chime",
    "cut": {
-    "segment_end": "silence_before_chime",
-    "note": "the decay, faded to silence by 310.55 s, then 2 s of silence"
+    "bar_near": 308.15,
+    "note": "no silence: the take's chord is still decaying; the cut is the chime (the take's bell, added on this bar line)"
    }
   },
   {
@@ -873,7 +873,8 @@
    "shot": "The Author's hand on the page. Chime.",
    "cut_on": "\"Chapter Two...\"",
    "cut": {
-    "dur_s": 3.0
+    "line": "Outro|0",
+    "note": "the whisper, 2.7 s after the chime"
    }
   },
   {
@@ -884,7 +885,20 @@
    "shot": "The page lifts as the Author whispers \"Chapter Two...\"",
    "cut_on": "The needle",
    "cut": {
-    "dur_s": 3.0
+    "bar_near": 315.14,
+    "note": "the take brings the band back in under 'Two' (311.0 s); the page lifts through the coda's first bar"
+   }
+  },
+  {
+   "id": "77a",
+   "section": "Outro and the Suno reveal",
+   "type": "W",
+   "brief_time": "",
+   "shot": "INSERT, not in the brief (decisions 10): the page turns. Chapter Two is there but unpainted: pencil underdrawing on bare ground, the valley and the tower in outline, no colour and no brushstrokes. The camera drifts in as the band plays the take's coda, and the record runs out on it.",
+   "cut_on": "The take ends (the needle)",
+   "cut": {
+    "segment_end": "song",
+    "note": "the take's 18 s coda, kept (human interventions 5); it fades in its last second and the needle cuts it off"
    }
   },
   {

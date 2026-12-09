@@ -57,3 +57,26 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   project, Sugar Push, is currently running, but is only using part of the CPU and minimal memory so it mostly
   shouldn't get in your way.)"
 - **Why:** Start of production (setup and M1). The session's model was set to Fable 5.2 by the human.
+
+## 5. 2026-12-08 — M1 gate answered
+
+- **What:** The human answered the gate's first seven questions (`docs/plan.md` at 95a6719), in their words:
+  1. "Use the post-filtered copy. It was generated the same way as all the others (M6f 10k). It does use the fallback
+     in some places -- it may be useful to see if some or all of the artifacts in the non-fallback version suit the
+     narrative of the song at that moment (like it did in Folks and Nine Hundred Acres)."
+  2. "Keep the ending."
+  3. "Lyrics are fine."
+  4. "The dead stop is distracting, let the solo run into the verse"
+  5. "Let's try using some part of the bells as the chimes throughout -- pull it from the stems. (This does mean
+     applying the postfilter after the audio changes so that the bells are postfiltered wherever they are used.)"
+  6. "As above, let's try the bells. I'll judge by ear and provide a new sample if it doesn't sound good."
+  7. "I'll judge it by eye" (the short shots).
+- **The agent's reading:** (1) the master is the post-filter's no-fallback output, as on the human's copy, and the
+  passages where the fallback would step in are mapped against the song for the human to judge (decisions 11);
+  (2) the take's ending stays as generated, coda included (decisions 10); (3) `lyrics/as_sung.txt` is confirmed as
+  drafted; (4) no cut and no silence before The Margins; (5, 6) one bell strike from the stems is the chime, laid on
+  before the post-filter, which the agent now runs (decisions 9); the other placeholder sounds stand until the
+  human's listen; (7) the short shots stay for the animatic.
+- **Not answered yet:** shot 78c's highlight, the bar lines, the optional vocal and pitch shift, the licences, the
+  go-ahead for M2 and M3 (`docs/plan.md`).
+- **Why:** M1 gate.

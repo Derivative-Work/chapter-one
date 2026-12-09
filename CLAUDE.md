@@ -36,11 +36,14 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   element that isn't rendered: a real capture, never a recreated interface. The Suno CEO's quote never appears
   without his walk-back.
 - **Audio:** the take is `audio/song/chapter-one-suno.wav` (329.96 s; the brief planned 420 s), with its 12 Suno
-  Studio stems and the human's post-filtered copy on the same timeline. Two timelines: **song time** (the take) and
-  **edit time** (the video; `config/edl.json`: 8 s pre-roll, 2 s inserted before The Margins, the coda dropped). The
-  master is never time-stretched; cuts on bar lines only. `timing/map.json` (`scripts/timing_map.py`) is the one
-  timing source: shots, lines, words, added sounds and the grid in edit seconds and 24 fps frames. The lyrics as sung
-  and the bar lines are drafts until the M1 gate. The added sounds are code-made placeholders (decisions 6).
+  Studio stems. **The master** is `audio/mix/chapter-one-premix-m6f10k-nofallback.wav`: the take with its own
+  tubular bell (the strike at 16.04 s, from the stems) added as the chime at three spots (`scripts/premix.py`), then
+  post-filtered with music-deslop M6f 10k without the fallback (`scripts/postfilter.sh`; run music-deslop in place,
+  never modify it). Any change to the music is made before the post-filter. `timing/failure_map.json` lists the seven
+  passages where the fallback would step in. The music is the whole take, uncut and never stretched: **edit time =
+  song time + 8 s** (`config/edl.json`). `timing/map.json` (`scripts/timing_map.py`) is the one timing source: shots,
+  lines, words, chimes, added sounds and the grid in edit seconds and 24 fps frames. The lyrics as sung are confirmed;
+  the bar lines are estimates. The non-musical sounds are code-made placeholders (decisions 6).
 - **Licence:** like the rest of the series, MIT code (`LICENSE`) and CC BY-NC-SA 4.0 video and assets
   (`LICENSE-media.md`), to be confirmed (decisions 2).
 - **Logs:** `log/production_log.md` gets one entry per generation, render or analysis step, with the command and output
@@ -50,8 +53,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   One git commit per logged step. A contact sheet for every render goes to `review/<shot>.jpg`, an orbit render for
   every set to `review/sets/<set>.mp4`.
 - **Seeds:** every random process, in Blender and in Remotion, reads its seed from `config/seeds.json`; main 1108.
-- **Shot IDs** (1–84, 78a–78c) never change: inserts take a letter suffix, removals retire their ID. Types: W the
-  painted world (57), O outside objects rendered plainly (6), K code in Remotion (23), R the capture (1).
+- **Shot IDs** (1–84, 78a–78c, and the insert 77a for the take's coda) never change: inserts take a letter suffix,
+  removals retire their ID. Types: W the painted world (58), O outside objects rendered plainly (6), K code in
+  Remotion (23), R the capture (1).
 - **Driving Blender:** headless `bpy` scripts in `blender/` (Blender 5.2). After every change to a set, render a
   preview and look at it before moving on: a script that runs without errors isn't proof the shot is right. Use
   Brushstroke Tools or Grease Pencil, not hand-built geometry-node trees. Figures are flat cards: no rigs, no lip sync.

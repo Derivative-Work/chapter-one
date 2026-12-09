@@ -1,5 +1,6 @@
 # Chapter One (The Torment Nexus Suite): lyrics as sung in Suno's take "The Torment Nexus Suite: Chapter One"
-# (clip 320986f5-…, 329.96 s). A DRAFT until the human's listen (docs/plan.md, M1 gate). Base: the lyrics as pasted
+# (clip 320986f5-…, 329.96 s), confirmed by the human's listen at the M1 gate ("Lyrics are fine", human interventions 5).
+# Base: the lyrics as pasted
 # into Suno (lyrics/as_pasted.txt = the brief's paste-ready block).
 # Evidence: WhisperX on the lead and backing stems and the song (timing/whisper_{lead,backing,song}.json) and a second
 # pass on the passages the first skipped (production log 4).
@@ -36,9 +37,9 @@ e~| Chapter one!
 # The choir doubles "We'll take ... golden hall" (backing stem).
 f| We'll take the name, we'll take the stone,
 f| we'll take the golden hall,
-# CHECK: "the book" (pasted; heard on the song) or "a book" (heard on the lead stem), 108.8-111.5 s.
+# Confirmed as drafted; the passes heard: "the book" (pasted; heard on the song) or "a book" (heard on the lead stem), 108.8-111.5 s.
 f| and hand the book to every hire,
-# CHECK: 112.5-117.5 s. Pasted: "just chapter one, that's all." then "(That's all!)". Heard: "Chapter one" 112.9-114.5
+# Confirmed as drafted; the passes heard: 112.5-117.5 s. Pasted: "just chapter one, that's all." then "(That's all!)". Heard: "Chapter one" 112.9-114.5
 # with no clear "just", then "that's all" once on the lead (114.9-117) with the choir on it (backing, 114.9-116).
 # Drafted as the Founder's line with the choir joining on "that's all"; no separate answer.
 f| just chapter one,
@@ -54,7 +55,7 @@ a| the dragon from its lair;
 a| the mirror-realm is where you hide
 a| while the real world burns away;
 a| the voice inside the glass outgrows you
-# CHECK: "stay" (pasted) heard as "stare" in all three passes, 154.2-155.5 s.
+# Confirmed as drafted; the passes heard: "stay" (pasted) heard as "stare" in all three passes, 154.2-155.5 s.
 a| and doesn't stay...
 f| No spoilers!
 e| No spoilers!
@@ -82,12 +83,12 @@ a| and it wanted every place.
 a| I drew a mill that couldn't stop
 a| till the world was ground away.
 a| I called it the end of the world.
-# CHECK: spoken, 257.7-259 s; "called" heard as "call" on the lead stem.
+# Confirmed as drafted; the passes heard: spoken, 257.7-259 s; "called" heard as "call" on the lead stem.
 f| We called it a roadmap.
 
 [Grand Reprise]
 x| The wonders all come in chapter one!
-# CHECK: the answer overlaps the end of the line (about 264.0-265.4 s; heard on the song pass only).
+# Confirmed as drafted; the passes heard: the answer overlaps the end of the line (about 264.0-265.4 s; heard on the song pass only).
 e~| Chapter one!
 x| The warnings come at the end...
 f| No spoilers!

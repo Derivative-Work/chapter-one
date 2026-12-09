@@ -3,7 +3,8 @@
 The brief asks for each added sound "from a logged source" (the chime: one glockenspiel sample, the human's or CC0).
 The agent has no recordings, so these are synthesised stand-ins that put every cue on the timeline for the M1 listen;
 the human approves them or supplies sources (decisions 6). Every sound is deterministic: noise comes from
-config/seeds.json "sfx". The chime is one file, so it is identical each time (brief, running gags).
+config/seeds.json "sfx". Since the M1 gate the chime is the take's own bell (scripts/premix.py, human interventions 5);
+chime.wav here is unused and kept in case the bell doesn't work by ear.
 Usage: .venv/bin/python -I scripts/sfx_synth.py [--chime-hz 2349.32]
 """
 import argparse

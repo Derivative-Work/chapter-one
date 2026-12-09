@@ -2,11 +2,11 @@
 
 Two timelines. Song time is the take's (audio/song/chapter-one-suno.wav, 329.96 s; the stems and the post-filtered copy
 share it). Edit time is the video's, from the first frame of shot 1; config/edl.json says how the take is laid on it
-(pre-roll, the inserted silences, the dropped coda). Everything here is in both where it has both, in seconds and in
+(8 s of pre-roll, then the whole take, then the run-out groove and the closing bookend). Everything here is in both where it has both, in seconds and in
 24 fps frames.
 
 Inputs: timing/words.json (scripts/align_lyrics.py: every sung word), timing/bars.json (scripts/bars.py: the pulse and
-the estimated bar lines), config/shots.json (the brief's 87 shots, each with the anchor where it ends on this take),
+the estimated bar lines), config/shots.json (the brief's 87 shots and one insert, each with the anchor where it ends on this take),
 config/edl.json (segments and added sounds), timing/sfx.json (lengths of the added sounds).
 Cuts are snapped to frames; shots are contiguous. After Sitting On It's and Sugar Push's scripts/timing_map.py (same
 author, MIT). CPU, under a second.
@@ -123,6 +123,8 @@ def main():
         prev = f1
     by_id = {s["id"]: s for s in shots}
     total = shots[-1]["end"]
+    for sh in shots:  # brief_time is empty on inserts
+        sh["insert"] = not sh["brief_time"]
     tail = seg["tail"]
     tail["dur"] = round(total - tail["edit_start"], 4)
     tail["edit_end"] = total
@@ -163,12 +165,7 @@ def main():
     # 4. Lyrics, sections and the grid in edit time.
     lines = []
     for l in WORDS["lines"]:
-        if l["start"] > seg["song_b"]["song_to"]:  # "Chapter Two...": moved with the stem clip
-            cl = next(s for s in sounds if s["id"] == "chapter_two")
-            off = cl["edit_start"] - cl["song_s"][0]
-            placed = "stem clip"
-        else:
-            off, placed = to_edit(l["start"]) - l["start"], "song"
+        off, placed = to_edit(l["start"]) - l["start"], "song"
         lines.append({"key": l["key"], "section": l["section"], "text": l["text"], "part": l["part"], "stem": l["stem"],
                       "placed": placed, "song_start": l["start"], "song_end": l["end"],
                       "start": round(l["start"] + off, 3), "end": round(l["end"] + off, 3),
@@ -176,6 +173,9 @@ def main():
                       "words": [{"w": w["w"], "start": round(w["start"] + off, 3), "end": round(w["end"] + off, 3),
                                  "frame": frame(w["start"] + off), "score": w["score"]} for w in l["words"]]})
     in_edit = lambda s: any(x["type"] == "song" and x["song_from"] <= s <= x["song_to"] for x in segs)  # noqa: E731
+    bells = [{"id": c["id"], "song_s": c["song_s"], "s": round(to_edit(c["song_s"]), 3), "frame": frame(to_edit(c["song_s"])),
+              "in_shot": c["shot"], "in_take": bool(c.get("in_take")), "gain_db": c["gain_db"], "why": c["why"]}
+             for c in EDL["bells"]]
     bars = [{"song_s": b["s"], "s": round(to_edit(b["s"]), 3), "frame": frame(to_edit(b["s"])), "passage": b["passage"]}
             for b in BARS["bars"] if in_edit(b["s"])]
     pulses = json.load(open(ROOT / CFG["beats"]["from"]))["beat_track_rhythm_stems"]["beats_s"]
@@ -194,7 +194,7 @@ def main():
         "master": {"path": CFG["master"], "sha256": sha256(master), "duration": round(duration, 3)},
         "fps": FPS, "duration": total, "frames": shots[-1]["end_frame"],
         "segments": segs, "dropped": EDL["dropped"], "sections": sections, "shots": shots, "sounds": sounds,
-        "lines": lines,
+        "bells": bells, "lines": lines,
         "grid": {"_doc": BARS["_doc"], "pulse_median_s": BARS["pulse_median_s"], "passages": BARS["passages"],
                  "bars": bars, "pulses_edit_s": [round(to_edit(p), 3) for p in pulses if in_edit(p)]},
     }
@@ -206,15 +206,20 @@ def main():
           "those, not this. Song time is the take's (329.96 s); edit time is the video's. 24 fps. The master is never",
           f"time-stretched. The edit runs **{tc(total)}** ({shots[-1]['end_frame']} frames); the brief planned 7:45 on a",
           "7:00 song, and the take is 5:30.", "",
+          f"Music master: `{EDL['masters'][EDL['default_master']]}` (the take with its bell as the chime, post-filtered).", "",
           "## Segments", "", "| Segment | Edit time | Song time | Length (s) | Fades | Why |", "| --- | --- | --- | --- | --- | --- |"]
     for s in segs:
         st = f"{s['song_from']:.2f}–{s['song_to']:.2f}" if s["type"] == "song" else "—"
         fd = ", ".join(f"{k.split('_')[1]} {s[k]} ms" for k in ("fade_in_ms", "fade_out_ms") if s.get(k)) or "—"
         md.append(f"| `{s['id']}` | {tc(s['edit_start'])}–{tc(s['edit_end'])} | {st} | {s['dur']:.2f} | {fd} | {s['why']} |")
-    md += ["", "Dropped from the take:", ""]
-    md += [f"- Song {d['song_s'][0]:.2f}–{d['song_s'][1]:.2f} s: {d['why']}" for d in EDL["dropped"]]
+    md += ["", "## The chime", "",
+           "The take's own tubular bell: the strike at 16.04 s, from the percussion and other stems, laid onto the take",
+           "before the post-filter (`scripts/premix.py`). One clip every time.", "",
+           "| Chime | Song time | Edit time | Frame | In shot | Gain (dB) | Note |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    md += [f"| `{b['id']}` | {b['song_s']:.2f} | {tc(b['s'])} | {b['frame']} | {b['in_shot']} | "
+           f"{'in the take' if b['in_take'] else b['gain_db']} | {b['why']} |" for b in bells]
     md += ["", "## Added sounds", "",
-           "Placeholders made in code (`scripts/sfx_synth.py`) until sources are approved. The chime is one file.", "",
+           "Placeholders made in code (`scripts/sfx_synth.py`) until sources are approved; added after the post-filter.", "",
            "| Sound | Source | Edit time | Frame | Length (s) | In shot | Song time | Note |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for s in sounds:
         md.append(f"| `{s['id']}` | {s['source']} | {tc(s['edit_start'])} | {s['frame']} | {s['dur']:.2f} | {s['in_shot']} | "
@@ -239,7 +244,7 @@ def main():
         a, c = [int(x.split(":")[0]) * 60 + int(x.split(":")[1]) for x in b.split("–")]
         return c - a
     print("  under half the brief's length:", [(s["id"], s["dur"], brief_len(s["brief_time"])) for s in shots
-                                                if s["dur"] < 0.5 * brief_len(s["brief_time"])])
+                                                if s["brief_time"] and s["dur"] < 0.5 * brief_len(s["brief_time"])])
 
 
 if __name__ == "__main__":

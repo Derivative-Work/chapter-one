@@ -83,3 +83,76 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   (human interventions 3), as on the last project, where the post-filtered take was the release audio. The two share a
   timeline (lag 0 samples; the difference is 27 dB below the song), so one edit list serves both, and the draft edit
   is rendered from each. Timing is measured on Suno's export and its stems.
+
+## 9. 2026-12-08 — The chime is the take's lone bell at 16.04 s (agent, on the human's instruction; for the human's ear)
+
+- The human asked for "some part of the bells" from the stems as the chime throughout (human interventions 5). The
+  take has two bell passages: one strike alone at 16.04 s, just before the narration, and a run of strikes from 24.49
+  to 27.9 s before "Chapter One." The lone strike is the clean one: the percussion stem is at −80 dB before it and
+  carries the strike and its ring; the "other" stem carries more of the ring. The chime is those two stems summed,
+  15.98–21.5 s (5.5 s, peak −3.1 dBFS; a low D with bright partials), one clip every time (`audio/sfx/bell_chime.wav`).
+- **Where it sounds:** chime 1 is not added: the take's own run of bells already rings before "Chapter One.", and shot
+  4 now cuts to 5 on its first strike (24.49 s), which replaces decisions 5. Chimes 2, 3 and 4 are the clip at 123.23,
+  259.25 and 308.15 s, at the level the take struck it (0 dB gain; 3 to 9 dB under the music's level at those spots
+  over its first half second). At +6 dB the mix clipped.
+- **Order of work:** the clip is laid onto Suno's export first (`scripts/premix.py`), then the whole premix is
+  post-filtered (`scripts/postfilter.sh`), so every bell is post-filtered where it sounds. The non-musical placeholder
+  sounds (stamps, slam, page, needle, crackle, room tone) are added after the post-filter: it is trained to repair
+  generated music, not foley.
+- The synthesised chime of decisions 6 is unused and kept (`audio/sfx/chime.wav`).
+
+## 10. 2026-12-08 — With the ending kept, the coda gets a shot: insert 77a (agent; for the human's eye)
+
+- The human keeps the take's ending (human interventions 5): the chord decays, the Author whispers "Chapter Two..."
+  (310.82 s), the band comes back in under "Two" and plays 18 s, fading in the file's last second. This replaces
+  decisions 7: nothing is dropped, and the whisper is the song's, not the stem's.
+- The brief has no picture for those 18 s, so there is one insert, **77a** (W, 14.8 s, `config/shots.json`): the page
+  turns, and Chapter Two is there but unpainted: pencil underdrawing on bare ground, the valley and the tower in
+  outline, no colour, no brushstrokes. The camera drifts in while the band plays, and the record runs out on it; the
+  needle (78) cuts it off. It follows from the back cover, where Side Two is "not pressed", and from the rule that
+  the wonders have depth: this chapter was never painted. It is the agent's proposal, not the brief's; the human
+  judges it at the animatic.
+- Around it: shot 75 ends on the last chime (308.15 s, in the chord's decay: the brief's 2 s of silence isn't in the
+  take); 76 is the chime and the hand on the page (2.7 s); 77 is the whisper and the page lifting through the band's
+  first bar (4.3 s). The run-out groove, the reveal and the closing bookend follow as in the brief.
+- The edit is now 88 shots and 6:32.0 (9,407 frames): 8 s of pre-roll, the whole take, then 54 s of added sound.
+
+## 11. 2026-12-08 — The master is the no-fallback post-filter run; where it fails is mapped (agent; for the human to judge)
+
+- The human's copy is the no-fallback output of music-deslop M6f 10k (its name says so, and the agent's own
+  no-fallback run of the bare take matches it to 75 dB below the music). So the master is the no-fallback run of the
+  premix, and the with-fallback run is kept beside it. The human's "It does use the fallback in some places" is read
+  as: the default chain would fall back in places on this song, and the no-fallback master carries the model's
+  failures there.
+- The fallback would step in at seven passages, 112 s of the 330 (`timing/failure_map.json`, production log 10). The
+  agent can't hear them; by where they fall:
+
+  | Region | Song time | What is happening | Under the music |
+  | --- | --- | --- | --- |
+  | F1 | 74.9–83.1 | "The warnings come at the end." and the bars into the Oath | −27.9 dB |
+  | F2 | 120.5–131.3 | The Oath's tail, the chime, "But turn the page: the stone looks back" | −22.2 dB |
+  | F3 | 172.5–192.1 | "Scala!", "Available today. Inspired by a classic.", the solo's first bars | −23.4 dB |
+  | F4 | 195.1–215.2 | The solo | −24.9 dB |
+  | F5 | 229.4–248.5 | "The monster in my final chapter…" to "till the world was ground away." | −27.5 dB |
+  | F6 | 257.8–270.5 | "We called it a roadmap.", the chime, the Reprise's wonders and warnings, "No spoilers!" | −24.1 dB |
+  | F7 | 281.4–303.0 | "just chapter one, that's all!" and the held chord | −24.7 dB |
+
+- **Where it stays clean:** the Overture and narration, the whole verse of wonders (42–75 s), the Oath (83–120 s),
+  Turn the Page from its second line through "No spoilers!" and the chant's first three words (131–172 s), the
+  Margins' first four lines and "I called it the end of the world", the Reprise's "We'll take the name…" hook, the
+  last decay, "Chapter Two..." and the coda.
+- **The agent's reading, for the human's ear:** the pattern is close to the song's own line. The wonders are clean and
+  the model breaks on the warnings: on "The warnings come at the end" both times it is sung, on the monster and the
+  mill, on "roadmap", and on the launch. It isn't exact: most of Turn the Page, which is all warnings, is clean, and
+  the Oath is clean too. The artifacts are 22 to 28 dB under the music, louder than on Folks Like Us (27 to 59 dB),
+  where the human heard all three. The draft keeps all seven. Per-region mixing is possible (the two runs are
+  identical outside the regions) if some don't suit.
+- With the bells added, F6 starts 2 s earlier (257.8 s, not 259.8 s) and so takes in "We called it a roadmap" and the
+  chime; the other six are the same with or without the bells.
+
+## 12. 2026-12-08 — No cut in the music (human; shots re-anchored by the agent)
+
+- "The dead stop is distracting, let the solo run into the verse" (human interventions 5): the cut at 216.90 s and the
+  2 s of silence are gone, which replaces that row of decisions 4. Shot 54 ends on the solo's last bar line
+  (216.04 s) and shot 55 (black, then the page's edge) is the 1 s ring-out before the Author's first word.
+- The music is now the whole take, uncut: edit time is song time + 8 s throughout.

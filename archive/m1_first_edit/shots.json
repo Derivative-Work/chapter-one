@@ -1,0 +1,1001 @@
+{
+ "_doc": "The brief's shot list (rev 67), verbatim in brief_time, shot and cut_on. type: W the painted world (Blender), O outside objects (Blender, plain), K code (Remotion), R the Suno capture (brief, 'Generated, rendered and real'). cut = where the shot ENDS on this take, as an anchor that scripts/timing_map.py resolves: a lyric line's first word (line), a word (word: [line, index]), a line's end, an estimated bar line (bar_near, timing/bars.json), a measured song time (song_s), an edit-list segment's edge, or a length (dur_s, after the song). Each shot starts where the one before ends; shot 1 starts at edit time 0. IDs never change: inserts take a letter suffix, removals retire their ID.",
+ "shots": [
+  {
+   "id": "1",
+   "section": "Opening bookend and Overture",
+   "type": "O",
+   "brief_time": "0:00–0:04",
+   "shot": "Rendered: a wide shot of library LP bins, every sleeve invented, in room tone. The Suno screen is saved for the run-out groove (shot 78b).",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 4.0
+   }
+  },
+  {
+   "id": "2",
+   "section": "Opening bookend and Overture",
+   "type": "O",
+   "brief_time": "0:04–0:08",
+   "shot": "Rendered: the sleeves in one bin tip forward one by one until the album rises out of it on its own. Sleeve-flick sounds.",
+   "cut_on": "The first note of the swell",
+   "cut": {
+    "segment_start": "song_a",
+    "note": "the first note of the swell: song 0.0"
+   }
+  },
+  {
+   "id": "3",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "brief_time": "0:08–0:18",
+   "shot": "Push in on the painted cover. It's a frame rendered from the 3D world, so as the camera closes in, the flat print gives way to depth.",
+   "cut_on": "No cut: the move continues into 4",
+   "cut": {
+    "line": "Overture|0",
+    "offset_s": -0.6,
+    "note": "no cut in the brief: the move continues; the boundary is where the narration starts"
+   }
+  },
+  {
+   "id": "4",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "brief_time": "0:18–0:27",
+   "shot": "The same move, now inside the world, crossing the valley toward the tower. Narration: \"This is a story in five chapters. It is usually read in one.\"",
+   "cut_on": "The chime",
+   "cut": {
+    "bar_near": 25.82,
+    "note": "the brief cuts on the chime; the take has tubular bells at 24-28 s, so the chime sits in the gap at 27.3 s and the cut on the bar line before it (decisions 5)"
+   }
+  },
+  {
+   "id": "5",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "brief_time": "0:27–0:31",
+   "shot": "The book on the lectern opens to a page that reads CHAPTER ONE. Chime, then \"Chapter One.\"",
+   "cut_on": "The riff's first downbeat",
+   "cut": {
+    "bar_near": 29.1,
+    "note": "the riff enters on this bar (song level +10 dB at 29.2 s)"
+   }
+  },
+  {
+   "id": "6",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "brief_time": "0:31–0:38",
+   "shot": "The tower from below, with painted clouds racing through the 3D sky.",
+   "cut_on": "Downbeat, 4 bars in",
+   "cut": {
+    "bar_near": 31.86
+   }
+  },
+  {
+   "id": "7",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "brief_time": "0:38–0:45",
+   "shot": "The camera climbs the spiral stair inside the tower.",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 35.02
+   }
+  },
+  {
+   "id": "8",
+   "section": "Opening bookend and Overture",
+   "type": "W",
+   "brief_time": "0:45–0:53",
+   "shot": "Through a high window into the tower library: shelves, the lectern, and the Author, a painted card figure, turning to camera.",
+   "cut_on": "The twelve-string comes in",
+   "cut": {
+    "bar_near": 38.06,
+    "note": "the brief cuts where the twelve-string comes in; in the take the riff runs to the first word"
+   }
+  },
+  {
+   "id": "9",
+   "section": "Chapter One",
+   "type": "W",
+   "brief_time": "0:53–0:59",
+   "shot": "The Author at the lectern during the twelve-string intro.",
+   "cut_on": "The first sung word",
+   "cut": {
+    "line": "Chapter One|0"
+   }
+  },
+  {
+   "id": "10",
+   "section": "Chapter One",
+   "type": "W",
+   "brief_time": "0:59–1:09",
+   "shot": "\"Hear the tale of a crystal stone\": the crystal pops up off the page, glowing on its plinth.",
+   "cut_on": "\"world\"",
+   "cut": {
+    "word": [
+     "Chapter One|1",
+     4
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "section": "Chapter One",
+   "type": "K",
+   "brief_time": "1:09–1:12",
+   "shot": "Insert: stamp PALANTIR · 2003 · NAMED IT, with the thump on the downbeat.",
+   "cut_on": "\"of a hall\"",
+   "cut": {
+    "line": "Chapter One|2"
+   }
+  },
+  {
+   "id": "12",
+   "section": "Chapter One",
+   "type": "W",
+   "brief_time": "1:12–1:15",
+   "shot": "Pop-up: a hall of gold unfolds beneath a paper hill.",
+   "cut_on": "\"beneath\"",
+   "cut": {
+    "word": [
+     "Chapter One|2",
+     5
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "section": "Chapter One",
+   "type": "K",
+   "brief_time": "1:15–1:18",
+   "shot": "Stamp EREBOR · 2026 · NAMED IT.",
+   "cut_on": "\"a mirror-realm\"",
+   "cut": {
+    "line": "Chapter One|3"
+   }
+  },
+  {
+   "id": "14",
+   "section": "Chapter One",
+   "type": "W",
+   "brief_time": "1:18–1:21",
+   "shot": "Pop-up: a mirror-world unfolds out of the book, reflecting the library around it.",
+   "cut_on": "\"unfurled\"",
+   "cut": {
+    "word": [
+     "Chapter One|3",
+     2
+    ]
+   }
+  },
+  {
+   "id": "15",
+   "section": "Chapter One",
+   "type": "K",
+   "brief_time": "1:21–1:24",
+   "shot": "Stamp META · 2021 · NAMED IT.",
+   "cut_on": "\"of a voice\"",
+   "cut": {
+    "line": "Chapter One|4"
+   }
+  },
+  {
+   "id": "16",
+   "section": "Chapter One",
+   "type": "W",
+   "brief_time": "1:24–1:34",
+   "shot": "Pop-up: a pane of glass rises off the page, with a voice drawn as light inside it.",
+   "cut_on": "\"friend\"",
+   "cut": {
+    "word": [
+     "Chapter One|5",
+     5
+    ]
+   }
+  },
+  {
+   "id": "17",
+   "section": "Chapter One",
+   "type": "K",
+   "brief_time": "1:34–1:37",
+   "shot": "Stamp \"HER\" · 2024 · CITED IT (DISPUTED).",
+   "cut_on": "\"The wonders\"",
+   "cut": {
+    "line": "Chapter One|6"
+   }
+  },
+  {
+   "id": "18",
+   "section": "Chapter One",
+   "type": "W",
+   "brief_time": "1:37–1:43",
+   "shot": "The Author sings to camera: \"The wonders all come in chapter one.\"",
+   "cut_on": "\"The warnings\"",
+   "cut": {
+    "line": "Chapter One|7"
+   }
+  },
+  {
+   "id": "19",
+   "section": "Chapter One",
+   "type": "W",
+   "brief_time": "1:43–1:50",
+   "shot": "\"The warnings come at the end\": tilt down the book's edge past the thick, unread back half. The ribbon sits at chapter one.",
+   "cut_on": "The last word's release",
+   "cut": {
+    "line_end": "Chapter One|7"
+   }
+  },
+  {
+   "id": "20",
+   "section": "Chapter One",
+   "type": "W",
+   "brief_time": "1:50–1:53",
+   "shot": "Hold as the Founder's shadow falls across the page.",
+   "cut_on": "The Hammond riff's first downbeat",
+   "cut": {
+    "bar_near": 80.48,
+    "note": "estimated: no clear organ entry in the stems; the bar line before 'We climbed'"
+   }
+  },
+  {
+   "id": "21",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "1:53–1:57",
+   "shot": "The tower door bursts open, and the Founder and the Engineers march in on the Hammond riff.",
+   "cut_on": "\"We climbed the stair\"",
+   "cut": {
+    "line": "The Founders' Oath|0"
+   }
+  },
+  {
+   "id": "22",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "1:57–2:02",
+   "shot": "They march in lockstep up the same spiral stair the camera climbed in the Overture.",
+   "cut_on": "\"we saw the crystal\"",
+   "cut": {
+    "line": "The Founders' Oath|1"
+   }
+  },
+  {
+   "id": "23",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:02–2:06",
+   "shot": "The Founder's face, lit from below by the crystal.",
+   "cut_on": "\"(Chapter one!)\"",
+   "cut": {
+    "line": "The Founders' Oath|2"
+   }
+  },
+  {
+   "id": "24",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:06–2:08",
+   "shot": "A row of identical Engineers shouts \"Chapter one!\"",
+   "cut_on": "\"and every marvel\"",
+   "cut": {
+    "line": "The Founders' Oath|3"
+   }
+  },
+  {
+   "id": "25",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:08–2:16",
+   "shot": "The pop-up wonders fold flat into boxes with price tags and line up on a shelf.",
+   "cut_on": "\"(Chapter one!)\"",
+   "cut": {
+    "line": "The Founders' Oath|5"
+   }
+  },
+  {
+   "id": "26",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:16–2:18",
+   "shot": "The Engineers shout again, closer.",
+   "cut_on": "\"We'll take the name\"",
+   "cut": {
+    "line": "The Founders' Oath|6"
+   }
+  },
+  {
+   "id": "27",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:18–2:22",
+   "shot": "The Founder lifts the crystal off its plinth.",
+   "cut_on": "\"we'll take the golden hall\"",
+   "cut": {
+    "line": "The Founders' Oath|7"
+   }
+  },
+  {
+   "id": "28",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:22–2:26",
+   "shot": "Gold pours through an unmarked vault door.",
+   "cut_on": "\"and hand the book\"",
+   "cut": {
+    "line": "The Founders' Oath|8"
+   }
+  },
+  {
+   "id": "29",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:26–2:30",
+   "shot": "Books fly to a long row of tiny new hires: The Lord of the Rings, The Hobbit, Snow Crash and Ready Player One, each with its real title and author, and each about as thick as a pamphlet. The Lord of the Rings is a single folded sheet.",
+   "cut_on": "\"just chapter one\"",
+   "cut": {
+    "line": "The Founders' Oath|9"
+   }
+  },
+  {
+   "id": "30",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:30–2:33",
+   "shot": "Close-up: a hire opens Ready Player One. It's one page, headed CHAPTER ONE.",
+   "cut_on": "\"that's all\"",
+   "cut": {
+    "line": "The Founders' Oath|10"
+   }
+  },
+  {
+   "id": "31",
+   "section": "The Founders' Oath",
+   "type": "K",
+   "brief_time": "2:33–2:36",
+   "shot": "Stamp OCULUS · 2015 · HANDED IT OUT.",
+   "cut_on": "\"(That's all!)\"",
+   "cut": {
+    "line_end": "The Founders' Oath|10",
+    "note": "the take has no separate '(That's all!)': the choir joins the Founder's 'that's all', so the stamp sits on it"
+   }
+  },
+  {
+   "id": "32",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:36–2:38",
+   "shot": "The Engineers salute.",
+   "cut_on": "The downbeat after the shout",
+   "cut": {
+    "bar_near": 120.07,
+    "note": "the synth enters at 119.0 s; first bar line of the tail"
+   }
+  },
+  {
+   "id": "33",
+   "section": "The Founders' Oath",
+   "type": "W",
+   "brief_time": "2:38–2:53",
+   "shot": "Instrumental: banners unfurl down the tower, and the Founder looks out over the valley from a window. Cut every 4 bars, or drop this shot if the Oath ends sooner.",
+   "cut_on": "The music dropping to sparse",
+   "cut": {
+    "bar_near": 123.23,
+    "note": "the tail is 11.5 s (117.0-128.5), shared with shot 34; the music doesn't drop to sparse"
+   }
+  },
+  {
+   "id": "34",
+   "section": "Turn the Page",
+   "type": "W",
+   "brief_time": "2:53–2:57",
+   "shot": "The Author alone with the book in the empty library. Chime.",
+   "cut_on": "\"But turn the page\"",
+   "cut": {
+    "line": "Turn the Page|0"
+   }
+  },
+  {
+   "id": "35",
+   "section": "Turn the Page",
+   "type": "W",
+   "brief_time": "2:57–3:01",
+   "shot": "The Author's hand turns the page, which starts to curl.",
+   "cut_on": "\"the stone looks back\"",
+   "cut": {
+    "word": [
+     "Turn the Page|0",
+     4
+    ]
+   }
+  },
+  {
+   "id": "36",
+   "section": "Turn the Page",
+   "type": "W",
+   "brief_time": "3:01–3:08",
+   "shot": "The crystal fills with hundreds of tiny lit windows, each with someone looking out.",
+   "cut_on": "\"the gold beneath\"",
+   "cut": {
+    "line": "Turn the Page|2"
+   }
+  },
+  {
+   "id": "37",
+   "section": "Turn the Page",
+   "type": "W",
+   "brief_time": "3:08–3:15",
+   "shot": "Coins shift as a coil of scales moves beneath the gold.",
+   "cut_on": "\"the mirror-realm\"",
+   "cut": {
+    "line": "Turn the Page|4"
+   }
+  },
+  {
+   "id": "38",
+   "section": "Turn the Page",
+   "type": "W",
+   "brief_time": "3:15–3:22",
+   "shot": "Figures in a bright mirror-world; through the window behind them, the painted valley burns.",
+   "cut_on": "\"the voice inside\"",
+   "cut": {
+    "line": "Turn the Page|6"
+   }
+  },
+  {
+   "id": "39",
+   "section": "Turn the Page",
+   "type": "W",
+   "brief_time": "3:22–3:29",
+   "shot": "The light in the glass drifts up and out of frame, leaving the pane dark.",
+   "cut_on": "\"No spoilers!\"",
+   "cut": {
+    "line": "Turn the Page|8"
+   }
+  },
+  {
+   "id": "40",
+   "section": "Turn the Page",
+   "type": "W",
+   "brief_time": "3:29–3:31",
+   "shot": "The Founder's hand slams the book shut and the ribbon snaps back to chapter one, with the slam on the shout.",
+   "cut_on": "\"(No spoilers!)\"",
+   "cut": {
+    "line": "Turn the Page|9"
+   }
+  },
+  {
+   "id": "41",
+   "section": "Turn the Page",
+   "type": "W",
+   "brief_time": "3:31–3:33",
+   "shot": "The Engineers shout it back.",
+   "cut_on": "Hard stop, then Launch's first downbeat",
+   "cut": {
+    "song_s": 161.75,
+    "note": "Launch's first downbeat: drum hit and synth entry at 161.75 s, after a 1.5 s break in the drums; no audio cut needed"
+   }
+  },
+  {
+   "id": "42",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "3:33–3:37",
+   "shot": "Keynote constellations draw themselves in brushstrokes across the 3D sky over the tower.",
+   "cut_on": "\"Disruptio!\"",
+   "cut": {
+    "line": "Launch|0"
+   }
+  },
+  {
+   "id": "43",
+   "section": "Launch",
+   "type": "K",
+   "brief_time": "3:37–3:39",
+   "shot": "DISRUPTIO in illuminated-manuscript lettering.",
+   "cut_on": "\"Synergia!\"",
+   "cut": {
+    "line": "Launch|1"
+   }
+  },
+  {
+   "id": "44",
+   "section": "Launch",
+   "type": "K",
+   "brief_time": "3:39–3:41",
+   "shot": "SYNERGIA.",
+   "cut_on": "\"Velocitas!\"",
+   "cut": {
+    "line": "Launch|2"
+   }
+  },
+  {
+   "id": "45",
+   "section": "Launch",
+   "type": "K",
+   "brief_time": "3:41–3:43",
+   "shot": "VELOCITAS.",
+   "cut_on": "\"Scala!\"",
+   "cut": {
+    "line": "Launch|3"
+   }
+  },
+  {
+   "id": "46",
+   "section": "Launch",
+   "type": "K",
+   "brief_time": "3:43–3:46",
+   "shot": "SCALA, its letters spiraling up the tower stair.",
+   "cut_on": "The spoken line",
+   "cut": {
+    "line": "Launch|4"
+   }
+  },
+  {
+   "id": "47",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "3:46–3:52",
+   "shot": "The Founder spotlit on a stage at the top of the tower, before a giant slide of the book's cover reading INSPIRED BY A CLASSIC. \"Available today.\"",
+   "cut_on": "The chant returns",
+   "cut": {
+    "bar_near": 184.44,
+    "note": "the brief cuts when the chant returns; the take drops the second chant, so the cut is the solo's first note (synth enters 184.0-184.5 s)"
+   }
+  },
+  {
+   "id": "48",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "3:52–4:00",
+   "shot": "Rows of Engineers chanting like monks, holding candles.",
+   "cut_on": "The solo's first note",
+   "cut": {
+    "bar_near": 187.25,
+    "note": "moved: the monks sit on the solo's first bar, before the drums come in at 187.5 s"
+   }
+  },
+  {
+   "id": "49",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "4:00–4:08",
+   "shot": "Solo: a painted synthesizer under a spotlight.",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 193.63
+   }
+  },
+  {
+   "id": "50",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "4:08–4:16",
+   "shot": "Solo: queues of tiny figures winding down the valley.",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 200.04
+   }
+  },
+  {
+   "id": "51",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "4:16–4:24",
+   "shot": "Solo: a number climbing on a banner.",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 203.22
+   }
+  },
+  {
+   "id": "52",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "4:24–4:32",
+   "shot": "Solo: crystals coming off a conveyor belt.",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 206.45
+   }
+  },
+  {
+   "id": "53",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "4:32–4:40",
+   "shot": "Solo: scaffolding and cranes grow around the tower in a time-lapse.",
+   "cut_on": "Downbeat, 4 bars on",
+   "cut": {
+    "bar_near": 212.83
+   }
+  },
+  {
+   "id": "54",
+   "section": "Launch",
+   "type": "W",
+   "brief_time": "4:40–4:48",
+   "shot": "The solo climbs as the camera pushes in on the Founder's raised arms.",
+   "cut_on": "The dead stop",
+   "cut": {
+    "segment_end": "song_a",
+    "note": "the dead stop: the solo rings out from 216.5 s; cut at 216.90 s, before the voice"
+   }
+  },
+  {
+   "id": "55",
+   "section": "The Margins",
+   "type": "K",
+   "brief_time": "4:48–4:50",
+   "shot": "Black, then the edge of a page, over 2 seconds of silence.",
+   "cut_on": "The flute's first note",
+   "cut": {
+    "segment_start": "song_b",
+    "note": "2 s of inserted silence"
+   }
+  },
+  {
+   "id": "56",
+   "section": "The Margins",
+   "type": "K",
+   "brief_time": "4:50–4:56",
+   "shot": "The camera glides into the margin as ink marginalia start drawing themselves.",
+   "cut_on": "\"I thought\"",
+   "cut": {
+    "line": "The Margins|1",
+    "note": "the take has no flute introduction: the voice enters at once, so 56 takes the first line and 57 the second"
+   }
+  },
+  {
+   "id": "57",
+   "section": "The Margins",
+   "type": "K",
+   "brief_time": "4:56–5:03",
+   "shot": "Marginalia: the Author, drawn reading alone at a library table. \"I thought you never read it through, I thought you missed the end.\"",
+   "cut_on": "\"Now I'm not sure\"",
+   "cut": {
+    "line": "The Margins|2"
+   }
+  },
+  {
+   "id": "58",
+   "section": "The Margins",
+   "type": "K",
+   "brief_time": "5:03–5:10",
+   "shot": "Marginalia: the Founder reading the book's last page, smiling.",
+   "cut_on": "\"The monster\"",
+   "cut": {
+    "line": "The Margins|4"
+   }
+  },
+  {
+   "id": "59",
+   "section": "The Margins",
+   "type": "K",
+   "brief_time": "5:10–5:16",
+   "shot": "A marginal beast with no face.",
+   "cut_on": "\"It only wanted\"",
+   "cut": {
+    "line": "The Margins|6"
+   }
+  },
+  {
+   "id": "60",
+   "section": "The Margins",
+   "type": "K",
+   "brief_time": "5:16–5:23",
+   "shot": "The beast spreads along every margin, page after page.",
+   "cut_on": "\"I drew a mill\"",
+   "cut": {
+    "line": "The Margins|8"
+   }
+  },
+  {
+   "id": "61",
+   "section": "The Margins",
+   "type": "K",
+   "brief_time": "5:23–5:31",
+   "shot": "A mill grinding the painted world into dust.",
+   "cut_on": "\"I called it\"",
+   "cut": {
+    "line": "The Margins|10"
+   }
+  },
+  {
+   "id": "62",
+   "section": "The Margins",
+   "type": "W",
+   "brief_time": "5:31–5:37",
+   "shot": "Close on the painted Author under a reading lamp, face in shadow: \"I called it the end of the world.\"",
+   "cut_on": "\"We called it\"",
+   "cut": {
+    "song_s": 255.9,
+    "note": "after 'world.' (the word's end is not clear on the stem; estimate)"
+   }
+  },
+  {
+   "id": "63",
+   "section": "The Margins",
+   "type": "K",
+   "brief_time": "5:37–5:42",
+   "shot": "The drawing of the mill redraws itself as a tidy roadmap. \"We called it a roadmap.\"",
+   "cut_on": "The chime",
+   "cut": {
+    "song_s": 259.25,
+    "note": "the chime, just after 'roadmap.' ends (259.0 s)"
+   }
+  },
+  {
+   "id": "64",
+   "section": "The Margins",
+   "type": "W",
+   "brief_time": "5:42–5:48",
+   "shot": "Chime, and the Author's hand starts to lift the page.",
+   "cut_on": "The Grand Reprise's first downbeat",
+   "cut": {
+    "line": "Grand Reprise|0"
+   }
+  },
+  {
+   "id": "65",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "5:48–5:53",
+   "shot": "The gatefold opens and the whole world unfolds out of it like a pop-up. The downbeat blows the lifted page back to chapter one, and every figure sings \"The wonders all come in chapter one!\"",
+   "cut_on": "\"(Chapter one!)\"",
+   "cut": {
+    "line": "Grand Reprise|1"
+   }
+  },
+  {
+   "id": "66",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "5:53–5:55",
+   "shot": "The Engineers.",
+   "cut_on": "\"The warnings\"",
+   "cut": {
+    "line": "Grand Reprise|2"
+   }
+  },
+  {
+   "id": "67",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "5:55–5:59",
+   "shot": "The Author, small at the edge of the gatefold.",
+   "cut_on": "\"(No spoilers!)\"",
+   "cut": {
+    "line": "Grand Reprise|3"
+   }
+  },
+  {
+   "id": "68",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "5:59–6:01",
+   "shot": "The Founder and the Engineers.",
+   "cut_on": "\"We'll take the name\"",
+   "cut": {
+    "line": "Grand Reprise|4"
+   }
+  },
+  {
+   "id": "69",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "6:01–6:05",
+   "shot": "On the downbeat of \"We'll take the name,\" the world's light turns gold, standing in for the key change Suno dropped.",
+   "cut_on": "\"we'll take the stone\"",
+   "cut": {
+    "word": [
+     "Grand Reprise|4",
+     4
+    ]
+   }
+  },
+  {
+   "id": "70",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "6:05–6:10",
+   "shot": "The crystal held high, brighter than before.",
+   "cut_on": "\"the golden hall\"",
+   "cut": {
+    "line": "Grand Reprise|5"
+   }
+  },
+  {
+   "id": "71",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "6:10–6:14",
+   "shot": "The vault overflowing.",
+   "cut_on": "\"and hand the book\"",
+   "cut": {
+    "line": "Grand Reprise|6"
+   }
+  },
+  {
+   "id": "72",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "6:14–6:18",
+   "shot": "Copies of the book raining down on the valley.",
+   "cut_on": "\"just chapter one\"",
+   "cut": {
+    "line": "Grand Reprise|7"
+   }
+  },
+  {
+   "id": "73",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "6:18–6:24",
+   "shot": "The tower bell swings with the tubular bells.",
+   "cut_on": "The held chord",
+   "cut": {
+    "song_s": 286.0,
+    "note": "the held chord: the drums stop at 286.0 s"
+   }
+  },
+  {
+   "id": "74",
+   "section": "Grand Reprise",
+   "type": "W",
+   "brief_time": "6:24–6:40",
+   "shot": "On the held chord, the camera pulls back out of the world, which flattens into the printed gatefold, and lands on the due-date card, now full of stamps.",
+   "cut_on": "The chord's last decay",
+   "cut": {
+    "song_s": 306.5,
+    "note": "the chord starts to decay (a last drum fill at 296.5-298.5 s)"
+   }
+  },
+  {
+   "id": "75",
+   "section": "Outro and the Suno reveal",
+   "type": "O",
+   "brief_time": "6:40–6:45",
+   "shot": "The gatefold darkens as the chord dies away, then 2 seconds of silence.",
+   "cut_on": "The chime",
+   "cut": {
+    "segment_end": "silence_before_chime",
+    "note": "the decay, faded to silence by 310.55 s, then 2 s of silence"
+   }
+  },
+  {
+   "id": "76",
+   "section": "Outro and the Suno reveal",
+   "type": "W",
+   "brief_time": "6:45–6:48",
+   "shot": "The Author's hand on the page. Chime.",
+   "cut_on": "\"Chapter Two...\"",
+   "cut": {
+    "dur_s": 3.0
+   }
+  },
+  {
+   "id": "77",
+   "section": "Outro and the Suno reveal",
+   "type": "W",
+   "brief_time": "6:48–6:51",
+   "shot": "The page lifts as the Author whispers \"Chapter Two...\"",
+   "cut_on": "The needle",
+   "cut": {
+    "dur_s": 3.0
+   }
+  },
+  {
+   "id": "78",
+   "section": "Outro and the Suno reveal",
+   "type": "O",
+   "brief_time": "6:51–6:56",
+   "shot": "Rendered: a turntable with no brand marks, the needle running into the run-out groove. The crackle loop starts and runs under the reveal.",
+   "cut_on": "After two turns",
+   "cut": {
+    "dur_s": 5.0
+   }
+  },
+  {
+   "id": "78a",
+   "section": "Outro and the Suno reveal",
+   "type": "O",
+   "brief_time": "6:56–7:00",
+   "shot": "A macro push into the dead wax, where the etching reads SUNO, then the track and the take, the way a real record names where it was cut. A caption glosses the first word: \"Hindi and Urdu: listen.\" It's a Blender macro.",
+   "cut_on": "The etching fills the frame",
+   "cut": {
+    "dur_s": 4.0
+   }
+  },
+  {
+   "id": "78b",
+   "section": "Outro and the Suno reveal",
+   "type": "R",
+   "brief_time": "7:00–7:05",
+   "shot": "The etching dissolves into the real Suno generation page for this track, showing the style prompt, the lyrics and the take list.",
+   "cut_on": "The highlight",
+   "cut": {
+    "dur_s": 5.0
+   }
+  },
+  {
+   "id": "78c",
+   "section": "Outro and the Suno reveal",
+   "type": "K",
+   "brief_time": "7:05–7:08",
+   "shot": "Two phrases light up: \"odd time signatures\" in the style prompt and \"key change up a step\" in the final chorus tag. They're the parts of the brief this take skipped.",
+   "cut_on": "Back to the turntable",
+   "cut": {
+    "dur_s": 3.0
+   }
+  },
+  {
+   "id": "79",
+   "section": "Outro and the Suno reveal",
+   "type": "O",
+   "brief_time": "7:08–7:11",
+   "shot": "The tone arm lifts, with a click.",
+   "cut_on": "The click",
+   "cut": {
+    "dur_s": 3.0
+   }
+  },
+  {
+   "id": "80",
+   "section": "Outro and the Suno reveal",
+   "type": "K",
+   "brief_time": "7:11–7:15",
+   "shot": "The back cover, where every chapter on Side Two reads \"not pressed.\"",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 4.0
+   }
+  },
+  {
+   "id": "81",
+   "section": "Closing bookend",
+   "type": "K",
+   "brief_time": "7:15–7:19",
+   "shot": "The due-date card's last stamp: RETURNED · CHAPTER ONE ONLY, with a thump. After the reveal, it applies to the song too.",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 4.0
+   }
+  },
+  {
+   "id": "82",
+   "section": "Closing bookend",
+   "type": "K",
+   "brief_time": "7:19–7:31",
+   "shot": "Liner notes, card 1: each image with its real case and tier.",
+   "cut_on": "Dissolve",
+   "cut": {
+    "dur_s": 12.0
+   }
+  },
+  {
+   "id": "83",
+   "section": "Closing bookend",
+   "type": "K",
+   "brief_time": "7:31–7:41",
+   "shot": "Liner notes, card 2: the meme credit, the other side, the disclosure, the music credit (Suno), the Suno CEO's quote with his walk-back, and the review line.",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 10.0
+   }
+  },
+  {
+   "id": "84",
+   "section": "Closing bookend",
+   "type": "K",
+   "brief_time": "7:41–7:45",
+   "shot": "A sources card in the liner-notes design, listing every link.",
+   "cut_on": "End",
+   "cut": {
+    "dur_s": 4.0
+   }
+  }
+ ]
+}

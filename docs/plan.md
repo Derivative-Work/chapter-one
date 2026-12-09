@@ -7,7 +7,7 @@ M1 is approved; the Suno capture can be made at any point.
 | # | Milestone | Agent does | Human gate | Needs the GPU |
 | --- | --- | --- | --- | --- |
 | Setup | Done 2026-12-08 (production log 1–3) | Brief mirror, planning chat and Suno captures, the take, the post-filtered copy and 12 stems, audio checks, logs, licences | — | No |
-| M1 | **At the gate** (production log 4–8) | Transcripts and the lyrics as sung (draft); bar lines; the timing map with frame ranges for all 87 shots; the audio edit list applied; the post sounds placed (placeholders) | Check the edit by ear and confirm the lyrics as sung: the questions below | WhisperX (done; under a minute) |
+| M1 | **At the gate, second pass** (production log 4–11; first answers in human interventions 5) | Transcripts and the lyrics as sung (confirmed); bar lines; the take's bell as the chime, post-filtered with the take; the failure map; the timing map with frame ranges for all 88 shots; the post sounds placed (placeholders) | Check the edit by ear: the questions below | WhisperX (done; under a minute) |
 | M2 | Look test | The Remotion wrapper and every K component on placeholders; one small set at final quality (the lectern with one pop-up) to settle the brushstrokes and the print fade | Approve the look and the card design | Blender |
 | M3 | Paintings | The concept cover first; then the projection paintings, the card figures and the pop-up illustrations; four takes each, contact sheets, every prompt and seed logged | Approve the concept cover; pick takes | FLUX.2 [dev] |
 | M4 | The world | Blockout, projection, brushstrokes, figures, pop-ups, simulations; the outside objects; the real cover rendered from the world's camera | Approve each set from its orbit render; the Suno capture delivered | Blender |
@@ -18,44 +18,45 @@ M1 is approved; the Suno capture can be made at any point.
 ## The take against the brief (M1)
 
 - **5:30, not 7:00.** 329.96 s at one tempo (76 bpm), around G throughout: no odd meters, no key change, no tempo
-  changes (AI changes 3). The edit runs **6:22.5** (9,181 frames at 24 fps) against the brief's 7:45.
+  changes (AI changes 3). The edit runs **6:32.0** (9,407 frames at 24 fps) against the brief's 7:45.
 - **Every movement is sung, in order.** The second chant is missing, "(That's all!)" is merged into the line before
-  it, The Margins has no introduction, and the take adds an 18 s coda after "Chapter Two" (AI changes 2).
+  it, The Margins has no introduction, and the take adds an 18 s coda after "Chapter Two" (AI changes 2). The lyrics
+  as sung are confirmed (human interventions 5).
+- **The music is the whole take, uncut:** 8 s of pre-roll, the take, then 54 s of run-out groove and closing bookend.
+  Edit time is song time + 8 s.
+- **The master** is the take with its own bell as the chime (three added strikes), post-filtered without the
+  fallback (decisions 9, 11).
+- **88 shots:** the brief's 87 and one insert, 77a, for the coda (decisions 10).
 - **Movements in the edit:** Opening and Overture 0:00–0:46, Chapter One 0:46–1:28, The Founders' Oath 1:28–2:11,
-  Turn the Page 2:11–2:50, Launch 2:50–3:45, The Margins 3:45–4:31, Grand Reprise 4:31–5:16, Outro and the reveal
-  5:16–5:53, Closing bookend 5:53–6:22.5.
-- **One cut in the music** (the dead stop before The Margins, with 2 s of silence) and one drop (the coda). Nothing
-  is stretched.
+  Turn the Page 2:11–2:50, Launch 2:50–3:44, The Margins 3:44–4:29, Grand Reprise 4:29–5:14, Outro and the reveal
+  5:14–6:02, Closing bookend 6:02–6:32.
 
-## M1 gate: for the human
+## M1 gate, second pass: for the human
 
-To listen: `review/m1_slate_suno.mp4` and `review/m1_slate_postfilter.mp4` play the edit with each shot's card, the
-line being sung and a mark on every added sound. `edit/audio/chapter-one-edit-<master>.wav` is the audio alone, and
-`…-cutcheck.wav` has a tick on every cut. `audio/check/click_bars.wav` is the take with a click on each estimated bar
-line. The edit list is `edit/audio_edl.md`.
+Answered on 2026-12-08 (human interventions 5): the master, the ending, the lyrics, the dead stop, the bells as
+chimes, the short shots. What that produced is below, with what is still open.
 
-1. **Which master?** Suno's export or the post-filtered copy (decisions 8). And for the record: the post-filter's
-   version and settings, and what "nofallback" names (human interventions 3).
-2. **The lyrics by ear** (`lyrics/as_sung.txt`; clips in `audio/check/`): "hand the book" or "a book"
-   (`oath_hand_the_book_*`); whether "just" is sung and whether "(That's all!)" is a separate answer
-   (`oath_thats_all_*`); "doesn't stay" or "stare" (`turn_doesnt_stay_*`); "We called it a roadmap"
-   (`margins_roadmap_*`); the Reprise's "(Chapter one!)" answer (`reprise_answer_*`). Captions follow the take as sung.
-3. **The ending** (decisions 7; `ending_song.wav`, `ending_lead.wav`): drop the coda and take the whisper from the
-   stem, as drafted; or keep the take's coda, in which the band starts Chapter Two and is cut off.
-4. **The dead stop before The Margins** (decisions 4; `solo_end_song.wav`): does the cut at 216.90 s with 2 s of
-   silence work, or should the solo run straight into the verse as the take has it?
-5. **The first chime** (decisions 5; `overture_chime_gap_song.wav`): after the take's tubular bells, at 27.3 s; or on
-   them; or let the take's bells be the first chime.
-6. **Shot 78c's highlight.** The brief lights up "odd time signatures" in the style prompt on the real Suno page.
-   Suno's record has "odd-time passages" there (`log/prompts/m0_suno.md`). "key change up a step" is in the lyrics
-   as pasted. Highlight "odd-time passages", or does the page show the prompt as typed?
-7. **The post sounds** are code-made placeholders (decisions 6). Supply or approve a source for the chime (one
-   glockenspiel sample, yours or CC0) and say which of the others to replace with recordings.
-8. **Short shots.** Shots 12, 14, 20, 35, 40, 66, 69 and 70 are under 2 s on this take, and 6–8, 33, 48, 51, 52, 57
-   and 64 are under half the brief's length (decisions 3). Leave them for the animatic, or merge any now?
-9. **The bar lines are estimates** (production log 5): the phase is a guess in the Overture's riff and the solo.
-   `click_bars.wav` says whether the clicks sit on the downbeats; cuts on bar lines follow them.
-10. **Optional interventions** (brief): your vocal on The Margins; the whole-step pitch shift from "We'll take the
-    name". Neither is in the draft.
-11. **Licences:** MIT code and CC BY-NC-SA 4.0 media, as in the series (decisions 2).
-12. **Go-ahead for M2 and M3** on the GPU once the machine is free.
+To listen: `review/m1_slate_nofallback.mp4` plays the edit with each shot's card, the line being sung, a mark on
+every chime and added sound, and a banner where the post-filter fails; `review/m1_slate_fallback.mp4` is the same
+with those passages passed through. `edit/audio/chapter-one-edit-<master>.wav` is the audio alone. The edit list is
+`edit/audio_edl.md`.
+
+1. **The bell as the chime** (decisions 9; `audio/sfx/bell_chime.wav`, `audio/check/chime_*_nofallback.wav`): the
+   take's lone strike at 16.04 s, added at 2:11.2, 4:27.3 and 5:16.2 at the level the take struck it. Does it read as
+   a chime, and is it loud enough at each spot? The first chime is the take's own run of bells before "Chapter One."
+2. **The post-filter's failures** (decisions 11; `audio/check/F1…F7_{nofallback,fallback,artifact}.wav`): seven
+   passages, 112 s, 22 to 28 dB under the music. They fall on "The warnings come at the end" both times, the chime
+   and "But turn the page", the launch and the solo, the monster and the mill, "We called it a roadmap", and the last
+   "that's all!" with the held chord. Keep all seven (the draft), or pass some through?
+3. **Shot 77a** (decisions 10): the coda plays over Chapter Two's page, drawn but never painted. The agent's
+   proposal, for the animatic; say now if the coda should carry something else.
+4. **Shot 78c's highlight.** The brief lights up "odd time signatures" in the style prompt on the real Suno page.
+   Suno's record has "odd-time passages" there (`log/prompts/m0_suno.md`). Highlight "odd-time passages", or does the
+   page show the prompt as typed?
+5. **The other post sounds** are still code-made placeholders (decisions 6): stamp thump, book slam, page turn,
+   sleeve flicks, needle drop, crackle, tone-arm click, room tone. Approve or replace by ear.
+6. **The bar lines are estimates** (production log 5): `audio/check/click_bars.wav`. Cuts on bar lines follow them.
+7. **Optional interventions** (brief): your vocal on The Margins; the whole-step pitch shift from "We'll take the
+   name". Neither is in the draft; a pitch shift would now come before the post-filter.
+8. **Licences:** MIT code and CC BY-NC-SA 4.0 media, as in the series (decisions 2).
+9. **Go-ahead for M2 and M3** on the GPU once the machine is free.

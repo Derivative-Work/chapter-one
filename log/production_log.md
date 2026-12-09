@@ -146,3 +146,67 @@ Every shot's span is in `edit/audio_edl.md`.
   (MIT), `LICENSE-media.md` and `LICENSES/CC-BY-NC-SA-4.0.txt` (decisions 2).
 - Plan: `docs/plan.md` (milestones M1–M7 from the brief, the M1 gate's questions).
 - `scripts/manifest.sh` → `MANIFEST.sha256`.
+
+## 9. 2026-12-08 — M1 gate answers applied: the bell as the chime, the premix, the post-filter (CPU; GPU about 2 min)
+
+After human interventions 5. The first edit's files are in `archive/m1_first_edit/` (its two edited tracks, two slates,
+edit list and configs).
+
+- **The bell** (decisions 9): onset detection and 100 ms levels on the percussion, other, keyboard and synth stems
+  (inline) found one strike alone at 16.04 s and a run of strikes from 24.49 to 27.9 s. The lone strike's strongest
+  partial is 73.5 Hz (D2), with bright partials from 2.2 to 5.8 kHz; it rings about 5 s.
+- **Premix:** `.venv/bin/python -I scripts/premix.py` → `audio/sfx/bell_chime.wav` (5.52 s, peak −3.1 dBFS) and
+  `audio/mix/chapter-one-premix.wav` (Suno's export plus the bell at 123.228, 259.25 and 308.152 s at 0 dB; peak
+  −2.85 dBFS; `timing/premix.json`). A first try at +6 dB clipped (peak +3 dBFS) and wasn't written.
+- **Post-filter:** `scripts/postfilter.sh` runs music-deslop in place at bb374a4 (clean tree before and after; release
+  weights `m6f_10k.safetensors`, sha256 `8ec6156d…`): `uv run --frozen python -m postfilter.infer --in …premix.wav
+  --out … --ckpt ../music-deslop-data/release/m6f_10k.safetensors --source suno`, once with `--no-fallback` →
+  `audio/mix/chapter-one-premix-m6f10k-nofallback.wav` (76 s, peak RSS 8.3 GB) and once without →
+  `…-fallback.wav` (56 s). Log: `log/render_logs/m1b_postfilter.log`. GPU idle before (291 MiB).
+- **Same chain as the human's copy:** over 30–110 s, where no bell was added, the new no-fallback run differs from
+  `audio/song/chapter-one-deslopped-nofallback.wav` by 74.9 dB under the music (inline).
+- **The bare take, for comparison:** the same command on Suno's export with the fallback (output in `scratch/`, not
+  kept; `log/render_logs/m1b_postfilter_take_only.log`) lists the same seven passages, but for the sixth starting at
+  4:19.8 where the premix's starts at 4:17.8.
+
+## 10. 2026-12-08 — Failure map (CPU)
+
+`.venv/bin/python -I scripts/failure_map.py` → `timing/failure_map.json` and clips `audio/check/F{1..7}_{nofallback,fallback,artifact}.wav`
+(each from 2 s before to 2 s after its region; the artifact clip is the difference, +20 dB).
+
+| Region | Song time (s) | Length | Artifact against the master | Strongest half second | Where its energy sits | Lines |
+| --- | --- | --- | --- | --- | --- | --- |
+| F1 | 74.9–83.1 | 8.2 s | −27.9 dB | −23.3 dB at 79.4 s | 1–4 kHz (48%) | "The warnings come at the end." |
+| F2 | 120.5–131.3 | 10.8 s | −22.2 dB | −19.0 dB at 123.0 s | 1–4 kHz (47%), under 1 kHz (33%) | chime 2; "But turn the page: the stone looks back" |
+| F3 | 172.5–192.1 | 19.6 s | −23.4 dB | −18.7 dB at 176.0 s | 4–10 kHz (45%) | "Scala!", "Available today.", "Inspired by a classic." |
+| F4 | 195.1–215.2 | 20.1 s | −24.9 dB | −18.9 dB at 203.6 s | 1–4 kHz (40%), 4–10 kHz (32%) | the solo |
+| F5 | 229.4–248.5 | 19.1 s | −27.5 dB | −20.2 dB at 241.9 s | 4–10 kHz (50%), over 10 kHz (17%) | "The monster in my final chapter" to "till the world was ground away." |
+| F6 | 257.8–270.5 | 12.7 s | −24.1 dB | −18.3 dB at 263.8 s | under 1 kHz (35%), 4–10 kHz (31%) | "We called it a roadmap."; chime 3; the Reprise's first four lines |
+| F7 | 281.4–303.0 | 21.6 s | −24.7 dB | −21.6 dB at 285.4 s | under 1 kHz (45%), 1–4 kHz (43%) | "just chapter one, that's all!"; the held chord |
+
+- 112.1 s in all. Outside the regions (with 1 s of margin) the two runs are identical (difference −200 dB). In the
+  regions the artifact is nearly the whole of the model's change (within 1 dB), and the model's change over the whole
+  song is 27.2 dB under the music.
+- Edit time is song time + 8 s. Shots covered: F1 18–21, F2 33–36, F3 45–49, F4 50–54, F5 58–61, F6 63–68, F7 73–74.
+- Not confirmed by ear (`confirmed_by_ear: null`): the agent's reading of where they fall is decisions 11.
+
+## 11. 2026-12-08 — The revised edit, timing map and slates (CPU)
+
+- **Configs:** `config/edl.json` (one song segment, the whole take; `bell` and `bells`; masters are the post-filtered
+  premixes; 18 added sounds: the synthesised chimes and the stem whisper are gone) and `config/shots.json` (88 shots:
+  4, 54, 55, 63 and 74–77 re-anchored, 77a inserted; decisions 9, 10, 12). `lyrics/as_sung.txt` marked confirmed.
+- **Timing map:** `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`, `edit/audio_edl.md`: 391.96 s
+  (6:32.0, 9,407 frames). Movements start at 0:00.0, 0:46.0, 1:28.5, 2:11.2, 2:49.8, 3:44.0 (The Margins), 4:29.4
+  (Grand Reprise), 5:14.5 (Outro: the chime 5:16.2, the whisper 5:18.8, the coda's shot 77a 5:23.1–5:38.0, the needle
+  5:38.0, the reveal 5:43.0–5:55.0) and 6:02.0 (Closing bookend).
+- **The edit:** `.venv/bin/python -I scripts/audio_edit.py nofallback fallback` →
+  `edit/audio/chapter-one-edit-{nofallback,fallback}.wav` and their `-cutcheck` copies. No-fallback: −16.0 LUFS and
+  −3.0 dBTP before gain; +2.0 dB gives −14.0 LUFS integrated at −1.0 dBTP, the brief's target, with no limiter.
+- **Slates:** `.venv/bin/python -I scripts/m1_review.py nofallback` and `… fallback` →
+  `review/m1_slate_{nofallback,fallback}.mp4`, now with a mark on each chime and a banner over each failure region.
+  The agent looked at one frame (shot 64: the chime's mark and F6's banner are there).
+- **Clips for the ear:** `audio/check/chime_1_take_nofallback.wav` (13–31 s: the lone strike, then the take's run
+  before "Chapter One."), `chime_2_nofallback` (119–131 s), `chime_3_nofallback` (254–266 s),
+  `chime_4_and_ending_nofallback` (300 s to the end). `ending_lead.wav` and `solo_end_song.wav` removed with the
+  questions they served.
+- `scripts/manifest.sh` → `MANIFEST.sha256`.

@@ -1,8 +1,10 @@
 {
- "_doc": "The audio edit list (brief, Audio): how the take becomes the video's soundtrack. Edit time runs from the first frame of shot 1. segments play in order: 'song' segments are spans of the take (song time, s), 'silence' segments are gaps; a song edge can be a time or an anchor (a lyric line with an offset). The master is never time-stretched. sounds are added on top, each at an anchor: a shot's start (shot + offset_s), a song time, or a bar line; they are placeholders made in code until the human supplies or approves sources (scripts/sfx_synth.py, decisions 6). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
+ "_doc": "The audio edit list (brief, Audio; revised at the M1 gate, human interventions 5): how the take becomes the video's soundtrack. Edit time runs from the first frame of shot 1. The music is the whole take, uncut and never stretched, after 8 s of pre-roll. The chime is the take's own tubular bell (bell: the strike at 16.04 s, from the stems), laid onto Suno's export at the song times in bells (scripts/premix.py) and post-filtered with it (scripts/postfilter.sh): masters are those post-filtered premixes. sounds are the non-musical sounds added after the post-filter, each at an anchor (a shot's start + offset_s, or the first bar or half-bar line in a stamp shot); they are placeholders made in code until the human supplies or approves sources (scripts/sfx_synth.py, decisions 6). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
+ "take": "audio/song/chapter-one-suno.wav",
  "masters": {
-  "suno": "audio/song/chapter-one-suno.wav",
-  "postfilter": "audio/song/chapter-one-deslopped-nofallback.wav"
+  "nofallback": "audio/mix/chapter-one-premix-m6f10k-nofallback.wav",
+  "fallback": "audio/mix/chapter-one-premix-m6f10k-fallback.wav",
+  "premix": "audio/mix/chapter-one-premix.wav"
  },
  "segments": [
   {
@@ -12,58 +14,24 @@
    "why": "shots 1 and 2: library room tone and sleeve flicks before the first note"
   },
   {
-   "id": "song_a",
+   "id": "song",
    "type": "song",
    "from": {
     "song_s": 0.0
    },
    "to": {
-    "song_s": 216.9
+    "song_s": 329.96
    },
-   "fade_out_ms": 60,
-   "why": "the Overture to the end of the Launch solo, uncut; the solo's ring-out is stopped dead just before the Author's first word (217.02 s)"
-  },
-  {
-   "id": "stop",
-   "type": "silence",
-   "dur_s": 2.0,
-   "why": "the brief's 2 s of silence before The Margins (shot 55)"
-  },
-  {
-   "id": "song_b",
-   "type": "song",
-   "from": {
-    "song_s": 216.9
-   },
-   "to": {
-    "song_s": 310.55
-   },
-   "fade_in_ms": 20,
-   "fade_out_ms": 1500,
-   "why": "The Margins to the last chord's decay; faded to silence before 'Chapter Two' and the coda the take adds"
-  },
-  {
-   "id": "silence_before_chime",
-   "type": "silence",
-   "dur_s": 2.0,
-   "why": "the brief's 2 s of silence before the last chime"
+   "why": "the whole take, uncut: no stop before The Margins, and the take's ending kept, coda and all (human interventions 5)"
   },
   {
    "id": "tail",
    "type": "silence",
    "to_end_of_shot": "84",
-   "why": "the last chime, the whisper, the run-out groove and the closing bookend: added sounds only"
+   "why": "the run-out groove and the closing bookend: added sounds only"
   }
  ],
- "dropped": [
-  {
-   "song_s": [
-    310.55,
-    329.96
-   ],
-   "why": "the take brings the band back in under 'Two' (311.0 s) and plays an 18 s coda. The brief's record runs out before Chapter Two, so the coda is cut and the whisper comes from the lead-vocal stem (decisions 7; gate question)"
-  }
- ],
+ "dropped": [],
  "sounds": [
   {
    "id": "room_tone_open",
@@ -118,15 +86,6 @@
    }
   },
   {
-   "id": "chime_1",
-   "file": "chime",
-   "at": {
-    "song_s": 27.3
-   },
-   "shot": "5",
-   "why": "between the take's tubular bells and 'Chapter One.' (28.32 s)"
-  },
-  {
    "id": "stamp_11",
    "file": "stamp_thump",
    "at": {
@@ -167,13 +126,6 @@
    "gain_db": -4
   },
   {
-   "id": "chime_2",
-   "file": "chime",
-   "at": {
-    "shot": "34"
-   }
-  },
-  {
    "id": "page_turn_35",
    "file": "page_turn",
    "at": {
@@ -189,43 +141,6 @@
    },
    "why": "on the Founder's 'No spoilers!'",
    "gain_db": -5
-  },
-  {
-   "id": "chime_3",
-   "file": "chime",
-   "at": {
-    "shot": "64"
-   }
-  },
-  {
-   "id": "chime_4",
-   "file": "chime",
-   "at": {
-    "shot": "76"
-   }
-  },
-  {
-   "id": "chapter_two",
-   "stem": "audio/stems/suno/0 Lead Vocals.wav",
-   "song_s": [
-    310.6,
-    312.1
-   ],
-   "fade_out_ms": 300,
-   "at": {
-    "shot": "77",
-    "offset_s": 0.5
-   },
-   "why": "the Author's whisper, from the lead-vocal stem so the coda under it is left out"
-  },
-  {
-   "id": "page_turn_77",
-   "file": "page_turn",
-   "at": {
-    "shot": "77",
-    "offset_s": 0.1
-   },
-   "gain_db": -6
   },
   {
    "id": "needle_drop",
@@ -281,5 +196,51 @@
   "target_lufs": -14.0,
   "max_true_peak_dbtp": -1.0,
   "_doc": "The brief masters to -14 LUFS integrated. The draft applies one gain to the song segments (no limiter); the final master is M6's."
- }
+ },
+ "default_master": "nofallback",
+ "bell": {
+  "_doc": "The chime: one tubular-bell strike from the take, alone at 16.04 s (the percussion stem is at -80 dB before it). The same clip every time.",
+  "stems": [
+   "audio/stems/suno/6 Percussion.wav",
+   "audio/stems/suno/9 Other.wav"
+  ],
+  "song_s": [
+   15.98,
+   21.5
+  ],
+  "onset_s": 16.035,
+  "fade_in_ms": 5,
+  "fade_out_s": 1.0
+ },
+ "bells": [
+  {
+   "id": "chime_1",
+   "in_take": true,
+   "song_s": 24.49,
+   "gain_db": null,
+   "shot": "5",
+   "why": "not added: the take's own bells (a run from 24.49 to 27.9 s) ring before 'Chapter One.' (28.32 s); the lone strike this chime is cut from sounds at 16.04 s, before the narration"
+  },
+  {
+   "id": "chime_2",
+   "song_s": 123.228,
+   "gain_db": 0.0,
+   "shot": "34",
+   "why": "the bar line where the Author is alone with the book, 5.3 s before 'But turn the page'"
+  },
+  {
+   "id": "chime_3",
+   "song_s": 259.25,
+   "gain_db": 0.0,
+   "shot": "64",
+   "why": "just after 'We called it a roadmap.' (ends 259.0 s)"
+  },
+  {
+   "id": "chime_4",
+   "song_s": 308.152,
+   "gain_db": 0.0,
+   "shot": "76",
+   "why": "a bar line in the last chord's decay, 2.7 s before 'Chapter Two...'; the band answers it with the coda"
+  }
+ ]
 }
