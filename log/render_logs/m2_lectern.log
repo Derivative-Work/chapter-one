@@ -1,17 +1,14 @@
-2026-12-09T00:21:20-05:00
+2026-12-09T10:53:21-05:00
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-built: 37 objects, 8 brushstroke layers
+built: 38 objects, 8 brushstroke layers
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m2/lectern/final_f0001.png
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m2/lectern/final_f0048.png
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m2/lectern/final_f0072.png
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m2/lectern/final_f0096.png
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m2/lectern/final_f0127.png
-stills: elapsed 175.98 s, peak RSS 11181752 kB
+stills: elapsed 181.17 s, peak RSS 16909268 kB
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-built: 37 objects, 8 brushstroke layers
-move: elapsed 872.91 s, peak RSS 10345748 kB
-[image2 @ 0x60b54f153f40] Could find no file with path 'renders/m2/lectern/move/%04d.png' and index in the range 0-4
-[in#0 @ 0x60b54f153c80] Error opening input: No such file or directory
-Error opening input file renders/m2/lectern/move/%04d.png.
-Error opening input files: No such file or directory
-Memory: lowest available 20.9 GB, peak VRAM 6.7 GB
+built: 38 objects, 8 brushstroke layers
+move: elapsed 1176.78 s, peak RSS 16617300 kB
+renders/m2/lectern_move.mp4
+Memory: lowest available 17.2 GB, peak VRAM 8.7 GB

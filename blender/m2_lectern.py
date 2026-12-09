@@ -27,11 +27,11 @@ KV = dict(a.split("=", 1) for a in ARGS[1:])
 W, H = (int(v) for v in KV.get("res", "1920x1080").split("x"))
 SPP, TAG, STROKES = int(KV.get("spp", 96)), KV.get("tag", "final"), KV.get("strokes", "1") == "1"
 SEED = json.load(open(ROOT / "config/seeds.json"))["m2_lectern"]
-PAINTING = ROOT / "assets/gen/stills/lt_library/lt_library_s1109.png"
-CARD = ROOT / "assets/gen/cutouts/lt_popup_crystal.png"
+PAINTING = ROOT / "assets/gen/stills/set_library/set_library_s1110.png"  # proposed take, in the cover's style
+CARD = ROOT / "assets/gen/cutouts/popup_crystal_tight.png"  # popup_crystal_s1109, cut out, edge pulled in 3 px
 FPS, N_FRAMES = 24, 127  # shot 10 is 5.29 s
 FOLD = (20, 96)  # the pop-up unfolds over one bar (3.2 s)
-R_ROOM, H_ROOM = 4.6, 5.2
+HW_ROOM, Y_BACK, Y_FRONT, H_ROOM = 3.05, 2.2, -6.0, 5.5  # a square room sized to the painting's perspective
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.preferences.addon_enable(module="bl_ext.blender_org.brushstroke_tools")
@@ -116,14 +116,16 @@ def strokes(ob, colour=None, image=None, density=20.0, length=0.3, width=0.05, s
 # ---- the room: a blockout the painting is projected onto ----
 img = bpy.data.images.load(str(PAINTING))
 room_mat = image_mat("room_painting", img, emit=0.0)
-bpy.ops.mesh.primitive_cylinder_add(radius=R_ROOM, depth=H_ROOM, vertices=96, location=(0, 0, H_ROOM / 2), end_fill_type="NGON")
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, (Y_BACK + Y_FRONT) / 2, H_ROOM / 2))
 room = bpy.context.object
 room.name = "room"
+room.scale = (2 * HW_ROOM, Y_BACK - Y_FRONT, H_ROOM)
+bpy.ops.object.transform_apply(scale=True)
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.mesh.flip_normals()
+bpy.ops.mesh.subdivide(number_cuts=24)
 bpy.ops.mesh.quads_convert_to_tris()
-bpy.ops.mesh.subdivide(number_cuts=6)
 bpy.ops.object.mode_set(mode="OBJECT")
 room.data.materials.append(room_mat)
 for l in list(room.data.uv_layers):
@@ -150,6 +152,29 @@ for o in (room, room_bs):
     if o:
         o.visible_shadow = o.visible_diffuse = False
 
+def tex(name, rgb, vary=0.22, grain=0.0, seed=0, n=256):
+    """A small colour map for the strokes to sample: the colour with soft blotches (vary) and streaks along u (grain),
+    so neighbouring strokes differ the way mixed paint does."""
+    import numpy as np
+    rng = np.random.default_rng(SEED + 100 + seed)
+    def blur(a, k):
+        for ax in (0, 1):
+            a = sum(np.roll(a, d, ax) for d in range(-k, k + 1)) / (2 * k + 1)
+        return a
+    v = blur(rng.standard_normal((n, n)), 10)
+    v = v / (abs(v).max() + 1e-9)
+    g = blur(np.repeat(rng.standard_normal((n, 1)), n, 1), 1)
+    g = g / (abs(g).max() + 1e-9)
+    f = 1 + vary * v + grain * g
+    px = np.ones((n, n, 4), np.float32)
+    warm = np.array([1.06, 1.0, 0.9]) ** v[..., None]  # lighter blotches lean warm, darker ones cool
+    px[..., :3] = np.clip(np.array(rgb) * f[..., None] * warm, 0, 1)
+    im = bpy.data.images.new(name, n, n)
+    im.pixels.foreach_set(px.ravel())
+    im.pack()
+    return im
+
+
 # ---- the lectern and the book ----
 wood, wood_dark = flat_mat("wood", (0.33, 0.17, 0.07)), flat_mat("wood_dark", (0.17, 0.08, 0.04))
 page, cover, ribbon = flat_mat("page", (0.82, 0.74, 0.56)), flat_mat("cover", (0.30, 0.06, 0.05)), flat_mat("ribbon", (0.62, 0.05, 0.04))
@@ -169,10 +194,10 @@ box("book_cover", (0.80, 0.52, 0.02), book.matrix_world @ Vector((0, 0, 0.0)), c
 pl = box("book_pages_l", (0.37, 0.48, 0.045), book.matrix_world @ Vector((-0.19, 0, 0.032)), page, rot=(TILT, 0, 0), parent=book)
 pr = box("book_pages_r", (0.37, 0.48, 0.045), book.matrix_world @ Vector((0.19, 0, 0.032)), page, rot=(TILT, 0, 0), parent=book)
 rb = box("book_ribbon", (0.03, 0.30, 0.004), book.matrix_world @ Vector((0.02, -0.33, 0.045)), ribbon, rot=(TILT, 0, 0), parent=book)
-for k, (ob, col, d, ln, wd) in enumerate(((base, (0.17, 0.08, 0.04), 70, 0.10, 0.03), (post, (0.33, 0.17, 0.07), 70, 0.12, 0.03),
-                                         (top, (0.19, 0.09, 0.045), 70, 0.10, 0.03), (lip, (0.33, 0.17, 0.07), 90, 0.07, 0.02),
-                                         (pl, (0.82, 0.74, 0.56), 90, 0.08, 0.025), (pr, (0.82, 0.74, 0.56), 90, 0.08, 0.025))):
-    strokes(ob, colour=col, density=d, length=ln, width=wd, seed=10 + k)
+for k, (ob, col, d, ln, wd, gr) in enumerate(((base, (0.17, 0.08, 0.04), 80, 0.10, 0.028, 0.25), (post, (0.36, 0.18, 0.07), 80, 0.13, 0.028, 0.3),
+                                             (top, (0.22, 0.10, 0.045), 80, 0.10, 0.028, 0.25), (lip, (0.36, 0.18, 0.07), 100, 0.07, 0.02, 0.2),
+                                             (pl, (0.86, 0.77, 0.56), 110, 0.07, 0.022, 0.0), (pr, (0.86, 0.77, 0.56), 110, 0.07, 0.022, 0.0))):
+    strokes(ob, image=tex(f"paint_{ob.name}", col, vary=0.12 if gr == 0 else 0.3, grain=gr, seed=k), density=d, length=ln, width=wd, seed=10 + k)
 
 # ---- the pop-up: a fan of paper behind, the crystal card in front, both hinged on the page ----
 card_img = bpy.data.images.load(str(CARD))
@@ -215,8 +240,8 @@ def hinged_card(name, width, height, y, mat, f0, f1, angle_up, round_top=False):
 UP = math.radians(90) - TILT  # upright in the world: the page is tilted by TILT
 fan_mat = flat_mat("fan_paper", (0.16, 0.13, 0.36))
 fan = hinged_card("popup_fan", 0.46, 0.24, 0.0, fan_mat, FOLD[0], FOLD[1] - 14, UP - math.radians(8), round_top=True)
-strokes(fan, colour=(0.16, 0.13, 0.36), density=110, length=0.07, width=0.02, seed=30)
-card_mat = image_mat("popup_card", card_img, alpha=True, emit=0.12)
+strokes(fan, image=tex("paint_fan", (0.18, 0.15, 0.42), vary=0.35, grain=0.35, seed=30), density=130, length=0.06, width=0.018, seed=30)
+card_mat = image_mat("popup_card", card_img, alpha=True, emit=0.3)
 card = hinged_card("popup_crystal", cw, ch, -0.12, card_mat, FOLD[0] + 10, FOLD[1], UP)
 # the crystal's glow, switched on as the card stands up
 bpy.ops.object.light_add(type="POINT", location=(0, 0, 0))
@@ -225,7 +250,7 @@ glow.name = "crystal_glow"
 glow.parent = card
 glow.location = (0, ch * 0.62, 0.22)
 glow.data.color, glow.data.shadow_soft_size = (1.0, 0.78, 0.42), 0.12
-for f, e in ((1, 0.0), (FOLD[0] + 30, 0.0), (FOLD[1] + 6, 2.5)):
+for f, e in ((1, 0.0), (FOLD[0] + 30, 0.0), (FOLD[1] + 6, 7.0)):
     glow.data.energy = e
     glow.data.keyframe_insert("energy", frame=f)
 
@@ -233,23 +258,30 @@ for f, e in ((1, 0.0), (FOLD[0] + 30, 0.0), (FOLD[1] + 6, 2.5)):
 S.world = bpy.data.worlds.new("fill")
 S.world.use_nodes = True
 S.world.node_tree.nodes["Background"].inputs["Color"].default_value = (1.0, 0.96, 0.9, 1)
-S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.72
-bpy.ops.object.light_add(type="AREA", location=(0.2, -0.6, 3.6))
+S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.5
+bpy.ops.object.light_add(type="SPOT", location=(0.15, 0.3, 4.0))  # where the painted lamp hangs
 lamp = bpy.context.object
-lamp.data.energy, lamp.data.size, lamp.data.color = 14, 1.2, (1.0, 0.72, 0.36)
-lamp.rotation_euler = (math.radians(8), 0, 0)
+lamp.data.energy, lamp.data.spot_size, lamp.data.color = 900, math.radians(50), (1.0, 0.70, 0.34)
+lamp.data.spot_blend, lamp.data.shadow_soft_size = 0.6, 0.25
+lamp.rotation_euler = (math.radians(4), 0, 0)
+bpy.ops.object.light_add(type="AREA", location=(-2.7, 1.2, 2.9))  # dusk from the painted window, on the lectern's left
+dusk = bpy.context.object
+dusk.name = "dusk"
+dusk.data.energy, dusk.data.size, dusk.data.color = 45, 1.4, (0.36, 0.42, 1.0)
+tk = dusk.constraints.new("TRACK_TO")
 
 # ---- camera: a slow eased push toward the book ----
 bpy.ops.object.empty_add(location=(0, 0, 1.36))
 aim = bpy.context.object
 aim.name = "aim"
+tk.target, tk.track_axis, tk.up_axis = aim, "TRACK_NEGATIVE_Z", "UP_Y"
 bpy.ops.object.camera_add()
 cam = bpy.context.object
 cam.name = "cam_shot10"
-cam.data.lens = 38
+cam.data.lens = 32
 tr = cam.constraints.new("TRACK_TO")
 tr.target, tr.track_axis, tr.up_axis = aim, "TRACK_NEGATIVE_Z", "UP_Y"
-for f, loc in ((1, (0.75, -3.3, 1.82)), (N_FRAMES, (0.38, -1.95, 1.66))):
+for f, loc in ((1, (1.15, -3.7, 1.9)), (N_FRAMES, (0.5, -2.2, 1.7))):
     cam.location = loc
     cam.keyframe_insert("location", frame=f)
 S.camera = cam

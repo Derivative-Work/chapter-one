@@ -313,3 +313,24 @@ date]" until M7; the 78c boxes sit at placeholder positions until the real captu
   in full ink and the ones already read stay, paler. The edit grows from 6:32.0 to 6:48.5; the music is untouched.
 - **Chant lettering** stays Uncial Antiqua (decisions 18, item 5): the human wants it to evoke fantasy and finds it
   not identifiably from the films.
+
+## 21. 2026-12-09 — M3: the agent's proposed picks, and the stair again (agent; for the human to veto)
+
+Asked for by the human (human interventions 13). In `config/picks_proposed.json`; nothing is a pick until approved.
+
+- **Sets:** valley 1109 (the rise is low and flat-topped, room for the tower; the others are pointed hills); sky 1109
+  (long clouds and stars, an even gradient); burning valley 1110 (the river runs up the middle, fire on both banks);
+  library 1110 (a clear back wall with the window and the lamp, shelves on both sides, an empty floor); vault 1109
+  (the door centred, coin drifts on both sides, a lantern); mirror-world 1108 (the coolest of the four; all carry some
+  amber at the sides); tower-top 1109 (the widest, flattest screen for the slide); tower 1109 (an amber dusk sky like
+  the cover's); synthesizer 1110 (square on, no cast shadow).
+- **Pop-ups:** crystal 1109 (square on, stepped base); gold hall 1108 (square on, clear paper layers); mirror 1108;
+  glass 1108 (one clean wave, nothing else in the pane).
+- **Figures:** Author 1109, bust 1110 (a strict profile, the face a dark shape), hand v2 1109 (palm down, five
+  digits); Founder 1109, arms 1109, bust v2 1108 (the light comes up from under the chin), hand v2 1110 (v2 1111 has
+  three fingers and 1108 is doubtful); Engineer 1109, shout v2 1110, salute 1108 (the hood is empty), candle 1109;
+  hire 1111 (no features).
+- **The stair:** the four v1 takes are flights and landings round a square well, not the brief's spiral, because the
+  agent's prompt asked for that. v2 asks for a helix round a central column, seen from the steps.
+- **Stair, proposed after v2:** 1109, the one take that looks up the helix (the camera climbs it in shot 7 and the
+  Founder's party marches up it in 22); the other three look down the steps.

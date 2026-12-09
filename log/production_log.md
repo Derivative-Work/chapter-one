@@ -453,3 +453,33 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   sits lightly at depth 1 and is plainly a printed page at depth 0, with the halftone visible and the blacks lifted.
   The crystal cutout still has no strokes and a pale fringe; the final stills and the move in `renders/m2/` are from
   the old setting and were not rendered again.
+
+## 24. 2026-12-09 — M3: the stair as a spiral (v2); proposed picks (GPU, 7 min)
+
+- **Why:** human interventions 13. `scripts/comfy_batch.sh m3_stair_v2 '.venv/bin/python -I scripts/stills.py set_stair'`
+  → `assets/gen/stills/set_stair/set_stair_v2_s1108–s1111.png`; `review/m3/stair_v2.jpg` (by ffmpeg).
+- **Looked at:** all four are helical stairs round a central column in a round well; no text, no figures.
+- **Proposed picks:** `config/picks_proposed.json` (decisions 21); `review/m3/proposed_sets.jpg` and
+  `proposed_cards.jpg` (a PIL montage of the proposed takes, labelled).
+- The human then asked for a round tower to match (human interventions 14): production log 26.
+
+## 25. 2026-12-09 — M2: the lectern set rebuilt to push the look (GPU, 25 min with previews)
+
+- **Why:** human interventions 13 ("push further").
+- **Changed in `blender/m2_lectern.py`:** a square room sized to the painting's perspective, with the proposed
+  `set_library_s1110` projected; every single-colour stroke layer now samples a small generated colour map (soft
+  blotches and grain, warm in the lights and cool in the darks) so neighbouring strokes differ like mixed paint; the
+  pop-up card is `popup_crystal_s1109`, cut out (`scripts/cutouts.py`) with its edge pulled in 3 px
+  (`assets/gen/cutouts/popup_crystal_tight.png`); a warm spot where the painted lamp hangs, a blue area light from the
+  painted window, a weaker world fill, a stronger glow from the crystal; a wider lens (32 mm) and a longer push.
+- **Previews looked at:** p6 (walls blown out by the lamp: made a spot, world down), p7 (the room reads as a painted
+  library; the crystal bleached: its emission down).
+- **Command:** `systemd-run --user --scope -q -p MemoryMax=24G -p MemorySwapMax=0 scripts/m2_lectern.sh` →
+  `renders/m2/lectern/final_f*.png`, `move0001–0127.png`, `renders/m2/lectern_move.mp4`. The first version's renders
+  are in `renders/m2/lectern_v1/` and its sheets in `archive/m2_lectern_v1/`.
+- **Memory:** lowest available RAM 17.2 GB, peak VRAM 8.7 GB.
+- **Looked at:** `review/m2/lectern.jpg` (frames 1, 48, 96, 127) and `review/m2/lectern_look.jpg` (frame 96 through
+  the wrapper). Shelves, window and a lamp pool on the floor; livelier strokes on the wood and pages. Still weak: the
+  crystal reads pale rather than golden and has no strokes of its own; the shelves bend where the painting crosses
+  the box's corner; the room is square and the tower is now to be round (human interventions 14), so the room is
+  rebuilt round at M4.

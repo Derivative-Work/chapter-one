@@ -142,3 +142,7 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | fig_engineer_shout_v2 (refs: concept_cover) | 1109 | 1024×1536 | `assets/gen/stills/fig_engineer_shout/fig_engineer_shout_v2_s1109.png` | 76.1 | 2026-12-09T10:18:46-05:00 |
 | fig_engineer_shout_v2 (refs: concept_cover) | 1110 | 1024×1536 | `assets/gen/stills/fig_engineer_shout/fig_engineer_shout_v2_s1110.png` | 76.1 | 2026-12-09T10:20:02-05:00 |
 | fig_engineer_shout_v2 (refs: concept_cover) | 1111 | 1024×1536 | `assets/gen/stills/fig_engineer_shout/fig_engineer_shout_v2_s1111.png` | 76.1 | 2026-12-09T10:21:19-05:00 |
+| set_stair_v2 (refs: concept_cover) | 1108 | 1088×1920 | `assets/gen/stills/set_stair/set_stair_v2_s1108.png` | 94.2 | 2026-12-09T10:43:48-05:00 |
+| set_stair_v2 (refs: concept_cover) | 1109 | 1088×1920 | `assets/gen/stills/set_stair/set_stair_v2_s1109.png` | 86.3 | 2026-12-09T10:45:14-05:00 |
+| set_stair_v2 (refs: concept_cover) | 1110 | 1088×1920 | `assets/gen/stills/set_stair/set_stair_v2_s1110.png` | 87.1 | 2026-12-09T10:46:41-05:00 |
+| set_stair_v2 (refs: concept_cover) | 1111 | 1088×1920 | `assets/gen/stills/set_stair/set_stair_v2_s1111.png` | 87.1 | 2026-12-09T10:48:08-05:00 |

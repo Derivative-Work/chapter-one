@@ -177,3 +177,24 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   Vative Worke; the series line and the call number stand, since nothing was said against them. The five blurbs are
   approved as worded (M7 still fact-checks them). The back cover prints "5:30".
 - **Why:** M3 gate (concept cover approved), M2 gate (card design).
+
+## 13. 2026-12-09 — M2: push the look further; M3: propose picks; the stair must be a spiral
+
+- **What:** The human wrote: "M2: push further on this. M3: yes, propose picks. My biggest concern is the staircase:
+  doesn't the brief ask for a spiral? None of these are a spiral".
+- **The agent's reading:** the lectern set's brushstroke look is not approved yet: more work on it before the world
+  is built. The agent proposes one take per M3 item for the human to veto. The brief does say "the spiral stair"
+  (shots 7 and 22): the agent's prompt asked for a stair round the walls of a square tower, which was its mistake;
+  all four stair takes are rejected and the stair is prompted again as a helix round a central column.
+- **Why:** M2 and M3 gates.
+
+## 14. 2026-12-09 — The tower is round again, under an octagonal pyramid roof
+
+- **What:** On the spiral-stair takes the human wrote: "Hm that looks a lot better but no longer matches the tower as
+  shown. Maybe let's go back to a round tower, but with an octagonal pyramid roof".
+- **The agent's reading:** the spiral stair stands; the tower changes to fit it. The cover is made again (v3) from the
+  picked take (`concept_cover_v2_s1111`) as reference, changing only the tower: round, pale stone, a steep eight-sided
+  tiled roof with wide eaves (the roof that answered human interventions 10, on a round shaft). The tower elevation,
+  the library and the tower-top are prompted again as round. The human's pick of the cover is open again until a v3
+  take is approved; the other items keep `concept_cover_v2_s1111` as their style reference until then.
+- **Why:** M3 gate.

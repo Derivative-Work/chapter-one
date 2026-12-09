@@ -23,9 +23,12 @@
    ],
    "takes": 4,
    "style": "cover",
-   "subject": "A wide river valley at dusk under a huge sky that shades from amber at the horizon to deep indigo above, with a few long clouds. In the middle distance, on a low green rise beside the winding river, stands a tall square bell tower of pale honey-coloured stone, slightly tapering, with buttressed corners, an open belfry of paired arched openings near the top with warm light inside, and a steep pointed four-sided roof of weathered red-brown tiles ending in a small plain finial. Gentle rolling hills and scattered woods on both sides, no mountains. In the near foreground on a grassy ledge, large and close, a carved wooden lectern holds a big open book with completely blank cream pages and a red ribbon bookmark, and beside it a low plain stone plinth carries a smooth clear glass sphere the size of a melon that glows softly from within with pale golden light. No people, no animals",
-   "v": 2,
-   "_note": "v1 (a round tower with a green dome) read as phallic at a glance (human interventions 10); v2 is a square bell tower with a pointed tiled roof: pale stone and red-brown tiles, so still no black spire."
+   "subject": "The same painting as the reference picture, with the same valley, river, sky, lectern, open blank book, ribbon and glass sphere on its plinth in the same places, changed in one way only: the tower in the middle distance is now a tall round tower of pale honey-coloured stone blocks, slightly tapering, with a ring of open arched belfry openings near the top with warm light inside, and above them a steep pointed eight-sided pyramid roof of weathered red-brown tiles with wide overhanging eaves and a small plain finial. No people, no animals",
+   "v": 3,
+   "_note": "v1 (round, green dome) read as phallic (human interventions 10); v2 (square bell tower, pointed roof) was picked (12) but does not fit a spiral stair, so v3 is a round tower under an eight-sided pyramid roof (human interventions 14), made from the picked v2 take as reference so the rest of the picture stays.",
+   "refs": [
+    "concept_cover"
+   ]
   },
   "lt_library": {
    "stage": "looktest",
@@ -97,7 +100,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "The whole of a tall square bell tower seen straight on from the front in flat even dusk light, from its base to the tip of its roof: pale honey-coloured stone blocks, buttressed corners, a plain arched wooden door at the foot, a few narrow arched windows, an open belfry of paired arched openings near the top, and a steep pointed four-sided roof of weathered red-brown tiles with a small plain finial. Behind it only a plain dusk sky. No people, no flags, no clock. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+   "subject": "The whole of a tall round tower of pale honey-coloured stone blocks, slightly tapering, with a ring of open arched belfry openings near the top with warm light inside, and above them a steep pointed eight-sided pyramid roof of weathered red-brown tiles with wide overhanging eaves and a small plain finial, seen straight on from the front in flat even dusk light, from its base to the tip of its roof, with a plain arched wooden door at the foot and a few narrow arched windows up the shaft. Behind it only a plain dusk sky. No people, no flags, no clock. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 2,
+   "_note": "the tower is round again, under an eight-sided pyramid roof (human interventions 14)"
   },
   "set_stair": {
    "stage": "sets",
@@ -110,7 +115,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "Inside a square stone tower, looking up a wide wooden and stone stair that winds round the four walls in a square spiral to a far landing: pale honey-coloured stone, worn steps, a plain iron handrail, small arched windows showing indigo dusk, warm amber light from plain wall lanterns. No people, no banners, no carvings of creatures. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+   "subject": "Inside a stone tower, a true spiral staircase: wedge-shaped stone steps winding upward in a tight continuous helix around one thick round central stone column, enclosed by a curved wall of pale honey-coloured stone, seen from a lower step looking up along the curve as the steps turn out of sight to the right behind the column. A plain iron handrail on the outer wall, one small arched window showing indigo dusk, warm amber light from a plain wall lantern. No landings, no straight flights, no people, no banners, no carvings. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 2,
+   "_note": "v1 asked for a stair round the four walls of a square tower and got flights and landings; the brief says a spiral stair (human interventions 13). v2 is a helix round a central column, seen from the steps rather than straight up the well, which read as an eye in v1 s1110."
   },
   "set_library": {
    "stage": "sets",
@@ -123,7 +130,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "Interior of a square stone tower library at dusk: walls of pale honey-coloured stone lined with tall dark wooden bookshelves full of books with plain blank spines in muted reds, greens and blues, a tall arched window on the left wall showing an indigo evening sky, warm amber lamplight from a plain hanging brass lamp, a worn wooden floor with a wide empty space in the centre of the room. No people, no furniture in the centre. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+   "subject": "Interior of a round stone tower library at dusk: one continuous curved wall of pale honey-coloured stone lined with tall dark wooden bookshelves that follow the curve, full of books with plain blank spines in muted reds, greens and blues, one tall arched window on the left showing an indigo evening sky, warm amber lamplight from a plain hanging brass lamp, a worn wooden floor of boards with a wide empty space in the centre of the room. No corners, no people, no furniture in the centre. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 2,
+   "_note": "the tower is round again, under an eight-sided pyramid roof (human interventions 14)"
   },
   "set_vault": {
    "stage": "sets",
@@ -162,7 +171,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "A bare wooden stage on the flat open top of a stone tower at night, seen from the front: worn floorboards, a low stone parapet at the sides, one hard pool of white spotlight on the empty centre of the stage, and behind it a very large completely blank pale rectangular cloth screen hung from a plain timber frame, under a deep indigo sky full of stars. No people, no microphone, no instruments. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+   "subject": "A bare round wooden stage on the flat open top of a round stone tower at night, seen from the front: worn floorboards, a low curved stone parapet running round the back, one hard pool of white spotlight on the empty centre of the stage, and behind it a very large completely blank pale rectangular cloth screen hung from a plain timber frame, under a deep indigo sky full of stars. No people, no microphone, no instruments. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 2,
+   "_note": "the tower is round again, under an eight-sided pyramid roof (human interventions 14)"
   },
   "prop_synth": {
    "stage": "sets",
