@@ -276,3 +276,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   wall met the floor where the painting said, not where the room did. In M4 a bookcase is a built bookcase and the
   wall meets the floor at the room's own edge (decisions 23).
 - **Why:** M2 gate.
+
+## 23. 2026-12-09 — The library's geometry approved; the sets still read as CG
+
+- **What:** On the library's second orbit and the stair's first pass the human wrote: "Yes the geometry makes sense.
+  This is still reading more like CG than a stepped-into painting though, but I guess that's to be expected at this
+  stage".
+- **The agent's reading:** the method of decisions 23 (built shapes, a flat-on painting per surface) stands for the
+  remaining sets. The CG look is not accepted as final: it is a fault to work on during M4, not a note to file.
+- **Why:** M4, first sets.
