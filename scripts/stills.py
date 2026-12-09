@@ -60,6 +60,8 @@ def graph(prompt, seed, w, h, prefix, refs=()):
 
 
 def pick_path(item):
+    if "/" in item:  # a file in the repo, such as a render to repaint (decisions 24)
+        return Path(item)
     if item not in PICKS:
         raise SystemExit(f"reference {item} not picked yet (config/picks.json)")
     return OUT / item / f"{PICKS[item]}.png"

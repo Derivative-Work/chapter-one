@@ -370,3 +370,24 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   valley, the sky).
 - **Takes for surface paintings:** two each; the agent picks and shows the result in the set's orbit render, which is
   what the human approves at M4's gate. Any the human dislikes are made again.
+
+## 24. 2026-12-09 — Proposed: repaint each shot's render and project it back onto its own geometry (agent; awaits the human)
+
+- **Why the built sets read as CG** (human interventions 23, 24): the light is computed (smooth falloff, correct
+  shadows, clipped whites) where an illustrator designs it in patches with coloured shadows; every stroke is the same
+  size in the world, so strokes shrink with distance where a brush is one size on the board; detail is even
+  everywhere; the bookcases are one painting eleven times and the wall one painting mirrored four times; every edge
+  and curve is exact; the surface studies were prompted flat and evenly lit, so nothing in them is composed.
+- **Why M2's look passed:** its paint was one composed painting with the light in it. Decisions 23 traded that for
+  sound geometry.
+- **The proposal, keeping both:** build the set as geometry (decisions 23, unchanged), render the shot's key frame
+  plainly, have the image model repaint that render in the approved style with the layout kept (the render and the
+  set's picked painting as references), then project the repaint from the shot's own camera onto the same geometry
+  and stroke it along its lines as in M2. The paint is composed and lit by hand, and the geometry under it is the
+  geometry it was painted from. Lighting in Blender is then nearly flat: the paint carries the light.
+- **Test:** `repaint_library_test` (production log 40): take 1108 keeps the layout nearly line for line; take 1109
+  moves the lectern. Takes must be checked against the render before use.
+- **Limits:** a projection is right from its own camera and stretches as the camera leaves it; a move that reveals
+  what the key frame did not see needs a second repaint from the move's end, blended. Repaints of neighbouring shots
+  in one set can differ in colour (the two takes here do): each set needs one master repaint as a reference for the
+  rest.

@@ -682,3 +682,16 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
 - **Looked at:** the glare is gone, the books keep their colours, the ceiling's beams read as paint. Still CG: the
   light is a smooth computed gradient, the pages are blown out, every edge is ruler-straight.
 - **Sent to the human.**
+
+## 40. 2026-12-09 — M4: repaint test on the library render (GPU, about 4 min)
+
+- **Why:** human interventions 24; decisions 24.
+- **Changed:** `scripts/stills.py`: a reference with a slash is a file path. `config/stills.json`: stage `repaint`,
+  item `repaint_library_test` (references: `renders/m4/library/p4_f0001.png` and the library pick; 1536 × 864).
+- **Command:** `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m4_repaint_test '.venv/bin/python -I scripts/stills.py --stage repaint'`
+  → `assets/gen/stills/repaint_library_test/repaint_library_test_s{1108,1109}.png`; prompt in
+  `log/prompts/stills.md`; logs `log/render_logs/m4_repaint_test_*`; lowest available RAM 32.0 GB, peak VRAM 30.1 GB.
+- **Looked at:** `review/m4/library_repaint_test.jpg` (render, 1108, 1109). 1108: bookcases, lectern, lamp and ceiling
+  line where the render has them; the window a little larger; painted light, coloured shadows, loose edges; warm
+  stone. 1109: the lectern moved down and the room gone grey-violet. No text, face or logo.
+- **Sent to the human.** Nothing is projected yet.

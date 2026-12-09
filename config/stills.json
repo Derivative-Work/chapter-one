@@ -1,5 +1,5 @@
 {
- "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone. Stage 'surf_library' (M4, decisions 23): flat-on paintings of single surfaces, mapped onto built geometry; references are the cover and the set's picked painting; two takes, the agent picks.",
+ "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone. Stage 'surf_library' (M4, decisions 23): flat-on paintings of single surfaces, mapped onto built geometry; references are the cover and the set's picked painting; two takes, the agent picks. Stage 'repaint': a plain render of a built set, repainted by the model with the layout kept, to be projected back onto that set's geometry from the same camera (decisions 24); a ref with a slash is a file path.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -488,6 +488,20 @@
     "set_library"
    ],
    "subject": "A plain hanging brass lamp with a wide shallow shade and a lit bulb glowing warm amber beneath it, hanging from a straight length of dark chain that runs up to the top edge of the picture, seen straight on from the side. Painted in the same gouache style, brushwork and colours as the reference pictures, as a flat study of this one object"
+  },
+  "repaint_library_test": {
+   "stage": "repaint",
+   "size": [
+    1536,
+    864
+   ],
+   "takes": 2,
+   "style": "set",
+   "refs": [
+    "renders/m4/library/p4_f0001.png",
+    "set_library"
+   ],
+   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same round stone room seen from the same viewpoint, with the same dark wooden bookcases, the same arched window, the same hanging brass lamp, the same wooden lectern with an open book with blank pages, the same wooden floor and the same dark beamed ceiling, each in the same place and at the same size. Paint the light as an illustrator would, in broad flat patches of colour with visible brushwork: a warm amber pool under the lamp, soft-edged painted shadows in deep indigo and violet, a cool blue glow at the window, loose edges, nothing photographic and nothing computer-rendered. Use the brushwork and palette of the second reference picture"
   }
  }
 }

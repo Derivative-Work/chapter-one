@@ -285,3 +285,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** the method of decisions 23 (built shapes, a flat-on painting per surface) stands for the
   remaining sets. The CG look is not accepted as final: it is a fault to work on during M4, not a note to file.
 - **Why:** M4, first sets.
+
+## 24. 2026-12-09 — "This still looks pretty CG; what else might be missing"
+
+- **What:** On the matte, print-finished library frame the human wrote: "This still looks pretty CG; what else might
+  be missing".
+- **The agent's reading:** a question, and a rejection of the frame as it stands. Answered with the list in
+  decisions 24 and a test of the remedy the agent recommends.
+- **Why:** M4, the look of the built sets.
