@@ -1,6 +1,32 @@
 {
  "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/.",
  "stills": {
-  "concept_cover": "concept_cover_v3_s1110"
+  "concept_cover": "concept_cover_v3_s1110",
+  "set_valley": "set_valley_s1109",
+  "set_sky": "set_sky_s1109",
+  "set_valley_fire": "set_valley_fire_s1110",
+  "set_library": "set_library_v2_s1108",
+  "set_vault": "set_vault_s1109",
+  "set_mirror": "set_mirror_s1108",
+  "set_tower": "set_tower_v2_s1108",
+  "set_stair": "set_stair_v2_s1109",
+  "prop_synth": "prop_synth_s1110",
+  "popup_crystal": "popup_crystal_s1109",
+  "popup_gold_hall": "popup_gold_hall_s1108",
+  "popup_mirror": "popup_mirror_s1108",
+  "popup_glass": "popup_glass_s1108",
+  "fig_author": "fig_author_s1109",
+  "fig_author_bust": "fig_author_bust_s1110",
+  "fig_author_hand": "fig_author_hand_v2_s1109",
+  "fig_founder": "fig_founder_s1109",
+  "fig_founder_arms": "fig_founder_arms_s1109",
+  "fig_founder_bust": "fig_founder_bust_v2_s1108",
+  "fig_founder_hand": "fig_founder_hand_v2_s1110",
+  "fig_engineer": "fig_engineer_s1109",
+  "fig_engineer_shout": "fig_engineer_shout_v2_s1110",
+  "fig_engineer_salute": "fig_engineer_salute_s1108",
+  "fig_engineer_candle": "fig_engineer_candle_s1109",
+  "fig_hire": "fig_hire_s1111",
+  "set_towertop": "set_towertop_v3_s1109"
  }
 }

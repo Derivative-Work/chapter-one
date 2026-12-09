@@ -230,3 +230,22 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   (v3). No other proposed pick was vetoed; the agent treats the rest as accepted unless told otherwise and records
   them as picks only when the human confirms.
 - **Why:** M2 and M3 gates.
+
+## 18. 2026-12-09 — The crystal must not be cut by the fan as it opens; the tower-top needs its stairs
+
+- **What:** The human wrote: "Crystal looks good, just make sure it's not intersected when opening (it's fine if it
+  comes up first). None of the tower tops look right because of stairs (or lack thereof). It may suffice to use the
+  one without stairs (1109) and then add them in yourself when painting".
+- **The agent's reading:** the crystal card is approved. In the fold the crystal passed through the fan: the crystal
+  now rises first and the fan after it, with no intersection. The tower-top is `set_towertop_v3_s1109`, and the
+  stair's arrival (the head of the spiral stair coming up through the stage floor) is built in 3D at M4, since no
+  painting shows how the stage is reached.
+- **Why:** M2 and M3 gates.
+
+## 19. 2026-12-09 — M3: the proposed picks approved
+
+- **What:** The human wrote: "The rest of the proposed picks are fine".
+- **The agent's reading:** every take in `config/picks_proposed.json` is a pick, with the tower-top as the human chose
+  (v3 1109, stairs to be added at M4) and the cover as picked (v3 1110). All 26 are in `config/picks.json`. M3's gate
+  is passed.
+- **Why:** M3 gate.

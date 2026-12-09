@@ -1,5 +1,5 @@
 {
- "_doc": "The agent's proposed take for each M3 item, for the human to veto (human interventions 13). Nothing here is a pick until the human says so; approved picks go in config/picks.json. Reasons in decisions 21.",
+ "_doc": "The agent's proposed take for each M3 item, for the human to veto (human interventions 13). All approved by the human on 2026-12-09 (human interventions 19) and copied to config/picks.json; kept as the record of what was proposed. Reasons in decisions 21.",
  "stills": {
   "set_valley": "set_valley_s1109",
   "set_sky": "set_sky_s1109",
@@ -26,6 +26,6 @@
   "fig_engineer_salute": "fig_engineer_salute_s1108",
   "fig_engineer_candle": "fig_engineer_candle_s1109",
   "fig_hire": "fig_hire_s1111",
-  "set_towertop": "set_towertop_v3_s1110"
+  "set_towertop": "set_towertop_v3_s1109"
  }
 }

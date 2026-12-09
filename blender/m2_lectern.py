@@ -280,12 +280,12 @@ cw = 0.27
 ch = cw * card_img.size[1] / card_img.size[0]
 
 
-def hinged_card(name, width, height, y, mat, f0, f1, angle_up, round_top=False):
+def hinged_card(name, width, height, y, mat, f0, f1, angle_up, round_top=False, lift=0.0):
     """A card lying flat on the page (pointing up the page), hinged at its foot at book-local y; it rises to angle_up."""
     hinge = bpy.data.objects.new(name + "_hinge", None)
     S.collection.objects.link(hinge)
     hinge.parent = book
-    hinge.location = (0, y, 0.058)
+    hinge.location = (0, y, 0.058 + lift)
     if round_top:  # a half disc standing on its straight edge
         bpy.ops.mesh.primitive_circle_add(vertices=48, radius=width / 2, fill_type="TRIFAN")
         c = bpy.context.object
@@ -314,12 +314,14 @@ def hinged_card(name, width, height, y, mat, f0, f1, angle_up, round_top=False):
 
 UP = math.radians(90) - TILT  # upright in the world: the page is tilted by TILT
 fan_mat = flat_mat("fan_paper", (0.16, 0.13, 0.36))
-fan = hinged_card("popup_fan", 0.46, 0.24, 0.0, fan_mat, FOLD[0], FOLD[1] - 14, UP - math.radians(8), round_top=True)
+# The crystal stands up first and the fan follows behind it. The crystal's hinge is in front of the fan's and its
+# angle is always the steeper of the two, so the cards never pass through each other; folded, the crystal lies on top.
+fan = hinged_card("popup_fan", 0.46, 0.24, 0.0, fan_mat, FOLD[0] + 24, FOLD[1], UP - math.radians(8), round_top=True)
 strokes(fan, image=tex("paint_fan", (0.18, 0.15, 0.42), vary=0.35, grain=0.35, seed=30), density=130, length=0.06, width=0.018, seed=30,
         flow=[[tuple(fan.matrix_world @ Vector((0.23 * r / 5 * math.cos(a), 0.24 * r / 5 * math.sin(a), 0))) for r in range(1, 6)]
               for a in [math.radians(8 + 164 * j / 11) for j in range(12)]], smooth=4)  # pleats: strokes run out from the hinge
 card_mat = image_mat("popup_card", card_img, alpha=True, emit=0.3)
-card = hinged_card("popup_crystal", cw, ch, -0.12, card_mat, FOLD[0] + 10, FOLD[1], UP)
+card = hinged_card("popup_crystal", cw, ch, -0.12, card_mat, FOLD[0], FOLD[0] + 46, UP, lift=0.014)
 # The card's own strokes: a mesh cut to the illustration's outline carries them, coloured from the illustration (pushed
 # toward gold, since the lights bleach it) and flowing along its drawn edges: round the orb's rim, along the plinth.
 if STROKES:
@@ -370,7 +372,7 @@ glow.name = "crystal_glow"
 glow.parent = card
 glow.location = (0, ch * 0.62, 0.22)
 glow.data.color, glow.data.shadow_soft_size = (1.0, 0.78, 0.42), 0.12
-for f, e in ((1, 0.0), (FOLD[0] + 30, 0.0), (FOLD[1] + 6, 7.0)):
+for f, e in ((1, 0.0), (FOLD[0] + 20, 0.0), (FOLD[0] + 56, 7.0)):
     glow.data.energy = e
     glow.data.keyframe_insert("energy", frame=f)
 

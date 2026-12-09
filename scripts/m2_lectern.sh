@@ -8,7 +8,7 @@ LOG=log/render_logs/m2_lectern.log; MEM=log/render_logs/m2_lectern_mem.log
 S=$!; trap 'kill $S 2>/dev/null' EXIT
 {
   date -Is
-  /usr/bin/time -f "stills: elapsed %e s, peak RSS %M kB" blender -b --python blender/m2_lectern.py -- still res=1920x1080 spp=96 tag=final frames=1,48,72,96,127 2>&1 | grep -E "Traceback|Error:|rendered|built|elapsed"
+  /usr/bin/time -f "stills: elapsed %e s, peak RSS %M kB" blender -b --python blender/m2_lectern.py -- still res=1920x1080 spp=96 tag=final frames=1,30,44,58,96,127 2>&1 | grep -E "Traceback|Error:|rendered|built|elapsed"
   /usr/bin/time -f "move: elapsed %e s, peak RSS %M kB" blender -b --python blender/m2_lectern.py -- anim res=960x540 spp=32 tag=move step=1 2>&1 | grep -E "Traceback|Error:|built|elapsed"
   mkdir -p review/sets
   ffmpeg -hide_banner -loglevel error -y -framerate 24 -i renders/m2/lectern/move%04d.png -c:v libx264 -crf 16 -pix_fmt yuv420p renders/m2/lectern_move.mp4 && echo "renders/m2/lectern_move.mp4"
