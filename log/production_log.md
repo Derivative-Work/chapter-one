@@ -631,3 +631,22 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   indigo shadow, unlike the picked painting); the bookcase fronts are flat pictures; the cases are low for the room
   (2.35 m under a 4.4 m ceiling); the window is small.
 - **Sent to the human** for the geometry.
+
+## 37. 2026-12-09 — M4: the library's second orbit: shelves with depth, pooled light (GPU, 3 min + 16 min)
+
+- **Why:** the faults listed in entry 36.
+- **Changed in `blender/set_library.py`:** each bookcase front is a 32 × 70 grid whose book rows sit 11 cm back from
+  the frame (`OPENINGS`, measured from the painting) and whose rim folds back 14 cm to the body; ceiling 3.6 m; window
+  1.4 × 2.1 m with its emission down to 0.06 so its stone surround matches the wall; the lamp a 150° spot of 800 W
+  under the shade; the fill indigo at 0.35.
+- **Runs:** preview `... still res=960x540 spp=24 tag=p3 q=0.55 frames=1,37,73,109`: with a 48 × 100 grid the cap
+  stopped it at 20.8 GB; with 32 × 70 and front density 130 it ran in 17.9 GB → `review/m4/library_p3.jpg`. Orbit:
+  `scripts/capped.sh 20 blender -b --python blender/set_library.py -- orbit res=960x540 spp=24 tag=orbit q=0.55`
+  (930 s, peak 18.5 GB) → `renders/m4/library/orbit_*.png`, `review/sets/library.mp4`,
+  `review/m4/library_orbit.jpg`. The first orbit is in `renders/m4/library_orbit_v1/` and
+  `archive/m4_library_orbit_v1/`.
+- **Looked at:** frames 1, 37, 73, 109: shelves read as shelves from every side; amber pool on the floor and lower
+  wall, indigo ceiling; the window sits in the wall without a bright patch. Remaining: the open book's pages are
+  blown out under the lamp (to be set per shot, where the pop-up's own light matters). Peak memory is close to the
+  cap: shots must stroke only what their camera sees.
+- **Sent to the human.**

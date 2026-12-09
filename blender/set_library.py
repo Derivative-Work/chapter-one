@@ -19,7 +19,7 @@ from world_common import ROOT, Vector, bpy  # noqa: E402
 MODE, KV = wc.args()
 Q = float(KV.get("q", 0.6))
 S = wc.start("m4_library", frames=144, strokes=KV.get("strokes", "1") == "1")
-R, HC = 3.3, 4.4
+R, HC = 3.3, 3.6
 # The agent's picks of the surface paintings (production log 34). The bookcase is cropped to its frame and the lamp cut out.
 SURF = {"surf_stone_wall": 1109, "surf_floor": 1109, "surf_ceiling": 1109, "surf_window": 1109}
 SURF.update({k: int(v) for k, v in (x.split(":") for x in KV.get("surf", "").split(",") if x)})
@@ -27,8 +27,10 @@ img = {k: wc.load(wc.still(k, f"{k}_s{s}")) for k, s in SURF.items()}
 img["surf_bookcase"] = wc.load(ROOT / "assets/gen/cutouts/surf_bookcase_crop.png")  # surf_bookcase_s1109
 lamp_img = wc.load(ROOT / "assets/gen/cutouts/surf_lamp.png")  # surf_lamp_s1108
 BAY_W, BAY_H, BAY_D = 1.3, 2.35, 0.38  # the painted bookcase's proportions
+OPENINGS = [(0.15, 0.265), (0.305, 0.425), (0.47, 0.59), (0.635, 0.755), (0.79, 0.905)]  # the painted rows of books, from the top
+SHELF_D, RIM_D = 0.11, 0.14  # how far the books sit back; how far the frame stands off the body
 BAYS = [-60 + 23.5 * i for i in range(7)] + [157 + 23.5 * i for i in range(4)]  # degrees; the door is at -90
-WIN_A, WIN_W, WIN_H, WIN_Z = 119.0, 1.07, 1.6, 1.45  # the window: angle, size, sill height
+WIN_A, WIN_W, WIN_H, WIN_Z = 119.0, 1.4, 2.1, 0.95  # the window: angle, size, sill height
 
 
 def polar(a_deg, r, z):
@@ -96,17 +98,23 @@ for k, a in enumerate(BAYS):
     rot = (0, 0, math.radians(a + 90))  # local x along the wall, local -y toward the room's centre
     body = wc.box(f"case_{k}", (BAY_W, BAY_D, BAY_H), tuple(polar(a, rc - BAY_D / 2, BAY_H / 2)), case_mat, rot=rot)
     wc.strokes(body, image=case_tex, density=50 * Q, length=0.14, width=0.03, seed=20 + k, flow=wc.grain(body, "z"))
-    front = wc.grid_plane(f"case_front_{k}", BAY_W - 0.02, BAY_H - 0.02, 28, 60, front_mat)
-    front.location = polar(a, rc - BAY_D - 0.006, 0.01)
+    front = wc.grid_plane(f"case_front_{k}", BAY_W, BAY_H, 32, 70, front_mat)
+    for v in front.data.vertices:  # shelves with depth: the books sit back from the frame, the rim folds back to the body
+        u, t = v.co.x / BAY_W + 0.5, 1 - v.co.y / BAY_H  # t from the top, as OPENINGS
+        if 0.125 < u < 0.875 and any(lo < t < hi for lo, hi in OPENINGS):
+            v.co.z = -SHELF_D
+        if min(u, 1 - u) < 0.5 / 32 or min(t, 1 - t) < 0.5 / 70:
+            v.co.z = -RIM_D
+    front.location = polar(a, rc - BAY_D - RIM_D, 0.0)
     front.rotation_euler = (math.radians(90), 0, math.radians(a - 90))  # up is z, facing the centre, reading left to right from inside
     bpy.context.view_layer.update()
     mw = front.matrix_world.copy()
-    wc.strokes(front, image=img["surf_bookcase"], density=150 * Q, length=0.06, width=0.013, seed=40 + k,
-               flow=wc.image_flow(img["surf_bookcase"], lambda u, v, mw=mw: mw @ Vector(((u - 0.5) * (BAY_W - 0.02), v * (BAY_H - 0.02), 0.0)), spacing=12))
+    wc.strokes(front, image=img["surf_bookcase"], density=130 * Q, length=0.06, width=0.013, seed=40 + k,
+               flow=wc.image_flow(img["surf_bookcase"], lambda u, v, mw=mw: mw @ Vector(((u - 0.5) * BAY_W, v * BAY_H, 0.0)), spacing=12))
 
 # ---- window: a panel in the wall, lit from behind as dusk ----
 wrc = math.sqrt(R * R - (WIN_W / 2) ** 2) - 0.012
-win = wc.grid_plane("window", WIN_W, WIN_H, 26, 40, wc.image_mat("window", img["surf_window"], emit=0.25))
+win = wc.grid_plane("window", WIN_W, WIN_H, 26, 40, wc.image_mat("window", img["surf_window"], emit=0.06))
 win.location, win.rotation_euler = polar(WIN_A, wrc, WIN_Z), (math.radians(90), 0, math.radians(WIN_A - 90))
 bpy.context.view_layer.update()
 mw = win.matrix_world.copy()
@@ -132,17 +140,18 @@ for k, (name, size, loc, col, rot, ax) in enumerate(lect):
 # ---- light: a warm lamp over the middle, dusk from the window, a low even fill ----
 S.world = bpy.data.worlds.new("fill")
 S.world.use_nodes = True
-S.world.node_tree.nodes["Background"].inputs["Color"].default_value = (1.0, 0.95, 0.88, 1)
-S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = float(KV.get("world", 0.12))
+S.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.30, 0.34, 0.75, 1)  # indigo: what the lamp does not reach goes blue
+S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = float(KV.get("world", 0.35))
 for o_ in (ceiling, wall):  # the room is closed: let the fill in through the shell
     o_.visible_shadow = o_.visible_diffuse = False
 for o_ in bpy.data.objects:
     if o_.name in ("ceiling - Brushstrokes", "wall - Brushstrokes"):
         o_.visible_shadow = o_.visible_diffuse = False
-bpy.ops.object.light_add(type="POINT", location=(0, 0, 3.3))
+bpy.ops.object.light_add(type="SPOT", location=(0, 0, 3.3))  # under a shade: a pool below, shadow above
 lamp = bpy.context.object
 lamp.name = "lamp_light"
-lamp.data.energy, lamp.data.color, lamp.data.shadow_soft_size = float(KV.get("lamp", 340)), (1.0, 0.72, 0.38), 0.25
+lamp.data.energy, lamp.data.color, lamp.data.shadow_soft_size = float(KV.get("lamp", 800)), (1.0, 0.72, 0.38), 0.25
+lamp.data.spot_size, lamp.data.spot_blend = math.radians(150), 0.9
 bpy.ops.object.light_add(type="AREA", location=tuple(polar(WIN_A, wrc - 0.3, WIN_Z + WIN_H / 2)), rotation=(math.radians(90), 0, math.radians(WIN_A + 90)))
 dusk = bpy.context.object
 dusk.name = "dusk"
