@@ -402,3 +402,36 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
 - **Looked at:** the blurbs read under their stamps and fit the rows; the heading fits; the sources card shows the
   group being read in full ink, earlier ones paler, all in full ink at the end. The earlier sheet and the old sources
   still are in `archive/m2_card_v1/`. The review clips in `renders/m2/` predate this change.
+
+## 21. 2026-12-09 — M3: the sets, pop-ups and figures, four takes each (GPU, 2 h 16 min)
+
+- **Why:** the cover is picked (human interventions 12): `concept_cover_v2_s1111` is the reference for all of these
+  (`refs` in `config/stills.json`; prompts ask for its style and colours, not its picture).
+- **Test first:** `scripts/comfy_batch.sh m3_reftest '.venv/bin/python -I scripts/stills.py set_library popup_gold_hall fig_author --seeds 1108'`
+  (one take of each kind, 4 min): the style carried over and the cover's picture did not.
+- **Command:** `scripts/comfy_batch.sh m3_rest '.venv/bin/python -I scripts/stills.py --stage sets' '... --stage popups' '... --stage figures'`
+  → `assets/gen/stills/<item>/<item>_s1108–s1111.png` for 26 items (10 sets and props, 4 pop-ups, 12 figures); prompts
+  in `log/prompts/stills/`, one row per take in `log/prompts/stills.md`. 07:19–09:36.
+- **Memory:** lowest available RAM 24.7 GB, peak VRAM 32.0 GB, peak swap 15.1 GB; `log/render_logs/m3_rest_mem.log`.
+  The machine restarted at about 09:59, after the batch had finished and ComfyUI had stopped; nothing was lost.
+- **Contact sheets:** `.venv/bin/python -I scripts/contact_sheet.py review/m3/<sheet>.jpg <height> <items>` →
+  `review/m3/sets_a.jpg`, `sets_b.jpg`, `popups.jpg`, `figures_a.jpg`, `figures_b.jpg`.
+- **Looked at:** every sheet. No text, logos or real likenesses. Faults found:
+  - `set_stair_s1110`: the stairwell reads as an eye; rejected (guardrail).
+  - `fig_founder_bust` came out full length, not a close-up; `fig_author_hand` and `fig_founder_hand` show the palm,
+    and the shots need the hand palm down; `fig_engineer_shout` has lit shouting faces where the other Engineers'
+    hoods are empty shadow. All four are prompted again as v2 (the v1 takes stay in place).
+  - `set_mirror` takes carry amber at the sides; `set_tower` has hills behind the tower rather than plain sky. Usable.
+
+## 22. 2026-12-09 — M3: four figure items again (v2) (GPU, about 20 min)
+
+- **Why:** the faults in production log 21.
+- **Commands:** `scripts/comfy_batch.sh m3_redo '.venv/bin/python -I scripts/stills.py fig_founder_bust fig_author_hand fig_founder_hand'`
+  and `scripts/comfy_batch.sh m3_redo2 '.venv/bin/python -I scripts/stills.py fig_engineer_shout'` →
+  `assets/gen/stills/<item>/<item>_v2_s1108–s1111.png`; prompts in `log/prompts/stills/<item>_v2.txt`.
+- **Memory:** lowest available RAM 28.2 GB, peak VRAM 30.7 GB, no swap; `log/render_logs/m3_redo_mem.log`,
+  `m3_redo2_mem.log`.
+- **Looked at:** `review/m3/figures_redo.jpg` (the v2 takes only, by ffmpeg). The Founder is now a close profile with
+  the face a dark shape lit along its edge from below; both hands lie palm down, except `fig_author_hand_v2_s1108`
+  (palm up; rejected); the shouting Engineers' hoods are empty shadow. No text; no likeness.
+- **Awaiting:** the human's picks for all 26 items.

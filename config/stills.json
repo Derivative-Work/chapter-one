@@ -266,7 +266,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "One left hand and forearm in a long plain indigo sleeve with a rust-red lining, reaching in from the left edge, the hand relaxed and flat with the palm down and five fingers gently together, seen from above. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+   "subject": "The back of one left hand and its forearm in a long plain indigo sleeve with a rust-red lining, reaching in from the left edge and lying flat as if resting on a table: seen from directly above, knuckles and fingernails towards the viewer, the palm hidden underneath, four fingers and a thumb gently together, an old hand. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 2,
+   "_note": "v1 showed the palm; the shots need the hand lying palm down on a page (production log 21)"
   },
   "fig_founder": {
    "stage": "figures",
@@ -305,7 +307,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "Head and shoulders of the Founder in strict profile facing right: a tall confident figure in a short amber-gold cape over a plain dark tunic and tall boots, wearing a plain close-fitting hood that leaves the whole upper face in deep shadow, ordinary adult proportions, lit only from below by pale golden light, so the chin, the jaw and the edge of the hood glow and the eyes and upper face stay in black shadow. A simple stylised face with no likeness to any real person. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+   "subject": "An extreme close-up portrait filling the picture: only the head and the tops of the shoulders of a figure in strict side profile facing right, wearing a plain close-fitting amber-gold hood and the collar of a short cape. The only light is pale gold and comes from below the chin, so the chin, the lips, the tip of the nose and the lower edge of the hood glow, and the eyes and everything above the nose are solid black shadow. A simple stylised face with no likeness to any real person. No body below the shoulders. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 2,
+   "_note": "v1 came out as a full-length figure, not a close-up (production log 21)"
   },
   "fig_founder_hand": {
    "stage": "figures",
@@ -318,7 +322,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "One right hand and forearm in a plain dark sleeve with a wide amber-gold cuff, reaching in from the right edge, the hand flat and open with the palm down and five fingers together, seen from above. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+   "subject": "The back of one right hand and its forearm in a plain dark sleeve with a wide amber-gold cuff, reaching in from the right edge and lying flat as if pressed down on a table: seen from directly above, knuckles and fingernails towards the viewer, the palm hidden underneath, four fingers and a thumb spread slightly, a strong hand. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 2,
+   "_note": "v1 showed the palm; the slam needs the hand palm down (production log 21)"
   },
   "fig_engineer": {
    "stage": "figures",
@@ -344,7 +350,9 @@
    "refs": [
     "concept_cover"
    ],
-   "subject": "An Engineer: a plain figure in a pale grey-blue hooded tabard over dark clothes, the hood up and the face lost in shadow inside it, ordinary adult proportions, full length facing the viewer, feet apart, one fist punched straight up in the air, the head thrown back as if shouting. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+   "subject": "An Engineer: a plain figure in a pale grey-blue hooded tabard over dark clothes, the hood up and the face lost in shadow inside it, ordinary adult proportions, full length facing the viewer, feet apart, one fist punched straight up in the air, the hooded head tipped back as if shouting, the inside of the hood a solid black shadow with no face, no eyes and no mouth visible. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition",
+   "v": 2,
+   "_note": "v1 showed lit shouting faces inside the hoods; the other Engineers' hoods are empty shadow, and the brief keeps faces hidden (production log 21)"
   },
   "fig_engineer_salute": {
    "stage": "figures",
