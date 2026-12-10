@@ -216,6 +216,8 @@ sky_plate = wc.rows_fill(sky_plate, sky_keep, CUT / "repaint_towertop_sky_plate.
 wc.project_paint(sky, sky_plate, PM, K, cams, 0)
 wc.project_paint(room, room_paint, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q), 90)
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
+if KV.get("fig"):  # a figure as a flat card in the spotlight's pool, facing the key camera (shots 47, 54)
+    wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", float(KV.get("fig_h", 2.3)), (POOL.x + float(KV.get("fig_x", 0.0)), POOL.y + float(KV.get("fig_y", 0.0)), 0.0), KEY_POS)
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/towertop_paint.blend"))

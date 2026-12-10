@@ -1122,3 +1122,20 @@ Three faults the human named after production log 50's moves; the reasons and th
   of the frame except the nearest; the Founder is gone by frame 40. The Author does not turn or move yet (shot 8
   asks for a turn to camera).
   **Sent to the human:** the three moves and their sheets.
+
+## 55. 2026-12-10 — M4: shot 54, the push-in on the Founder's raised arms at the top of the tower (GPU, about 8 min)
+
+- **Changed:** `set_towertop.py` takes `fig=<cut-out>` (`fig_h`, `fig_x`, `fig_y`): a figure card
+  (`world_common.figure`, decisions 31) in the spotlight's pool, facing the key camera.
+- **Runs:** bare test `… still … strokes=0 fig=fig_founder_arms frames=1,60,120 tag=tf`
+  (`log/render_logs/towertop_tf.log`); the shot:
+  `scripts/capped.sh 20 blender -b --python blender/set_towertop.py -- anim paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png q=0.85 res=960x540 spp=16 n=81 fig=fig_founder_arms tag=s54 > log/render_logs/towertop_s54.log`
+  (peak RSS 7.4 GB; paint fit, unchanged from production log 50: the newel and kerb 8.52 % / 6.15 %, the room
+  against the sky 0.36 % / 0.38 %) → `renders/m4/towertop/s54_0001…0081.png`; encoded with the master from song time
+  212.833 s → `review/m4/towertop_s54_move.mp4|.jpg`.
+- **Looked at:** frames 1, 27, 54, 81: the Founder stands in the pool, his back to the camera and his arms raised
+  to the blank slide, 2.3 m to his fists; the push-in ends on his arms and the slide.
+- **Faults left:** the cut-out is the Founder from behind, so in shot 47 ("available today") he would speak with
+  his back to the camera: that shot needs him from the front or the side (no such take yet). The slide is blank
+  until its picture and words are set in code. The tower-top's faults of production log 50 stand.
+  **Sent to the human:** the move and its sheet.
