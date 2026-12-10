@@ -1806,3 +1806,5 @@ Three faults the human named after production log 50's moves; the reasons and th
 - Seen while checking lengths: the review moves of shots 23 and 70 are a frame short of their renders (61 and 38
   frames are rendered; the encode's `-shortest` dropped the last). The stringout holds their last frame; the
   renders are whole.
+- For sending (the upload limit is 30 MiB): `ffmpeg -i review/m4/stringout.mp4 -c:v libx264 -preset slow -b:v 480k -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k review/m4/stringout_small.mp4`
+  (24.7 MiB).
