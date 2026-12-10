@@ -1,0 +1,16 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+room plate: clean plate on 11.2 % of the picture
+00:04.935  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "towertop_paint.blend"
+built: 3 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:06.721  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/towertop/t_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/towertop/t_f0001.png
+00:08.299  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/towertop/t_f0120.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/towertop/t_f0120.png
+
+Blender quit
+capped.sh: peak RSS 1475 MB
