@@ -310,3 +310,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   key camera, stroke along the paint's lines. The two faults reported (fuzzy book spines, ragged lamp rim) are to be
   fixed on the way.
 - **Why:** M4, the look of the built sets.
+
+## 27. 2026-12-09 — The stair's climb and the fixed library: "These are great, keep going"
+
+- **What:** On the stair's painted climb (shot 7), the fixed library frames and the report that review files are now
+  key frames and a move per set instead of orbits, the human wrote: "These are great, keep going".
+- **The agent's reading:** the two sets stand as done so far, and decisions 25 (no orbit renders of projected sets)
+  is confirmed, since it was put to the human in that report and not objected to. Next: the tower outside and the
+  valley (shots 3, 4, 6).
+- **Why:** M4.
+

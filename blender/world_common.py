@@ -297,7 +297,22 @@ def cam_ray(pm, k, asp, u, v):
     return pm.to_3x3() @ Vector(((u - 0.5) / k, (v - 0.5) / (k * asp), -1.0))
 
 
-def room_plate(paint, clean, occluders, pm, k, out_path, grow=5):
+def _push_pull(val, wt):
+    """Fill val (h x w x c) where wt is 0 from where it is 1, coarse to fine."""
+    h, w = wt.shape
+    if min(h, w) <= 2:
+        return np.broadcast_to(val.sum((0, 1)) / max(float(wt.sum()), 1e-6), val.shape).copy()
+    h2, w2 = (h + 1) // 2, (w + 1) // 2
+    pv, pw = np.zeros((h2 * 2, w2 * 2, val.shape[2]), np.float32), np.zeros((h2 * 2, w2 * 2), np.float32)
+    pv[:h, :w], pw[:h, :w] = val, wt
+    cw = pw.reshape(h2, 2, w2, 2).sum((1, 3))
+    cv = pv.reshape(h2, 2, w2, 2, -1).sum((1, 3)) / np.maximum(cw, 1e-6)[..., None]
+    known = np.minimum(cw, 1.0)
+    up = np.repeat(np.repeat(_push_pull(cv * known[..., None], known), 2, 0), 2, 1)[:h, :w]
+    return val + up * (1 - wt)[..., None]
+
+
+def room_plate(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False):
     """The plate for what stands behind: paint everywhere, except where an occluder stood in front from the key camera,
     where clean (matched to paint's colours) fills in. The mask is ray-cast at quarter size, grown and feathered."""
     A, B = pixels(load(paint)).copy(), pixels(load(clean)).copy()
@@ -321,6 +336,15 @@ def room_plate(paint, clean, occluders, pm, k, out_path, grow=5):
     keep = m[..., 0] < 0.01
     for c in range(3):
         B[..., c] = (B[..., c] - B[..., c][keep].mean()) / (B[..., c][keep].std() + 1e-6) * A[..., c][keep].std() + A[..., c][keep].mean()
+    if seamless:  # carry the paint's own colour across the hole: the difference at its rim, spread inward
+        q = lambda a: a[:mh * 4, :mw * 4].reshape(mh, 4, mw, 4, -1).mean((1, 3))
+        known = (grown < 0.01).astype(np.float32)
+        fill = _push_pull((q(A[..., :3]) - q(B[..., :3])) * known[..., None], known)
+        for _ in range(3):
+            for ax in (0, 1):
+                fill = sum(np.roll(fill, d_, ax) for d_ in (-1, 0, 1)) / 3
+        up = np.repeat(np.repeat(fill, 4, 0), 4, 1)
+        B[:mh * 4, :mw * 4, :3] += up
     mixed = np.clip(A * (1 - m) + B * m, 0, 1)
     mixed[..., 3] = 1
     im = bpy.data.images.new(Path(out_path).stem, ww, hh)
@@ -331,10 +355,10 @@ def room_plate(paint, clean, occluders, pm, k, out_path, grow=5):
     return im
 
 
-def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, seed=0, spacing=10, margin=1.12):
+def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, seed=0, spacing=10, margin=1.12, facing=False):
     """Project img onto ob from the key camera (matrix pm, lens/sensor k) as emission: the paint carries the light.
     Then stroke, along the paint's own lines, the faces any camera in cams (matrices along the move) can see.
-    dens=0: no strokes (the bare projection shows)."""
+    dens=0: no strokes (the bare projection shows). facing: for a solid, leave out the faces it hides from itself."""
     mat = bpy.data.materials.new("paint_" + ob.name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -346,15 +370,16 @@ def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, se
     ob.data.materials.clear()
     ob.data.materials.append(mat)
     ob.data.polygons.foreach_set("material_index", [0] * len(ob.data.polygons))
-    for l in list(ob.data.uv_layers):
-        ob.data.uv_layers.remove(l)
-    uv = ob.data.uv_layers.new(name="proj").data
     inv, asp = pm.inverted() @ ob.matrix_world, img.size[0] / img.size[1]
-    vc = [inv @ v.co for v in ob.data.vertices]
-    for loop in ob.data.loops:
-        c = vc[loop.vertex_index]
-        z = min(c.z, -0.05)
-        uv[loop.index].uv = (0.5 + c.x / -z * k, 0.5 + c.y / -z * k * asp)
+    if not ob.get("fixed_uv"):  # a relief's skirt brings its own
+        for l in list(ob.data.uv_layers):
+            ob.data.uv_layers.remove(l)
+        uv = ob.data.uv_layers.new(name="proj").data
+        vc = [inv @ v.co for v in ob.data.vertices]
+        for loop in ob.data.loops:
+            c = vc[loop.vertex_index]
+            z = min(c.z, -0.05)
+            uv[loop.index].uv = (0.5 + c.x / -z * k, 0.5 + c.y / -z * k * asp)
     ob.visible_shadow = ob.visible_diffuse = False
     bpy.context.view_layer.update()
     if not (dens and STROKES):
@@ -376,11 +401,18 @@ def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, se
     th, tv = 0.5 / k * margin, 0.5 / k / asp * margin
     cinv = [m.inverted() for m in cams]
 
+    eyes = [s_inv @ m.translation for m in cams]
+
     def seen_from(p):
-        for ci in cinv:
+        for ci, eye in zip(cinv, eyes):
             c = ci @ p
             if c.z < -0.05 and abs(c.x) < -c.z * th and abs(c.y) < -c.z * tv:
-                return True
+                if not facing:
+                    return True
+                q = s_inv @ p  # a solid hides its own far side: stroke a face only if a camera's ray reaches it first
+                hit, loc, _n, _i = ob.ray_cast(eye, (q - eye).normalized())
+                if not hit or (loc - eye).length > (q - eye).length * 0.995 - 0.01:
+                    return True
         return False
     bpy.ops.object.select_all(action="DESELECT")
     activate(ob)
@@ -398,6 +430,160 @@ def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, se
     bs = strokes(seen, image=img, density=dens, length=length, width=width, seed=seed, flow=flow, smooth=3, hide_surface=True)
     bs.visible_shadow = bs.visible_diffuse = False
     return bs
+
+
+# ---- exteriors: a landscape as a relief seen from the key camera, and simple solids ----
+def relief(name, surf, pm, k, asp, n=320, far=300.0, bands=(12.0, 50.0, 120.0), mat=None, mirror=0.04):
+    """The part of the height field surf(x, y) -> z (numpy) that the key camera sees, as meshes cut by distance:
+    name_0 nearest ... name_<len(bands)>; everything past `far` sits on a sphere of that radius (far land and sky);
+    name_skirt holds the faces that bridge a jump in depth (never stroked). Every vertex is one the key camera saw, so
+    the projection covers the whole mesh."""
+    o = np.array(pm.translation)
+    r3 = np.array(pm.to_3x3())
+    nv = max(2, round(n / asp))
+    u, v = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, nv + 1))
+    d = np.stack([(u - 0.5) / k, (v - 0.5) / (k * asp), -np.ones_like(u)], -1) @ r3.T
+    d /= np.linalg.norm(d, axis=-1, keepdims=True)
+
+    def above(t):
+        p = o + d * t[..., None]
+        return p[..., 2] - surf(p[..., 0], p[..., 1])
+    t0, hit, lo, hi = np.full(u.shape, 0.2), np.zeros(u.shape, bool), np.full(u.shape, far), np.full(u.shape, far)
+    while t0.min() < far:
+        t1 = np.minimum(t0 * 1.012 + 0.02, far)
+        new = (~hit) & (above(t1) < 0) & (t0 < far)
+        lo[new], hi[new] = t0[new], t1[new]
+        hit |= new
+        t0 = t1
+    for _ in range(14):
+        mid = (lo + hi) / 2
+        a = above(mid) > 0
+        lo, hi = np.where(hit & a, mid, lo), np.where(hit & ~a, mid, hi)
+    t = np.where(hit, (lo + hi) / 2, far)
+    # sky straight above a skyline starts at the skyline's own distance and eases out to the far sphere: no jump there
+    top = np.where(hit.any(0), nv - np.argmax(hit[::-1], 0), 0)  # the first row above each column's highest hit
+    rows = np.arange(nv + 1)[:, None]
+    t_edge = t[np.clip(top - 1, 0, nv), np.arange(n + 1)]
+    pad = np.pad(np.log(t_edge), 10, mode="edge")  # a few rows up, the sky's distance is evened out sideways: no jumps between columns of open sky
+    t_even = np.exp(np.convolve(pad, np.ones(21) / 21, mode="valid"))
+    up = np.clip((rows - top[None, :]) / 6, 0, 1)
+    t_sky = t_edge[None, :] + (t_even - t_edge)[None, :] * up * up * (3 - 2 * up)
+    ease = np.clip((rows - top[None, :]) / (0.25 * nv), 0, 1)
+    t = np.where(rows >= top[None, :], t_sky + (far - t_sky) * ease * ease * (3 - 2 * ease), t)
+    pts = o + d * t[..., None]
+    out, edges = {}, list(bands) + [1e9]
+    quads = {}
+    for j in range(nv):
+        for i in range(n):
+            ts = (t[j, i], t[j, i + 1], t[j + 1, i + 1], t[j + 1, i])
+            key = "skirt" if max(ts) > 1.35 * min(ts) + 0.3 else str(next(b for b, e in enumerate(edges) if sum(ts) / 4 < e))
+            quads.setdefault(key, []).append(((j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i)))
+    for key, qs in quads.items():
+        if key == "skirt":
+            continue
+        idx, verts, faces = {}, [], []
+        for q in qs:
+            f = []
+            for c in q:
+                if c not in idx:
+                    idx[c] = len(verts)
+                    verts.append(tuple(pts[c]))
+                f.append(idx[c])
+            faces.append(tuple(f))
+        out[key] = solid(f"{name}_{key}", verts, faces, mat)
+    # A skirt cell bridges a near edge and the far land behind it. The far land is carried on under the near edge (the
+    # cell's near corners drop to the far distance along their own rays: from the key camera nothing changes), and a
+    # curtain hangs from the near edge down to it, edge-on to the key camera. A camera that has moved sees the curtain:
+    # it shows the far paint mirrored about the edge (a strip `mirror` of the picture's width), not a stretch.
+    if "skirt" in quads:
+        cells, drop = [], {}
+        for q in quads["skirt"]:
+            ts = [t[c] for c in q]
+            split = math.sqrt(min(ts) * max(ts))
+            near = [ts[m] < split for m in range(4)]
+            fars = [ts[m] for m in range(4) if not near[m]]
+            for m, c in enumerate(q):
+                if near[m]:
+                    drop.setdefault(c, []).append(sum(fars) / len(fars))
+            cells.append((q, near))
+        low = {c: o + d[c] * (sum(ts_) / len(ts_)) for c, ts_ in drop.items()}
+        verts, faces, uvs, done = [], [], [], set()
+        for q, near in cells:
+            faces.append(tuple(range(len(verts), len(verts) + 4)))
+            for m, c in enumerate(q):
+                verts.append(tuple(low[c] if near[m] else pts[c]))
+                uvs.append((u[c], v[c]))
+            far_mid = np.mean([q[m] for m in range(4) if not near[m]], 0)
+            for m in range(4):
+                a_, b_ = q[m], q[(m + 1) % 4]
+                if not (near[m] and near[(m + 1) % 4]) or frozenset((a_, b_)) in done:
+                    continue
+                done.add(frozenset((a_, b_)))
+                faces.append(tuple(range(len(verts), len(verts) + 4)))
+                for c, top_ in ((a_, True), (b_, True), (b_, False), (a_, False)):
+                    verts.append(tuple(pts[c] if top_ else low[c]))
+                    to = far_mid - np.array(c, float)
+                    to = to / (np.linalg.norm(to) + 1e-9) if top_ else to * 0
+                    uvs.append((min(max(u[c] + to[1] * mirror, 0), 1), min(max(v[c] + to[0] * mirror * asp, 0), 1)))
+        ob = solid(f"{name}_skirt", verts, faces, mat)
+        layer = ob.data.uv_layers.new(name="proj").data
+        for n_, uv_ in enumerate(uvs):
+            layer[n_].uv = uv_
+        ob["fixed_uv"] = 1
+        out["skirt"] = ob
+    print("relief", name, {k_: len(o_.data.polygons) for k_, o_ in out.items()}, "hit", round(float(hit.mean()) * 100), "%", flush=True)
+    return out
+
+
+def solid(name, verts, faces, mat=None, cuts=0):
+    """A mesh from lists, with no UVs (projected paint makes its own)."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in verts], [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    S.collection.objects.link(ob)
+    if mat:
+        me.materials.append(mat)
+    if cuts:
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=cuts, use_grid_fill=True)
+        bm.to_mesh(me)
+        bm.free()
+    return ob
+
+
+def lathe(name, profile, n=64, centre=(0.0, 0.0), mat=None, a0=0.0):
+    """A surface of revolution about the vertical through centre: profile is (radius, z) pairs from the foot up."""
+    verts = [(centre[0] + r * math.cos(a0 + 2 * math.pi * i / n), centre[1] + r * math.sin(a0 + 2 * math.pi * i / n), z) for r, z in profile for i in range(n)]
+    faces = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(profile) - 1) for i in range(n)]
+    return solid(name, verts, faces, mat)
+
+
+def obox(name, centre, ax, ay, az, size, mat=None, cuts=2):
+    """A box with its own axes (unit vectors ax, ay, az) and size along each."""
+    c, a = Vector(centre), [Vector(ax) * size[0] / 2, Vector(ay) * size[1] / 2, Vector(az) * size[2] / 2]
+    verts = [c + sx * a[0] + sy * a[1] + sz * a[2] for sz in (-1, 1) for sy in (-1, 1) for sx in (-1, 1)]
+    faces = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
+    return solid(name, verts, faces, mat, cuts)
+
+
+def push_move(cam, key_pos, key_aim, end_pos, end_aim, n):
+    """Key an eased move from the key frame's pose to an end pose inside it; returns the camera at its start, middle and end."""
+    for f in sorted(set(range(1, n + 1, 4)) | {n}):
+        t = (f - 1) / (n - 1)
+        e = t * t * (3 - 2 * t)
+        pos, aim = key_pos.lerp(end_pos, e), key_aim.lerp(end_aim, e)
+        cam.location, cam.rotation_euler = pos, (aim - pos).to_track_quat("-Z", "Y").to_euler()
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
+    return cam_matrices(cam, (1, n // 2, n))
+
+
+def px_stroke(dist, k, across, wpx=5.0, lpx=22.0, q=1.0):
+    """Density, length and width of strokes that are wpx by lpx pixels of a key frame `across` pixels wide, at this distance."""
+    px = dist / (k * across)
+    return 4.8 / (lpx * px) * q, lpx * px, wpx * px
 
 
 def paint_light():
@@ -445,6 +631,9 @@ def render(mode, kv, out_dir, tag):
             bpy.ops.render.render(write_still=True)
             print("rendered", S.render.filepath, flush=True)
     elif mode == "anim":
+        if "range" in kv:
+            S.frame_start, S.frame_end = (int(v) for v in kv["range"].split(","))
+        S.render.use_persistent_data = kv.get("persist", "1") == "1"  # only the camera moves: keep the scene loaded between frames
         S.frame_step = int(kv.get("step", 1))
         S.render.filepath = str(out_dir / f"{tag}_")
         bpy.ops.render.render(animation=True)

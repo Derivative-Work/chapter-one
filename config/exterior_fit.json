@@ -1,0 +1,51 @@
+{
+ "_doc": "scripts/fit_cover.py: the cover's camera and foreground objects, in metres, the tower's foot at the origin",
+ "lens": 35,
+ "sensor": 36,
+ "cam": [
+  -4.277,
+  -45.703,
+  10.316
+ ],
+ "pitch_deg": -2.127,
+ "tower_r": 4.0,
+ "board": {
+  "front_mid": [
+   -4.314,
+   -43.7,
+   9.481
+  ],
+  "yaw_deg": 44.77,
+  "tilt_deg": 18.12,
+  "w": 0.92,
+  "d": 0.887,
+  "rms_px": 12.7
+ },
+ "block": {
+  "centre": [
+   -3.34,
+   -42.374
+  ],
+  "top": 9.117,
+  "sides": [
+   0.614,
+   0.596
+  ],
+  "yaw_deg": -50.51,
+  "height": 0.401,
+  "rms_px": 19.5
+ },
+ "orb": {
+  "centre": [
+   -3.34,
+   -42.374,
+   9.387
+  ],
+  "r": 0.3,
+  "px": [
+   1110,
+   1055,
+   125
+  ]
+ }
+}

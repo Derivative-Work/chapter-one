@@ -1,0 +1,5 @@
+=== 19:43:49 .venv/bin/python -I scripts/stills.py --stage ext_clean
+ext_cover_clean seed 1108: assets/gen/stills/ext_cover_clean/ext_cover_clean_s1108.png (93.2 s)
+ext_cover_clean seed 1109: assets/gen/stills/ext_cover_clean/ext_cover_clean_s1109.png (86.4 s)
+Memory: lowest available 29.3 GB, peak swap 1.6 GB, peak VRAM 30.4 GB
+After stop: 33314 MB available

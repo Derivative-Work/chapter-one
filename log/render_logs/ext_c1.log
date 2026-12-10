@@ -1,0 +1,26 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'1': 28852, '2': 17637, '3': 82861, 'skirt': 501} hit 43 %
+room plate: clean plate on 26.5 % of the picture
+tower_seen faces 24120 area 1040.4 flow 659
+Warning: Tool cannot be set with an empty space
+land_1_seen faces 28852 area 773.1 flow 497
+Warning: Tool cannot be set with an empty space
+land_2_seen faces 17637 area 4893.3 flow 549
+Warning: Tool cannot be set with an empty space
+land_3_seen faces 82861 area 83043.1 flow 1288
+00:58.175  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "exterior_paint.blend"
+built: 19 objects, 4 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+01:07.619  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/c1_f0370.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/c1_f0370.png
+01:15.773  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/c1_f0480.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/c1_f0480.png
+01:23.795  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/c1_f0588.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/c1_f0588.png
+
+Blender quit

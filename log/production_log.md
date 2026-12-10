@@ -766,3 +766,71 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   geometry through the climb. Faults: the strokes whirl inside each stone block; the repaint leans to watercolour
   with dark outlines, more than the library's; the column is only a sliver at the frame's left edge.
 - **Sent to the human** with the fixed library frames.
+
+## 45. 2026-12-09 — M4: the tower outside and the valley, fitted to the cover; shots 3–4's move in three key frames (GPU)
+
+- **Why:** human interventions 27; decisions 26. `docs/plan.md`: the exterior comes next.
+- **Fit:** `scripts/fit_cover.py` → `config/exterior_fit.json`: the cover's camera (35 mm on a square 36 mm frame,
+  pitched 2.1° down, 45.9 m from the tower's axis and 10.3 m above its foot, the tower 5.4° right of centre), the
+  lectern's board (0.92 × 0.89 m, turned 45°, tilted 18°; 13 px rms on its four corners) and the orb's block
+  (0.61 × 0.60 × 0.40 m; 19 px rms), from corners measured on the cover.
+- **Clean plate:** item `ext_cover_clean` (the cover with the tower, the lectern and the orb painted out; reference:
+  the cover), two takes: `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh ext_clean '.venv/bin/python -I scripts/stills.py --stage ext_clean'`
+  → `review/m4/ext_cover_clean.jpg`. Pick 1108 (an open hillside; 1109 grows a large tree in the middle).
+- **Built:** `blender/set_exterior.py`: the tower (battered shaft 14.2 m, cornice, sixteen posts round a core, an
+  eight-sided roof with a flared skirt to 27.7 m, finial), the lectern with its book, the block and the orb, and the
+  land as a height field. `blender/world_common.py` gains `relief` (the land a key camera sees, in bands by distance,
+  sky on a curtain above each skyline, curtains with mirrored paint where a near edge hides far ground), `solid`,
+  `lathe`, `obox`; `room_plate(seamless=True)` carries the paint's colour across the hole a clean plate fills;
+  `project_paint(facing=True)` strokes only the faces a solid does not hide from itself; `render` takes `range=` and
+  keeps the scene loaded between frames. `scripts/capped.sh` prints its peak. `scripts/overlay.py` (a render's edges
+  on the painting it must match), `scripts/frames_sheet.py`, `scripts/match_plate.py`, `scripts/join_phases.py`.
+- **Fit check:** `scripts/capped.sh 12 blender -b --python blender/set_exterior.py -- plate res=1440x1440 spp=16`
+  → `renders/m4/exterior/plate_f0001.png`, overlaid on the cover: the tower's shaft, cornice and roof within a few
+  pixels; the lectern's board on its corners; the block a little narrow (covered by the clean plate's margin).
+- **Faults found in bare projections** (`strokes=0`, frames 1–588, 960×540) and what changed: a cliff in the land
+  beside the tower (the lawn's rise to the right made continuous); stretched paint on ground the cover's camera never
+  saw (curtains with mirrored paint; the river raised from 30 m to 8 m under the lawn; upland behind the lawn on the
+  right; no bump for the tall trees); a seam of colour where the clean plate fills in (the seamless blend).
+- **Key frames B and C** (decisions 26): `... -- still paint=<cover> clean=<clean 1108> strokes=0 res=1440x1440 lens=35 frames=150 hide=none tag=srcB_none`
+  (and `hide=tower` → the clean plate behind the tower); item `repaint_ext_b` (two takes, `--stage ext_b`), pick
+  1108 (the tower within a few pixels of its source; both takes add a shadow at its foot); `scripts/match_plate.py`
+  → `assets/gen/cutouts/repaint_ext_b_matched.png`. The same from frame 370 of phase B: `srcC_*`, item
+  `repaint_ext_c` (`--stage ext_c`), pick 1109 (two bells in the belfry, for the chime the shot cuts on; 1108 has
+  lamplight only) → `repaint_ext_c_matched.png`.
+- **Memory:** phase A at stroke density q=1 passed 24 GB at 2160 px and was killed by the cap; q=0.7 peaks at 14.4 GB.
+  The tower's far side was being stroked; with `facing=True` and q=0.85 the cover still peaks at 13.4 GB.
+- **The move, rendered:** `scripts/m4_ext34.sh` (in order, each under `scripts/capped.sh 22`, q=0.85):
+  `blender -b --python blender/set_exterior.py -- still paint=assets/gen/stills/concept_cover/concept_cover_v3_s1110.png clean=assets/gen/stills/ext_cover_clean/ext_cover_clean_s1108.png q=0.85 seen=1,180 res=2160x2160 lens=35 spp=48 frames=1 tag=cover`
+  (the cover from the world's camera); `... -- anim <same paint and clean> q=0.85 seen=1,180 range=1,180 res=960x540 spp=16 tag=s34a`;
+  `... -- anim key=150 paint=assets/gen/cutouts/repaint_ext_b_matched.png clean=renders/m4/exterior/srcB_tower_f0150.png q=0.85 seen=150,400 range=150,400 res=960x540 spp=16 tag=s34b`;
+  `... -- anim key=370 paint=assets/gen/cutouts/repaint_ext_c_matched.png clean=renders/m4/exterior/srcC_tower_f0370.png q=0.85 seen=370,588 range=370,588 res=960x540 spp=16 tag=s34c`.
+  About 2.5 s a frame. Joined with dissolves over frames 150–180 and 370–400 and set to the master's first 24.5 s:
+  the same script (`scripts/join_phases.py renders/m4/exterior/frames s34 s34a:1-180 s34b:150-400 s34c:370-588`, ffmpeg)
+  → `renders/m4/exterior/frames/s34_*.png` (not in the manifest: regenerable), `review/m4/ext_s34_move.mp4`, `review/m4/ext_s34_move.jpg`.
+- **Looked at:** frames 1, 80, 150, 165, 260, 370, 385, 588: the lectern and the orb slide off below as the camera
+  passes between them, the valley holds its layout through both dissolves, the move ends on the belfry with its two
+  bells. The mean change between consecutive frames has no spike at either join (median 2.1 grey levels, most 3.8).
+  Not judged: how the move feels in motion and against the music (the human's call).
+
+## 46. 2026-12-09 — M4: plain key frames of the tower from below (shot 6), the tower-top, the vault and the mirror-world (GPU, seconds each)
+
+- **Why:** decisions 24: each set is built, its key frame rendered plainly, then repainted.
+- **Built:** `blender/set_exterior.py shot=6` (camera 24 m out among the treetops under the lawn, 16 mm key, 20 mm
+  shot, so the roof's point clears its eaves; clouds as stroked cut-out cards between the tower and the far sky);
+  `blender/set_towertop.py` (the picked room with the stair's arrival: six steps winding down round a low newel, a
+  kerb round the well, the slide's blank cloth, a night-sky backdrop beyond the arches); `blender/set_vault.py` (pillars
+  and lintels, the unmarked round iron door, two mounds of gold fine enough to move, the lantern);
+  `blender/set_mirror.py` (five arched mirrors a side, ribbed barrel vault, glass floor, the picked burning valley on
+  a backdrop behind the end window; mirrors and floor reflect in the plain render only). `world_common.py` gains
+  `push_move` and `px_stroke`. Seeds `m4_towertop`, `m4_vault`, `m4_mirror` in `config/seeds.json`.
+- **Runs** (each under `scripts/capped.sh 6`, peak under 2 GB): `blender -b --python blender/set_exterior.py -- plate shot=6 res=1536x864 spp=32`
+  → `renders/m4/exterior/plate6_f0001.png`; `blender -b --python blender/set_<towertop|vault|mirror>.py -- plate res=1536x864 spp=32`
+  → `renders/m4/<set>/plate_f0001.png`.
+- **Looked at, and changed on the way:** tower-top: the newel stood mid-frame and hid the stage (lowered to the
+  kerb's height; the well moved to the front left so its treads face the camera; the spotlight was inside a rafter);
+  vault: the door was small and far (room 9 m deep, door 3 m across, near pillars at the frame's edges); mirror: blown
+  out (lights from 900 W to 70 W); shot 6: from the tower's foot the roof was a flat octagon (camera moved out).
+  The painted branches were dry-run with the plain plates as paint (`strokes=0`): all four moves stay inside their
+  key frames; the mirror walk was shortened to 2.2 m (near mirrors smear when approached) and the vault push to 1.8 m.
+

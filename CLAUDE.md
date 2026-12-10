@@ -67,7 +67,11 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   the built set, have the image model repaint that render with the layout kept (`config/stills.json` stage `repaint`),
   make a clean plate with the foreground objects painted out, and project both from the key camera onto the same
   geometry; the paint carries the light (flat white world, no lamps); a move stays inside what its key frame saw.
-  Check every repaint against its render for drift before use. Figures are flat cards: no rigs, no lip sync.
+  Check every repaint against its render for drift before use. **Outside** (decisions 26): the approved cover is the
+  exterior's first key frame and is projected as it is, on a set fitted to its camera (`config/exterior_fit.json`);
+  the land is one height field, and each key camera gets a relief of what it sees (`world_common.relief`); a long
+  move is cut into phases, each re-keyed from a repaint of the phase before and dissolved at the joins
+  (`scripts/m4_ext34.sh`). Figures are flat cards: no rigs, no lip sync.
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).

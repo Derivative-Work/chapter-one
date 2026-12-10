@@ -1,0 +1,5 @@
+=== 20:13:34 .venv/bin/python -I scripts/stills.py --stage ext_c
+repaint_ext_c seed 1108: assets/gen/stills/repaint_ext_c/repaint_ext_c_s1108.png (130.5 s)
+repaint_ext_c seed 1109: assets/gen/stills/repaint_ext_c/repaint_ext_c_s1109.png (124.2 s)
+Memory: lowest available 27.5 GB, peak swap 1.6 GB, peak VRAM 31.3 GB
+After stop: 31494 MB available

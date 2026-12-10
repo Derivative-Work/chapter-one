@@ -20,5 +20,9 @@
  },
  "m2_lectern": 1112,
  "m4_library": 1113,
- "m4_stair": 1114
+ "m4_stair": 1114,
+ "m4_exterior": 1115,
+ "m4_towertop": 1116,
+ "m4_vault": 1117,
+ "m4_mirror": 1118
 }

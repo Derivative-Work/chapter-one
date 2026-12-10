@@ -392,7 +392,7 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   in one set can differ in colour (the two takes here do): each set needs one master repaint as a reference for the
   rest.
 
-## 25. 2026-12-09 — M4's review files: key frames and a move per set, not orbits (agent; to confirm with the human)
+## 25. 2026-12-09 — M4's review files: key frames and a move per set, not orbits (agent; confirmed, human interventions 27)
 
 - **Why:** with paint projected from a key camera (decisions 24) a set cannot be orbited: away from the key frame
   there is no paint. The orbit renders of the library and stair (production log 36–38) showed the geometry, which the
@@ -403,3 +403,31 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   moves into it (behind or beside it nothing is painted: the stair's first climb started 26° before its key frame and
   smeared); the key frame is rendered on a wider lens than the shot (13 mm for a 22 mm shot on the stair); the clean
   plate is checked for the object really being gone (stair clean take 1109 kept the column).
+
+## 26. 2026-12-09 — The exterior: the cover is the key frame, the land is a relief, a long move is re-keyed (agent)
+
+- **The cover is not repainted.** The approved cover is the first key frame of shots 3–4, so the set is built to the
+  cover's camera instead (`scripts/fit_cover.py`: a 35 mm lens on a square frame, the tower 45.9 m away and the camera
+  10.3 m above its foot, the lectern's board and the orb's block from their painted corners) and the cover itself is
+  projected. A clean plate (`ext_cover_clean`) gives the land and sky behind the tower, the lectern and the orb.
+  The cover "rendered from the world's camera" (brief) is then frame 1 of that set through a square 35 mm camera.
+- **The land is one height field** (the camera's hilltop with a brow, a dip full of trees, the tower's lawn, upland to
+  the right, the river 8 m below the lawn), and each key camera gets a **relief** of the part of it that camera sees
+  (`world_common.relief`): every vertex is one the key camera saw, so the projection has no unpainted ground. It is cut
+  into bands by distance and each band's strokes are sized to the same few pixels of the key frame, so strokes grow
+  with distance. Past 300 m everything sits on a sphere (far land and sky): no parallax is lost over a 25 m move.
+- **What the key camera did not see** (ground behind a ridge) comes into view as the camera rises and moves in. A
+  stretch of the ridge's paint over it reads as a fault, so the relief carries the far land on under each near edge
+  and hangs a curtain there, edge-on to the key camera, that shows the far paint mirrored about the edge. A shallow
+  valley hides less than a deep one: the river was raised from 30 m to 8 m under the lawn for that reason.
+- **A long move is re-keyed.** The cover's 1440 pixels do not hold the tower close up, and the curtains grow. So the
+  move is cut into phases, each with its own key frame: the earlier phase's projection is rendered bare from a camera
+  on the path (square, 35 mm), the image model repaints that render with the layout kept and the detail sharpened
+  (`repaint_ext_b` at frame 150, `repaint_ext_c` at frame 370), the repaint is given its source's broad colour
+  (`scripts/match_plate.py`) and projected from that camera onto a fresh relief. Each phase starts on its key frame
+  and moves into it (decisions 25); the phases are dissolved over 30 frames where they overlap. The clean plate
+  behind the tower for a later key frame is the earlier phase rendered there without the tower: no image-model take.
+- **Drift to watch:** each repaint is checked against its source by overlaying the source's edges. A repaint may add
+  what its source did not have (the tower's shadow on the lawn at B, two bells in the belfry at C): these fade in
+  over a dissolve. Accepted here; to be judged in the move.
+
