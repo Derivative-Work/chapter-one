@@ -212,7 +212,7 @@ if PAINT:
     ROOM = sorted([o for o in meshes if o not in FRONT and o not in SHELVES and o is not lamp_card], key=lambda o: o.name != "wall")
     front, shelves, room, lamp_ob = wc.joined("front", FRONT), wc.joined("shelves", SHELVES), wc.joined("room", ROOM), wc.joined("lamp", [lamp_card])
     paint = wc.load(ROOT / PAINT)
-    front_paint, plate = wc.layers(ROOT / PAINT, ROOT / CLEAN, [front, lamp_ob], pm, k, ROOT / "assets/gen/cutouts/repaint_library_room_plate.png")
+    front_paint, plate = wc.layers(ROOT / PAINT, ROOT / CLEAN, [front, lamp_ob], pm, k, ROOT / "assets/gen/cutouts/repaint_library_room_plate.png", inside=False)  # both fit their painting and are of several colours
     wc.project_paint(room, plate, pm, k, cams, float(KV.get("dens", 46)), 0.105, 0.023, 90)
     wc.project_paint(shelves, plate, pm, k, cams, float(KV.get("dens_shelves", 100)), 0.055, 0.012, 92)
     wc.project_paint(front, front_paint, pm, k, cams, float(KV.get("dens_front", 120)), 0.06, 0.014, 91)

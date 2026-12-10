@@ -69,7 +69,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   geometry; the paint carries the light (flat white world, no lamps); a move stays inside what its key frame saw.
   Check every repaint against its render for drift before use, and split its paint by object with
   `world_common.layers` (decisions 27; human interventions 28): look at each key frame's `_fit.png` and its printed
-  shares before rendering a move, so no object carries its neighbour's colours (sky on a roof). Fit geometry to the
+  shares before rendering a move, so no object carries its neighbour's colours (sky on a roof); look at its `_front.png` close up too (decisions 30:
+  the split blurs the edges of a many-coloured object unless called with `inside=False`). Fit geometry to the
   picked picture, never to the words of its prompt (the cover's roof has six sides, its prompt said eight: human
   interventions 29): overlay the build on the picture's own lines (hips, edges, courses) and count before repainting,
   and refit the build to the picked repaint before projecting it (decisions 28: `scripts/fit_roof.py`,

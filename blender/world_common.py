@@ -554,7 +554,7 @@ def _save(arr, path):
     return im
 
 
-def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, band=28, hiders=()):
+def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, band=28, hiders=(), inside=True):
     """Split a key frame's paint between the objects in front (occluders) and what stands behind them, so each gets
     its own colours (human interventions 28). Returns (front, plate).
 
@@ -568,7 +568,10 @@ def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, ban
              carried across) wherever an occluder stood, grown by `grow`, and wherever the object's paint spilt past
              the outline. Without a clean plate the hole is filled from its rim.
     Prints what it moved and writes <out_path stem>_fit.png: magenta = background paint that was on the object, cyan =
-    object paint that was on the background, white = the built outline."""
+    object paint that was on the background, white = the built outline.
+    inside=False: nothing inside the built outline is taken for the background's. For objects of several colours that
+    fit their painting (a lectern with a dark front edge, a lamp with its chain): the object's colours carried out
+    from its middle do not describe its other parts, which were being taken off it and blurred."""
     A = pixels(load(paint)).copy()
     hh, ww = A.shape[:2]
     has_clean = clean is not None and Path(clean).resolve() != Path(paint).resolve()
@@ -631,6 +634,8 @@ def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, ban
         # along the outline the misfit changes slowly: a little further along, whatever is as near the edge and does not
         # look like the object (the clean plate may differ from the paint there: other trees) is the background's too
         wrong_in = np.maximum(wrong_in, mask * zone * (deep_in <= _dilate(deep_in * wrong_in, 12)) * (_dilate(wrong_in, 12) > 0) * (d_ob > 0.18))
+    if not inside:
+        wrong_in = np.zeros_like(mask)
     # the object's paint: its own pixels, carried over the rest
     own = full((1 - _dilate(1 - mask, 1)) * (1 - _dilate(wrong_in, 2)))  # not the dark line a painter leaves at an edge
     front = A.copy()

@@ -538,3 +538,17 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   picture shows it), and takes the near half's paint turned half way round the roof's axis (the six sides pair off
   across it). Phase A, keyed on the cover, is rendered without it (`far=0`), so the shot still opens on the cover
   as painted; it comes in with the first dissolve (frames 150 to 180), as the camera drops under the eaves.
+
+## 30. 2026-12-10 — The paint split leaves a many-coloured, well-fitted object whole (agent; refines decisions 27)
+
+- **What went wrong:** `world_common.layers` judges a pixel just inside an object's built outline by comparing it
+  with the object's colours carried out from its middle. The library's lectern (white pages, brown board, a dark
+  blue front edge) and lamp (brass shade, a thin chain) are of several colours, so their edges did not look like
+  their middles; the split took them for background paint and carried the middle's colours over them: the lectern
+  lost its front corners, the lamp its cap and chain.
+- **Decided:** `layers(..., inside=False)` for such objects, once the fit picture shows the build on the painted
+  outline: nothing inside the outline is taken off the object. Paint of the object found outside its outline is
+  still taken off the plate. The default stays as it was for objects of one colour set against another (a tower
+  against the sky, a column against a wall), where it was made for.
+- **The check stays the same:** look at each key frame's `_fit.png` and at its `_front.png` close up, not only at
+  the printed shares: the shares said 15 % here, and the fault was the split's, not the build's.

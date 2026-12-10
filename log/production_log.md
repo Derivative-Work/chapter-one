@@ -1053,3 +1053,33 @@ Three faults the human named after production log 50's moves; the reasons and th
 - **Corrected in entry 51:** the two peak RSS figures were the wrong way round (the vault 12.1 GB, the
   mirror-world 7.6 GB, as their logs say).
   **Sent to the human:** the move and its sheet.
+
+## 53. 2026-12-10 — M4: the library and the stair re-rendered with the per-object paint split; the split leaves the lectern and lamp whole (GPU, about 25 min)
+
+- **Why:** decisions 27 (every projected set goes through `world_common.layers` and its fit check); these two were
+  last rendered before it. The earlier frames and moves are in `archive/m4/library_v1/` and `archive/m4/stair_v1/`.
+- **The stair:**
+  `scripts/capped.sh 22 blender -b --python blender/set_stair.py -- anim res=960x540 spp=24 tag=rpmove paint=assets/gen/stills/repaint_stair_s7/repaint_stair_s7_s1109.png clean=assets/gen/stills/repaint_stair_s7_clean/repaint_stair_s7_clean_s1108.png > log/render_logs/stair_rpmove2.log`
+  (peak RSS 13.7 GB) → `renders/m4/stair/rpmove_0001…0077.png`. Paint fit 2.16 % / 0.81 % (the column covers 22.8 %
+  of the picture); the fit picture shows two short runs at the column's edge. The column now carries its own paint
+  to its edge (the earlier move had wall-coloured blotches on it).
+- **The library, first run:** the same command as production log 42
+  (`… set_library.py -- anim res=960x540 spp=24 tag=rpmove paint=…repaint_library_test_s1108.png clean=…repaint_library_clean_s1109.png > log/render_logs/library_rpmove2.log`)
+  was stopped by `capped.sh` before its first frame (RSS 23.1 GB against the 22 GB cap), and its fit read 14.83 % /
+  18.98 %. Looked at `repaint_library_room_plate_fit.png` and `_front.png` close up: the build fits the painting
+  to a few pixels, but the split had taken the lectern's dark front edge at both corners and the lamp's cap and
+  chain for the background's and blurred them (the agent's fault: decisions 30).
+- **Changed:** `world_common.layers(..., inside=False)` takes nothing inside the built outline off the object;
+  `set_library.py` uses it. Test: `… still res=960x540 spp=16 tag=rp6 frames=1,96 dens=40 … > log/render_logs/library_rp6.log`
+  (peak RSS 16.4 GB): the lectern keeps its front edge, the lamp its cap and chain.
+- **The library's move:** the first command with `dens=40` (room strokes a little coarser, 46 before, for the cap)
+  `> log/render_logs/library_rpmove3.log` (peak RSS 21.8 GB, 0.2 GB under the cap) →
+  `renders/m4/library/rpmove_0001…0096.png`. Paint fit 0.00 % / 18.98 %: the second figure is the lamp's glow on
+  the wall under it (taken off the plate, where the clean plate's wall stands) and thin rims round the lectern.
+- **Encoded** (libx264, crf 18) → `review/m4/library_repaint_move.mp4`, `review/m4/stair_repaint_move.mp4`; sheets
+  `review/m4/library_repaint_move.jpg`, `review/m4/stair_repaint_move.jpg` (repaint, fit picture, four frames).
+- **Looked at:** the library at 1, 32, 64, 96 beside the earlier move's 1 and 96: the room is as before, the lamp
+  is the bare paint with a clean edge; the stair at 1, 26, 39, 52, 77.
+- **Faults left:** the library's move runs 0.2 GB under the memory cap: any longer or wider move in this room
+  needs coarser strokes still. The stair's faults of production log 41 stand (swirling strokes on the big stones).
+  **Sent to the human:** both moves and their sheets.
