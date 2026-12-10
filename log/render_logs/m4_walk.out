@@ -1,0 +1,6 @@
+=== 07:24:23 .venv/bin/python -I scripts/stills.py --stage walk
+fig_founder_walk2 seed 1108: assets/gen/stills/fig_founder_walk2/fig_founder_walk2_s1108.png (82.1 s)
+Terminated                 bash -c "$stage"
+Stopped at this stage (exit 143)
+Memory: lowest available 32.5 GB, peak swap 2.1 GB, peak VRAM 30.8 GB
+After stop: 36627 MB available

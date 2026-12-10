@@ -1,0 +1,7 @@
+=== 07:48:21 .venv/bin/python -I scripts/stills.py fig_founder_walk1 fig_founder_walk4 fig_engineer_walk1 fig_engineer_walk4 --seeds 1108
+fig_founder_walk1 seed 1108: assets/gen/stills/fig_founder_walk1/fig_founder_walk1_v4_s1108.png (80.3 s)
+fig_founder_walk4 seed 1108: assets/gen/stills/fig_founder_walk4/fig_founder_walk4_v5_s1108.png (77.2 s)
+fig_engineer_walk1 seed 1108: assets/gen/stills/fig_engineer_walk1/fig_engineer_walk1_v4_s1108.png (77.1 s)
+fig_engineer_walk4 seed 1108: assets/gen/stills/fig_engineer_walk4/fig_engineer_walk4_v5_s1108.png (76.1 s)
+Memory: lowest available 32.0 GB, peak swap 2.1 GB, peak VRAM 30.8 GB
+After stop: 36646 MB available

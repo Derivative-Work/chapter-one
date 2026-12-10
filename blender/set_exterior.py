@@ -382,7 +382,9 @@ if SHOT == "21":
     if KV.get("march", "1") == "1":
         # The Founder and the Engineers march in: flat cards in file (brief: theatre flats, no rigs), along the wall's
         # foot from the left, round into the doorway and down the passage. One step to each pulse of the music
-        # (timing/map.json): a card rises a little between pulses and lands on them; nothing else moves in it.
+        # (timing/map.json). Each figure is four cards, the poses of one walk (human interventions 32; decisions 32):
+        # a stride on every pulse and a passing pose between; the card rises a little between pulses and lands on
+        # them (poses=1: one card, as first sent).
         import json
         tm = json.loads((ROOT / "timing/map.json").read_text())
         f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == "21")["start_frame"]
@@ -405,18 +407,23 @@ if SHOT == "21":
         def walked(f):  # distance walked by frame f: a stride between each two pulses, eased so the foot plants
             n_ = int(np.searchsorted(beats, f, side="right")) - 1
             ph = (f - beats[n_]) / (beats[n_ + 1] - beats[n_])
-            return STRIDE * (n_ + ph), abs(math.sin(math.pi * ph))
+            return STRIDE * (n_ + ph), abs(math.sin(math.pi * ph)), n_ + ph
 
-        d1, _ = walked(1)
         ENTER = float(KV.get("enter", 40))  # the frame at which the Founder is in the doorway
         cards = [("founder", "fig_founder", 1.92)] + [(f"engineer_{i}", "fig_engineer", 1.8) for i in range(int(KV.get("engineers", 4)))]
         for n_, (nm, pic, tall) in enumerate(cards):
-            ob = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, D0 + DOOR_U * out, KEY_POS)  # all parallel, as flats stand
+            poses = None
+            if KV.get("poses", "4") != "1":
+                ob, poses = wc.walker(nm, pic, tall, D0 + DOOR_U * out, KEY_POS)  # all parallel, as flats stand
+            else:
+                ob = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, D0 + DOOR_U * out, KEY_POS)
             for f in range(1, N21 + 1):
-                d, lift = walked(f)
+                d, lift, steps = walked(f)
                 q = at(s_door - (walked(ENTER)[0] - d) - n_ * GAP - (LEAD - GAP if n_ else 0.0))
                 ob.location = (q.x, q.y, q.z + 0.035 * lift)
                 ob.keyframe_insert("location", frame=f)
+                if poses:
+                    wc.step(poses, f, steps)
     wc.paint_light()
     wc.render_setup(KV)
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/exterior_shot21.blend"))

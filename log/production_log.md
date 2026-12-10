@@ -1185,3 +1185,62 @@ Three faults the human named after production log 50's moves; the reasons and th
 - **Fault left:** the world's first frame is no longer the cover painting exactly (the human's choice): where the
   flat cover hands over to the world, the roof's back will appear under the eaves unless the hand-over hides it.
   **Sent to the human:** the move and its sheet.
+
+## 58. 2026-12-10 — M4: the walk in four painted poses; shots 21 and 22 re-rendered with it (GPU, about 40 min)
+
+- **Why:** human interventions 32 ("add walking frames (maybe 3 or 4 of them so it's not as jarring as 2)");
+  decisions 32.
+- **Three tries at the poses** (FLUX.2 [dev], `config/stills.json` stage `walk`, 1024×1536, seed 1108; every take
+  kept in `assets/gen/stills/fig_*_walk*/`, prompts in `log/prompts/stills/`, rows in `log/prompts/stills.md`):
+  - v1, the figure's picked take as the only reference and the pose in words
+    (`scripts/comfy_batch.sh m4_walk '.venv/bin/python -I scripts/stills.py --stage walk'`, stopped after one
+    take): the take's own stride came back, hardly changed.
+  - v2, a second reference added, a grey jointed mannequin in the pose drawn by `scripts/pose_guide.py`
+    (`assets/gen/poses/walk1…4.png`, `review/m4/walk_guides.jpg`; batch `m4_walk`, log
+    `log/render_logs/m4_walk_try.out`; three takes of the Founder): pose 2 was the take's stride again; pose 4
+    followed the mannequin but came out a larger figure with other arms and another cape.
+  - v3, a collage as first reference and the picked take as second (batch `m4_walk3`, stopped after one take):
+    the take's stride again.
+  - **v4, the collage alone** (batches `m4_walk4`, `m4_walk5`; about 77 s a take; peak VRAM 30.8 GB, lowest
+    available RAM 32.0 GB): the model keeps the layout and paints the legs where the collage has them. Used.
+- **The collage** (`scripts/walk_collage.py collage` → `assets/gen/poses/<fig>_walk<1..4>.png`,
+  `review/m4/walk_collages.jpg`): the picked take with its legs painted out below the hem and plain flat legs drawn
+  from the hip in the pose, trousers and boots in flat colour. The hip and the leg lengths are fitted to each take
+  by drawing pose 1 over it (`check` → `review/m4/walk_fit.jpg`). Pose 4's knee was lowered from 34° to 22° after
+  the first take (v4) painted it as a box cut off at the hem; walk4 is therefore v5.
+- **From repaint to card** (`scripts/m4_walk.sh`, no GPU): `walk_collage.py compose` lays the take's own body back
+  over the repaint above the hem and brings the repainted trousers back to the take's blue (the model paints them
+  brighter with only the collage to go by: gains printed, 0.45–1.3 per channel); `cutouts.py … 46 soft=1`;
+  `walk_cycle.py … natural=1` punches out the ground shut in between the legs and sets the four poses on one
+  canvas, hood centred, soles on one line → `assets/gen/cutouts/fig_founder_walk1…4.png` (852×1457),
+  `fig_engineer_walk1…4.png` (739×1369), `<fig>_walk.json`, and the sheets `review/m4/fig_founder_walk.jpg`,
+  `fig_engineer_walk.jpg`. Picks (`config/picks.json`, the agent's, one take each): `fig_*_walk1…3_v4_s1108`,
+  `fig_*_walk4_v5_s1108`.
+- **In Blender:** `world_common.walker` (one card per pose on one empty) and `step` (which card shows at a frame:
+  a stride on each pulse, a passing pose between). `set_exterior.py` (shot 21) and `set_stair.py` (shot 22) use
+  them; `poses=1` gives the single card as before. The stair's cards are trimmed by 4 px (`trim=`).
+- **Also made, for shot 48:** `scripts/derim.py` takes the painted paper rim and the painted glow off a cut-out
+  (`.venv/bin/python -I scripts/derim.py assets/gen/cutouts/fig_engineer_candle.png fig_engineer_candle_bare reach=260`
+  → `assets/gen/cutouts/fig_engineer_candle_bare.png`, 14.7 % of the cut-out taken off, flame and candle kept).
+  Not yet used in a render.
+- **Archived first:** the single-pose renders and review files of shots 21 and 22 →
+  `archive/m4/ext_s21_onepose/`, `archive/m4/stair_s22_onepose/`.
+- **Bare test:** `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- still shot=21 <paint, leaf as below> q=0.85 res=960x540 spp=16 strokes=0 frames=40,45,50,54,59,64 tag=w21`
+  (`log/render_logs/ext_w21.log`, 1.6 GB): stride, passing, stride, knee through, stride, passing, in step down
+  the file.
+- **Shot 21:**
+  `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=21 paint=assets/gen/stills/repaint_door_open/repaint_door_open_s1110.png leaf=assets/gen/stills/repaint_door_shut/repaint_door_shut_s1108.png q=0.85 res=960x540 spp=16 tag=s21 > log/render_logs/ext_s21.log`
+  (peak RSS 12.0 GB) → `renders/m4/exterior/s21_0001…0089.png`; encoded with the master from song time 80.458 s →
+  `review/m4/ext_s21_move.mp4|.jpg`.
+- **Shot 22:**
+  `scripts/capped.sh 22 blender -b --python blender/set_stair.py -- anim res=960x540 spp=24 tag=s22 march=22 n=95 climb=90,98 lens=15 r_fig=1.05 paint=assets/gen/stills/repaint_stair_s7/repaint_stair_s7_s1109.png clean=assets/gen/stills/repaint_stair_s7_clean/repaint_stair_s7_clean_s1108.png > log/render_logs/stair_s22.log`
+  (peak RSS 12.0 GB) → `renders/m4/stair/s22_0001…0095.png`; encoded from song time 84.167 s →
+  `review/m4/stair_s22_move.mp4|.jpg`.
+- **Looked at:** both pose sheets on a violet ground (legs of one length, blue and boot in all four poses; nothing
+  above the hem differs); shot 21's sheet (twelve frames: the file changes pose together, feet down on the frames
+  nearest the pulses); shot 22's sheet (legs and boots change as the cards pass).
+- **Faults left:** the arms do not swing; a held pose slides over the ground for about five frames; the four poses
+  are level walking poses, used unchanged on the stair; pose 4 differs between the two figures (the Founder's leg
+  swings forward nearly straight, the Engineer's knee is lifted) because each is one take of its own collage; the
+  Engineer's own pale outline is still there (shot 22's near card, trimmed by 4 px, shows less of it).
+  **Sent to the human:** both moves, their sheets and the two pose sheets.

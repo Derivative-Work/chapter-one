@@ -1,5 +1,5 @@
 {
- "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/.",
+ "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/. The walk poses (<fig>_walk<n>) are the agent's picks of one take each (production log 57), open to the human.",
  "stills": {
   "concept_cover": "concept_cover_v3_s1110",
   "set_valley": "set_valley_s1109",
@@ -27,6 +27,14 @@
   "fig_engineer_salute": "fig_engineer_salute_s1108",
   "fig_engineer_candle": "fig_engineer_candle_s1109",
   "fig_hire": "fig_hire_s1111",
-  "set_towertop": "set_towertop_v3_s1109"
+  "set_towertop": "set_towertop_v3_s1109",
+  "fig_engineer_walk1": "fig_engineer_walk1_v4_s1108",
+  "fig_engineer_walk2": "fig_engineer_walk2_v4_s1108",
+  "fig_engineer_walk3": "fig_engineer_walk3_v4_s1108",
+  "fig_engineer_walk4": "fig_engineer_walk4_v5_s1108",
+  "fig_founder_walk1": "fig_founder_walk1_v4_s1108",
+  "fig_founder_walk2": "fig_founder_walk2_v4_s1108",
+  "fig_founder_walk3": "fig_founder_walk3_v4_s1108",
+  "fig_founder_walk4": "fig_founder_walk4_v5_s1108"
  }
 }

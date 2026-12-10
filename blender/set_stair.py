@@ -173,14 +173,20 @@ if PAINT:
         def climbed(f):
             n_ = int(np.searchsorted(beats, f, side="right")) - 1
             ph = (f - beats[n_]) / (beats[n_ + 1] - beats[n_])
-            return DA * (n_ + ph), abs(math.sin(math.pi * ph))
+            return DA * (n_ + ph), abs(math.sin(math.pi * ph)), n_ + ph
 
         cards = [("founder", "fig_founder", 1.92)] + [(f"engineer_{i}", "fig_engineer", 1.8) for i in range(int(KV.get("engineers", 4)))]
         for n_, (nm, pic, tall) in enumerate(cards):
-            ob = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, (0, 0, 0), (0, -1, 0))
+            poses = None
+            if KV.get("poses", "4") != "1":  # the four poses of the walk, a stride on every pulse (decisions 32)
+                ob, poses = wc.walker(nm, pic, tall, (0, 0, 0), (0, -1, 0), trim=int(KV.get("trim", 4)))
+            else:
+                ob = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, (0, 0, 0), (0, -1, 0))
             ob.scale.x = -1
             for f in range(1, S.frame_end + 1):
-                turn, lift = climbed(f)
+                turn, lift, steps = climbed(f)
+                if poses:
+                    wc.step(poses, f, steps)
                 a = KEY_A + A0 + turn - climbed(1)[0] - n_ * GAP_A
                 q = polar(a, R_FIG, helix_z(a) + 0.03 * lift)
                 d = pose(climb_at(f))[0] - q

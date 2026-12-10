@@ -279,6 +279,32 @@ def figure(name, path, height, foot, toward, n=180, strength=1.0, trim=0):
     return ob
 
 
+def walker(name, stem, height, foot, toward, **kw):
+    """A walking figure: the poses of its walk (scripts/walk_cycle.py: assets/gen/cutouts/<stem>_walk.json), one flat
+    card each on one empty that stands, turns and moves as a single card does. `height` is the card height the
+    figure's first cut-out was given. Returns the empty and its cards; `step` shows one card at a frame."""
+    meta = json.loads((ROOT / f"assets/gen/cutouts/{stem}_walk.json").read_text())
+    root = bpy.data.objects.new(name, None)
+    S.collection.objects.link(root)
+    cards = []
+    for i, p in enumerate(meta["poses"]):
+        c = figure(f"{name}_pose{i + 1}", ROOT / p, height * meta["height_ratio"], (0, 0, 0), (0, -1, 0), **kw)
+        c.location, c.rotation_euler, c.parent = (0, 0, 0), (0, 0, 0), root
+        cards.append(c)
+    d = Vector(toward) - Vector(foot)
+    root.location, root.rotation_euler = foot, (math.radians(90), 0, math.atan2(d.x, -d.y))
+    return root, cards
+
+
+def step(cards, frame, steps):
+    """Show the pose for `steps` footfalls walked (a fraction between footfalls): strides on the footfalls, the
+    passing poses between them, round the whole walk every two steps."""
+    i = int(math.floor(2 * steps + 0.5)) % len(cards)
+    for j, c in enumerate(cards):
+        c.hide_render = c.hide_viewport = j != i
+        c.keyframe_insert("hide_render", frame=frame)
+
+
 def grid_plane(name, w, h, nx, ny, mat):
     """A plane in local x (across, centred) and y (up from 0), UVs 0..1, subdivided so it can carry flow."""
     verts = [((ix / nx - 0.5) * w, iy / ny * h, 0.0) for iy in range(ny + 1) for ix in range(nx + 1)]
