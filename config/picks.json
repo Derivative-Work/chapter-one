@@ -1,5 +1,5 @@
 {
- "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/. The walk poses (<fig>_walk<n>, replaced by <fig>_stride<k> and <fig>_climb<k>: production log 60) are the agent's picks, open to the human.",
+ "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/. The walk poses (<fig>_walk<n>, replaced by <fig>_stride<k> and <fig>_climb<k>: production log 60) are the agent's picks, open to the human. The props of stage props2 (prop_bell, prop_banner, prop_scaffold, prop_crane, prop_conveyor, prop_box) and the bin's painted sleeves are the agent's picks too, open to the human (decisions 38).",
  "stills": {
   "concept_cover": "concept_cover_v3_s1110",
   "set_valley": "set_valley_s1109",
@@ -71,6 +71,12 @@
   "fig_engineer_climb5": "fig_engineer_climb5_s1108",
   "fig_engineer_climb6": "fig_engineer_climb6_s1108",
   "fig_engineer_climb7": "fig_engineer_climb7_s1108",
-  "repaint_book": "repaint_book_s1109"
+  "repaint_book": "repaint_book_s1109",
+  "prop_bell": "prop_bell_s1110",
+  "prop_banner": "prop_banner_s1109",
+  "prop_scaffold": "prop_scaffold_s1109",
+  "prop_crane": "prop_crane_s1110",
+  "prop_conveyor": "prop_conveyor_s1108",
+  "prop_box": "prop_box_s1108"
  }
 }

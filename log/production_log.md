@@ -1627,3 +1627,74 @@ Three faults the human named after production log 50's moves; the reasons and th
 - **The prop pictures are being painted** (`scratch/props_batch.sh`: `scripts/comfy_batch.sh m4_props2 '.venv/bin/python -I scripts/stills.py --stage props2'`,
   started 14:40 when the library queue ended; no Blender runs beside it). The vault, mirror, hires, exterior and
   tower-top queues follow it.
+
+## 67. 2026-12-10 — M4: the gatefold (shots 65, 67, 74, 75); the prop pictures and the bin's painted sleeves; the vault's and the mirror hall's shots (28, 37, 71, 38); the prop shots built and queued (GPU: 25 min of stills, about 25 min of Cycles renders; the gatefold in Eevee, under 3 min)
+
+- **The prop pictures** (stage `props2`): `scripts/comfy_batch.sh m4_props2 '.venv/bin/python -I scripts/stills.py --stage props2' > log/render_logs/m4_props2.out`
+  (14:40 to 15:05; 26 pictures: three takes each of `prop_bell`, `prop_banner`, `prop_scaffold`, `prop_crane`,
+  `prop_conveyor`, `prop_box`, one each of `bin_sleeve_1…8`; lowest available RAM 24.4 GB, peak swap 3.3 GB, peak
+  VRAM 31.3 GB; sampler log `log/render_logs/m4_props2_mem.log`; prompts in `log/prompts/stills/`). No Blender ran
+  beside it.
+  - **Checked against the guardrails, every take**: no words, no marks, no faces on any prop. Two of the eight
+    sleeves are set aside in `archive/m4/bin_sleeves_rejected/`: `bin_sleeve_4` (the still life has a scrawl like a
+    signature in its corner: text) and `bin_sleeve_7` (a single peak standing alone over a meadow: too near the
+    lone-mountain guardrail).
+  - **Picks** (the agent's, open for the human; `config/picks.json`): `prop_bell_s1110`, `prop_banner_s1109`,
+    `prop_scaffold_s1109` (the one seen flat on, so it tiles), `prop_crane_s1110`, `prop_conveyor_s1108` (the one
+    nearest side-on), `prop_box_s1108` (flat on, its tag upright).
+  - **Cut out**: `.venv/bin/python -I scripts/cutouts.py assets/gen/stills/<prop>/<pick>.png <prop> 28 soft=1` for the
+    bell and the banner; with `holes=1` for the scaffold and the belt, and `holes=1 holes_tol=12` for the crane and
+    the box → `assets/gen/cutouts/prop_*.png`. `scripts/cutouts.py` has the new option `holes=1` (the ground seen
+    through an object is cut away too; `holes_tol=` for an object with pale parts of its own: at the edge's
+    tolerance the crane's stone block was eaten).
+  - **The price tag**: `.venv/bin/python -I scripts/box_tag.py` → `assets/gen/cutouts/prop_box_tag.png`,
+    `review/m4/box_tag.jpg` (the price of `config/sleeve.json` `tag_25`, in the face of the card's stamps).
+  - **The bin's sleeves again**: `.venv/bin/python -I scripts/sleeve_art.py` (six painted fronts among the 24) →
+    `review/m4/sleeves.jpg`; **shots 1 and 2 rendered again** (same commands as production log 66; peaks 999 and
+    923 MB; the first frames and sheets in `archive/m4/objects_s1_v1/`, `objects_s2_v1/`).
+- **The gatefold** (`blender/set_objects.py shot=65|67|74|75`, Eevee; decisions 38):
+  - `npx remotion still remotion/src/index.ts CardFull assets/gen/code/gatefold/card_full.png`: the due-date card
+    with every stamp, from the edit's own component.
+  - `.venv/bin/python -I scripts/gatefold_art.py` → `assets/gen/code/gatefold/inner_far.png` (the world as print: the
+    cover rendered from the world's camera), `inner_near.png` (bare board with the pocket and card), the pop-up's
+    sheets `backdrop`, `valley`, `hill`, `grass`, `tower`, `lectern`, `orb` (`.png`), `layers.json`,
+    `review/m4/gatefold_art.jpg`.
+  - **Shot 65** (63 frames, song time 261.417 s): `scripts/capped.sh 6 blender -b --python blender/set_objects.py -- anim shot=65 res=960x540 spp=64 tag=s65 key=70`
+    (peak RSS 829 MB) → `renders/m4/objects/s65_0001…`, `review/m4/objects_s65_move.mp4`, `.jpg`. The sleeve lies
+    shut, front up; its lid swings over; the world stands up off its print sheet by sheet from the back, then the
+    Founder and four Engineers with their arms up, then the Author at the edge of the near panel.
+  - **Shot 67** (92 frames, 265.417 s): the same with `shot=67 tag=s67` (862 MB): the pop-up from its near corner,
+    the Author in front.
+  - **Shot 74** (492 frames, 286.0 s): `… shot=74 n=178 still=16 tag=s74` (863 MB) for the sleeve's part, then
+    `.venv/bin/python -I scripts/pullback.py` → `renders/m4/gatefold/s74_0001…0492.png`,
+    `review/m4/gatefold_s74_move.mp4`, `.jpg`: the Overture's 588 frames run backwards in 330 (eased; neighbouring
+    frames mixed where the place falls between two), a 16-frame dissolve onto the same picture as print, then up
+    and over the open sleeve and down on the card as the edit frames it.
+  - **Shot 75** (39 frames, 306.5 s): `… shot=75 tag=s75` (817 MB): the card, the lamps going down to a quarter.
+  - Tests: `log/render_logs/objects_t65a` (the pop-up on the near panel, over the card: moved to the printed
+    panel), `t65b` (too far off), `t65c`, `t67a`.
+- **The vault** (the queue `scratch/vault_batch.sh`; `B="scripts/capped.sh 20 blender -b --python blender/set_vault.py -- anim paint=assets/gen/stills/repaint_vault/repaint_vault_s1108.png q=0.85 res=960x540 spp=24"`;
+  frames in `renders/m4/vault/`; `review/m4/vault_s<shot>_move.mp4`, `.jpg`):
+  - **Shot 28** (the door opens and the gold pours out): `$B tag=s28 shot=28 n=58` (peak RSS 11,907 MB; 106.333 s).
+  - **Shot 37** (the coils rise through the heap and sink, the gold swelling): `$B tag=s37 shot=37 n=162 view=0,-3.4,1.5,0.9,4,1.35/0,-2.5,1.5,1.2,4,1.3 lens=24` (12,900 MB; 137.292 s).
+  - **Shot 71** (the gold floods the hall): `$B tag=s71 shot=71 n=58` (11,805 MB; 275.083 s).
+- **The mirror hall, shot 38** (the hires): `scripts/capped.sh 20 blender -b --python blender/set_mirror.py -- anim paint=assets/gen/stills/repaint_mirror/repaint_mirror_s1108.png q=0.85 res=960x540 spp=24 tag=s38 n=143 cards=fig_hire_bare,-1.7,-2.5,1.75/fig_hire_bare,1.6,-0.5,1.75,1/fig_hire_bare,-1.5,2.2,1.75/fig_engineer_salute_bare,1.3,3.6,1.8/fig_hire_bare,-1.2,5.6,1.75,1/fig_hire_bare,1.8,6.2,1.75,1`
+  (7,968 MB; 144.042 s) → `renders/m4/mirror/s38_0001…`, `review/m4/mirror_s38_move.mp4`, `.jpg`.
+- **Looked at, every sheet.** Kept faults: in shot 65 the tower's sheet stands clear of the hill behind it (its
+  foot hangs in the air seen from above); the cut-outs' pale paper rims show, as a die-cut's would; in shot 74 the
+  print is a shade brighter than the world's last frame across the dissolve.
+- **Built for the prop shots and queued** (`scratch/new_batch.sh`, after the tower-top's; bare tests looked at):
+  - **Shot 25** (the wonders fold into boxes): `blender/set_library.py` options `pop=…:fold` (a card folds back into
+    the page), `pop_hide=1` (a card lying flat is not there), `slide=` (cards close up into a row); test
+    `library_t25a`.
+  - **Shot 33** (banners down the tower, the Founder in the belfry) and **shot 53** (scaffolding and cranes):
+    `blender/set_exterior.py shot=6 extra=banners|build`; tests `ext_t33a`, `t33b`, `t53a`, `t53b`. In the first
+    tests the pictures that order a reveal reached the renderer black (made in memory only: now saved to
+    `assets/gen/code/banner_order.png`, `crane_order.png`), so each cloth and crane came on at once; the cranes
+    stood 25 m tall over the tower (now 10.5 and 9 m).
+  - **Shot 73** (the bells swing): `scripts/unbell.py` → `assets/gen/cutouts/repaint_ext_c_nobell.png`,
+    `review/m4/unbell.jpg` (the Overture's last key picture with its two painted bells taken out);
+    `blender/set_exterior.py key=370 sub=560,588,115 lens=60 bell=prop_bell`; a stretch of the move under a later
+    key frame now takes its key camera from the whole move. Tests `ext_t73a` (the bell hung inside the belfry's
+    core, unseen), `t73b` (a flat sheet behind it broke the painted arches), `t73c`.
+  - **Shot 52** (crystals off a belt): `blender/set_towertop.py belt=<crystal> box=<box>`; test `towertop_t52a`.

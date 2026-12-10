@@ -48,10 +48,26 @@
  "slide_47": "INSPIRED BY A CLASSIC",
  "page_5": "CHAPTER ONE",
  "books_29": [
-  {"title": "The Lord of the Rings", "author": "J. R. R. Tolkien", "form": "sheet"},
-  {"title": "The Hobbit", "author": "J. R. R. Tolkien", "form": "pamphlet"},
-  {"title": "Snow Crash", "author": "Neal Stephenson", "form": "pamphlet"},
-  {"title": "Ready Player One", "author": "Ernest Cline", "form": "pamphlet"}
+  {
+   "title": "The Lord of the Rings",
+   "author": "J. R. R. Tolkien",
+   "form": "sheet"
+  },
+  {
+   "title": "The Hobbit",
+   "author": "J. R. R. Tolkien",
+   "form": "pamphlet"
+  },
+  {
+   "title": "Snow Crash",
+   "author": "Neal Stephenson",
+   "form": "pamphlet"
+  },
+  {
+   "title": "Ready Player One",
+   "author": "Ernest Cline",
+   "form": "pamphlet"
+  }
  ],
  "page_30": "CHAPTER ONE",
  "counter_51": {
@@ -135,5 +151,9 @@
    "W892g",
    "v.1"
   ]
+ },
+ "tag_25": {
+  "price": "$9.99",
+  "_note": "shot 25: the price on the boxes' tags, lettered by scripts/box_tag.py. The brief asks for price tags and gives no price; this one is the agent's, the same on every box, open for the human (decisions 38)"
  }
 }

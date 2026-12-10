@@ -7,7 +7,9 @@ and the result is cropped to the object with a margin. No model: the edge is the
 With soft=1 the ground also takes the soft shadow some takes paint round a figure: pale, unsaturated, smooth pixels
 joined to the ground already found (the figure's own pale cloth is cut off from it by the figure's edge).
 With crop=0 the cut-out keeps the picture's own size and place (the poses of a walk must stay in register).
-Usage: .venv/bin/python -I scripts/cutouts.py <in.png> <name> [tolerance=28] [soft=1] [crop=0]
+With holes=1 the ground seen through the object is cut away too (a scaffold's bays, a crane's lattice): pixels of
+the ground's colour inside the object, in patches of at least 60 pixels.
+Usage: .venv/bin/python -I scripts/cutouts.py <in.png> <name> [tolerance=28] [soft=1] [crop=0] [holes=1 [holes_tol=N]]
 """
 import sys
 from pathlib import Path
@@ -37,6 +39,14 @@ if SOFT:
     mask = ~ground
 lab, n = ndimage.label(mask)  # keep the object: the largest connected piece, with its holes filled
 mask = ndimage.binary_fill_holes(lab == (1 + int(np.argmax(ndimage.sum(mask, lab, range(1, n + 1))))))
+if "holes=1" in sys.argv[4:]:
+    f = np.asarray(im).astype(float)
+    ground_rgb = np.median(f[~mask], axis=0)
+    htol = next((int(v.split("=")[1]) for v in sys.argv[4:] if v.startswith("holes_tol=")), tol)  # tighter than the edge's, where the object has pale parts of its own
+    like = (np.abs(f - ground_rgb).max(-1) < htol) & mask
+    lab, n = ndimage.label(like)
+    big = np.flatnonzero(ndimage.sum(like, lab, range(1, n + 1)) >= 60) + 1
+    mask &= ~np.isin(lab, big)
 m = Image.fromarray((mask * 255).astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
 out = im.convert("RGBA")
 out.putalpha(m)

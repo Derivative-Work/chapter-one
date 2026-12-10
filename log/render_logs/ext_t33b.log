@@ -1,0 +1,21 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'0': 3123, '1': 9620, '2': 5666, '3': 53897, 'skirt': 756} hit 20 %
+paint fit ext_shot6_land_plate: background paint on the object 1.89 % of it, object paint on the background 2.95 %; the object covers 12.1 % of the picture
+/home/antiai-aiclub/Projects/chapter-one/blender/set_exterior.py:270: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:06.210  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "exterior_shot6banners.blend"
+built: 15 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:08.212  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t33b_f0012.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t33b_f0012.png
+00:10.190  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t33b_f0024.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t33b_f0024.png
+00:11.996  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t33b_f0040.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t33b_f0040.png
+00:13.639  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t33b_f0076.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t33b_f0076.png
+capped.sh: peak RSS 1470 MB

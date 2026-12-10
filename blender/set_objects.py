@@ -80,7 +80,7 @@ def eevee(w=1920, h=1080):
     S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = float(KV.get("ambient", 0.22))
     if SHOT == "75":  # the room's light goes down with the lamps
         st = S.world.node_tree.nodes["Background"].inputs["Strength"]
-        for f, k_ in ((1, 1.0), (S.frame_end - 6, 0.06), (S.frame_end, 0.04)):
+        for f, k_ in ((1, 1.0), (S.frame_end, float(KV.get("dim", 0.25)))):
             st.default_value = float(KV.get("ambient", 0.22)) * k_
             st.keyframe_insert("default_value", frame=f)
 
@@ -493,8 +493,8 @@ if SHOT in ("65", "67", "74", "75"):
             for k, ob in enumerate(figs):
                 stand(ob, 28 + 2 * k, 38 + 2 * k)
             cam = camera((0, -1, 1), (0, 0, TOP), 35)
-            move(cam, 1, (0.04, -1.04, TOP + 0.44), (0.0, -0.08, TOP + 0.03))
-            move(cam, N, (0.0, -0.92, TOP + 0.36), (0.0, -0.02, TOP + 0.11))
+            move(cam, 1, (0.03, -0.86, TOP + 0.36), (0.0, 0.02, TOP + 0.08))
+            move(cam, N, (0.0, -0.58, TOP + 0.23), (0.0, 0.15, TOP + 0.085))
         else:
             lid_at(1, 180)
             for ob in list(sheets.values()) + figs:
@@ -518,16 +518,16 @@ if SHOT in ("65", "67", "74", "75"):
         fill_l = area("window", (-2.2, -0.4, 1.8), (0, 0, TOP), 1.4, float(KV.get("fill", 40)), (0.8, 0.88, 1.0))
         cam = camera(p0, a0, LENS)
         if SHOT == "74":
-            LAND = N - int(KV.get("hold", 36))
+            LAND, STILL = N - int(KV.get("hold", 36)), int(KV.get("still", 16))  # still: frames held square over the print, for the dissolve out of the world (scripts/pullback.py)
             for f in range(1, N + 1):
-                u = min((f - 1) / (LAND - 1), 1.0)
+                u = min(max((f - 1 - STILL) / (LAND - 1 - STILL), 0.0), 1.0)
                 e = u * u * (3 - 2 * u)
                 lift = math.sin(math.pi * e) ** 1.5  # up and back in the middle of the move, to see the sleeve as an object
                 pos = p0.lerp(p1, e) + Vector((0.0, -0.42 * lift, 0.5 * lift))
                 move(cam, f, pos, a0.lerp(a1, e) + Vector((0, 0.0005, 0)))
         else:
             move(cam, 1, p1, a1 + Vector((0, 0.0005, 0)))
-            for f, k_ in ((1, 1.0), (N - 6, 0.06), (N, 0.04)):
+            for f, k_ in ((1, 1.0), (N, float(KV.get("dim", 0.25)))):  # the edit's own grade takes it the rest of the way (config/look.json)
                 for L_, base in ((key_l, float(KV.get("key", 90))), (fill_l, float(KV.get("fill", 40)))):
                     L_.data.energy = base * k_
                     L_.data.keyframe_insert("energy", frame=f)

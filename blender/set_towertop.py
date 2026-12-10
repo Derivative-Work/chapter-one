@@ -4,6 +4,7 @@
   blender -b --python blender/set_towertop.py -- plate [res=1536x864] [cam=wide|arms]     the plain key frame to repaint (decisions 24)
   blender -b --python blender/set_towertop.py -- <still|anim> paint=<repaint> clean=<clean plate> [frames=..]
       [slide=<picture>] [slide_seq=<folder of one picture a frame>] [fig=<cut-out> fig_h= fig_x= fig_y=] [cast=48] [push=0.42]
+      [belt=<crystal cut-out> box=<cut-out> shot=52]  (crystals ride the card in the pool, a belt, and drop into the box)
 
 Built (decisions 23): a boarded floor with the stairwell cut out of it (the last six steps of the stair, its central
 column rising through the floor as a newel, a low stone kerb round the well), a parapet, eighteen columns carrying
@@ -244,6 +245,58 @@ if KV.get("slide") or KV.get("slide_seq"):
     pic.visible_shadow = False
 if KV.get("fig"):  # a figure as a flat card in the spotlight's pool, facing the key camera (shots 47, 54)
     wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", float(KV.get("fig_h", 2.3)), (POOL.x + float(KV.get("fig_x", 0.0)), POOL.y + float(KV.get("fig_y", 0.0)), 0.0), KEY_POS)
+if KV.get("belt"):
+    # Shot 52: crystals come off a conveyor belt. The belt is the card in the pool (fig=<its cut-out>); the crystals
+    # are cards of one cut-out that ride its top from left to right, one place on each pulse of the music, and drop
+    # off its end into a box (box=<cut-out>), which stands in front of where they fall. Bare paint: they move.
+    # belt=<crystal cut-out>; belt_top=<the belt's top, as a part of the card's height>; belt_x=<its ends, as parts
+    # of the card's width>; orb_h=<a crystal's height>; places=<crystals on the belt at once>.
+    import json
+    tm = json.loads((ROOT / "timing/map.json").read_text())
+    f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == KV.get("shot", "52"))["start_frame"]
+    beats = [p_ * tm["fps"] - f0 + 1 for p_ in tm["grid"]["pulses_edit_s"]]
+    bimg = wc.load(ROOT / f"assets/gen/cutouts/{KV['fig']}.png")
+    BH = float(KV.get("fig_h", 2.3))
+    BWID = BH * bimg.size[0] / bimg.size[1]
+    foot = Vector((POOL.x + float(KV.get("fig_x", 0.0)), POOL.y + float(KV.get("fig_y", 0.0)), 0.0))
+    d = Vector((KEY_POS.x - foot.x, KEY_POS.y - foot.y, 0)).normalized()
+    right = Vector((-d.y, d.x, 0))
+    X0, X1 = (float(v) for v in KV.get("belt_x", "0.14,0.92").split(","))
+    T0, T1 = (BH * float(v) for v in KV.get("belt_top", "0.84,0.68").split(","))  # the belt's top at its two ends: the picked belt is seen a little from its right, so it runs down the picture
+    OH, PLACES = float(KV.get("orb_h", 0.34)), int(KV.get("places", 4))
+    GAP = (X1 - X0) * BWID / PLACES
+
+    def place(f):  # how many places the belt has moved by frame f: it moves in the first part of each pulse, then rests
+        n_ = int(np.searchsorted(beats, f, side="right")) - 1
+        u = min((f - beats[n_]) / (beats[n_ + 1] - beats[n_]) / 0.55, 1.0)
+        return n_ + u * u * (3 - 2 * u)
+
+    P1 = place(1)
+    count = int(place(S.frame_end) - P1) + PLACES + 2
+    if KV.get("box"):
+        xb = foot + right * ((X1 - 0.5) * BWID + float(KV.get("box_dx", 0.32))) + d * 0.12
+        wc.figure("belt_box", ROOT / f"assets/gen/cutouts/{KV['box']}.png", float(KV.get("box_h", 0.62)), tuple(xb), KEY_POS, n=60)
+    for i in range(count):
+        orb = wc.figure(f"belt_orb_{i}", ROOT / f"assets/gen/cutouts/{KV['belt']}.png", OH, (0, 0, 0), KEY_POS, n=60)
+        orb.location = foot
+        bpy.context.view_layer.update()
+        off = None  # the frame it leaves the belt's end
+        for f in range(1, S.frame_end + 1):
+            q = place(f) - P1 + (PLACES - 1) - i  # its place along the belt, in gaps from the belt's start
+            if q > PLACES and off is None:
+                off = f
+            if off is None:
+                at = foot + right * ((X0 - 0.5) * BWID + max(q, 0) * GAP) + Vector((0, 0, T0 + (T1 - T0) * max(q, 0) / PLACES)) + d * 0.04
+                grow = min(max(q / 0.5, 0.0), 1.0)
+            else:
+                t = (f - off) / 24
+                at = foot + right * ((X1 - 0.5) * BWID + 0.5 * t) + Vector((0, 0, T1 - 4.9 * t * t)) + d * 0.04
+                grow = 1.0
+            orb.location = at
+            orb.scale = (grow,) * 3
+            orb.hide_render = q < 0 or at.z < 0.05
+            for path in ("location", "scale", "hide_render"):
+                orb.keyframe_insert(path, frame=f)
 if KV.get("cast") == "48":
     # Shot 48: the Engineers with candles, in a row along each side wall, turned to the pool (the brief's shot is the
     # rows alone: the Founder's raised arms are shot 54's). The cards are the candle cut-out with its painted paper rim

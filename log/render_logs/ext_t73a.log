@@ -1,0 +1,21 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'1': 28852, '2': 17635, '3': 82863, 'skirt': 501} hit 43 %
+paint fit ext_key370_land_plate: background paint on the object 3.76 % of it, object paint on the background 9.14 %; the object covers 20.3 % of the picture
+00:10.602  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "exterior_paint.blend"
+built: 11 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:12.425  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t73a_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t73a_f0001.png
+00:14.296  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t73a_f0030.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t73a_f0030.png
+00:16.175  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t73a_f0060.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t73a_f0060.png
+00:17.871  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t73a_f0115.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t73a_f0115.png
+
+Blender quit
+capped.sh: peak RSS 1640 MB

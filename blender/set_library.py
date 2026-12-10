@@ -300,16 +300,31 @@ if PAINT:
                 for f in range(1, S.frame_end + 1):
                     less.inputs[1].default_value = 1.01 * min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
                     less.inputs[1].keyframe_insert("default_value", frame=f)
-        for t in KV.get("pop", "").split("/"):  # pop=<card>:<from frame>:<to frame>/...: a pop-up card unfolds off the page, from lying on it to standing
+        for t in KV.get("pop", "").split("/"):  # pop=<card>:<from frame>:<to frame>[:fold]/...: a pop-up card unfolds off the page, from lying on it to standing; with fold it folds back flat into the page
             if t and int(t.split(":")[0]) == i:
-                f0, f1 = (int(x_) for x_ in t.split(":")[1:])
+                f0, f1 = (int(x_) for x_ in t.split(":")[1:3])
+                fold = t.split(":")[3:] == ["fold"]
+                if KV.get("pop_hide", "0") == "1":  # pop_hide=1: a card lying flat is part of the page, and not there as a card (shot 25)
+                    for f, hid in ((1, not fold), (f1 if fold else f0, fold)):
+                        ob.hide_render = hid
+                        ob.keyframe_insert("hide_render", frame=f)
                 for f in range(1, S.frame_end + 1):
                     u = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0) - 1
                     e = 1 + 2.70158 * u ** 3 + 1.70158 * u ** 2  # it overshoots a little and settles, as stiff paper does
+                    if fold:
+                        e = 1 - (1 + u) ** 2  # down without a bounce, faster as it falls
                     ob.rotation_euler.x = math.radians(24 + 66 * e)
                     ob.scale.y = 0.3 + 0.7 * e  # folded on the page it is a third as long: it must not reach past the book's head
                     ob.keyframe_insert("rotation_euler", frame=f)
                     ob.keyframe_insert("scale", frame=f)
+    for t in KV.get("slide", "").split("/"):  # slide=<card>:<metres across>:<from frame>:<to frame>/...: a card moves sideways, eased (shot 25: the boxes close up into a row)
+        if t:
+            ob, (dx, f0, f1) = CARDS[int(t.split(":")[0])][0], (float(x_) for x_ in t.split(":")[1:])
+            x0 = ob.location.x
+            for f in range(1, S.frame_end + 1):
+                u = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
+                ob.location.x = x0 + dx * u * u * (3 - 2 * u)
+                ob.keyframe_insert("location", index=0, frame=f)
     # books=<n>,<card>,<from frame>,<to frame>/...: book n of scripts/covers.py flies to that card's hands (shots 29, 30);
     # hands=<across>,<up>: where a card's hands are, as parts of its picture's width and height.
     # open=<book>,<from frame>,<to frame>: that book's cover swings open on its spine, on the one page inside.

@@ -9,6 +9,11 @@
                                                                                        the move from key frame F on
   ... -- plate shot=6 [res=1536x864]                                                   shot 6's plain key frame (the tower from below)
   ... -- <still|anim> shot=6 paint=<repaint of that plate> [clouds=7]                  shot 6: clouds from assets/gen/cutouts/cloud_*.png
+  ... -- <still|anim> shot=6 paint=<..> extra=<stars|books|gold|banners|build>         other shots on shot 6's key frame: the constellations (42), the rain of
+                                                                                       books (72), the gold light (69), banners let down the shaft with the
+                                                                                       Founder in the belfry (33), scaffolding and cranes growing (53)
+  ... -- <still|anim> paint=<cover> clean=<..> sub=A,B,count [queue=<n>] [hide=fg]      a shot of its own from frames A to B of the move (50: the queue)
+  ... -- <still|anim> key=370 paint=<..> clean=<..> sub=A,B,count lens=<mm> bell=<cut-out>   shot 73: the bell swings in the belfry
   ... -- plate shot=21 door=<0|1> [res=1536x864]                                       shot 21's plain key frames: the door shut, the door open
   ... -- <still|anim> shot=21 paint=<repaint, door open> leaf=<repaint, door shut>     shot 21: the door bursts open (89 frames)
 
@@ -374,6 +379,81 @@ if SHOT == "6":
         for f, v in ((T0, 0.0), (T1 + 6, 0.75), (N6, 0.62)):
             mu.inputs[1].default_value = v
             mu.inputs[1].keyframe_insert("default_value", frame=f)
+
+    def wrap(name, m_, az, width, z_top, height, r, nx=10):
+        """A sheet bent round the tower: `width` across at radius r, its middle at azimuth az, hanging from z_top."""
+        verts = [(r * math.cos(az + (ix / nx - 0.5) * width / r), r * math.sin(az + (ix / nx - 0.5) * width / r), z_top - height * (1 - iy)) for iy in (0, 1) for ix in range(nx + 1)]
+        faces = [(ix, ix + 1, ix + nx + 2, ix + nx + 1) for ix in range(nx)]
+        uvs = [uv for ix in range(nx) for uv in ((ix / nx, 0), ((ix + 1) / nx, 0), ((ix + 1) / nx, 1), (ix / nx, 1))]
+        ob = wc.mesh_object(name, verts, faces, uvs, m_)
+        ob.visible_shadow = False
+        return ob
+
+    def ramp(name, up):
+        """A grey picture for lit_card's order: laid from the foot up, or from the head down."""
+        im = bpy.data.images.new(name, 8, 256)
+        px = np.ones((256, 8, 4), np.float32)
+        px[..., :3] = (np.linspace(0, 1, 256) if up else np.linspace(1, 0, 256))[:, None, None]  # row 0 is the picture's foot
+        im.pixels.foreach_set(px.ravel())
+        im.filepath_raw, im.file_format = str(ROOT / f"assets/gen/code/{name}.png"), "PNG"
+        im.save()  # a picture that exists only in memory reaches the renderer black
+        return wc.load(ROOT / f"assets/gen/code/{name}.png")
+
+    AZ_CAM = math.atan2(KEY_POS.y, KEY_POS.x)
+    CUTS = ROOT / "assets/gen/cutouts"
+    if EXTRA == "banners":
+        # Shot 33: banners unfurl down the tower, and the Founder looks out over the valley from the belfry. Three
+        # cloths bent round the shaft under the cornice, each let down from its rod in its turn (bare paint: they
+        # move); the Founder a card in the arch that faces the camera.
+        img = wc.load(CUTS / f"{KV.get('banner', 'prop_banner')}.png")
+        BW = float(KV.get("banner_w", 2.7))
+        BL = BW * img.size[1] / img.size[0]
+        down = ramp("banner_order", False)
+        for j, (da, f0) in enumerate(zip((0.0, -48.0, 48.0), (int(v) for v in KV.get("unfurl", "5,17,29").split(",")))):
+            m_, em, thr = lit_card(f"banner_{j}", img, down)
+            wrap(f"banner_{j}", m_, AZ_CAM + math.radians(da), BW, 14.2, BL, 4.14)
+            for f, v in ((1, -0.02), (f0, 0.06), (f0 + int(KV.get("unfurl_frames", 26)), 1.03)):  # the rod is there from the first frame
+                thr.default_value = v
+                thr.keyframe_insert("default_value", frame=f)
+        az_f = math.radians(247.5)  # the arch nearest the camera's line
+        wc.figure("founder", CUTS / f"{KV.get('fig', 'fig_founder')}.png", float(KV.get("fig_h", 1.45)), (3.3 * math.cos(az_f), 3.3 * math.sin(az_f), 15.05), tuple(KEY_POS), n=60)
+    if EXTRA == "build":
+        # Shot 53: scaffolding and cranes grow round the tower in a time-lapse. One painted bay, bent round the
+        # shaft, twelve to a ring and ring on ring from the lawn to the cornice, each bay there from its own frame
+        # on, the ring begun on the camera's side; two cranes as cards that are laid from the foot up.
+        img = wc.load(CUTS / f"{KV.get('bay', 'prop_scaffold')}.png")
+        m_, em, _ = lit_card("scaffold", img)
+        RING, LEVELS, R_S = 12, int(KV.get("levels", 6)), float(KV.get("build_r", 4.8))
+        PX, PZ, RAIL = (float(v) for v in KV.get("bay_fit", "0.717,0.61,0.82").split(","))  # in the picture: post to post across, rail to deck up, the lower rail's place from the top
+        BAY = 2 * math.pi * R_S / RING / PX  # the card is wider than a bay: its posts are its neighbours' posts
+        BAY_H = BAY * img.size[1] / img.size[0]
+        Z0 = float(KV.get("build_z0", 0.0))
+        F0B, F1B = (int(v) for v in KV.get("build", f"6,{N6 - 24}").split(","))
+        k_ = 0
+        for lv in range(LEVELS):
+            for j in sorted(range(RING), key=lambda j_: min(j_, RING - j_)):
+                bay = wrap(f"bay_{lv}_{j}", m_, AZ_CAM + j * 2 * math.pi / RING, BAY, Z0 + (lv * PZ + RAIL) * BAY_H, BAY_H, R_S + 0.02 * (j % 2) + 0.04 * (lv % 2), nx=6)
+                at = round(F0B + (F1B - F0B) * k_ / (RING * LEVELS - 1))
+                for f, hid in ((1, at > 1), (at, False)):
+                    bay.hide_render = hid
+                    bay.keyframe_insert("hide_render", frame=f)
+                k_ += 1
+        cimg = wc.load(CUTS / f"{KV.get('crane', 'prop_crane')}.png")
+        up_ = ramp("crane_order", True)
+        f_ = Vector((-KEY_POS.x, -KEY_POS.y, 0)).normalized()
+        r_ = Vector((f_.y, -f_.x, 0))
+        for j, (across, along, tall, c0, c1, flip) in enumerate(((11.0, 3.0, 10.5, 4, N6 - 50, True), (-11.0, 6.0, 9.0, 30, N6 - 20, False))):  # their jibs toward the tower
+            m_c, em_c, thr = lit_card(f"crane_{j}", cimg, up_)
+            at_ = r_ * across + f_ * along
+            card = wc.grid_plane(f"crane_{j}", tall * cimg.size[0] / cimg.size[1], tall, 2, 2, m_c)
+            card.location = (at_.x, at_.y, float(ground(at_.x, at_.y)) - 0.3)
+            d = Vector((KEY_POS.x - at_.x, KEY_POS.y - at_.y, 0)).normalized()
+            card.rotation_euler = (math.radians(90), 0, math.atan2(d.x, -d.y))
+            card.scale.x = -1 if flip else 1
+            card.visible_shadow = False
+            for f, v in ((1, -0.02), (c0, -0.02), (c1, 1.03)):
+                thr.default_value = v
+                thr.keyframe_insert("default_value", frame=f)
     wc.paint_light()
     wc.render_setup(KV)
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / f"renders/m4/exterior_shot6{EXTRA}.blend"))
@@ -557,17 +637,29 @@ END, PITCH_END = Vector((0.0, -26.0, 13.3)), 7.5  # in front of the tower, a lit
 cam.data.lens = float(KV.get("lens", 37))  # tighter than the cover's 35 mm: the cover's worn border stays out of frame
 # sub=A,B,count: a shot of its own from a stretch of this move, frames A to B of it taken in `count` frames (shot 50)
 SUB = [float(v) for v in KV["sub"].split(",")] if KV.get("sub") else None
+N_FULL = int(KV.get("n", 588))
+
+
+def key_move(n, sub=None):
+    for f in sorted(set(range(1, n + 1, 4)) | {n}):
+        t = (f - 1) / (n - 1)
+        if sub:
+            t = (sub[0] + (sub[1] - sub[0]) * t - 1) / (N_FULL - 1)
+        e = t * t * (3 - 2 * t)
+        cam.location = CAM.lerp(END, e)
+        cam.rotation_euler = (math.radians(90 + FIT["pitch_deg"] + (PITCH_END - FIT["pitch_deg"]) * float(smooth((t - 0.35) / 0.65))), 0, 0)
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
+
+
+PMK_SUB = None
 if SUB:
+    if int(KV.get("key", 0)):  # a stretch of the move under a later key frame (shot 73): the key camera is the whole move's
+        key_move(N_FULL)
+        PMK_SUB = wc.cam_matrices(cam, [int(KV["key"])])[0]
+        cam.animation_data_clear()
     S.frame_end = N = int(SUB[2])
-for f in sorted(set(range(1, N + 1, 4)) | {N}):
-    t = (f - 1) / (N - 1)
-    if SUB:
-        t = (SUB[0] + (SUB[1] - SUB[0]) * t - 1) / (int(KV.get("n", 588)) - 1)
-    e = t * t * (3 - 2 * t)
-    cam.location = CAM.lerp(END, e)
-    cam.rotation_euler = (math.radians(90 + FIT["pitch_deg"] + (PITCH_END - FIT["pitch_deg"]) * float(smooth((t - 0.35) / 0.65))), 0, 0)
-    cam.keyframe_insert("location", frame=f)
-    cam.keyframe_insert("rotation_euler", frame=f)
+key_move(N, SUB)
 if PLATE:  # plain and lit, from the cover's camera or (key=F) from the move's camera at frame F: what a repaint is laid over to check its lines
     KEYP = int(KV.get("key", 0))
     cam.data.lens = FIT["lens"]
@@ -586,7 +678,7 @@ F0, F1 = (int(v) for v in KV.get("seen", f"1,{N}").split(","))
 # The key frame: 0 is the cover itself; any other is a frame of this move, repainted from a square 35 mm render made
 # there (decisions 26). The land is the relief that key camera sees; the paint is projected from it.
 KEYF = int(KV.get("key", 0))
-PMK = wc.cam_matrices(cam, [KEYF])[0] if KEYF else PM
+PMK = PMK_SUB if PMK_SUB is not None else wc.cam_matrices(cam, [KEYF])[0] if KEYF else PM
 cams = [PMK] + wc.cam_matrices(cam, sorted({F0, (F0 + F1) // 2, F1}))
 wc.STROKES = KV.get("strokes", "1") == "1"
 paint = wc.load(ROOT / PAINT)
@@ -629,6 +721,32 @@ for n_, (key, dist) in enumerate({"0": 3.2, "1": 26.0, "2": 61.0, "3": 222.0, "s
 for o in bpy.data.objects:
     if o.name.split("_")[0].split(" ")[0] in HIDE:
         o.hide_render = True
+if KV.get("bell"):
+    # Shot 73: the tower's bells swing with the tubular bells. Cut-outs on cards, hung in the gallery between the
+    # arcade's posts and the belfry's core, in the two openings where the key picture has its bells, and swung about
+    # their headstocks, one way in two pulses of the music and against each other; bare paint, as moving things
+    # are. The painted bells are taken out of the key picture first (scripts/unbell.py), so none hangs beside them.
+    import json
+    tm = json.loads((ROOT / "timing/map.json").read_text())
+    f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == KV.get("bell_shot", "73"))["start_frame"]
+    pulses = [p * 24 - f0 + 1 for p in tm["grid"]["pulses_edit_s"]]
+    BR, BH, BTOP = float(KV.get("bell_r", 3.05)), float(KV.get("bell_h", 1.4)), float(KV.get("bell_top", 16.66))
+    SW = math.radians(float(KV.get("bell_swing", 24)))
+    eye = Vector((cam.matrix_world.translation.x, cam.matrix_world.translation.y, BTOP - BH))
+    for j, az in enumerate(math.radians(float(v)) for v in KV.get("bell_az", "-90,-112.5").split(",")):
+        at = Vector((BR * math.cos(az), BR * math.sin(az), BTOP - BH))
+        bell = wc.figure(f"bell_{j}", ROOT / f"assets/gen/cutouts/{KV['bell']}.png", BH, tuple(at), eye, n=120)
+        hang = bpy.data.objects.new(f"bell_hang_{j}", None)
+        bpy.context.scene.collection.objects.link(hang)
+        hang.location = (at.x, at.y, BTOP - 0.12 * BH)  # the headstock's axle
+        bpy.context.view_layer.update()
+        bell.parent = hang
+        bell.matrix_parent_inverse = hang.matrix_world.inverted()
+        for f in range(1, N + 1):
+            i = min(max(k_ for k_, p in enumerate(pulses) if p <= f or k_ == 0), len(pulses) - 2)
+            ph = i + (f - pulses[i]) / (pulses[i + 1] - pulses[i])
+            hang.rotation_euler = (0, (-1) ** j * SW * math.cos(math.pi * ph / float(KV.get("bell_per", 2))), 0)
+            hang.keyframe_insert("rotation_euler", frame=f)
 if KV.get("queue"):
     # Shot 50: a queue of tiny figures winding down the lawn (brief: "queues of tiny figures winding down the valley").
     # Flat cards, all of one cut-out, standing on the ground along one line: over the upland to the tower's right in

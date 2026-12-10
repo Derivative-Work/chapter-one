@@ -738,3 +738,40 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   cartridge, which at the run-out covers the dead wax at the front.
 - **The turntable has no marks**: a walnut plinth, a black deck, a plain platter and arm, a red cartridge body with
   nothing on it.
+
+## 38. 2026-12-10 — The gatefold and its pop-up; shot 74 from frames already rendered; the props' picks; the price; two bells; what the prop shots leave out (agent; open for the human)
+
+- **The gatefold opens like a lid** (production log 67): its gutter lies across the view, the near panel carries the
+  library's pocket and card, the far panel the world as print. **The pop-up stands on the panel it is printed on**,
+  so the card stays in view in front of it and the Author can stand "small at the edge of the gatefold" (shot 67)
+  beside the card. A first build stood the world on the near panel, over the card.
+- **The pop-up is the cover cut into sheets** (`scripts/gatefold_art.py`): nothing new is painted. The tower, the
+  lectern and the crystal are cut where the cover differs from its clean plate; the land is the clean plate cut
+  along three ridges. Shots 65 and 67 are typed W in the timing map and are rendered plainly in Eevee with the
+  other objects: the pop-up is paper on a table, the world seen from outside. Open for the human: the look layer
+  still treats them as world shots (`config/look.json` depth 1), to be settled at M5.
+- **The lifted page of shot 64 is not blown back in shot 65**: the lectern in the pop-up is one flat sheet with its
+  book open. Open for the human.
+- **Shot 74 is put together from frames already rendered** (`scripts/pullback.py`): the Overture's move run
+  backwards, from the belfry where shot 73 hangs to the cover, is the pull-back out of the world; its last frame is
+  the cover, which is also the print inside the sleeve, so the world "flattens into the printed gatefold" in a
+  dissolve between two pictures of the same thing. Nothing is stretched or re-timed in the music; the clouds and
+  the land simply run backwards.
+- **Shot 75's light goes down to a quarter** in the render; the edit's own grade (`config/look.json`, `outro`)
+  takes it the rest of the way.
+- **The props are the agent's picks** (`config/picks.json`), as the walk poses are. The crane the image model gave
+  is a treadwheel crane, which suits the painted world better than a steel one; two stand by the tower and are
+  laid from the foot up.
+- **The price on the tags is `$9.99`**, the same on all four boxes (`config/sleeve.json` `tag_25`). The brief asks
+  for price tags and gives no price; a tag without one read as a luggage label. It is the one thing on screen whose
+  wording is the agent's. Open for the human.
+- **Shot 25 has no shelf**: the four boxes stand in a row on the open book, the library's bookcases behind them,
+  and close up into a row. A shelf of the bookcase would have had to be emptied of its painted books.
+- **Shot 73 has two bells**, because the key picture has two, each in its arch. They are painted out of the
+  picture (`scripts/unbell.py`) and hung as cards in the two openings, swinging against each other, one way in two
+  pulses. The bell cards hang lower than the painted arches' heads: the built openings end where the lintel begins.
+- **Shot 33 is one view** (the brief: "cut every 4 bars, or drop this shot if the Oath ends sooner"; it is 76
+  frames in the take): the tower from below, three cloths let down one after another, the Founder a small card in
+  the belfry's arch.
+- **Two painted sleeves rejected** on the guardrails (production log 67), both the agent's reading: a scrawl that
+  looks like a signature, and a lone peak.

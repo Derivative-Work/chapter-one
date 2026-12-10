@@ -292,3 +292,29 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | repaint_book_thin (refs: archive/m4/book_plate_v2/plate_f0001.png, set_library) | 1108 | 1536×864 | `assets/gen/stills/repaint_book_thin/repaint_book_thin_s1108.png` | 112.0 | 2026-12-10T12:23:28-05:00 |
 | repaint_book_thin (refs: archive/m4/book_plate_v2/plate_f0001.png, set_library) | 1109 | 1536×864 | `assets/gen/stills/repaint_book_thin/repaint_book_thin_s1109.png` | 96.5 | 2026-12-10T12:25:04-05:00 |
 | repaint_book_thin (refs: archive/m4/book_plate_v2/plate_f0001.png, set_library) | 1110 | 1536×864 | `assets/gen/stills/repaint_book_thin/repaint_book_thin_s1110.png` | 96.2 | 2026-12-10T12:26:41-05:00 |
+| prop_bell (refs: concept_cover) | 1108 | 1024×1280 | `assets/gen/stills/prop_bell/prop_bell_s1108.png` | 76.1 | 2026-12-10T14:41:57-05:00 |
+| prop_bell (refs: concept_cover) | 1109 | 1024×1280 | `assets/gen/stills/prop_bell/prop_bell_s1109.png` | 73.2 | 2026-12-10T14:43:11-05:00 |
+| prop_bell (refs: concept_cover) | 1110 | 1024×1280 | `assets/gen/stills/prop_bell/prop_bell_s1110.png` | 66.3 | 2026-12-10T14:44:17-05:00 |
+| prop_banner (refs: concept_cover) | 1108 | 768×1536 | `assets/gen/stills/prop_banner/prop_banner_s1108.png` | 63.4 | 2026-12-10T14:45:20-05:00 |
+| prop_banner (refs: concept_cover) | 1109 | 768×1536 | `assets/gen/stills/prop_banner/prop_banner_s1109.png` | 60.1 | 2026-12-10T14:46:20-05:00 |
+| prop_banner (refs: concept_cover) | 1110 | 768×1536 | `assets/gen/stills/prop_banner/prop_banner_s1110.png` | 60.1 | 2026-12-10T14:47:21-05:00 |
+| prop_scaffold (refs: concept_cover) | 1108 | 1280×1280 | `assets/gen/stills/prop_scaffold/prop_scaffold_s1108.png` | 76.1 | 2026-12-10T14:48:37-05:00 |
+| prop_scaffold (refs: concept_cover) | 1109 | 1280×1280 | `assets/gen/stills/prop_scaffold/prop_scaffold_s1109.png` | 74.1 | 2026-12-10T14:49:51-05:00 |
+| prop_scaffold (refs: concept_cover) | 1110 | 1280×1280 | `assets/gen/stills/prop_scaffold/prop_scaffold_s1110.png` | 74.1 | 2026-12-10T14:51:05-05:00 |
+| prop_crane (refs: concept_cover) | 1108 | 1280×1280 | `assets/gen/stills/prop_crane/prop_crane_s1108.png` | 77.1 | 2026-12-10T14:52:22-05:00 |
+| prop_crane (refs: concept_cover) | 1109 | 1280×1280 | `assets/gen/stills/prop_crane/prop_crane_s1109.png` | 74.2 | 2026-12-10T14:53:36-05:00 |
+| prop_crane (refs: concept_cover) | 1110 | 1280×1280 | `assets/gen/stills/prop_crane/prop_crane_s1110.png` | 74.1 | 2026-12-10T14:54:50-05:00 |
+| prop_conveyor (refs: concept_cover) | 1108 | 1536×768 | `assets/gen/stills/prop_conveyor/prop_conveyor_s1108.png` | 68.5 | 2026-12-10T14:55:59-05:00 |
+| prop_conveyor (refs: concept_cover) | 1109 | 1536×768 | `assets/gen/stills/prop_conveyor/prop_conveyor_s1109.png` | 66.2 | 2026-12-10T14:57:05-05:00 |
+| prop_conveyor (refs: concept_cover) | 1110 | 1536×768 | `assets/gen/stills/prop_conveyor/prop_conveyor_s1110.png` | 65.7 | 2026-12-10T14:58:11-05:00 |
+| prop_box (refs: concept_cover) | 1108 | 1024×1024 | `assets/gen/stills/prop_box/prop_box_s1108.png` | 63.3 | 2026-12-10T14:59:14-05:00 |
+| prop_box (refs: concept_cover) | 1109 | 1024×1024 | `assets/gen/stills/prop_box/prop_box_s1109.png` | 57.1 | 2026-12-10T15:00:11-05:00 |
+| prop_box (refs: concept_cover) | 1110 | 1024×1024 | `assets/gen/stills/prop_box/prop_box_s1110.png` | 57.1 | 2026-12-10T15:01:08-05:00 |
+| bin_sleeve_1 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_1/bin_sleeve_1_s1108.png` | 33.1 | 2026-12-10T15:01:41-05:00 |
+| bin_sleeve_2 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_2/bin_sleeve_2_s1108.png` | 31.2 | 2026-12-10T15:02:13-05:00 |
+| bin_sleeve_3 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_3/bin_sleeve_3_s1108.png` | 31.1 | 2026-12-10T15:02:44-05:00 |
+| bin_sleeve_4 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_4/bin_sleeve_4_s1108.png` | 31.1 | 2026-12-10T15:03:15-05:00 |
+| bin_sleeve_5 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_5/bin_sleeve_5_s1108.png` | 31.1 | 2026-12-10T15:03:46-05:00 |
+| bin_sleeve_6 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_6/bin_sleeve_6_s1108.png` | 31.1 | 2026-12-10T15:04:17-05:00 |
+| bin_sleeve_7 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_7/bin_sleeve_7_s1108.png` | 32.1 | 2026-12-10T15:04:49-05:00 |
+| bin_sleeve_8 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_8/bin_sleeve_8_s1108.png` | 35.2 | 2026-12-10T15:05:24-05:00 |
