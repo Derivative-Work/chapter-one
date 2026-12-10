@@ -696,8 +696,12 @@ if KEYF:  # the lectern and the orb are behind every later key camera
     bpy.data.objects.remove(fg)
     fg = None
 lands = wc.relief("land", land, PMK, K, 1.0, n=int(KV.get("grid", 360)), mirror=float(KV.get("mirror", 0.04)))
-if KV.get("under"):  # a gap in the relief shows dark land, not the white world
-    wc.grid_plane("under", 4000, 4000, 2, 2, wc.flat_mat("under", tuple(float(v) for v in KV["under"].split(",")), emit=1.0)).location = (0, -2000, VALLEY - 40)
+if KV.get("under"):
+    # a gap in the relief shows dark land, not the white world. Seen by the camera only: a plane that also stood
+    # between the strokes and the white world's light from below left them lit from above, and their relief showed
+    under = wc.grid_plane("under", 4000, 4000, 2, 2, wc.flat_mat("under", tuple(float(v) for v in KV["under"].split(",")), emit=1.0))
+    under.location = (0, -2000, VALLEY - 40)
+    under.visible_shadow = under.visible_diffuse = under.visible_glossy = under.visible_transmission = under.visible_volume_scatter = False
 front, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [tower] + ([fg] if fg else []), PMK, K,
                          ROOT / f"assets/gen/cutouts/ext_key{KEYF}_land_plate.png", seamless=True, hiders=[lands[k_] for k_ in ("0", "1") if k_ in lands],
                          wide=[fg] if fg and "grow_fg" in KV else (), wide_grow=int(KV.get("grow_fg", 16)))

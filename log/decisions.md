@@ -794,3 +794,13 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   along itself from its foot, so what hangs comes after what it hangs from.
 - **The hires' cut-out is cleaned once more** (`fig_hire_tight`) and the two shots made with it are rendered
   again; shot 38 (the mirror hall) keeps `fig_hire_bare`: against the hall's white the rim does not show.
+
+## 40. 2026-12-10 — A stroked frame before a stroked move (agent)
+
+- **A change to a stroked set is tried on one stroked frame before the move is rendered** (production log 69). The
+  bare tests (`strokes=0`, a minute each beside the queue) show geometry, paint and timing; they cannot show what a
+  change does to the strokes' light. The plane under the land passed three bare tests and cost a quarter of an hour
+  of wrongly lit frames.
+- **The Overture's first 180 frames are replaced** though the human had seen and liked the move: the stain and the
+  dashed line were faults the human had not been shown close up, and the rest of the picture is stroked as it was
+  (same seeds). The frames as the human saw them are kept in `archive/m4/ext_s34a_stain/`. Open for the human.

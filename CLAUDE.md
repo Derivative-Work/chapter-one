@@ -78,7 +78,10 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   Behind an object, each surface carries on with its own paint (`world_common.own_plate`, `rows_fill`), never one
   fill for all; what a mirror or a glass floor shows is built behind it (decisions 29; human interventions 30). An object the camera leaves behind or a shot hides gets a wider hole in
   the paint behind it (`layers(wide=)`, `grow_fg=`), and anything added to a projected set hangs nearer than the
-  set's unseen backs, which carry the wrong paint without showing it (decisions 39). **Outside** (decisions 26): the approved cover is the
+  set's unseen backs, which carry the wrong paint without showing it (decisions 39). Whatever is added to a stroked
+  set and is not paint (a backing plane, a catch-all under the land) is seen by the camera only: anything that stands
+  between the strokes and the white world shades them, and a bare test (`strokes=0`) cannot show it: render one
+  stroked frame before a move (production log 69). **Outside** (decisions 26): the approved cover is the
   exterior's first key frame and is projected as it is, on a set fitted to its camera (`config/exterior_fit.json`);
   the land is one height field, and each key camera gets a relief of what it sees (`world_common.relief`); a long
   move is cut into phases, each re-keyed from a repaint of the phase before and dissolved at the joins

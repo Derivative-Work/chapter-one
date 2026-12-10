@@ -1754,3 +1754,41 @@ Three faults the human named after production log 50's moves; the reasons and th
   in shot 50 the queue bunches at the tower's foot, and a patch of the meadow left of the tower is brighter than
   the rest (the crystal's glow in the cover's paint); in shot 72 some books show their covers upside down as they
   tumble; in shot 52 the crystals pass through the box's bow as they fall in.
+
+## 69. 2026-12-10 — M4: the fixes rendered: shots 29, 30, 42, 50, 53, 74 and the Overture's first phase (GPU: about 50 min of Cycles renders, of which about 15 min wasted on a wrongly lit pass)
+
+- **Shots 29 and 30, the hires without their rim** (`scratch/fix_batch.sh`: production log 68's commands with
+  `fig_hire_tight` for `fig_hire_bare` and `fig_hire_close`; peaks 17,152 and 11,401 MB). Looked at: the rim is
+  gone, and two specks stand above every head (islands of 53 and 21 px left in the cut-out). The cut-out's largest
+  part alone is kept → `assets/gen/cutouts/fig_hire_tight2.png`, and both shots rendered a third time with it
+  (`scratch/fix7_batch.sh`; peaks 17,169 and 11,725 MB) → `renders/m4/library/s29_…`, `s30_…`,
+  `review/m4/library_s29_move.mp4`, `library_s30_move.mp4` and sheets. The second pass is in
+  `archive/m4/library_s29_v2/`, `library_s30_v2/`.
+- **Shot 42, the constellations whole**: production log 68's command with `star_dist=36` (`scratch/fix2_batch.sh`;
+  peak 7,806 MB) → `renders/m4/exterior/s42_…`, `review/m4/ext_s42_move.mp4`, `.jpg`.
+- **Shot 53, the cranes built in their own order**: production log 68's command with
+  `crane_order=assets/gen/code/crane_grow_order.png` (`scratch/fix4_batch.sh`; peak 7,895 MB) →
+  `renders/m4/exterior/s53_…`, `review/m4/ext_s53_move.mp4`, `.jpg`.
+- **The Overture's first phase, shot 50 and shot 74**:
+  - **A first pass came out wrongly lit** (`scratch/fix3b_batch.sh`, 16:13 to 16:28; peaks 19,176 and 18,397 MB):
+    the strokes on the tower and the sky showed their relief, pale flecks and swirls in place of the courses of
+    stone. The dark plane put under the land (`under=`) stood between the strokes and the white world's light from
+    below, so they were lit from above only. The bare tests could not show it: without strokes nothing takes the
+    world's light. The plane is now seen by the camera only (no shadow, diffuse, glossy or transmission rays); one
+    stroked frame was rendered to see it before anything else (`scratch/fix6_batch.sh`: `… still … frames=100 tag=tlit`,
+    peak 14,665 MB: the look of the first render, without the stain and the line). The wrongly lit frames, logs
+    and the review files made from them are in `archive/m4/ext_under_lit/`.
+  - **Rendered again** (`scratch/fix7_batch.sh`, 16:33 to 16:51):
+    `scripts/capped.sh 22 blender -b --python blender/set_exterior.py -- anim paint=assets/gen/stills/concept_cover/concept_cover_v3_s1110.png clean=assets/gen/stills/ext_cover_clean/ext_cover_clean_s1108.png q=0.85 seen=1,180 range=1,180 res=960x540 spp=16 grow_fg=16 mirror=0.006 under=0.05,0.05,0.02 tag=s34a`
+    (peak 19,121 MB), then `.venv/bin/python -I scripts/join_phases.py renders/m4/exterior/frames s34 s34a:1-180 s34b:150-400 s34c:370-588`
+    (phases b and c are as they were) → `renders/m4/exterior/frames/s34_0001…0588.png`, `review/m4/ext_s34_move.mp4`, `.jpg`;
+    shot 50: production log 68's command with `grow_fg=16 mirror=0.006 under=0.05,0.05,0.02` (peak 18,287 MB) →
+    `renders/m4/exterior/s50_…`, `review/m4/ext_s50_move.mp4`, `.jpg`; shot 74: `.venv/bin/python -I scripts/pullback.py`
+    → `renders/m4/gatefold/s74_0001…0492.png`, `review/m4/gatefold_s74_move.mp4`, `.jpg`. `scripts/m4_ext34.sh`'s
+    first-phase line carries the three options now.
+  - What they replace: `archive/m4/ext_s34a_stain/` (the first phase and the joined frames 1 to 180 as the human
+    saw them), `ext_s50_v1/`, `gatefold_s74_v1/`.
+- **Looked at, every sheet, and frame 100 beside the first render**: the stain, the dashed line and the fleck are
+  gone; the tower, the sky and the land are stroked as before; the lectern and the crystal in the first frame are
+  as before. **Every W and O shot of the shot list now has a render** (64 shots: 58 W, 6 O; shots 3 and 4 are
+  `ext_s34`, shot 7 is `stair_repaint_move`).

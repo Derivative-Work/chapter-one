@@ -11,7 +11,7 @@ D=renders/m4/exterior; L=log/render_logs
 # The roof's far half is built from the first frame (human interventions 31, 32): the cover's painter left it out, so
 # the world's first frame differs from the cover under the eaves, to either side of the belfry (far=0 leaves it out).
 $B still $A $Q seen=1,180 res=2160x2160 lens=35 spp=48 frames=1 tag=cover > $L/ext_cover.log 2>&1; echo "cover $?"
-$B anim $A $Q seen=1,180 range=1,180 $RES spp=16 tag=s34a > $L/ext_s34a.log 2>&1; echo "a $?"
+$B anim $A $Q seen=1,180 range=1,180 $RES spp=16 grow_fg=16 mirror=0.006 under=0.05,0.05,0.02 tag=s34a > $L/ext_s34a.log 2>&1; echo "a $?"
 $B anim key=150 paint=assets/gen/cutouts/repaint_ext_b_matched.png clean=$D/srcB_tower_f0150.png $Q seen=150,400 range=150,400 $RES spp=16 tag=s34b > $L/ext_s34b.log 2>&1; echo "b $?"
 $B anim key=370 paint=assets/gen/cutouts/repaint_ext_c_matched.png clean=$D/srcC_tower_f0370.png $Q seen=370,588 range=370,588 $RES spp=16 tag=s34c > $L/ext_s34c.log 2>&1; echo "c $?"
 mkdir -p $D/frames && mv $D/s34?_[0-9][0-9][0-9][0-9].png $D/frames/
