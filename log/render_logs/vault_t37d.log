@@ -1,0 +1,26 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_vault_room_plate: background paint on the object 5.87 % of it, object paint on the background 4.06 %; the object covers 33.5 % of the picture
+/home/antiai-aiclub/Projects/chapter-one/blender/set_vault.py:221: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:08.978  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "vault_paint.blend"
+built: 98 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:10.726  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0001.png
+00:11.896  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0040.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0040.png
+00:13.545  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0062.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0062.png
+00:14.964  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0090.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0090.png
+00:16.603  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0120.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0120.png
+00:17.672  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0162.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t37d_f0162.png
+
+Blender quit
+capped.sh: peak RSS 1448 MB

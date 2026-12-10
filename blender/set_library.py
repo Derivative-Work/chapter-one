@@ -264,13 +264,92 @@ if PAINT:
             ob.location.z = z0 + dz * t * t * (3 - 2 * t)
             ob.keyframe_insert("location", frame=f)
 
+    CARDS = []
     for i, spec in enumerate(t for t in KV.get("cards", "").split("/") if t):  # more cards: <cut-out>,x,y,z,height[,sway degrees[,rise metres,from frame,to frame]]
         nm, *v = spec.split(",")
-        ob = wc.figure(f"card_{i}", ROOT / f"assets/gen/cutouts/{nm}.png", float(v[3]), tuple(float(t) for t in v[:3]), START[0])
+        ob = wc.figure(f"card_{i}", ROOT / f"assets/gen/cutouts/{nm}.png", float(v[3]), tuple(float(t) for t in v[:3]), START[0], n=int(KV.get("card_n", 180)))  # card_n: a finer outline for a close-up
+        CARDS.append((ob, float(v[3]) * ob.data.materials[0].node_tree.nodes["Image Texture"].image.size[0] / ob.data.materials[0].node_tree.nodes["Image Texture"].image.size[1], float(v[3])))
         if len(v) > 4 and float(v[4]):
             sway(ob, float(v[4]))
         if len(v) > 7:
             rise(ob, float(v[5]), float(v[6]), float(v[7]))
+        for t in KV.get("dim", "").split("/"):  # dim=<card>:<from frame>:<to frame>:<strength>/...: a card's own light goes down (or up) to that strength
+            if t and int(t.split(":")[0]) == i:
+                f0, f1, to = (float(x_) for x_ in t.split(":")[1:])
+                em = next(n_ for n_ in ob.data.materials[0].node_tree.nodes if n_.type == "EMISSION")
+                for f in range(1, S.frame_end + 1):
+                    u = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
+                    em.inputs["Strength"].default_value = 1 + (to - 1) * u * u * (3 - 2 * u)
+                    em.inputs["Strength"].keyframe_insert("default_value", frame=f)
+        for t in KV.get("fill", "").split("/"):  # fill=<card>:<from frame>:<to frame>/...: the card's picture comes in piece by piece, in the order its <cut-out>_order.png gives (grey: black first, white last)
+            if t and int(t.split(":")[0]) == i:
+                f0, f1 = (float(x_) for x_ in t.split(":")[1:])
+                nt = ob.data.materials[0].node_tree
+                mix = next(n_ for n_ in nt.nodes if n_.type == "MIX_SHADER")
+                src = mix.inputs[0].links[0].from_socket
+                when, less, mul = (nt.nodes.new(k) for k in ("ShaderNodeTexImage", "ShaderNodeMath", "ShaderNodeMath"))
+                when.image, when.extension, when.interpolation = wc.load(ROOT / f"assets/gen/cutouts/{nm}_order.png"), "CLIP", "Closest"
+                when.image.colorspace_settings.name = "Non-Color"
+                if src.node.inputs["Vector"].links:
+                    nt.links.new(src.node.inputs["Vector"].links[0].from_socket, when.inputs["Vector"])
+                less.operation, mul.operation = "LESS_THAN", "MULTIPLY"
+                nt.links.new(when.outputs["Color"], less.inputs[0])
+                nt.links.new(src, mul.inputs[0])
+                nt.links.new(less.outputs[0], mul.inputs[1])
+                nt.links.new(mul.outputs[0], mix.inputs[0])
+                for f in range(1, S.frame_end + 1):
+                    less.inputs[1].default_value = 1.01 * min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
+                    less.inputs[1].keyframe_insert("default_value", frame=f)
+        for t in KV.get("pop", "").split("/"):  # pop=<card>:<from frame>:<to frame>/...: a pop-up card unfolds off the page, from lying on it to standing
+            if t and int(t.split(":")[0]) == i:
+                f0, f1 = (int(x_) for x_ in t.split(":")[1:])
+                for f in range(1, S.frame_end + 1):
+                    u = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0) - 1
+                    e = 1 + 2.70158 * u ** 3 + 1.70158 * u ** 2  # it overshoots a little and settles, as stiff paper does
+                    ob.rotation_euler.x = math.radians(24 + 66 * e)
+                    ob.scale.y = 0.3 + 0.7 * e  # folded on the page it is a third as long: it must not reach past the book's head
+                    ob.keyframe_insert("rotation_euler", frame=f)
+                    ob.keyframe_insert("scale", frame=f)
+    # books=<n>,<card>,<from frame>,<to frame>/...: book n of scripts/covers.py flies to that card's hands (shots 29, 30);
+    # hands=<across>,<up>: where a card's hands are, as parts of its picture's width and height.
+    # open=<book>,<from frame>,<to frame>: that book's cover swings open on its spine, on the one page inside.
+    BOOKS, BH = [], float(KV.get("book_h", 0.27))
+    HX, HY = (float(t) for t in KV.get("hands", "0.12,0.69").split(","))
+    bpy.context.view_layer.update()
+    for j, spec in enumerate(t for t in KV.get("books", "").split("/") if t):
+        n, ci, f0, f1 = (int(t) for t in spec.split(","))
+        holder, hw, hh = CARDS[ci]
+        rest = holder.matrix_world @ Vector(((HX - 0.5) * hw, HY * hh - BH * 0.3, 0.03 + 0.002 * j))  # held a third of the way up its height, just this side of the hands
+        book = wc.figure(f"book_{j}", ROOT / f"assets/gen/code/book_{n}.png", BH, tuple(rest), START[0], n=8)
+        yaw, src = book.rotation_euler.z, Vector((-3.7, 1.0 - 0.3 * (j % 3), 1.7 + 0.3 * (j % 2)))  # from behind the left bookcase's face: off the shelves, unseen until it flies
+        for f in range(1, S.frame_end + 1):
+            t = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
+            e = 1 - (1 - t) ** 2  # fast off the shelf, slowing into the hands
+            book.location = src.lerp(rest, e) + Vector((0, 0, 0.45 * math.sin(math.pi * t)))
+            book.rotation_euler = (math.radians(90) + 0.7 * (1 - e), 1.6 * (1 - e), yaw + 9.42 * (1 - e))  # it tumbles and comes to rest upright, its cover to the camera
+            book.keyframe_insert("location", frame=f)
+            book.keyframe_insert("rotation_euler", frame=f)
+        BOOKS.append((book, rest, yaw))
+    if KV.get("open"):
+        j, f0, f1 = (int(t) for t in KV["open"].split(","))
+        book, rest, yaw = BOOKS[j]
+        bw = BH * 600 / 840
+        back = Vector((math.sin(yaw), math.cos(yaw), 0))  # away from the camera, along the floor
+        page = wc.figure("book_page", ROOT / "assets/gen/code/book_page.png", BH, tuple(rest + back * 0.004), START[0], n=8)
+        lining = wc.figure("book_lining", ROOT / "assets/gen/code/book_blank.png", BH, tuple(rest + back * 0.0015), START[0], n=8)
+        spine = bpy.data.objects.new("book_spine", None)
+        S.collection.objects.link(spine)
+        spine.location, spine.rotation_euler = rest - Vector((math.cos(yaw), -math.sin(yaw), 0)) * (bw / 2), (0, 0, 0)
+        bpy.context.view_layer.update()
+        for o in (book, lining):
+            o.animation_data_clear()
+            o.location, o.rotation_euler = (rest if o is book else rest + back * 0.0015), (math.radians(90), 0, yaw)
+            bpy.context.view_layer.update()
+            o.parent, o.matrix_parent_inverse = spine, spine.matrix_world.inverted()
+        for f in range(1, S.frame_end + 1):
+            t = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
+            spine.rotation_euler.z = -math.radians(158) * t * t * (3 - 2 * t)  # its fore-edge comes toward the camera and round to the left
+            spine.keyframe_insert("rotation_euler", frame=f)
     if KV.get("glow"):  # a soft light: glow=x,y,z,radius,strength glow_rgb=r,g,b [glow_rise=metres,from,to] [glow_to=strength,from,to]
         gv = [float(t) for t in KV["glow"].split(",")]
         g_ob = wc.glow("glow", tuple(gv[:3]), gv[3], colour=tuple(float(t) for t in KV.get("glow_rgb", "1.0,0.9,0.62").split(",")), strength=gv[4], toward=START[0])

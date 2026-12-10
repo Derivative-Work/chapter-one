@@ -1515,3 +1515,72 @@ Three faults the human named after production log 50's moves; the reasons and th
   plain; a turning page is a stiff sheet and does not curl (brief, shot 35: "starts to curl"); the Founder's hand
   keeps a thin blue rim of its painted shadow.
   **Sent to the human:** the eight moves.
+
+## 65. 2026-12-10 — M4: the pop-ups on the lectern book (shots 10, 12, 14, 16, 39); the Founder's and the Author's close shots (9, 23, 27, 62, 70); code-made pieces for the shots still to render (GPU, about 70 min of renders)
+
+- **Five library shots**, one queue, one Blender at a time (`scratch/lib_batch3.sh`, a git-ignored queue; every shot is
+  `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 dens=40 bake=1 … paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png > log/render_logs/library_s<shot>.log`;
+  frames in `renders/m4/library/s<shot>_0001…`; each set to the master at its place in the song →
+  `review/m4/library_s<shot>_move.mp4`, sheet `.jpg`):
+  - **Shot 9** (the Author at the lectern): `tag=s9 n=95 shot=9 fig=fig_author fig_sway=0.6` (peak RSS 16,990 MB; song time 38.792 s).
+  - **Shot 23** (the Founder's bust beside the crystal on the book): `tag=s23 n=61 shot=23 cards=fig_founder_bust_bare,-0.28,0.36,1.12,0.66/popup_crystal_tight,0.12,0.0,1.228,0.36 glow=0.12,-0.06,1.478,0.4,0.32 glow_rgb=1.0,0.82,0.5 view=0.05,-1.7,1.62,-0.08,0.2,1.52/0.02,-1.35,1.6,-0.08,0.2,1.52 lens=45` (14,119 MB; 88.125 s).
+  - **Shot 27** (the hand lifts the crystal off its plinth): `tag=s27 n=76 shot=27 cards=popup_plinth,0.073,0.0,1.225,0.136/popup_orb,0.073,-0.01,1.3535,0.2025,0,0.42,20,60/fig_founder_hand_bare,0.235,-0.03,1.3405,0.2,0,0.42,20,60 glow=0.073,-0.06,1.455,0.4,0.32 glow_rise=0.42,20,60 glow_rgb=1.0,0.82,0.5 view=0.05,-1.6,1.6,0.1,0.1,1.42/0.05,-1.5,1.7,0.1,0.1,1.75 lens=40` (14,119 MB; 103.167 s).
+  - **Shot 62** (the Author's bust under the lamp): `tag=s62 n=107 shot=62 cards=fig_author_bust_bare,0.05,0.42,1.08,0.7,0.6 glow=0.0,0.3,2.0,0.55,0.3 view=0.25,-1.5,1.62,0.05,0.42,1.6/0.18,-1.2,1.62,0.05,0.42,1.61 lens=50` (13,959 MB; 251.458 s).
+  - **Shot 70** (the crystal held high, brighter): `tag=s70 n=38 shot=70 fig=fig_founder_arms_bare fig_x=-0.4 fig_y=-0.75 fig_h=2.25 cards=popup_orb,-0.46,-0.76,2.1,0.24 glow=-0.46,-0.8,2.22,0.7,0.45 glow_to=0.9,1,30 glow_rgb=1.0,0.85,0.55 view=-0.15,-2.5,1.7,-0.3,0,1.95/-0.2,-2.2,1.7,-0.3,0,2.0 lens=24` (17,190 MB; 273.5 s).
+- **Shots 23 and 27 rendered twice.** In the first renders the cards on the book stood 38 mm inside the page (card feet
+  at z 1.19; the page's surface at y = 0 is z 1.228), and the crystal floated 2 cm over its plinth (the split,
+  `scripts/orb.py`, cuts away the plinth's top face). Feet raised to the page (1.225 and 1.228), the orb's foot set
+  0.1285 m above the plinth's. The first renders and their review files are in `archive/m4/library_s23_sunk/` and
+  `archive/m4/library_s27_sunk/`.
+- **The pop-ups** (shots 10, 12, 14, 16 and 39; queue `scratch/lib_batch4.sh`, same command, all with
+  `view=0.05,-1.75,1.65,0.0,0.1,1.42/0.03,-1.45,1.62,0.0,0.1,1.42 lens=45` but shot 39):
+  - New options in `blender/set_library.py`: `pop=<card>:<from>:<to>` (a card lying flat on the page stands up, a
+    little past upright and back; it is short while it lies, so it does not reach past the book's head),
+    `dim=<card>:<from>:<to>:<strength>` (its light is turned down), `fill=<card>:<from>:<to>` (a card that shows
+    piece by piece, in the order a second grey picture `<cut-out>_order.png` gives), `card_n=` (how finely a card's
+    outline is cut).
+  - **Shot 10** (the crystal stands up, its light comes on): `tag=s10 n=127 shot=10 cards=popup_crystal_tight,0.05,0.0,1.228,0.36 pop=0:10:34 glow=0.0,-0.06,1.478,0.4,0.0 glow_to=0.34,24,60 glow_rgb=1.0,0.82,0.5` (14,308 MB; 42.75 s).
+  - **Shot 12** (the hall of gold): `tag=s12 n=42 shot=12 cards=popup_gold_hall_bare,0.0,0.0,1.228,0.31 pop=0:4:22` (14,298 MB; 52.125 s).
+  - **Shot 14** (the mirror): `tag=s14 n=31 shot=14 cards=popup_mirror_bare,0.0,0.0,1.228,0.42 pop=0:3:18` (14,441 MB; 56.292 s).
+  - **Shot 16** (the glass rises out of the page, the voice lights in it): `tag=s16 n=138 shot=16 cards=popup_glass,0.0,0.0,0.79,0.42,0,0.438,8,60 glow=0.0,-0.05,1.008,0.28,0.0 glow_rise=0.438,8,60 glow_to=0.22,36,70 glow_rgb=1.0,0.8,0.45` (14,414 MB; 61.708 s).
+  - **Shot 39** (the voice leaves the glass, the glass goes dull): `tag=s39 n=184 shot=39 cards=popup_glass_empty,0.0,0.0,1.228,0.42/popup_voice,-0.005,-0.01,1.3776,0.1374,0,0.9,16,150 dim=0:70:170:0.3 glow=-0.005,-0.05,1.446,0.28,0.22 glow_rise=0.9,16,150 glow_rgb=1.0,0.8,0.45 view=0.03,-1.45,1.62,0.0,0.1,1.42/0.03,-1.3,1.62,0.0,0.1,1.44 lens=45` (13,592 MB; 150.0 s).
+  - Cut-outs for them: `.venv/bin/python -I scripts/cutouts.py assets/gen/stills/popup_<n>/popup_<n>_s1108.png popup_<n> 28 soft=1`
+    for `gold_hall`, `mirror` and `glass`; `scripts/popup_trim.py` (new) takes the painted cast shadows off the first
+    two → `assets/gen/cutouts/popup_gold_hall_bare.png`, `popup_mirror_bare.png`; `scripts/glass_split.py` (new) takes
+    the voice out of the glass → `popup_voice.png`, `popup_glass_empty.png`, `review/m4/glass_split.jpg`.
+  - Bare tests (no strokes, 6 to 8 GB cap, beside the queue): `log/render_logs/library_t10a`, `t10b`, `t12a`, `t14a`,
+    `t16a`, `t39a.log`.
+- **Looked at, every sheet.** Kept faults: in shot 70 the crystal hovers between the Founder's raised fists, not in a
+  hand; in shots 12 and 14 the lying card shows as a dark fleck on the page before it stands; in shot 39 the voice,
+  once out of the glass, has a pale ragged halo.
+- **Made by code for the shots still in the queue** (decisions 36; each a script with its own check sheet):
+  - `scripts/orb_windows.py` → `assets/gen/cutouts/popup_orb_windows.png`, `popup_orb_windows_order.png`,
+    `review/m4/orb_windows.jpg`: 269 lit windows on the crystal's near half, each with a head-and-shoulders
+    shadow, and the order they light in (shot 36; seed `m4_windows`).
+  - `scripts/coins.py` → `assets/gen/cutouts/coin_0…7.png`, `assets/gen/code/coin_strip.png`, `review/m4/coins.jpg`:
+    loose coins found in the vault's own repaint by colour, and a strip of them that wraps (shots 28, 71; seed
+    `m4_coins`).
+  - `scripts/scales.py` → `assets/gen/code/scales.png`, `review/m4/scales.jpg`: a strip of blue-black scales for the
+    coils under the gold (shot 37).
+  - `scripts/covers.py` → `assets/gen/code/book_0…3.png`, `book_page.png`, `book_blank.png`, `book_album.png`,
+    `review/m4/books.jpg`: the four books of shot 29 (titles and authors from `config/sleeve.json` `books_29`), the
+    page of shot 30 (`page_30`) and the book's own cover (shot 72).
+  - `scripts/underdrawing.py` → `assets/gen/code/page_chapter_two.png`, `review/m4/page_chapter_two.jpg`: the page
+    under the turned one in the coda (shot 77a).
+  - `scripts/constellations.py` → `assets/gen/code/constellations.png`, `constellations_order.png`,
+    `review/m4/constellations.jpg`: four figures of stars joined by brushed lines (the four wonders), and the order
+    the lines are laid in (shot 42).
+  - `scripts/counter.py` → `assets/gen/code/counter_51/counter_0001…0077.png`, `review/m4/counter_51.jpg`: the number
+    that climbs on the tower-top's cloth, from `config/sleeve.json` `counter_51` (shot 51).
+  - `.venv/bin/python -I scripts/derim.py assets/gen/cutouts/fig_hire.png fig_hire_close reach=26 grey=16 floor=105`
+    → `assets/gen/cutouts/fig_hire_close.png`: the hire for shot 30's close-up, without the grey rim under the arms.
+- **Set options added for those shots** (bare tests looked at; the stroked renders are logged when they are done):
+  `blender/set_library.py` `books=`, `hands=`, `book_h=`, `open=` (shots 29, 30; tests `library_t29a…c`, `t30a`,
+  `t30b`), `fill=` (shot 36; `t36a`); `blender/set_book.py` shot 77a (the page turns right over onto the read side;
+  `book_t77aa`, `t77ab`); `blender/set_vault.py` `shot=28|37|71` (the door, the pour of coins, the coils; `vault_t28a`,
+  `t71a`, `t37a…d`); `blender/set_mirror.py` `cards=` (shot 38; `mirror_t38a`); `blender/set_exterior.py`
+  `extra=stars|books|gold` on shot 6's key frame (shots 42, 72, 69; `ext_t42a`, `t42b`, `t72a`, `t72b`, `t69a…e`),
+  `sub=` and `queue=` on the cover's (shot 50; `ext_t50a…c`); `blender/set_towertop.py` `slide_seq=` (shot 51;
+  `towertop_t51a`) and the synthesizer as the figure in the pool (shot 49; `towertop_t49a`).
+- **Six prop pictures asked for** (`config/stills.json` stage `props2`: a bell, a banner, a bay of scaffolding, a
+  crane, a conveyor belt, a box with a blank tag), queued between the library's renders and the vault's.

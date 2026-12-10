@@ -680,3 +680,38 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   onto the unread side, landing on "spoilers!" (frame 11), the Founder's hand coming down flat with it. The shut
   cover is plain dark red.
 - **The page's heading** is "CHAPTER ONE" alone (`config/sleeve.json` `page_5`), in the slide's uncial.
+
+## 36. 2026-12-10 — What code makes and what the paint model makes in the later shots; moving things in bare paint; three shots share a key frame; the authors' names on the four books (agent; open for the human)
+
+- **Made by code, not by the paint model** (production log 65): what has to be exact, in step with the music, or
+  lettered. The crystal's windows (shot 36) light one by one in a fixed order; the constellations (shot 42) draw line
+  by line; the number (shot 51) climbs frame by frame; the four books (shot 29), the page (shot 30) and the book's
+  own cover (shot 72) carry words, and every word on screen comes from code. The loose coins (shots 28, 71) are cut
+  from the vault's own repaint, so they are its paint; the coils' scales (shot 37) and the page under the turned
+  one (shot 77a) are drawn by code in the painting's colours. Each has a check sheet in `review/m4/`.
+- **The authors' names** are added to `config/sleeve.json` `books_29` beside the titles the brief gives: a real book's
+  cover carries its author, and a title alone on a cover read as a mock-up. Plain type on covers of the agent's own
+  design, no publisher's mark, no cover art (the guardrail for shots 29 and 30). The first of the four is a folded
+  sheet, not a bound book. Open for the human: the names can come off again by emptying `author`.
+- **The number of shot 51** has no label and no unit: the brief asks for "a number climbing on a banner" and names
+  no words, and none is invented. It runs from 12 to 1,000,000,000 (`counter_51`), multiplying evenly, with a
+  brushed line climbing under it, on the tower-top's cloth where the slide was.
+- **Things that move are bare paint** among stroked surfaces: the pop-up cards, the books in the air, the vault's
+  door leaf, its pour of coins and the coils, the rain of books. A stroke layer is worked out on a surface at rest
+  (decisions 34), so a surface that bends, pours or tumbles would leave its strokes behind. They read as cut paper
+  in a painted room, which the brief's paper theatre allows.
+- **The vault's door opens on a passage that is built** (decisions 29: what is seen through an opening is built
+  behind it), and the gold pours out of it as one surface rebuilt on every frame, coins riding it.
+- **The dragon is two arches of scaled coil** that rise through the right-hand heap and sink again while the gold
+  swells over them: no head, no eye, no claw (guardrail).
+- **The hires are one cut-out** (`fig_hire_bare`), as the Engineers are: the eight in the row of shot 29, the one
+  who catches the book in shot 30, the six who stand in the mirror hall in shot 38, the queue of shot 50.
+- **Shot 29's row stands in the library**, along the key frame's own view of the room (`close=1 lens=24
+  aim_z=1.72`): a first view down the row at an angle looked past what the key frame saw and smeared.
+- **Shots 42, 69 and 72 are staged on shot 6's key frame** (the tower from below): the constellations on a sheet
+  100 m behind the tower, the rain of books as tumbling boxes before and behind it, the gold light as a sheet of
+  gold glass and a glow at the lens (a glow standing in the scene lit only what lay behind it). **Shot 50** is a
+  slower pass through a stretch of shots 3 and 4's move (`sub=100,170,153`), the queue on the upland to the
+  tower's right, where the cover shows open grass. **Shots 49 and 51** are in the tower-top room of shots 47 and 54.
+- **Shot 16's glass rises through the page** and shot 39's voice rises out of the glass: both are cards that slide
+  up, as a pull-tab pop-up does.

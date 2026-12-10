@@ -3,6 +3,7 @@
 
   blender -b --python blender/set_towertop.py -- plate [res=1536x864] [cam=wide|arms]     the plain key frame to repaint (decisions 24)
   blender -b --python blender/set_towertop.py -- <still|anim> paint=<repaint> clean=<clean plate> [frames=..]
+      [slide=<picture>] [slide_seq=<folder of one picture a frame>] [fig=<cut-out> fig_h= fig_x= fig_y=] [cast=48] [push=0.42]
 
 Built (decisions 23): a boarded floor with the stairwell cut out of it (the last six steps of the stair, its central
 column rising through the floor as a newel, a low stone kerb round the well), a parapet, eighteen columns carrying
@@ -217,7 +218,7 @@ sky_plate = wc.rows_fill(sky_plate, sky_keep, CUT / "repaint_towertop_sky_plate.
 wc.project_paint(sky, sky_plate, PM, K, cams, 0)
 wc.project_paint(room, room_paint, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q), 90)
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
-if KV.get("slide"):
+if KV.get("slide") or KV.get("slide_seq"):
     # The slide's picture (scripts/slide.py: every word from code): a sheet just in front of the painted cloth that
     # lets the cloth through, tinted by the picture, as a lantern's light falls on cloth: the cloth's own folds and
     # brushwork stay, the book and the words darken it. flip=1 if the picture comes out mirrored.
@@ -226,7 +227,14 @@ if KV.get("slide"):
     nt_ = sm.node_tree
     nt_.nodes.remove(nt_.nodes["Principled BSDF"])
     ti, tb = nt_.nodes.new("ShaderNodeTexImage"), nt_.nodes.new("ShaderNodeBsdfTransparent")
-    ti.image, ti.extension = wc.load(ROOT / KV["slide"]), "EXTEND"
+    if KV.get("slide_seq"):  # a picture for each frame (shot 51: scripts/counter.py), <dir>/<name>_0001.png on
+        first = sorted((ROOT / KV["slide_seq"]).glob("*_0001.png"))[0]
+        ti.image, ti.extension = bpy.data.images.load(str(first)), "EXTEND"
+        ti.image.source = "SEQUENCE"
+        ti.image_user.frame_duration, ti.image_user.frame_start, ti.image_user.frame_offset = len(list(first.parent.glob("*.png"))), 1, 0
+        ti.image_user.use_auto_refresh = True
+    else:
+        ti.image, ti.extension = wc.load(ROOT / KV["slide"]), "EXTEND"
     nt_.links.new(ti.outputs["Color"], tb.inputs["Color"])
     nt_.links.new(tb.outputs["BSDF"], nt_.nodes["Material Output"].inputs["Surface"])
     sv, sf, suv = SLIDE_GRID

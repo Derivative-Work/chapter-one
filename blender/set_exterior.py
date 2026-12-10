@@ -252,9 +252,131 @@ if SHOT == "6":
         for f, t in ((1 - 3 * N6, -3.5), (4 * N6, 3.5)):  # keys far outside the shot: the speed inside it is even
             card.location = centre + right * span * (phase + travel * t)
             card.keyframe_insert("location", frame=f)
+    # ---- other shots from this key frame: extra=stars (42), books (72), gold (69) ----
+    EXTRA = KV.get("extra", "")
+    cam_at = lambda f: KEY_POS.lerp(END_POS, (f - 1) / (N6 - 1))
+    KS = SHOT_LENS / cam.data.sensor_width
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"  # what is keyed below moves evenly
+
+    def lit_card(name, img, order=None):
+        """A picture that is its own light, see-through where it is clear; with `order` (a grey picture of when
+        each part is laid), only what is laid by the keyed threshold shows, the newest part with a soft edge."""
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        t, em, tr, mix = (nt.nodes.new(k_) for k_ in ("ShaderNodeTexImage", "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"))
+        t.image = img
+        nt.links.new(t.outputs["Color"], em.inputs["Color"])
+        nt.links.new(tr.outputs[0], mix.inputs[1])
+        nt.links.new(em.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        thr = None
+        if order:
+            o, sub, mul, both = (nt.nodes.new(k_) for k_ in ("ShaderNodeTexImage", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeMath"))
+            o.image = order
+            o.image.colorspace_settings.name = "Non-Color"
+            sub.operation, mul.operation, both.operation, mul.use_clamp = "SUBTRACT", "MULTIPLY", "MULTIPLY", True
+            mul.inputs[1].default_value = 40.0
+            nt.links.new(o.outputs["Color"], sub.inputs[1])
+            nt.links.new(sub.outputs[0], mul.inputs[0])
+            nt.links.new(mul.outputs[0], both.inputs[0])
+            nt.links.new(t.outputs["Alpha"], both.inputs[1])
+            nt.links.new(both.outputs[0], mix.inputs[0])
+            thr = sub.inputs[0]
+        else:
+            nt.links.new(t.outputs["Alpha"], mix.inputs[0])
+        return m, em, thr
+
+    if EXTRA == "stars":
+        # Shot 42: the keynote constellations draw themselves over the tower (scripts/constellations.py): one sheet
+        # across the shot's frame, behind the tower and before the sky (which begins 300 m out), each line laid in its turn.
+        m_, em, thr = lit_card("constellations", wc.load(ROOT / "assets/gen/code/constellations.png"), wc.load(ROOT / "assets/gen/code/constellations_order.png"))
+        em.inputs["Strength"].default_value = 1.25
+        dist = float(KV.get("star_dist", 100.0))
+        sheet = wc.grid_plane("constellations", dist / KS * 1.02, dist / KS * 1.02 * 9 / 16, 2, 2, m_)
+        sheet.rotation_euler = PM6.to_euler()
+        sheet.location = cam_at(N6 / 2) + fwd * dist - up * (dist / KS * 1.02 * 9 / 32)
+        sheet.visible_shadow = False
+        for f, v in ((1, -0.02), (int(KV.get("drawn", N6 - 6)), 1.03)):
+            thr.default_value = v
+            thr.keyframe_insert("default_value", frame=f)
+    if EXTRA == "books":
+        # Shot 72: copies of the book rain on the valley: thin boxes with the book's own cover (scripts/covers.py),
+        # tumbling as they fall, before the tower and behind it, none through it.
+        cover, plain, edge = wc.load(ROOT / "assets/gen/code/book_album.png"), wc.flat_mat("book_back", (0.089, 0.006, 0.005)), wc.flat_mat("book_edge", (0.80, 0.72, 0.50))
+        for fm_ in (plain, edge):
+            b_ = fm_.node_tree.nodes.get("Principled BSDF")
+            if b_:
+                b_.inputs["Emission Color"].default_value, b_.inputs["Emission Strength"].default_value = b_.inputs["Base Color"].default_value, 1.0
+                b_.inputs["Base Color"].default_value = (0, 0, 0, 1)
+        front_m, _, _ = lit_card("book_front", cover)
+        BW, BH, BT = 0.6, 0.84, 0.11
+        n_books, fall = int(KV.get("books", 90)), float(KV.get("fall", 7.5))
+        for i in range(n_books):
+            for _try in range(40):
+                d = rng.uniform(7.0, 46.0)
+                u, v = rng.uniform(-0.62, 0.62), rng.uniform(-0.45, 0.45)
+                p0 = KEY_POS + fwd * d + right * u * d / KS + up * v * d / KS * 9 / 16
+                if math.hypot(p0.x - RF["cx"], p0.y) > 10.5 and math.hypot(p0.x - 0.6, p0.y) > 10.5:
+                    break
+            size = rng.uniform(0.75, 1.15)
+            w, h, t = BW * size / 2, BH * size / 2, BT * size / 2
+            vs = [(-w, -h, t), (w, -h, t), (w, h, t), (-w, h, t), (-w, -h, -t), (w, -h, -t), (w, h, -t), (-w, h, -t)]
+            fs = [(0, 1, 2, 3), (5, 4, 7, 6), (1, 5, 6, 2), (4, 0, 3, 7), (3, 2, 6, 7), (4, 5, 1, 0)]
+            uv = [(0, 0), (1, 0), (1, 1), (0, 1)] * 6
+            ob = wc.mesh_object(f"rain_book_{i}", vs, fs, uv, front_m)
+            ob.data.materials.append(plain)
+            ob.data.materials.append(edge)
+            for pi, mi in enumerate((0, 1, 2, 1, 2, 2)):  # the cover, the back, the fore edge, the spine, the head and the tail
+                ob.data.polygons[pi].material_index = mi
+            ob.visible_shadow = False
+            drift = Vector((rng.uniform(-0.6, 0.6), rng.uniform(-0.3, 0.3), 0))
+            speed = fall * rng.uniform(0.8, 1.2)
+            phase = rng.uniform(0, 1)  # where in its fall it is as the shot opens: the rain is already falling
+            span = 34.0 * d / 22 + 8
+            r0 = [rng.uniform(0, 6.28) for _ in range(3)]
+            rv = [rng.uniform(-2.6, 2.6) for _ in range(3)]
+            for f in (1, N6):
+                tt = (f - 1) / 24
+                z = (phase * span - speed * tt) % span - span * 0.35
+                ob.location = p0 + Vector((0, 0, z)) + drift * tt
+                ob.rotation_euler = [r0[k_] + rv[k_] * tt for k_ in range(3)]
+                ob.keyframe_insert("location", frame=f)
+                ob.keyframe_insert("rotation_euler", frame=f)
+    if EXTRA == "gold":
+        # Shot 69: the world's light turns gold on the downbeat: a sheet of gold glass before the lens, clear at the
+        # cut and gold a third of a second on, and a gold light swelling in the belfry.
+        m_ = bpy.data.materials.new("gold_light")
+        m_.use_nodes = True
+        nt = m_.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        tr, em, add = (nt.nodes.new(k_) for k_ in ("ShaderNodeBsdfTransparent", "ShaderNodeEmission", "ShaderNodeAddShader"))
+        em.inputs["Color"].default_value = (1.0, 0.62, 0.12, 1)
+        nt.links.new(tr.outputs[0], add.inputs[0])
+        nt.links.new(em.outputs[0], add.inputs[1])
+        nt.links.new(add.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        T0, T1 = (int(v) for v in KV.get("turn", "2,11").split(","))
+        for f, c, e in ((T0, (1, 1, 1, 1), 0.0), (T1, (1.0, 0.84, 0.5, 1), 0.0)):
+            tr.inputs["Color"].default_value, em.inputs["Strength"].default_value = c, e
+            tr.inputs["Color"].keyframe_insert("default_value", frame=f)
+            em.inputs["Strength"].keyframe_insert("default_value", frame=f)
+        # close to the lens: a metre out, the treetops under the camera came through it
+        pane = wc.mesh_object("gold_pane", [(-0.1, -0.1, -0.1), (0.1, -0.1, -0.1), (0.1, 0.1, -0.1), (-0.1, 0.1, -0.1)], [(0, 1, 2, 3)], [(0, 0), (1, 0), (1, 1), (0, 1)], m_)
+        pane.parent, pane.visible_shadow = cam, False
+        # the light is a second sheet at the lens, centred where the belfry is seen: standing in the tower it lit
+        # only what lay behind it, and before the tower the near treetops came through it
+        bpy.context.view_layer.update()
+        loc = cam.matrix_world.inverted() @ Vector((RF["cx"], 0.0, 16.0))
+        g = wc.glow("belfry", (0, 0, 0), 30.0 * 0.1 / -loc.z, colour=(1.0, 0.6, 0.12), strength=0.0)
+        g.parent, g.rotation_euler, g.location = cam, (0, 0, 0), loc * (0.1 / -loc.z) + Vector((0, 0, 0.002))
+        mu = next(n_ for n_ in g.active_material.node_tree.nodes if n_.bl_idname == "ShaderNodeMath" and n_.operation == "MULTIPLY")
+        for f, v in ((T0, 0.0), (T1 + 6, 0.75), (N6, 0.62)):
+            mu.inputs[1].default_value = v
+            mu.inputs[1].keyframe_insert("default_value", frame=f)
     wc.paint_light()
     wc.render_setup(KV)
-    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/exterior_shot6.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / f"renders/m4/exterior_shot6{EXTRA}.blend"))
     wc.render(MODE, KV, ROOT / "renders/m4/exterior", KV.get("tag", "s6"))
     sys.exit(0)
 
@@ -433,8 +555,14 @@ if SHOT == "21":
 N = S.frame_end
 END, PITCH_END = Vector((0.0, -26.0, 13.3)), 7.5  # in front of the tower, a little higher, looking up at the belfry
 cam.data.lens = float(KV.get("lens", 37))  # tighter than the cover's 35 mm: the cover's worn border stays out of frame
+# sub=A,B,count: a shot of its own from a stretch of this move, frames A to B of it taken in `count` frames (shot 50)
+SUB = [float(v) for v in KV["sub"].split(",")] if KV.get("sub") else None
+if SUB:
+    S.frame_end = N = int(SUB[2])
 for f in sorted(set(range(1, N + 1, 4)) | {N}):
     t = (f - 1) / (N - 1)
+    if SUB:
+        t = (SUB[0] + (SUB[1] - SUB[0]) * t - 1) / (int(KV.get("n", 588)) - 1)
     e = t * t * (3 - 2 * t)
     cam.location = CAM.lerp(END, e)
     cam.rotation_euler = (math.radians(90 + FIT["pitch_deg"] + (PITCH_END - FIT["pitch_deg"]) * float(smooth((t - 0.35) / 0.65))), 0, 0)
@@ -501,6 +629,58 @@ for n_, (key, dist) in enumerate({"0": 3.2, "1": 26.0, "2": 61.0, "3": 222.0, "s
 for o in bpy.data.objects:
     if o.name.split("_")[0].split(" ")[0] in HIDE:
         o.hide_render = True
+if KV.get("queue"):
+    # Shot 50: a queue of tiny figures winding down the lawn (brief: "queues of tiny figures winding down the valley").
+    # Flat cards, all of one cut-out, standing on the ground along one line: over the upland to the tower's right in
+    # bends, down the lawn, round the tower's foot and out of sight toward its door. On each pulse of the music the
+    # whole queue shuffles one place forward.
+    import json
+    import random
+    tm = json.loads((ROOT / "timing/map.json").read_text())
+    R0 = 1 if SUB else int(KV.get("range", "1,1").split(",")[0])
+    f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == KV.get("queue_shot", "50"))["start_frame"]
+    beats = [p_ * tm["fps"] - f0 + R0 for p_ in tm["grid"]["pulses_edit_s"]]  # in this move's frames
+    rq = random.Random(wc.SEED + 50)
+    GAPQ, RQ = float(KV.get("gap", 1.05)), R_FOOT + 1.3
+    A0, A1 = math.radians(float(KV.get("arc0", 100))), math.radians(float(KV.get("arc1", -35)))
+    pts = [Vector((RQ * math.cos(a_), RQ * math.sin(a_), 0)) for a_ in np.linspace(A0, A1, 40)]  # round the foot, from behind the tower to its front
+    HEAD = math.radians(float(KV.get("heading", 15)))  # then away over the lawn, which rises into upland to the right
+    along_q, across_q = Vector((math.cos(HEAD), math.sin(HEAD), 0)), Vector((-math.sin(HEAD), math.cos(HEAD), 0))
+    SWING, BENDS, RUN = float(KV.get("swing", 3.0)), float(KV.get("bends", 3.0)), float(KV.get("run", 30.0))
+    for u_ in np.linspace(0, 1, 120)[1:]:
+        pts.append(pts[39] + along_q * RUN * u_ + across_q * SWING * math.sin(u_ * BENDS * math.pi) * min(u_ * 4, 1.0))
+    seg = np.cumsum([0.0] + [(pts[i + 1] - pts[i]).length for i in range(len(pts) - 1)])
+
+    def at_q(dist):
+        dist = min(max(dist, 0.0), float(seg[-1]) - 1e-3)
+        i = int(np.searchsorted(seg, dist, side="right")) - 1
+        q = pts[i].lerp(pts[i + 1], (dist - seg[i]) / (seg[i + 1] - seg[i]))
+        q.z = float(ground(np.array(q.x), np.array(q.y)))
+        return q
+
+    def shuffled(f):  # places gone forward by frame f: one on each pulse, taken in the first third of it
+        n_ = int(np.searchsorted(beats, f, side="right")) - 1
+        u_ = min((f - beats[n_]) / (beats[n_ + 1] - beats[n_]) * 3, 1.0)
+        return n_ + u_ * u_ * (3 - 2 * u_)
+
+    SF0, SF1 = (1, N) if SUB else (int(v) for v in KV.get("range", f"{F0},{F1}").split(","))
+    toward_q = wc.cam_matrices(cam, [(SF0 + SF1) // 2])[0].translation
+    count = int(KV["queue"])
+    STEP = float(KV.get("step_m", 0.5))
+    for i in range(count):
+        tall = rq.uniform(1.6, 1.85)
+        ob = wc.figure(f"queue_{i}", ROOT / f"assets/gen/cutouts/{KV.get('queue_fig', 'fig_hire_bare')}.png", tall, (0, 0, 0), toward_q, n=60)
+        jit = rq.uniform(-0.12, 0.12)
+        for f in range(SF0, SF1 + 1):
+            d_ = i * GAPQ + jit - STEP * (shuffled(f) - shuffled(SF0))  # the queue's head is out of sight behind the tower
+            q = at_q(d_)
+            ahead = at_q(d_ - 0.5)
+            ob.location = (q.x, q.y, q.z) if 0 < d_ < float(seg[-1]) - 0.1 else (q.x, q.y, -200.0)
+            ob.keyframe_insert("location", frame=f)
+            if f == SF0:
+                right_q = wc.cam_matrices(cam, [SF0])[0].to_3x3() @ Vector((1, 0, 0))
+                if (ahead - q).dot(right_q) > 0:  # the cut-out faces left: turned over where the queue runs to the right
+                    ob.scale.x = -1
 wc.paint_light()
 if KV.get("debug"):  # each layer in its own flat colour, to see which geometry a fault sits on
     for o, c in [(tower, (1, 1, 0))] + ([(fg, (1, 0, 1))] if fg else []) + [(lands[k_], c_) for k_, c_ in {"0": (0, 1, 0), "1": (0, 0.6, 0.2), "2": (0, 0.6, 1), "3": (0.1, 0.1, 0.5), "skirt": (1, 0, 0)}.items() if k_ in lands]:

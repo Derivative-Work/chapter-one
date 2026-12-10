@@ -92,6 +92,11 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   what it looks at (`along()`), never to one side of it or lower; words from code lie on a bare sheet, never on or
   under a stroked surface (strokes stand over anything laid on their surface, however high); the page's heading is
   `scripts/page.py`, the crystal apart from its plinth `scripts/orb.py`.
+  **Code-made pieces** (decisions 36): what must be exact, in step with the music or lettered is made by a script
+  with a check sheet in `review/m4/`, never asked of the image model: `scripts/orb_windows.py`, `coins.py`,
+  `scales.py`, `covers.py`, `underdrawing.py`, `constellations.py`, `counter.py`; a card can show piece by piece from
+  a grey `_order.png` beside it (`fill=`). A sheet of light or tint meant for the whole picture hangs at the lens,
+  not in the scene. Things that move (cards, pours, tumbling books) are bare paint: strokes stay on surfaces at rest.
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).

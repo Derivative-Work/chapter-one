@@ -3,6 +3,12 @@ gold to either side of a flagged path, one hanging lantern. Shots 28, 37 and 71.
 
   blender -b --python blender/set_vault.py -- plate [res=1536x864]                     the plain key frame to repaint (decisions 24)
   blender -b --python blender/set_vault.py -- <still|anim> paint=<repaint> clean=<clean plate> [frames=..]
+      [shot=28|37|71] [n=<frames>] [view=x,y,z,ax,ay,az/x,y,z,ax,ay,az] [lens=..]
+
+shot=28, 71: the door swings open on a passage built behind it, and gold comes through: a tongue of coins running
+down the path (its picture a strip of the painting's own coins, scripts/coins.py, moving with the flow) and loose
+coins thrown ahead of it. shot=37: a coil of scales (scripts/scales.py) arches up through a heap and turns, the heap
+swelling over it and coins sliding off. Moving things carry bare paint (no strokes): strokes cannot move with them.
 
 Built (decisions 23): floor, walls and ceiling as their own surfaces, six pillars with caps, lintels along and across,
 the door as a disc proud of the wall in a stone ring with a bar and hinges, the gold as two mounds (the coins are
@@ -27,6 +33,9 @@ S = wc.start("m4_vault", frames=int(KV.get("n", 120)), strokes=False)
 W, D, H = 11.0, 9.0, 3.4  # the room: x across, y from the camera's end (-D/2) to the door's wall (+D/2)
 DOOR_R, DOOR_Z = 1.5, 1.52
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+SHOT, N = KV.get("shot", ""), S.frame_end
+OPEN = SHOT in ("28", "71")  # the door stands open and the gold comes through
+rng = np.random.default_rng(json.load(open(ROOT / "config/seeds.json"))["m4_coins"] + int(SHOT or 0))
 
 stone, stone_d = wc.flat_mat("stone", (0.42, 0.40, 0.42)), wc.flat_mat("stone_dark", (0.2, 0.2, 0.3))
 flag, iron, gold = wc.flat_mat("flag", (0.5, 0.42, 0.3)), wc.flat_mat("iron", (0.25, 0.25, 0.28)), wc.flat_mat("gold", (0.95, 0.6, 0.1))
@@ -67,6 +76,19 @@ for sx in (-1, 1):
     parts["pillars"].append(wc.obox(f"lintel_long_{sx}", (near + far) / 2, along.cross(Z), along, Z, (PS, (far - near).length + 1.6, 0.5), stone, cuts=3))
 for iy in (0, 1):
     parts["pillars"].append(wc.obox(f"lintel_cross_{iy}", (0, PILLARS[(1, iy)][1], H - 0.22), X, Y, Z, (W, 0.5, 0.44), stone, cuts=3))
+
+if OPEN:  # the wall is open behind the leaf and a passage runs on behind it: what the open door shows is built (decisions 29)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=DOOR_R, depth=1.0, location=(0, D / 2, DOOR_Z), rotation=(math.radians(90), 0, 0))
+    cut, wb = bpy.context.object, parts["room"][2]
+    mod = wb.modifiers.new("hole", "BOOLEAN")
+    mod.object, mod.operation, mod.solver = cut, "DIFFERENCE", "EXACT"
+    wc.activate(wb)
+    bpy.ops.object.modifier_apply(modifier="hole")
+    bpy.data.objects.remove(cut)
+    _n = 48
+    _ring = lambda y, r: [(math.cos(2 * math.pi * i / _n) * r, y, DOOR_Z + math.sin(2 * math.pi * i / _n) * r) for i in range(_n)]
+    passage = wc.solid("passage", _ring(D / 2, DOOR_R) + _ring(D / 2 + 3.0, DOOR_R) + _ring(D / 2 + 3.0, 0.001),
+                       [(j * _n + i, j * _n + (i + 1) % _n, (j + 1) * _n + (i + 1) % _n, (j + 1) * _n + i) for j in range(2) for i in range(_n)], wc.flat_mat("passage", (0.05, 0.06, 0.16)))
 
 # ---- the door: a round iron leaf proud of the wall, in a ring of stones, with two hinge straps and a bar ----
 YD = D / 2
@@ -154,14 +176,18 @@ if PLATE:
 # ---- the painted set (decisions 24): the repaint projected from the key camera; the move is a push down the path to the door ----
 # No clean plate by default: the one made (repaint_vault_clean) paints lower heaps than the repaint, so heap geometry in
 # front of a pillar's foot took its wall colour. The gaps behind the pillars are filled from their rims in the repaint.
-END_POS, END_AIM = Vector((0.0, -1.6, 1.5)), Vector((0, 4, 1.5))
-cam.data.lens = SHOT_LENS
-cams = [PM] + wc.push_move(cam, KEY_POS, KEY_AIM, END_POS, END_AIM, S.frame_end)
+START_POS, START_AIM, END_POS, END_AIM = KEY_POS, KEY_AIM, Vector((0.0, -1.6, 1.5)), Vector((0, 4, 1.5))
+if KV.get("view"):  # a shot's own move, inside what the key frame saw
+    _a, _b = ([float(t) for t in v.split(",")] for v in KV["view"].split("/"))
+    START_POS, START_AIM, END_POS, END_AIM = Vector(_a[:3]), Vector(_a[3:]), Vector(_b[:3]), Vector(_b[3:])
+cam.data.lens = float(KV.get("lens", SHOT_LENS))
+cams = [PM] + wc.push_move(cam, START_POS, START_AIM, END_POS, END_AIM, S.frame_end)
 wc.STROKES = KV.get("strokes", "1") == "1"
 paint = wc.load(ROOT / PAINT)
 front = wc.joined("pillars", parts["pillars"] + parts["lamp"], cuts=1)
 gold_ob = wc.joined("gold", parts["gold"], cuts=0)
-room = wc.joined("room", parts["room"] + parts["door"], cuts=0)
+room = wc.joined("room", parts["room"] + (parts["door"][:1] if OPEN else parts["door"]), cuts=0)
+door_ob = wc.joined("door", parts["door"][1:], cuts=0) if OPEN else None  # the leaf with its straps, bar and boss: it swings
 front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, ROOT / "assets/gen/cutouts/repaint_vault_room_plate.png", seamless=True,
                                     hiders=[gold_ob])  # the heaps bury the pillars' feet: the coins painted there are the heaps', not a hole to fill
 # Behind the pillars the room and the gold each take their own paint (human interventions 30; decisions 29): what the
@@ -183,6 +209,180 @@ plate_room = wc.own_plate(plate, keep_room, ROOT / "assets/gen/cutouts/repaint_v
 wc.project_paint(room, plate_room, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
 wc.project_paint(gold_ob, plate_gold, PM, K, cams, *wc.px_stroke(4.5, K, 1536, 4.5, 14.0, q=Q), 92)  # short strokes: coins, not streaks
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(4.0, K, 1536, q=Q), 91, facing=True)
+
+
+# ---- the moving gold (shots 28, 37, 71) ----
+sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+
+
+def lit(name, img, repeat=False, vector=None):
+    """Paint that is its own light, cut by the picture's alpha: returns the material, its picture node and its light."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    t, e, tr, mix = (nt.nodes.new(k) for k in ("ShaderNodeTexImage", "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"))
+    t.image, t.extension = img, "REPEAT" if repeat else "CLIP"
+    nt.links.new(t.outputs["Color"], e.inputs["Color"])
+    nt.links.new(t.outputs["Alpha"], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(e.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    return m, t, e
+
+
+def loose_coins(count, size=0.11):
+    """Coins of the painting's own (scripts/coins.py), each a small flat card."""
+    mats = [lit(f"coin_{k}", wc.load(ROOT / f"assets/gen/cutouts/coin_{k}.png"))[0] for k in range(8)]
+    out = []
+    for i in range(count):
+        r = size / 2 * float(rng.uniform(0.85, 1.2))
+        me = bpy.data.meshes.new(f"loose_{i}")
+        me.from_pydata([(-r, -r, 0), (r, -r, 0), (r, r, 0), (-r, r, 0)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new(name="uv").data
+        for l, c in zip(uv, ((0, 0), (1, 0), (1, 1), (0, 1))):
+            l.uv = c
+        me.materials.append(mats[i % 8])
+        ob = bpy.data.objects.new(f"loose_{i}", me)
+        S.collection.objects.link(ob)
+        ob.visible_shadow = False
+        out.append(ob)
+    return out
+
+
+def place(ob, f, loc, rot):
+    ob.location, ob.rotation_euler = loc, rot
+    ob.keyframe_insert("location", frame=f)
+    ob.keyframe_insert("rotation_euler", frame=f)
+
+
+if OPEN:
+    wc.project_paint(door_ob, plate_room, PM, K, cams, dens=0)
+    hinge = bpy.data.objects.new("door_hinge", None)  # the straps run to the leaf's right edge: it turns there, its free edge coming into the room
+    S.collection.objects.link(hinge)
+    hinge.location = (DOOR_R, YD - 0.1, DOOR_Z)
+    bpy.context.view_layer.update()
+    door_ob.parent, door_ob.matrix_parent_inverse = hinge, hinge.matrix_world.inverted()
+    for f in range(1, N + 1):
+        u = min(max((f - 1) / 16, 0.0), 1.0) - 1
+        hinge.rotation_euler.z = math.radians(64 if SHOT == "71" else 10 + 54 * (1 + 2.2 * u ** 3 + 1.2 * u ** 2))  # thrown open: a little past, and back
+        hinge.keyframe_insert("rotation_euler", frame=f)
+    BIG = 1.0 if SHOT == "71" else 0.0
+    YB = YD + 2.8  # the pour's far end, up the passage
+    F0, F1 = (-0.3, -5.4) if SHOT == "71" else (YD - 0.3, -0.6)  # where its nose is at the shot's start and end
+    nose = lambda f: F0 + (F1 - F0) * min(max((f - 2) / (N - 2), 0.0), 1.0) ** 0.85
+
+    def pour(x, y, F):
+        """The poured gold's height at (x, y) when its nose has reached y = F, and its half-width there."""
+        s, out = y - F, sm((YD - y) / 2.2)  # how far behind the nose; how far out of the door
+        w = (1.2 + (0.9 + 0.7 * BIG) * out) * np.sqrt(np.clip(s / 1.0, 0, 1))
+        h0 = (1.05 - (0.6 - 0.3 * BIG) * out) * np.sqrt(np.clip(s / 1.4, 0, 1))
+        return h0 * (1 - np.clip(np.abs(x) / np.maximum(w, 1e-3), 0, 1) ** 2) ** 0.8, w
+
+    NU, NV = 29, 72
+    gu, gv = np.meshgrid(np.linspace(-1, 1, NU), np.linspace(0, 1, NV) ** 1.5)  # finer toward the nose
+
+    def pour_coords(F):
+        y = F + (YB - F) * gv
+        _h, w = pour(0 * y, y, F)
+        x = gu * w
+        return np.stack([x, y, pour(x, y, F)[0] + 0.012], -1).reshape(-1, 3)
+
+    tongue = wc.solid("pour", pour_coords(F0).tolist(), [(j * NU + i, j * NU + i + 1, (j + 1) * NU + i + 1, (j + 1) * NU + i) for j in range(NV - 1) for i in range(NU - 1)])
+    for pl in tongue.data.polygons:
+        pl.use_smooth = True
+    # its picture lies on it from above and runs with it: a metre of the strip is a metre of floor, whatever the nose does
+    pm_, pt, pe = lit("pour", wc.load(ROOT / "assets/gen/code/coin_strip.png"), repeat=True)
+    nt = pm_.node_tree
+    geo, mp, sep, mul = (nt.nodes.new(k) for k in ("ShaderNodeNewGeometry", "ShaderNodeMapping", "ShaderNodeSeparateXYZ", "ShaderNodeMath"))
+    mp.inputs["Scale"].default_value = (1 / 1.1, 1 / 2.2, 1)
+    nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], pt.inputs["Vector"])
+    nt.links.new(geo.outputs["Normal"], sep.inputs[0])
+    mul.operation, mul.use_clamp = "MULTIPLY_ADD", False  # its sides a little darker than its top
+    nt.links.new(sep.outputs["Z"], mul.inputs[0])
+    mul.inputs[1].default_value, mul.inputs[2].default_value = 0.4, 0.8
+    nt.links.new(mul.outputs[0], pe.inputs["Strength"])
+    tongue.data.materials.append(pm_)
+    tongue.visible_shadow = False
+    for f in range(1, N + 1):
+        mp.inputs["Location"].default_value[1] = (nose(1) - nose(f)) / 2.2
+        mp.inputs["Location"].keyframe_insert("default_value", frame=f)
+
+    def on_frame(scene, *_):
+        tongue.data.vertices.foreach_set("co", pour_coords(nose(scene.frame_current)).ravel())
+        tongue.data.update()
+
+    bpy.app.handlers.frame_change_pre.append(on_frame)
+    # loose coins thrown out ahead of it: each flies from the doorway, lands on the pour or the flags and is carried on
+    for ob in loose_coins(280 if SHOT == "71" else 160):
+        f0 = int(rng.uniform(-30 if SHOT == "71" else 2, N - 6))
+        p = np.array([rng.uniform(-0.9, 0.9), YD - 0.3, rng.uniform(0.7, 1.6)])
+        v = np.array([rng.normal(0, 1.2), -rng.uniform(3.0, 7.5) * (1.3 if SHOT == "71" else 1.0), rng.uniform(0.5, 3.8)])
+        spin, ph, yaw, down = rng.uniform(-14, 14, 3), rng.uniform(0, 6.28, 3), float(rng.uniform(0, 6.28)), False
+        place(ob, 1, (p[0], YD + 1.5, 0.3), (0, 0, yaw))  # until its turn it lies under the gold in the passage
+        for f in range(max(f0, 1), N + 1):
+            t = (f - f0) / 24
+            if not down:
+                q = p + v * t + np.array([0, 0, -4.9 * t * t])
+                g = float(pour(q[0], q[1], nose(f))[0]) + 0.03
+                down = q[2] <= g and t > 0
+                rot = tuple(ph + spin * t)
+            if down:
+                q[1] -= (nose(f - 1) - nose(f)) * 0.85 if q[1] - nose(f) > 0.3 else 0.0  # the flow carries it; ahead of the nose it lies still
+                q[2], rot = float(pour(q[0], q[1], nose(f))[0]) + 0.03, (0, 0, yaw)
+            if f == max(f0, 1) and f > 1:
+                place(ob, f - 1, (p[0], YD + 1.5, 0.3), (0, 0, yaw))
+            place(ob, f, tuple(q), rot)
+
+if SHOT == "37":
+    sc_m, _t, sc_e = lit("scales", wc.load(ROOT / "assets/gen/code/scales.png"), repeat=True)
+    sc_e.inputs["Strength"].default_value = 1.2
+    slide = loose_coins(90)
+    # each coil: where it arches (x, y), which way its arch faces, when it comes up, how big round and how thick
+    for ci, (cx, cy, face, late, R, r) in enumerate(((3.3, 2.5, -29, 0, 1.3, 0.42), (3.1, 3.9, -20, 36, 0.9, 0.32))):  # in the right heap's deep gold, each broadside to the camera; the second passes behind the far pillar
+        hz = float(heap(np.array(cx), np.array(cy)))
+        MU, MV = 96, 18
+        tv = [((R + r * math.cos(2 * math.pi * j / MV)) * math.cos(2 * math.pi * i / MU), r * math.sin(2 * math.pi * j / MV), (R + r * math.cos(2 * math.pi * j / MV)) * math.sin(2 * math.pi * i / MU))
+              for i in range(MU) for j in range(MV)]
+        tf = [(i * MV + j, ((i + 1) % MU) * MV + j, ((i + 1) % MU) * MV + (j + 1) % MV, i * MV + (j + 1) % MV) for i in range(MU) for j in range(MV)]
+        coil = wc.solid(f"coil_{ci}", tv, tf)
+        uv = coil.data.uv_layers.new(name="uv").data
+        for pl, (i, j) in zip(coil.data.polygons, ((i, j) for i in range(MU) for j in range(MV))):
+            for li, (di, dj) in zip(pl.loop_indices, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                uv[li].uv = ((i + di) / MU * 6, (j + dj) / MV * 2)
+            pl.use_smooth = True
+        coil.data.materials.append(sc_m)
+        coil.visible_shadow = False
+        up = lambda f, late=late: sm((f - late - 18) / 44) * (1 - sm((f - late - 96) / 44))  # it comes up, turns, and goes under again
+        for f in range(1, N + 1):
+            coil.location = (cx, cy, hz - R - r - 0.12 + (0.67 if ci == 0 else 0.5) * up(f))  # under: the tube's back a hand below the gold; up: a foot of it clear
+            coil.rotation_euler = (0, -(f - 1) / 24 * 0.3, math.radians(face))  # it turns about its own ring: the scales run along the arch
+            coil.keyframe_insert("location", frame=f)
+            coil.keyframe_insert("rotation_euler", frame=f)
+        # the heap swells over it: a soft rise in the gold's own mesh, its paint riding up with it
+        mark = bpy.data.objects.new(f"swell_{ci}", None)
+        S.collection.objects.link(mark)
+        mark.location, mark.scale = (cx, cy, hz), (1.5, 1.5, 1.5)
+        tx = bpy.data.textures.new(f"swell_{ci}", "BLEND")
+        tx.progression = "SPHERICAL"
+        dm = gold_ob.modifiers.new(f"swell_{ci}", "DISPLACE")
+        dm.texture, dm.texture_coords, dm.texture_coords_object, dm.direction, dm.mid_level = tx, "OBJECT", mark, "Z", 0.0
+        for f in range(1, N + 1):
+            dm.strength = 0.12 * up(f)
+            dm.keyframe_insert("strength", frame=f)
+        # and coins slide off it
+        for ob in slide[ci::2]:
+            a, d0 = float(rng.uniform(3.4, 6.0)), float(rng.uniform(0.3, 0.9))  # on the side of the arch the camera sees
+            go, far, yaw = int(late + rng.uniform(22, 70)), float(rng.uniform(0.35, 1.0)), float(rng.uniform(0, 6.28))
+            spin = rng.uniform(-9, 9, 3)
+            for f in range(1, N + 1):
+                u = sm((f - go) / 16)
+                d = d0 + far * u
+                x, y = cx + d * math.cos(a), cy + d * math.sin(a)
+                z = float(heap(np.array(x), np.array(y))) + 0.12 * up(f) * max(1 - d / 1.5, 0) + 0.03 + 0.12 * math.sin(math.pi * u)
+                place(ob, f, (x, y, z), tuple(spin * u * (1 - u)) [:2] + (yaw + spin[2] * u * 0.3,))
+
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/vault_paint.blend"))

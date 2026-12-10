@@ -1,8 +1,9 @@
 """M4, the book on the lectern, close: the open book seen from above the reader's side. Shots 5, 19, 20, 35, 40, 64,
-76 and 77.
+76, 77 and the insert 77a.
 
   blender -b --python blender/set_book.py -- plate [res=1536x864]            the plain key frame to repaint (decisions 24)
   blender -b --python blender/set_book.py -- <still|anim> paint=<repaint> shot=<id> [n=<frames>] [frames=..]
+      [page=<heading.png>] [page2=<underdrawing.png>]   the words and the drawing, from code (scripts/page.py, underdrawing.py)
 
 Built (decisions 23): the library's lectern (the same sizes as blender/set_library.py) on a boarded floor, and on its
 slanted top the book, open at chapter one: two sides of pages fanning out to the boards (sizes read off the picked
@@ -105,6 +106,8 @@ LIFTED = 0.0015
 top = sheet("page_top", 1, H_R + LIFTED)
 top_l = sheet("page_top_l", -1, H_L + LIFTED, pw=OUT_L[1] - 0.006)
 # (no wider than the read side's top sheet, where they land)
+# under the top page, the next one: bare ground, and on it Chapter Two's pencil underdrawing (the insert 77a; decisions 10)
+NEXT = [sheet("page_next", 1, H_R + 0.0003)] if SHOT == "77a" else []
 LEAVES = [sheet(f"leaf_{i}", 1, H_R + LIFTED + 0.0012 * (i + 1), pw=OUT_L[1] - 0.008) for i in range(3)] if SHOT == "5" else []
 bpy.context.view_layer.update()
 
@@ -147,6 +150,7 @@ VIEWS = {  # each shot's move, inside the key frame: (start position, start aim,
     "64": (*along(0.18, 0.03, H_R, 0.98), *along(0.2, 0.03, H_R, 0.9), 38),
     "76": (*along(0.14, 0.03, H_R, 1.02), *along(0.16, 0.03, H_R, 0.98), 36),
     "77": (*along(0.16, 0.03, H_R, 0.98), *along(0.2, 0.05, H_R, 0.86), 36),
+    "77a": (*along(0.2, 0.05, H_R, 0.86), *along(0.19, 0.05, H_R, 0.6), 36),  # from where 77 ends, a slow drift in on the drawing
 }
 A_POS, A_AIM, B_POS, B_AIM, LENS = VIEWS.get(SHOT, (KEY_POS, KEY_AIM, KEY_POS.lerp(KEY_AIM, 0.12), KEY_AIM, 32))
 cam.data.lens = float(KV.get("lens", LENS))
@@ -228,7 +232,7 @@ wc.project_paint(stand, plate, PM, K, cams, *wc.px_stroke(1.4, K, 1536, q=Q), 90
 moving = SHOT in ("40",)  # the left half swings: it keeps its bare paint, as every sheet that turns does
 wc.project_paint(book, front_paint, PM, K, cams, *wc.px_stroke(0.95, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
 wc.project_paint(left, front_paint, PM, K, cams, *(wc.px_stroke(0.95, K, 1536, 4.0, 18.0, q=Q) if not moving else (0,)), 92, facing=True)
-for ob in [top, top_l] + LEAVES:
+for ob in [top, top_l] + LEAVES + NEXT:
     wc.project_paint(ob, front_paint, PM, K, cams, 0)
 
 
@@ -317,13 +321,14 @@ words = None
 if KV.get("page"):
     words = tint_sheet("page_words", wc.load(ROOT / KV["page"]), [P(0.006, FOOT[1], H_R + LIFTED + 0.0004), P(0.006 + PW, FOOT[1], H_R + LIFTED + 0.0004), P(0.006 + PW, HEAD[1], H_R + LIFTED + 0.0004), P(0.006, HEAD[1], H_R + LIFTED + 0.0004)])
 RIDE = [top] + ([words] if words else [])
-if SHOT in ("35", "64", "76", "77"):
+if SHOT in ("35", "64", "76", "77", "77a"):
     # the Author's hand on the page: it comes in from the page's outer edge, flat, its fingers toward the gutter, and
     # rides the page as the page lifts (the Author stands at the page's head, so the thumb is on that side)
     hand = lying("hand", "fig_author_hand_bare", float(KV.get("hand_w", 0.56)), anchor=(0.97, 0.36))
     hx, hy, ht = (float(v) for v in KV.get("hand", "0.2,-0.03,-162").split(","))
     put(hand, None, hx, hy, H_R + LIFTED + 0.005, ht)
-    RIDE.append(hand)
+    if SHOT != "77a":
+        RIDE.append(hand)
 top_h, top_q = hinge("hinge_top", RIDE, H_R + LIFTED)
 
 if SHOT == "5":  # the book opens to the page: three leaves turn from the unread side to the read side, one after another
@@ -333,8 +338,9 @@ if SHOT == "5":  # the book opens to the page: three leaves turn from the unread
         for f in range(1, N + 1):
             t = ease((f - f0) / (f1 - f0))
             turn(e, q0, f, 180 * t, (H_R + LIFTED + 0.0012 * (3 - i)) * (1 - t) + (H_L + LIFTED + 0.0012 * (i + 1)) * t)
-if SHOT in ("35", "64", "76", "77"):  # the page lifts at its outer edge, the hand with it
-    LIFT = {"35": (8, 38, 0, 18), "64": (20, 52, 0, 12), "76": (1, 65, 0, 0), "77": (6, 103, 0, 34)}[SHOT]  # frames from, to; degrees from, to
+if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge, the hand with it
+    LIFT = {"77a": (1, 72, 34, 180),  # from where 77 leaves it, the page goes over
+            "35": (8, 38, 0, 18), "64": (20, 52, 0, 12), "76": (1, 65, 0, 0), "77": (6, 103, 0, 34)}[SHOT]  # frames from, to; degrees from, to
     # under the lifting page the next one falls into its shade: a soft dark sheet on the stack, deepening as the page rises
     sh_px = np.ones((64, 64, 4), np.float32)
     edge = np.clip(np.minimum(np.arange(64), 63 - np.arange(64)) / 6.0, 0, 1)
@@ -345,9 +351,21 @@ if SHOT in ("35", "64", "76", "77"):  # the page lifts at its outer edge, the ha
     fade = shade.data.materials[0].node_tree.nodes["fade"].outputs[0]
     for f in range(1, N + 1):
         a = LIFT[2] + (LIFT[3] - LIFT[2]) * ease((f - LIFT[0]) / max(LIFT[1] - LIFT[0], 1))
-        turn(top_h, top_q, f, a, H_R + LIFTED)
-        fade.default_value = min(a / 8.0, 1.0)
+        over = min(max((a - 90) / 90, 0.0), 1.0)  # past upright it comes down on the read side
+        turn(top_h, top_q, f, a, (H_R + LIFTED) * (1 - over) + (H_L + LIFTED + 0.0012) * over)
+        fade.default_value = min(a / 8.0, 1.0) * (1 - min(max((a - 45) / 50, 0.0), 1.0))  # an upright page shades nothing under it
         fade.keyframe_insert("default_value", frame=f)
+if SHOT == "77a":
+    # the drawing, pencil on the next page's bare ground: no colour, no brushstrokes
+    tint_sheet("page_drawing", wc.load(ROOT / KV["page2"]), [P(0.006, FOOT[1], H_R + 0.0006), P(0.006 + PW, FOOT[1], H_R + 0.0006), P(0.006 + PW, HEAD[1], H_R + 0.0006), P(0.006, HEAD[1], H_R + 0.0006)])
+    # the hand lets the page go: it follows the page up a little and draws back off its outer edge
+    hand_h, hand_q = hinge("hinge_hand", [hand], H_R + LIFTED)
+    rest = hand.location.copy()
+    for f in range(1, N + 1):
+        a = LIFT[2] + (LIFT[3] - LIFT[2]) * ease((f - LIFT[0]) / max(LIFT[1] - LIFT[0], 1))
+        turn(hand_h, hand_q, f, min(a, 40.0), H_R + LIFTED)
+        hand.location = rest + EX * (0.75 * ease((f - 2) / 22))
+        hand.keyframe_insert("location", frame=f)
 if SHOT == "20":  # the Founder's shadow falls across the page: his cut-out's shape as a dark sheet over the book
     a = wc.pixels(wc.load(CUT / "fig_founder_bust_bare.png"))[..., 3]  # his hooded head in profile, the one shape of him that reads as a shadow
     a = np.concatenate([a, np.repeat(a[-1:], a.shape[0], 0)], 0)  # and his shoulders carried on down, off the lectern

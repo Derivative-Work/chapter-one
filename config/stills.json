@@ -1317,6 +1317,90 @@
    ],
    "_note": "the book's key frame again (production log 64): the three takes of repaint_book gave both sides of the book the same thickness, but the book lies open at chapter one, so the read side is a few leaves and the unread side nearly the whole book (shot 19)",
    "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same view from above of the same slanted wooden lectern top on its post, and lying open on it the same large old book with a dark red leather cover: the book lies open at its very first pages, so its two sides are unequal, as in the reference: on the left only three or four turned leaves lying flat and thin on the left cover, hardly any thickness at all; on the right a tall thick block of hundreds of unread pages, standing well above the left side, its stacked page edges showing along its foot and its outer edge; the same narrow red silk ribbon lying in the gutter between them and hanging down over the front edge of the lectern, and around the lectern the same floor of wide dark wooden boards. Each thing in the same place and at the same size, the edges of the book and the lectern where they are. Both pages are completely blank: plain cream paper with nothing on it, only soft painted shading toward the gutter and the page edges. Paint the light as an illustrator would, in broad flat patches of colour with visible brushwork: a warm amber pool of lamplight on the pages and the lectern, the floor falling away into soft-edged shadow in deep indigo and violet, loose edges, nothing photographic and nothing computer-rendered. Use the brushwork and palette of the second reference picture"
+  },
+  "prop_bell": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1280
+   ],
+   "takes": 3,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "_note": "shot 73: the tower bell, a card that swings",
+   "subject": "A large bronze tower bell hanging from a short heavy timber headstock beam with iron straps, seen from the front and slightly below, its clapper just showing under the rim, plain smooth unmarked bronze with warm highlights and deep violet shadows. No inscription, no bands of ornament, no people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "prop_banner": {
+   "stage": "props2",
+   "size": [
+    768,
+    1536
+   ],
+   "takes": 3,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "_note": "shot 33: the banners that unfurl down the tower",
+   "subject": "One long narrow hanging cloth banner, plain deep crimson with a simple gold border and a pointed swallow-tail end, hanging straight down from a short wooden pole across its top, with a few gentle vertical folds. The cloth is completely blank: no emblem, no device, no crest, no pattern, no people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "prop_scaffold": {
+   "stage": "props2",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 3,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "_note": "shot 53: one bay of the scaffolding that grows round the tower",
+   "subject": "One square bay of medieval timber scaffolding seen straight on from the front: four round wooden poles lashed with rope into a square frame, one diagonal brace, a deck of rough planks along its top edge and a short ladder leaning inside it; the openings between the timbers are empty and show the plain background through. No building, no people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "prop_crane": {
+   "stage": "props2",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 3,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "_note": "shot 53: the crane beside the tower",
+   "subject": "A medieval wooden treadwheel crane seen from the side: a timber frame holding a large wooden wheel, a long slanting jib with a rope over a pulley and an iron hook, and a block of pale honey-coloured stone hanging from the hook. No people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "prop_conveyor": {
+   "stage": "props2",
+   "size": [
+    1536,
+    768
+   ],
+   "takes": 3,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "_note": "shot 52: the belt the crystals come off",
+   "subject": "A long wooden workshop conveyor belt seen from the side: a dark leather belt running over a row of wooden rollers in a timber frame on sturdy legs, with a hand-crank wheel at one end; the belt is empty. Nothing on the belt, no people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "prop_box": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 3,
+   "style": "paper",
+   "refs": [
+    "concept_cover"
+   ],
+   "_note": "shot 25: the boxes the pop-ups fold into; the price on the tag comes from code",
+   "subject": "A closed plain brown cardboard box tied with string, seen from the front and slightly above, with one large blank pale paper tag hanging from the string on its front face; the tag is an empty label with nothing on it. No people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
   }
  }
 }

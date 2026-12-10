@@ -3,6 +3,7 @@ the far end through which the valley burns (shot 38). After the picked paintings
 
   blender -b --python blender/set_mirror.py -- plate [res=1536x864]                    the plain key frame to repaint (decisions 24)
   blender -b --python blender/set_mirror.py -- <still|anim> paint=<repaint> clean=<clean plate> [frames=..]
+      [n=<frames>] [cards=<cut-out>,x,y,height[,1 to face the other way]/...]   figures standing on the glass (shot 38)
 
 Built (decisions 23): the floor, two side walls with five arched recesses each holding a mirror set back from the
 wall's face, pilasters between them, a barrel vault with ribs, the end wall with its window, and behind the window a
@@ -182,6 +183,24 @@ for o in under[:2]:
 wc._save(np.stack([land, seen_valley, on_glass], -1), CUT / "repaint_mirror_keep.png")  # a check picture: red the land cut out of the mirrors, green the valley in the floor, blue the glass
 wc.project_paint(back, back_plate, PM, K, cams, 0)
 wc.project_paint(shell, hall_paint, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
+# the figures (shot 38): flat cards on the glass, and under it each one again upside down, as the floor shows the hall
+for i, spec in enumerate(t for t in KV.get("cards", "").split("/") if t):
+    nm, *v = spec.split(",")
+    x, y, h = (float(t) for t in v[:3])
+    card = wc.figure(f"card_{i}", CUT / f"{nm}.png", h, (x, y, 0.0), (x, y - 1, 0.0))
+    if len(v) > 3 and v[3] == "1":
+        card.scale.x = -1
+    refl = wc.mirrored(card, f"card_{i}_under")
+    refl.visible_shadow = False
+    dim = card.data.materials[0].copy()  # in the glass a figure is a little dimmer and bluer, as the hall is
+    em = next(n_ for n_ in dim.node_tree.nodes if n_.type == "EMISSION")
+    tint = dim.node_tree.nodes.new("ShaderNodeMix")
+    tint.data_type, tint.blend_type = "RGBA", "MULTIPLY"
+    tint.inputs["Factor"].default_value, tint.inputs["B"].default_value = 1.0, (0.62, 0.74, 0.92, 1)
+    dim.node_tree.links.new(em.inputs["Color"].links[0].from_socket, tint.inputs["A"])
+    dim.node_tree.links.new(tint.outputs["Result"], em.inputs["Color"])
+    refl.data.materials.clear()
+    refl.data.materials.append(dim)
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/mirror_paint.blend"))
