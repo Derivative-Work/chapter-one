@@ -1,0 +1,15 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'0': 3123, '1': 9620, '2': 5666, '3': 53897, 'skirt': 756} hit 20 %
+paint fit ext_shot6_land_plate: background paint on the object 1.89 % of it, object paint on the background 2.95 %; the object covers 12.1 % of the picture
+tower_seen faces 9123 area 322.6 flow 435
+Warning: Tool cannot be set with an empty space
+land_0_seen faces 3123 area 12.7 flow 59
+Warning: Tool cannot be set with an empty space
+land_1_seen faces 9620 area 1489.6 flow 288
+Warning: Tool cannot be set with an empty space
+land_2_seen faces 5666 area 10310.3 flow 225
+Warning: Tool cannot be set with an empty space
+land_3_seen faces 53897 area 165839.8 flow 626

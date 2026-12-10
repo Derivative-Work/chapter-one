@@ -882,3 +882,44 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   `repaint_door_shut` (a stepped plinth and no slopes behind, unlike the built foot: `door_v1/`; the prompt now names
   the plain foot and the slopes).
 
+## 49. 2026-12-09 — M4: the roof rebuilt six-sided on the cover's hips; shots 3–4 re-keyed and re-rendered (GPU, about 50 min in all)
+
+- **Why:** human interventions 29 (the roof was built eight-sided from the cover's prompt; the cover has six sides).
+  Decisions 27, last point.
+- **Fit:** `.venv/bin/python -I scripts/fit_roof.py review/m4/ext_roof_fit.jpg 6` → `config/exterior_fit.json`
+  (`roof`: rings, `hips_deg`) and the fit picture. A search over the plausible range (differential evolution, seed
+  1108), then three simplex restarts. 4,415 of 74,826 pixels disagree; hips 4.0 px rms from the painted ones.
+  `blender/set_exterior.py` builds the roof and its soffit on `hips_deg`.
+- **Checked on the cover:** `scripts/capped.sh 12 blender -b --python blender/set_exterior.py -- plate res=1440x1440 spp=16`
+  → `renders/m4/exterior/plate_f0001.png`, overlaid on the cover with `scripts/overlay.py`: the built hips and
+  outline lie on the painted ones.
+- **Key frame B (frame 150):** sources
+  `scripts/capped.sh 16 blender -b --python blender/set_exterior.py -- still paint=<cover> clean=<cover clean 1108> strokes=0 res=1440x1440 lens=35 spp=16 frames=150 hide=none|tower tag=srcB_none|srcB_tower`;
+  repaint `scripts/comfy_batch.sh m4_sets_d '<stills.py --stage ext_b>' '<--stage ext_s6>'` (lowest RAM available
+  29.2 GB, peak VRAM 30.5 GB); each take overlaid on `plate key=150` (`renders/m4/exterior/plate150_f0150.png`):
+  **1108** (both follow the built hips; 1109's right eave is a little short);
+  `.venv/bin/python -I scripts/match_plate.py assets/gen/stills/repaint_ext_b/repaint_ext_b_s1108.png renders/m4/exterior/srcB_none_f0150.png assets/gen/cutouts/repaint_ext_b_matched.png`.
+- **Key frame C (frame 370):** sources from phase B
+  (`still key=150 paint=assets/gen/cutouts/repaint_ext_b_matched.png clean=renders/m4/exterior/srcB_tower_f0150.png … frames=370 hide=none|tower tag=srcC_none|srcC_tower`);
+  repaint in `scripts/comfy_batch.sh m4_sets_e '<--stage ext_c>' '<--stage door_shut>' '<--stage vault_clean>'`
+  (31.4 GB, 31.3 GB); overlaid on `plate key=370`: **1109** (both fit; 1109 keeps two bells in the belfry);
+  `match_plate.py … repaint_ext_c_s1109.png renders/m4/exterior/srcC_none_f0370.png assets/gen/cutouts/repaint_ext_c_matched.png`.
+- **Shot 6's key frame:** `scripts/capped.sh 6 blender -b --python blender/set_exterior.py -- plate shot=6 res=1536x864 spp=32`
+  → `renders/m4/exterior/plate6_f0001.png`; repainted in m4_sets_d: **1109** (1108 paints a narrower tower and a
+  roof that does not follow the built outline).
+- **The move:** `scripts/m4_ext34.sh > log/render_logs/ext34_run.out` (cover still, phases s34a, s34b, s34c, join;
+  peak RSS 19.0 GB under the 22 GB cap) → `renders/m4/exterior/frames/s34_0001…0588.png`,
+  `review/m4/ext_s34_move.mp4`, `review/m4/ext_s34_move.jpg`.
+- **Paint fit** (background paint on the object / object paint on the background, as shares): key 0 6.2 % / 8.4 %,
+  key 150 5.6 % / 9.5 %, key 370 3.8 % / 15.2 %. The fit pictures show thin bands along the outlines on keys 0 and
+  150. On key 370 the large marked patches are sky beside the upper roof where the clean plate (rendered from phase
+  B, which ran out of painted sky at the cover's top edge) is paler than the repaint: marked, replaced by the matched
+  plate, not visible in the frames.
+- **Looked at** (frames 1, 160, 300, 385, 450, 520, 588): three roof faces meeting at two hips in every phase, tiles
+  and hips in register across both dissolves, no sky on the roof, no roof on the sky. The bells appear with phase C.
+- **Other takes of batch e, f:** `repaint_vault_clean` **1109** (1108 kept the pillars); `repaint_door_shut` and
+  `repaint_door_open` (batch `m4_sets_f`) rejected: the tower is painted about 80 px (of 1280) wider on the left than
+  built, on a plinth the set does not have (`archive/m4/door_v2/`). The door prompts are rewritten without negations
+  and with key frame C as the look reference; three takes each.
+- **Sent to the human:** the move, its sheet and the roof fit picture.
+
