@@ -359,6 +359,14 @@ if SHOT == "21":
     # the leaf's own colours all over it, also where the surround hid its edge from the key camera (decisions 27)
     leaf_front, _ = wc.layers(ROOT / KV.get("leaf", PAINT), None, [leaf], PM21, K21, ROOT / "assets/gen/cutouts/ext_shot21_leaf_plate.png")
     wc.project_paint(leaf, leaf_front, PM21, K21, cams, *stroke_at(6.0, 4.0, 16.0, K21, 1536), 73)
+    # the leaf's strokes swing with it: their surface, the strokes and their flow lines are tied to the leaf while it
+    # is shut (left free, they stayed in the doorway and the door never seemed to open)
+    bpy.context.view_layer.update()
+    for nm in (f"{leaf.name}_seen", f"{leaf.name}_seen - Brushstrokes", f"{leaf.name}_seen - Brushstrokes-FLOW"):
+        o = bpy.data.objects.get(nm)
+        if o and o.parent is None:
+            o.parent, o.matrix_parent_inverse = leaf, leaf.matrix_world.inverted()
+        print("leaf layer", nm, bool(o), o.parent.name if o and o.parent else None, flush=True)
     for f, deg in ((1, 0), (3, 0), (8, 93), (11, 76), (14, OPEN)):  # shut for two frames, thrown open, a bounce off the wall
         swing(deg)
         leaf.keyframe_insert("rotation_euler", frame=f)

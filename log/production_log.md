@@ -987,14 +987,14 @@ Three faults the human named after production log 50's moves; the reasons and th
   `repaint_vault_room_own_plate.png`). Bare tests: `still … strokes=0 spp=8 frames=1,60,120 tag=t`
   (`log/render_logs/vault_t.log`). The move:
   `scripts/capped.sh 20 blender -b --python blender/set_vault.py -- anim paint=assets/gen/stills/repaint_vault/repaint_vault_s1108.png q=0.85 res=960x540 spp=16 tag=p > log/render_logs/vault_p.log`
-  (peak RSS 7.6 GB) → `renders/m4/vault/p_0001…0120.png`. Paint fit 5.87 % / 4.06 % (before: 6.91 % / 4.11 %).
+  (peak RSS 12.1 GB) → `renders/m4/vault/p_0001…0120.png`. Paint fit 5.87 % / 4.06 % (before: 6.91 % / 4.11 %).
 - **The mirror-world.** `set_mirror.py`: the land cut out of the glass plane by colour
   (`assets/gen/cutouts/repaint_mirror_frames.png`, white where the plane stays), projected 0.7 m behind it from
   `repaint_mirror_land_plate.png` (`rows_fill`, every pane a patch); the floor removed and the hall, the mirrors and
   the valley mirrored under it (`world_common.mirrored`), bare paint; the hall itself stroked as before. Check
   picture `assets/gen/cutouts/repaint_mirror_keep.png`. Bare tests with `tag=t` (`log/render_logs/mirror_t.log`). The move:
   `scripts/capped.sh 20 blender -b --python blender/set_mirror.py -- anim paint=assets/gen/stills/repaint_mirror/repaint_mirror_s1108.png q=0.85 res=960x540 spp=16 tag=p > log/render_logs/mirror_p.log`
-  (peak RSS 12.1 GB) → `renders/m4/mirror/p_0001…0120.png`. Window fit unchanged, 0.06 % / 0.03 %.
+  (peak RSS 7.6 GB) → `renders/m4/mirror/p_0001…0120.png`. Window fit unchanged, 0.06 % / 0.03 %.
   Tried on the way: the whole recess as one opening 1 m deep (the painted frames and mullions slid with the land);
   the cut by the picture's own alpha (rendered black: the image had no alpha channel; a separate mask picture is
   used).
@@ -1019,3 +1019,37 @@ Three faults the human named after production log 50's moves; the reasons and th
   batch (`m4_sets_h`) follows.
 - **Review files:** the earlier vault and mirror-world moves are in `archive/m4/sets_v1/`.
   **Sent to the human:** the three moves, their sheets and the heap fit picture.
+
+## 52. 2026-12-10 — M4: shot 21, the door thrown open, from the retaken repaints (GPU, about 15 min of work; an hour's wait for the machine)
+
+- **Open-door takes:** `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m4_sets_h '.venv/bin/python -I scripts/stills.py --stage door_open'`
+  (three takes, 103–108 s each; lowest RAM available 26.9 GB, peak swap 2.1 GB, peak VRAM 31.4 GB; 32.0 GB available
+  after the stop) → `assets/gen/stills/repaint_door_open/repaint_door_open_s1108|1109|1110.png`. Overlaid on
+  `renders/m4/exterior/plate21_open_f0001.png` (`scripts/overlay.py`): all three keep the tower's edges, the
+  doorway and the wall's foot. **1110** picked: the leaf stands inside the doorway as built and the stair's foot and
+  its column show; 1108's leaf is nearly shut and hides the room; 1109 hangs the leaf outside on the wall.
+  No face, logo, hands or text in any take.
+- **A fault of the agent's, found in the first render:** the door never seemed to open. `project_paint` makes the
+  leaf's strokes on a copy of the leaf (`leaf_seen`), and that copy, its strokes and their flow lines stayed in the
+  doorway while the leaf itself swung behind them. `set_exterior.py` now ties all three to the leaf while it is
+  shut. Bare check: `… still shot=21 … frames=1,6,14,60 tag=t21 > log/render_logs/ext_t21.log` (the leaf shut at 1,
+  swinging at 6, open at 14 and 60).
+- **The move:** `DO=1110 DS=1108 scratch/m4_sets_run.sh door_p`, which is
+  `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=21 paint=assets/gen/stills/repaint_door_open/repaint_door_open_s1110.png leaf=assets/gen/stills/repaint_door_shut/repaint_door_shut_s1108.png q=0.85 res=960x540 spp=16 tag=s21 > log/render_logs/ext_s21.log`.
+  Stopped by `capped.sh` after frame 45 (exit 137: its own RSS 8.3 GB, but the machine's available RAM under 3 GB;
+  another project had started a heavy job). `scripts/wait_idle.sh > log/render_logs/wait_idle_s21.log` (idle at
+  01:01), then the same command with `range=46,89 > log/render_logs/ext_s21b.log` (peak RSS 11.6 GB) →
+  `renders/m4/exterior/s21_0001…0089.png`. The join is clean (mean difference between frames 44 and 45: 2.73 of
+  255; between 45 and 46: 2.73). Paint fit: the leaf 0.24 % / 7.02 % (it covers 3.8 % of the picture); the tower
+  and room against the land 1.49 % / 0.77 %.
+  `ffmpeg -y -framerate 24 -i renders/m4/exterior/s21_%04d.png -c:v libx264 -crf 17 -pix_fmt yuv420p review/m4/ext_s21_move.mp4`;
+  sheet `review/m4/ext_s21_move.jpg` (the two repaints, the fit picture, frames 1, 6, 14, 45, 46, 89).
+- **Looked at:** frames 1, 6, 14, 45, 46, 89: the door shut, swinging, then open on the lit stair's foot; no plinth;
+  the tower's courses hold through the push-in.
+- **Faults left:** the lamplight on the grass is the open-door picture's, so it is already there in the two
+  frames before the door moves; the open leaf keeps the shut door's darker wood (its own paint, decisions 27),
+  where the open-door picture paints it lit; a thin line of tower paint on the grass at the wall's left foot (the
+  fit picture's magenta).
+- **Corrected in entry 51:** the two peak RSS figures were the wrong way round (the vault 12.1 GB, the
+  mirror-world 7.6 GB, as their logs say).
+  **Sent to the human:** the move and its sheet.
