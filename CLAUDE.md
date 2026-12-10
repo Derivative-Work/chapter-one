@@ -110,7 +110,8 @@ projects saw 32–33 GB held at idle and batches stopped for low memory.
 3. **One process, one job at a time.** Never point a second script at the same ComfyUI queue.
 4. **One model at a time.** Free the models (`POST /free`) between stages.
 4a. **Cap Blender with `scripts/capped.sh <GB> <command>`** (22 or less): stroke layers can take 36 GB, and
-   `systemd-run -p MemoryMax` is not enforced here. Never start Blender while a ComfyUI batch runs, tests included.
+   `systemd-run -p MemoryMax` is not enforced here. Render a move with `bake=1` (the strokes frozen into meshes:
+   decisions 34) when its memory comes near the cap, as the library's does. Never start Blender while a ComfyUI batch runs, tests included.
 5. **Sample RAM, swap and VRAM every 2 s** to `log/render_logs/`, and log the peak.
 6. **Make batches resumable** (skip existing takes), so a stopped batch restarts with the same command.
 7. **Afterwards:** free the models and stop the server by its PID. Confirm RAM is back to its idle level.

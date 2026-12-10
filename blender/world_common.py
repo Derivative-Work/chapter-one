@@ -1038,6 +1038,17 @@ def render(mode, kv, out_dir, tag):
     out_dir.mkdir(parents=True, exist_ok=True)
     n_bs = sum(1 for o in bpy.data.objects if o.name.endswith("Brushstrokes"))
     print(f"built: {len(bpy.data.objects)} objects, {n_bs} brushstroke layers", flush=True)
+    if kv.get("bake") == "1" and n_bs:
+        # The stroke layers are live modifiers and are worked out again on every frame (2.8 s a frame in the library,
+        # the memory swinging between 18 and 22.5 GB: production log 62). Frozen into plain meshes once, they are not.
+        S.frame_set(1)
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in [o for o in bpy.data.objects if o.name.endswith("Brushstrokes")]:
+            o.select_set(True)
+            bpy.context.view_layer.objects.active = o
+        bpy.ops.object.convert(target="MESH")
+        bpy.ops.object.select_all(action="DESELECT")
+        print("strokes frozen into meshes", flush=True)
     if mode == "still":
         for f in (int(x) for x in kv.get("frames", "1").split(",")):
             S.frame_set(f)

@@ -625,3 +625,28 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   from side to side as they chant.
 - **Limits:** a swung arm is the same painted arm turned, so its elbow does not bend and its light does not
   change; the cloth filled in under the arm is a guess; the stair's poses are drawn for one radius of the spiral.
+
+## 34. 2026-12-10 — Strokes frozen before a move is rendered; the shout as a paper puppet; the Founder's and the Author's new views (agent; open for the human)
+
+- **Strokes are frozen into meshes before an animation is rendered** (`world_common.render`, `bake=1`). The stroke
+  layers are live modifiers, worked out again on every frame; in the library that made the render's memory swing
+  between 18 and 22.5 GB on each frame, at the 22 GB cap, so a run passed or was killed by chance (shot 26 twice,
+  shot 66 once: production log 61, 62). Frozen once at frame 1, the same render peaks at 17.0 GB and its frames are
+  the same to within one level in 255 (frames 1, 17 and 33 of shot 66 compared). Rendering without keeping the
+  scene between frames (`persist=0`) also holds the peak down (17.9 GB) but takes 12 s a frame instead of 4.
+  The option is off unless asked for, so the earlier sets render as they did; use it for the library, and for any
+  set whose render comes near the cap.
+- **The shouting Engineers' fists go up on the shout** (`scripts/pump.py`): a paper puppet of the picked take, the
+  raised arm in two stiff pieces, three poses. All five Engineers move as one, on the frames of the shouted words
+  in `timing/map.json`: they are identical, and the joke is that they are. The alternative, three repaints of the
+  figure with the arm lower, would boil and might not keep the figure.
+- **Shot 26's "closer"** is the key frame's own view through a longer lens (30 mm) from a little nearer, over the
+  lectern: the camera cannot pass the lectern without leaving what the key frame saw.
+- **Shot 47's Founder stands beside the slide**, at the pool's edge, with his hand out to it, so every word of the
+  slide reads; in the pool's middle he hides the words (as he does in shot 54, where his back is to the camera and
+  the camera pushes in on his arms).
+- **Shot 68, "the Founder and the Engineers"**, is the library's row with the stage Founder beside the lectern,
+  his hand out over the book.
+- **Picks, all the agent's and open to the human** (`config/picks.json`): the stage Founder
+  `fig_founder_stage_s1110`, the Author in profile `fig_author_profile_s1108` and from the back
+  `fig_author_back_s1108`.

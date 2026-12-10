@@ -1,0 +1,55 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_library.py:144: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_library_room_plate: background paint on the object 0.00 % of it, object paint on the background 18.98 %; the object covers 5.4 % of the picture
+room_seen faces 32154 area 97.8 flow 2198
+Warning: Tool cannot be set with an empty space
+shelves_seen faces 46141 area 24.4 flow 124
+Warning: Tool cannot be set with an empty space
+front_seen faces 2130 area 4.0 flow 177
+00:37.262  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+the shout's words fall on frames [1, 21]
+Info: Saved as "library_repaint.blend"
+built: 31 objects, 3 brushstroke layers
+strokes frozen into meshes
+00:51.430  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0001.png'
+00:55.685  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0002.png'
+01:00.026  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0003.png'
+01:04.352  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0004.png'
+01:08.687  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0005.png'
+01:13.059  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0006.png'
+01:17.382  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0007.png'
+01:21.502  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0008.png'
+01:25.845  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0009.png'
+01:30.257  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0010.png'
+01:34.539  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0011.png'
+01:38.890  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0012.png'
+01:43.228  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0013.png'
+01:47.665  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0014.png'
+01:52.131  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0015.png'
+01:56.385  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0016.png'
+02:00.651  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0017.png'
+02:04.942  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0018.png'
+02:09.348  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0019.png'
+02:13.649  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0020.png'
+02:17.990  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0021.png'
+02:22.234  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0022.png'
+02:26.634  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0023.png'
+02:31.096  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0024.png'
+02:35.398  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0025.png'
+02:39.874  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0026.png'
+02:44.231  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0027.png'
+02:48.470  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0028.png'
+02:52.584  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0029.png'
+02:57.016  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0030.png'
+03:01.226  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0031.png'
+03:05.543  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0032.png'
+03:09.834  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t66bake_0033.png'
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+capped.sh: peak RSS 16981 MB

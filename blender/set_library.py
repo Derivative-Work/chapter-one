@@ -8,6 +8,7 @@ wall; the lamp hangs from the ceiling as a card that turns to the camera. Stroke
 run along its lines (decisions 22, 23). q scales every stroke density: the whole room at full density does not fit in
 RAM, so the orbit uses a lower q and each shot will stroke only what its camera sees. Run under scripts/capped.sh.
 """
+import bisect
 import json
 import math
 import sys
@@ -200,9 +201,16 @@ if PAINT:
     pm, k = wc.cam_matrices(cam, (1,))[0], cam.data.lens / cam.data.sensor_width  # the paint is thrown from the key camera
     START = KEY
     if KV.get("close"):  # shots 26, 41: the row from nearer, over the lectern, with a longer lens: a part of what the key frame saw
-        START = (Vector((0.1, -2.4, 1.75)), Vector((0, 1.3, 1.5)))
-        END = (Vector((0.25, -2.0, 1.75)), Vector((0, 1.3, 1.54)))
+        az = float(KV.get("aim_z", 1.5))  # with a lens under 30 mm aim higher (1.72 at 24 mm), or the frame's foot passes the key frame's
+        START = (Vector((0.1, -2.4, 1.75)), Vector((0, 1.3, az)))
+        END = (Vector((0.25, -2.0, 1.75)), Vector((0, 1.3, az + 0.04)))
         cam.data.lens = float(KV.get("lens", 30))
+    if KV.get("view"):  # any other framing inside the key frame: view=x,y,z,ax,ay,az[/x,y,z,ax,ay,az] lens=<mm>
+        vs = [[float(v) for v in part.split(",")] for part in KV["view"].split("/")]
+        START, END = (Vector(vs[0][:3]), Vector(vs[0][3:])), (Vector(vs[-1][:3]), Vector(vs[-1][3:]))
+        cam.data.lens = float(KV.get("lens", 18))
+    if KV.get("rev"):  # the move backwards: a pull back
+        START, END = END, START
     for f in sorted({*range(1, S.frame_end + 1, 4), S.frame_end}):
         t = (f - 1) / (S.frame_end - 1)
         e = t * t * (3 - 2 * t)
@@ -225,9 +233,50 @@ if PAINT:
     wc.project_paint(shelves, plate, pm, k, cams, float(KV.get("dens_shelves", 100)), 0.055, 0.012, 92)
     wc.project_paint(front, front_paint, pm, k, cams, float(KV.get("dens_front", 120)), 0.06, 0.014, 91)
     wc.project_paint(lamp_ob, front_paint, pm, k, cams, 0)  # the lamp is small and sharp-edged: the bare paint, no strokes
-    if KV.get("fig"):  # a figure as a flat card behind the lectern, facing the key camera (shots 9, 18, 34)
+
+    def sway(ob, deg):
+        """Rock a card about its foot, once to two pulses of the music (a figure that sings or breathes)."""
+        f0 = next(s_["start_frame"] for s_ in TM["shots"] if str(s_["id"]) == KV["shot"])
+        beats = [p_ * TM["fps"] - f0 + 1 for p_ in TM["grid"]["pulses_edit_s"]]
+        for f in range(1, S.frame_end + 1):
+            n_ = bisect.bisect_right(beats, f) - 1
+            ob.rotation_euler.y = math.radians(deg) * math.sin(math.pi * (n_ + (f - beats[n_]) / (beats[n_ + 1] - beats[n_])))
+            ob.keyframe_insert("rotation_euler", frame=f)
+
+    if KV.get("fig"):  # a figure as a flat card behind the lectern, facing the key camera (shots 8, 9, 18, 34)
+        # turn=<cut-out>:<frame>,...: the figure turns by changing its card for another view of it from that frame on
         fy, fh = float(KV.get("fig_y", 0.62)), float(KV.get("fig_h", 1.86))
-        wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", fh, (float(KV.get("fig_x", 0.0)), fy, 0.0), KEY[0])
+        views = [(KV["fig"], 1)] + [(t.split(":")[0], int(t.split(":")[1])) for t in KV.get("turn", "").split(",") if t]
+        figs = [wc.figure(f"fig{j}", ROOT / f"assets/gen/cutouts/{nm}.png", fh, (float(KV.get("fig_x", 0.0)), fy, 0.0), KEY[0]) for j, (nm, _f) in enumerate(views)]
+        for f in range(1, S.frame_end + 1) if len(figs) > 1 else ():
+            now = max(j for j, (_n, f0) in enumerate(views) if f >= f0)
+            for j, c in enumerate(figs):
+                c.hide_render = c.hide_viewport = j != now
+                c.keyframe_insert("hide_render", frame=f)
+        if KV.get("fig_sway"):
+            for c in figs:
+                sway(c, float(KV["fig_sway"]))
+    for i, spec in enumerate(t for t in KV.get("cards", "").split("/") if t):  # more cards: <cut-out>,x,y,z,height[,sway degrees]
+        nm, *v = spec.split(",")
+        ob = wc.figure(f"card_{i}", ROOT / f"assets/gen/cutouts/{nm}.png", float(v[3]), tuple(float(t) for t in v[:3]), START[0])
+        if len(v) > 4:
+            sway(ob, float(v[4]))
+    if KV.get("glow"):  # a soft light: glow=x,y,z,radius,strength glow_rgb=r,g,b
+        gv = [float(t) for t in KV["glow"].split(",")]
+        wc.glow("glow", tuple(gv[:3]), gv[3], colour=tuple(float(t) for t in KV.get("glow_rgb", "1.0,0.9,0.62").split(",")), strength=gv[4], toward=START[0])
+    if KV.get("window"):  # shot 8: the room seen through a dark arched opening 0.6 m before the key camera, which the camera goes up to
+        cx, cy, cz, hw = KEY[0].x, KEY[0].y + 0.6, KEY[0].z + 0.06, 0.22
+        hole = [(-hw, -0.27), (hw, -0.27), (hw, 0.05)] + [(hw * math.cos(math.radians(a_)), 0.05 + hw * math.sin(math.radians(a_))) for a_ in range(10, 180, 10)] + [(-hw, 0.05)]
+        n_h = len(hole)
+        verts = [(cx + x_, cy, cz + z_) for x_, z_ in hole] + [(cx + 14 * x_, cy, cz + 14 * z_) for x_, z_ in hole]
+        faces = [(i, (i + 1) % n_h, n_h + (i + 1) % n_h, n_h + i) for i in range(n_h)]
+        wm = bpy.data.materials.new("window_dark")
+        wm.use_nodes = True
+        wm.node_tree.nodes.remove(wm.node_tree.nodes["Principled BSDF"])
+        we = wm.node_tree.nodes.new("ShaderNodeEmission")
+        we.inputs["Color"].default_value = (0.012, 0.012, 0.035, 1)
+        wm.node_tree.links.new(we.outputs[0], wm.node_tree.nodes["Material Output"].inputs["Surface"])
+        wc.mesh_object("window_frame", verts, faces, [(0, 0)] * len(verts), wm).visible_shadow = False
     if KV.get("cast") == "24":  # shots 24, 26, 41, 66: a row of identical Engineers across the room behind the lectern
         # Each is three cards, the poses of scripts/pump.py, shown one at a time: the fist is down, and goes up on each
         # word of the shot's shout (timing/map.json) and stays up for a third of a second. All five move as one.
@@ -244,6 +293,9 @@ if PAINT:
                 for j, c in enumerate(cards):
                     c.hide_render = c.hide_viewport = j != fist(f)
                     c.keyframe_insert("hide_render", frame=f)
+    if KV.get("cast") == "32":  # shot 32: the same row, saluting, hand on heart; they hold still
+        for i, x_ in enumerate((-1.9, -0.95, 0.0, 0.95, 1.9)):
+            wc.figure(f"salute_{i}", ROOT / "assets/gen/cutouts/fig_engineer_salute_bare.png", 1.84, (x_, float(KV.get("row_y", 1.3)), 0.0), (x_, -9.0, 0.0), trim=int(KV.get("trim", 1)))
     wc.paint_light()
 
 wc.render_setup(KV)

@@ -1381,3 +1381,37 @@ Three faults the human named after production log 50's moves; the reasons and th
   (two stiff pieces); in shot 47 the Founder stands at the pool's edge, not in its middle, and the strokes blot
   the book's small title on the slide; shots 41 and 66 (the same row) are not rendered yet.
   **Sent to the human:** the three moves and the pump sheet.
+
+## 62. 2026-12-10 — M4: the rest of the Engineers' shots in the library (32, 41, 66, 68); strokes frozen before a move is rendered (GPU, about 30 min)
+
+- **Why the library's renders were killed by chance:** sampled every 5 s during shot 68, Blender's memory swung
+  between 18.5 and 22.5 GB on every frame (VRAM between 4.8 and 8.9 GB): the stroke layers are live modifiers and
+  are worked out again for each frame. Shot 68 passed with a peak of 22,521 MB under a cap of 22,528; shot 66
+  was killed after 14 frames (`archive/m4/library_s66_killed/`), as shot 26 had been twice (production log 61).
+- **Changed** (decisions 34): `world_common.render` takes `bake=1`: the stroke layers are made plain meshes once,
+  at frame 1, before the animation is rendered. Tested on shot 66: `… anim … tag=t66bake n=33 shot=66 cast=24
+  bake=1` (`log/render_logs/library_t66bake.log`): peak RSS 17.0 GB, 4.3 s a frame, and frames 1, 17 and 33 the
+  same as the live render's to within one level in 255. Without it, `persist=0` peaks at 17.9 GB at 12 s a frame.
+  `set_library.py`: `cast=32` (five `fig_engineer_salute_bare` cards, 1.84 m, still); `aim_z=` for the close
+  view (1.72 with a 24 mm lens, or the frame's foot passes the key frame's and the paint smears: seen in the bare
+  test `t32`); `view=x,y,z,ax,ay,az[/…] lens=` for any other framing inside the key frame, `rev=1` for the move
+  backwards; `turn=<cut-out>:<frame>,…` changes the figure's card for another view of it; `fig_sway=` and
+  `cards=<cut-out>,x,y,z,height[,sway]/…` and `glow=x,y,z,radius,strength`; `window=1` (a dark arched opening
+  before the camera, for shot 8). The last five are not used in a render yet.
+- **Bare tests:** `tag=t32 n=72 cast=32 close=1 lens=24 frames=1,72` (`log/render_logs/library_t32.log`);
+  `tag=t68 n=63 shot=68 cast=24 fig=fig_founder_stage fig_h=1.95 fig_x=1.15 fig_y=0.1 frames=1,5,63`
+  (`library_t68.log`: the Founder too near the camera and cut by the frame; moved to x 1.0, y 0.45).
+- **Renders,** each `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 dens=40 <below> paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png > log/render_logs/library_<tag>.log`,
+  → `renders/m4/library/<tag>_0001…`, encoded with the master → `review/m4/library_<tag>_move.mp4|.jpg`:
+  - **Shot 66:** `tag=s66 n=33 shot=66 cast=24 persist=0` (peak RSS 17.9 GB; song time 264.042 s).
+  - **Shot 68:** `tag=s68 n=63 shot=68 cast=24 fig=fig_founder_stage fig_h=1.95 fig_x=1.0 fig_y=0.45` (22.5 GB; 269.25 s).
+  - **Shot 41:** `bake=1 tag=s41 n=59 shot=41 cast=24 close=1 lens=24 aim_z=1.72` (17.3 GB; 159.292 s).
+  - **Shot 32:** `bake=1 tag=s32 n=72 cast=32 close=1 lens=24 aim_z=1.72` (16.8 GB; 117.042 s).
+  A first queue of the four (`scratch/lib_batch.sh`) was stopped by hand during shot 41 to make the change above
+  (its frames: `archive/m4/library_s41_stopped/`).
+- **Looked at:** shot 68 frames 1–63 (the Founder beside the lectern, his hand out over the book, the row behind
+  him with fists up on "No" and "spoilers!"); shot 41 frames 1 and 22 (fists up on both words); shot 32 frames 1
+  and 72 (five Engineers, hand on heart, no smear at the frame's foot); shot 66 frame 33.
+- **Faults left:** in shot 68 the Founder hides the fourth Engineer and his feet are below the frame; shot 66 is
+  33 frames of the full push, so it moves fast; the saluting row does not move at all.
+  **Sent to the human:** the four moves.
