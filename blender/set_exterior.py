@@ -104,20 +104,29 @@ Z_EAVE, Z_BREAK, Z_APEX = RF["z_eave"], RF["z_break"], RF["z_apex"]
 rings = [(RF["r_eave"], Z_EAVE - RF["drop"]), (RF["r_eave"] + 0.05, Z_EAVE), (RF["r_mid"], RF["z_mid"]), (RF["r_break"], Z_BREAK), (RF["r_up"], RF["z_up"]), (0.12, Z_APEX)]
 roof = wc.lathe("roof", rings, centre=(RF["cx"], 0.0), mat=ROOF, angles=HIPS)
 tower_parts.append(roof)
+far_parts = []
 if SHOT == "34":
     # The cover shows sky under the eaves, to either side of the belfry: its painter left out the underside of the far
-    # half of the roof, which a camera below the eaves would see there. Shots 3 and 4 never pass the tower, so the far
-    # half is left unbuilt, as on the cover, rather than painted with colours the cover does not have (decisions 27).
+    # half of the roof, which a camera below the eaves sees there. Left unbuilt at first (decisions 27), it read as a
+    # roof with its back missing once the camera came down (human interventions 31). The far half is built as its own
+    # objects, kept out of the paint split (no key picture shows it), and takes the near half's paint turned half
+    # way round the roof's axis: the roof's six sides pair off across it.
     import bmesh
     soffit = wc.lathe("roof_under", [(3.7, 17.25), (RF["r_eave"], Z_EAVE - RF["drop"])], centre=(RF["cx"], 0.0), mat=WOOD, angles=HIPS)
     tower_parts.append(soffit)  # the boards under the near eaves: the dark band with brackets the cover has above the belfry
+    is_far = lambda c: (c.x - RF["cx"]) * (CAM.x - c.x) + c.y * (CAM.y - c.y) < 0 and (c.x - RF["cx"]) * (0 - c.x) + c.y * (-26.0 - c.y) < 0
     for part in (roof, soffit):
-        bm = bmesh.new()
-        bm.from_mesh(part.data)
-        far = [f for f in bm.faces if (lambda c: (c.x - RF["cx"]) * (CAM.x - c.x) + c.y * (CAM.y - c.y) < 0 and (c.x - RF["cx"]) * (0 - c.x) + c.y * (-26.0 - c.y) < 0)(f.calc_center_median())]
-        bmesh.ops.delete(bm, geom=far, context="FACES")
-        bm.to_mesh(part.data)
-        bm.free()
+        back = part.copy()
+        back.data = part.data.copy()
+        back.name = part.name + "_far"
+        bpy.context.scene.collection.objects.link(back)
+        far_parts.append(back)
+        for ob, drop_far in ((part, True), (back, False)):
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if is_far(f.calc_center_median()) == drop_far], context="FACES")
+            bm.to_mesh(ob.data)
+            bm.free()
 else:  # seen from below (shots 6, 21): the boards under the eaves, back to the lintel
     tower_parts.append(wc.lathe("roof_under", [(3.7, 17.25), (RF["r_eave"], Z_EAVE - RF["drop"])], centre=(RF["cx"], 0.0), mat=WOOD, angles=HIPS))
 tower_parts.append(wc.lathe("finial", [(0.08, Z_APEX - 0.1), (0.08, Z_APEX + 0.8), (0.2, Z_APEX + 0.84), (0.33, Z_APEX + 1.05), (0.33, Z_APEX + 1.22), (0.2, Z_APEX + 1.42), (0.06, Z_APEX + 1.5), (0.02, Z_APEX + 2.0)],
@@ -421,6 +430,18 @@ HIDE = KV.get("hide", "").split(",")
 if fg:
     wc.project_paint(fg, front, PMK, K, cams, 120 * Q, 0.04, 0.009, 80, facing=True)
 wc.project_paint(tower, front, PMK, K, cams, *stroke((PMK.translation - Vector((0, 0, 14))).length, *((2.2, 10.5) if KEYF else (1.6, 7.5))), 81, facing=True)  # finer on the cover, where the courses of stone are a few pixels apart
+if far_parts and KV.get("far", "1") == "1":
+    far = wc.joined("roof_far", far_parts, cuts=2)
+    wc.project_paint(far, front, PMK, K, cams, 0)
+    inv, asp, uv = PMK.inverted(), front.size[0] / front.size[1], far.data.uv_layers["proj"].data
+    for loop in far.data.loops:  # each point takes the paint of the point half way round the roof from it
+        w = far.matrix_world @ far.data.vertices[loop.vertex_index].co
+        c = inv @ Vector((2 * RF["cx"] - w.x, -w.y, w.z))
+        z = min(c.z, -0.05)
+        uv[loop.index].uv = (0.5 + c.x / -z * K, 0.5 + c.y / -z * K * asp)
+else:
+    for o in far_parts:
+        bpy.data.objects.remove(o)
 # strokes grow with distance: each band's are about 5 by 24 pixels of the key frame at its own distance
 for n_, (key, dist) in enumerate({"0": 3.2, "1": 26.0, "2": 61.0, "3": 222.0, "skirt": 0}.items()):
     if key in lands:

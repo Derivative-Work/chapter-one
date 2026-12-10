@@ -369,6 +369,22 @@ def key_mask(obs, pm, k, mw, mh, hiders=()):
     return np.isfinite(near).astype(np.float32)
 
 
+def mirrored(ob, name):
+    """A copy of ob mirrored in the floor (z = 0): what a glass floor reflects, built as the room it seems to show."""
+    bpy.context.view_layer.update()
+    me = ob.data.copy()
+    c = bpy.data.objects.new(name, me)
+    S.collection.objects.link(c)
+    m = ob.matrix_world.copy()
+    for v in me.vertices:
+        w = m @ v.co
+        v.co = (w.x, w.y, -w.z)
+    me.flip_normals()
+    me.update()
+    bpy.context.view_layer.update()
+    return c
+
+
 def backdrop(img, pm, k, radius=1500.0):
     """A sphere round the key camera carrying its picture: wherever a move finds a gap in the set (past a relief's
     edge, between two of its bands), it shows the picture's own pixel there and not the blank world."""
@@ -383,6 +399,61 @@ def backdrop(img, pm, k, radius=1500.0):
     bpy.context.view_layer.update()
     project_paint(ob, img, pm, k, [pm], 0)
     return ob
+
+
+def _rows_mirror(arr, keep, wide=24):
+    """own_plate's arithmetic: every pixel outside keep takes the paint of the nearest kept run in its row (one at
+    least wide pixels long, if the row has one), mirrored about that run's edge; where kept paint is three times
+    nearer straight above or below (the strip under a lintel), that paint instead; a row with nothing kept takes the
+    nearest row that has."""
+    hh, ww = arr.shape[:2]
+    kp, out, have, xs = keep > 0.5, arr.copy(), np.zeros(hh, bool), np.arange(ww)
+    dh = np.full((hh, ww), 1e9, np.float32)
+    for y in range(hh):
+        idx = np.where(kp[y])[0]
+        if len(idx) < 8:
+            continue
+        br = np.where(np.diff(idx) > 1)[0]
+        starts, ends = np.r_[idx[0], idx[br + 1]], np.r_[idx[br], idx[-1]]
+        big = ends - starts + 1 >= min(wide, (ends - starts + 1).max())
+        starts, ends = starts[big], ends[big]
+        dist = np.maximum(np.maximum(starts[None] - xs[:, None], xs[:, None] - ends[None]), 0)
+        near = dist.argmin(1)
+        s_, e_ = starts[near], ends[near]
+        wd = e_ - s_ + 1
+        m = (np.where(xs < s_, s_ - xs, xs - e_) - 1) % (2 * wd)  # steps past the run's edge, folded back and forth across it
+        m = np.where(m < wd, m, 2 * wd - 1 - m)
+        out[y], have[y], dh[y] = arr[y, np.where(xs < s_, s_ + m, np.where(xs > e_, e_ - m, xs))], True, dist.min(1)
+    rows = np.where(have)[0]
+    if len(rows):
+        out = out[rows[np.abs(rows[None] - np.arange(hh)[:, None]).argmin(1)]]
+    Y = np.arange(hh)[:, None] * np.ones((1, ww), int)
+    above = np.maximum.accumulate(np.where(kp, Y, -10 ** 6), 0)  # the nearest kept row at or above, and at or below
+    below = np.minimum.accumulate(np.where(kp, Y, 10 ** 6)[::-1], 0)[::-1]
+    src = np.where(Y - above <= below - Y, above, below)
+    dv = np.abs(src - Y)
+    far = np.clip(src + np.sign(src - Y) * np.minimum(dv - 1, 30), 0, hh - 1)  # mirrored about the kept edge, not carried straight (stripes)
+    src = np.clip(src, 0, hh - 1)
+    src = np.where(kp[far, xs[None]], far, src)
+    vert = arr[src, xs[None]]
+    vert = np.stack([_soft(vert[..., c], 3, 1) for c in range(3)], -1)
+    out = np.where((3 * dv < dh)[..., None], vert, out)
+    w = _soft(keep.astype(np.float32), 1, 1)[..., None]
+    return arr * w + out * (1 - w)
+
+
+def own_plate(img, keep, path, only=None):
+    """A surface's own picture (decisions 29): the paint where the key camera saw that surface (keep, h x w of 0 and
+    1), and elsewhere that surface's own paint carried on sideways, mirrored about the edge of what was seen. A heap
+    behind a pillar then shows coins, the wall behind the same pillar shows wall, where a fill from the gap's rim gave
+    both the same blur of the two. With only (h x w), the picture is changed there alone. Returns the image saved at
+    path."""
+    arr = pixels(img)[..., :3].copy()
+    out = _rows_mirror(arr, keep)
+    if only is not None:
+        w = _soft(only.astype(np.float32), 1, 1)[..., None]
+        out = out * w + arr * (1 - w)
+    return _save(out, path)
 
 
 def _openings_fill(arr, keep, head=60, least=0.002, inset=3):
@@ -459,7 +530,7 @@ def _openings_fill(arr, keep, head=60, least=0.002, inset=3):
     return arr * w + out * (1 - w)
 
 
-def rows_fill(img, keep, path):
+def rows_fill(img, keep, path, least=0.002):
     """A far backdrop seen through openings (a sky through arches): what lies outside keep (h x w, 1 where the picture
     surely shows the backdrop) is filled opening by opening, each pixel from the kept patch nearest to it. Beside an
     opening: that opening's own row, mirrored about its edge, so its sky carries on, grain and all, behind what stood
@@ -467,7 +538,7 @@ def rows_fill(img, keep, path):
     on. A fill from the rim, one colour per row, or each run's mean left a smooth patch behind every column as the
     camera moved (the painter shades and speckles each opening's sky on its own, pale at its own sill); runs fetched
     from far along a row left zigzags. Returns the image saved at path."""
-    return _save(_openings_fill(pixels(img)[..., :3].copy(), keep), path)
+    return _save(_openings_fill(pixels(img)[..., :3].copy(), keep, least=least), path)
 
 
 def _save(arr, path):
@@ -588,10 +659,12 @@ def room_plate(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False)
     return layers(paint, clean, occluders, pm, k, out_path, grow, seamless)[1]
 
 
-def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, seed=0, spacing=10, margin=1.12, facing=False):
+def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, seed=0, spacing=10, margin=1.12, facing=False, alpha=None):
     """Project img onto ob from the key camera (matrix pm, lens/sensor k) as emission: the paint carries the light.
     Then stroke, along the paint's own lines, the faces any camera in cams (matrices along the move) can see.
-    dens=0: no strokes (the bare projection shows). facing: for a solid, leave out the faces it hides from itself."""
+    dens=0: no strokes (the bare projection shows). facing: for a solid, leave out the faces it hides from itself.
+    alpha: a second picture, white where the surface stays and black where it is cut open (a mirror's frame, with
+    its glass taken out); bare paint only."""
     mat = bpy.data.materials.new("paint_" + ob.name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -600,6 +673,14 @@ def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, se
     t.image, t.extension = img, "EXTEND"
     nt.links.new(t.outputs["Color"], e.inputs["Color"])
     nt.links.new(e.outputs["Emission"], nt.nodes["Material Output"].inputs["Surface"])
+    if alpha:
+        tr, mix, ta = nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeTexImage")
+        ta.image, ta.extension = alpha, "EXTEND"
+        ta.image.colorspace_settings.name = "Non-Color"
+        nt.links.new(ta.outputs["Color"], mix.inputs["Fac"])
+        nt.links.new(tr.outputs["BSDF"], mix.inputs[1])
+        nt.links.new(e.outputs["Emission"], mix.inputs[2])
+        nt.links.new(mix.outputs["Shader"], nt.nodes["Material Output"].inputs["Surface"])
     ob.data.materials.clear()
     ob.data.materials.append(mat)
     ob.data.polygons.foreach_set("material_index", [0] * len(ob.data.polygons))

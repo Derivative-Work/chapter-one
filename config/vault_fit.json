@@ -1,0 +1,30 @@
+{
+ "_note": "scripts/fit_heap.py: per pillar, a plane added to the heap's height (a + bx (x - xp) + by (y - yp)), full within reach[0] m of the pillar and faded out over reach[1] m",
+ "paint": "assets/gen/stills/repaint_vault/repaint_vault_s1108.png",
+ "reach": [
+  0.45,
+  1.1
+ ],
+ "pillars": {
+  "-1_0": {
+   "a": -0.584,
+   "bx": -0.211,
+   "by": -0.287
+  },
+  "1_0": {
+   "a": -0.404,
+   "bx": 0.068,
+   "by": 0.407
+  },
+  "-1_1": {
+   "a": -0.491,
+   "bx": -0.375,
+   "by": -0.035
+  },
+  "1_1": {
+   "a": -0.375,
+   "bx": 0.531,
+   "by": 0.064
+  }
+ }
+}

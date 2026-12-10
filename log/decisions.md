@@ -500,3 +500,41 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   object's colours than the clean plate's (`d_ob < d_bg`), so a clean plate that differs from the repaint cannot
   flag the background wholesale.
 - **Clouds** are whole soft cards without strokes: strokes on cut-out cards broke them into flecks.
+
+## 29. 2026-12-09 — Behind an object each surface carries on with its own paint; a mirror shows what lies behind it; the roof gets its back (agent; human interventions 30, 31)
+
+- **The vault's pillars and its gold (human interventions 30).** Two causes, both the agent's. (1) The heaps were
+  fitted to the repaint's gold line against the walls only; against the pillars they stood about half a metre higher
+  than painted, so the paint of each pillar's foot landed on the heap in front of it and moved with the gold as a
+  stone-coloured mound. `scripts/fit_heap.py` reads, down the two faces of each pillar the key camera sees, where
+  painted stone gives way to painted gold, and adds a plane to the heap round each pillar
+  (`config/vault_fit.json`; 1.5 to 2 cm rms left). The far pair of pillars was also measured again on its painted
+  edges: slimmer (0.38 m) and 11 to 14 px to the right of the first fit. (2) Behind each pillar the plate was one
+  fill from the gap's rim, a blur of wall and gold that read as the pillar melting into the heap.
+  `world_common.own_plate` now gives the room and the gold each their own picture in those gaps: what the key
+  camera saw of that surface beside the gap, carried on sideways into it (mirrored about the edge of what was seen;
+  from above or below where that is three times nearer, as under a lintel). The gaps are where the pillars stood
+  and wherever `layers` took pillar-coloured paint off the plate. Outside the gaps the plate is unchanged, so the
+  coins spread over the floor still run unbroken across the heaps' edges (a first try that split the whole plate by
+  colour cut a straight line along the meshes' edge).
+- **The mirror-world (human interventions 30).** The repaint paints, in each recess, a chrome-framed mirror of two
+  panes showing the white hall opposite and a burning land. As paint on the glass plane it all moved as one flat
+  picture. Now: the land is found by its colours (warm and saturated, near black, or deep blue, against white and
+  grey frames) and cut out of the glass plane, which keeps the frames, the mullions and the reflected white wall;
+  the land is projected on a plane 0.7 m behind the glass, each pane's picture carried on past its edges
+  (`rows_fill`), so it slides behind the frames as the camera walks. The floor is removed and the hall, its mirrors
+  and the valley behind the window are built again upside down beneath it (`world_common.mirrored`): the key camera
+  sees that copy exactly where the repaint paints the floor's reflection (by the agent's sum, the painted reflection of the window lies within
+  about 20 px of 864 of the mirrored window), and the reflection then moves as one does.
+- **Limits of the mirrors:** a true reflection of the far wall would lie 6.4 m behind the glass and slide by more
+  than half a pane over this move, which the picture cannot supply; at 0.7 m about a sixth of what a near
+  mirror shows is carried-on picture by the last frame (by the agent's sum, not measured), and it shows as a mirror
+  image along the mirror's near edge. The wall
+  mirrors as seen in the floor stay flat on their (mirrored) glass. The tile joints of the floor now lie on the
+  mirrored hall, not on the floor.
+- **The roof's far half (human interventions 31).** Decisions 27 left it out because the cover shows sky where its
+  underside would be. Once the camera is below the eaves that reads as a roof with its back missing. The far half
+  of the roof and of the boards under the eaves is now built as its own object, kept out of the paint split (no key
+  picture shows it), and takes the near half's paint turned half way round the roof's axis (the six sides pair off
+  across it). Phase A, keyed on the cover, is rendered without it (`far=0`), so the shot still opens on the cover
+  as painted; it comes in with the first dissolve (frames 150 to 180), as the camera drops under the eaves.

@@ -969,4 +969,53 @@ this step; one Blender at a time, each under `scripts/capped.sh 20`.
 - **Review files** (ffmpeg, `-framerate 24 -c:v libx264 -crf 17`; sheets by `scripts/frames_sheet.py`: the take,
   the fit picture and four frames): `review/m4/ext_s6_move.mp4|.jpg`, `towertop_repaint_move.mp4|.jpg`,
   `vault_repaint_move.mp4|.jpg`, `mirror_repaint_move.mp4|.jpg`, `towertop_arcade_fit.jpg`.
+- **Sent to the human:** the four moves, their sheets and the arcade fit picture.
 - **Not done:** shot 21's door. The retake batch (`door_shut`, then `door_open`) is next.
+
+## 51. 2026-12-09 — M4: the vault's pillars and gold, depth behind the mirrors, the roof's far half (human interventions 30, 31; GPU, about 45 min in all)
+
+Three faults the human named after production log 50's moves; the reasons and the method are in decisions 29.
+
+- **The vault.**
+  `.venv/bin/python -I scripts/fit_heap.py` → `config/vault_fit.json`, `review/m4/vault_heap_fit.jpg`: the painted
+  foot of each pillar against the built heap there: near left 0.08–0.20 m against 0.68–0.86 m; near right 0.17–0.49
+  against 0.70–0.84; far left 0.65–0.80 against 1.21–1.24; far right 0.71–0.93 against 1.23–1.25; the fitted planes
+  leave 1.5–2.1 cm rms. The far pillars moved to x −2.97 and 3.22 and slimmed to 0.38 m (measured on the repaint's
+  warm-against-blue edges at rows 300–400). `set_vault.py` adds the planes to `heap` and gives the room and the gold
+  their own pictures behind the pillars (`world_common.own_plate`; check picture
+  `assets/gen/cutouts/repaint_vault_own_keep.png`, plates `repaint_vault_gold_plate.png`,
+  `repaint_vault_room_own_plate.png`). Bare tests: `still … strokes=0 spp=8 frames=1,60,120 tag=t`
+  (`log/render_logs/vault_t.log`). The move:
+  `scripts/capped.sh 20 blender -b --python blender/set_vault.py -- anim paint=assets/gen/stills/repaint_vault/repaint_vault_s1108.png q=0.85 res=960x540 spp=16 tag=p > log/render_logs/vault_p.log`
+  (peak RSS 7.6 GB) → `renders/m4/vault/p_0001…0120.png`. Paint fit 5.87 % / 4.06 % (before: 6.91 % / 4.11 %).
+- **The mirror-world.** `set_mirror.py`: the land cut out of the glass plane by colour
+  (`assets/gen/cutouts/repaint_mirror_frames.png`, white where the plane stays), projected 0.7 m behind it from
+  `repaint_mirror_land_plate.png` (`rows_fill`, every pane a patch); the floor removed and the hall, the mirrors and
+  the valley mirrored under it (`world_common.mirrored`), bare paint; the hall itself stroked as before. Check
+  picture `assets/gen/cutouts/repaint_mirror_keep.png`. Bare tests with `tag=t` (`log/render_logs/mirror_t.log`). The move:
+  `scripts/capped.sh 20 blender -b --python blender/set_mirror.py -- anim paint=assets/gen/stills/repaint_mirror/repaint_mirror_s1108.png q=0.85 res=960x540 spp=16 tag=p > log/render_logs/mirror_p.log`
+  (peak RSS 12.1 GB) → `renders/m4/mirror/p_0001…0120.png`. Window fit unchanged, 0.06 % / 0.03 %.
+  Tried on the way: the whole recess as one opening 1 m deep (the painted frames and mullions slid with the land);
+  the cut by the picture's own alpha (rendered black: the image had no alpha channel; a separate mask picture is
+  used).
+- **Shots 3–4, the roof.** `set_exterior.py` builds the far half of the roof and of the boards under the eaves as
+  `roof_far` (`far=0` leaves it out), with the near half's paint turned half way round the axis. Bare tests:
+  `still … far on, strokes=0, frames=1,150 tag=tfa` and `still key=370 … frames=400,588 tag=tfc`. Phases B and C
+  re-rendered with `scripts/m4_ext34.sh`'s own lines (phase A and the cover still are unchanged and now carry
+  `far=0` in the script): `… anim key=150 … range=150,400 … tag=s34b > log/render_logs/ext_s34b.log` (peak RSS 15.3 GB;
+  paint fit 5.57 % / 3.62 %), `… anim key=370 … range=370,588 … tag=s34c > log/render_logs/ext_s34c.log` (17.5 GB;
+  3.76 % / 9.14 %); joined and encoded as before → `renders/m4/exterior/frames/s34_0001…0588.png`,
+  `review/m4/ext_s34_move.mp4|.jpg`. The half-roof move, its sheet and its phase B and C frames are in
+  `archive/m4/ext_s34_halfroof/`.
+- **Looked at:** the vault at frames 1, 40, 60, 80, 120 (pillars stand in the gold with clean feet; wall behind
+  them is wall); the mirror-world at 1, 40, 80, 120 (the land slides behind the frames; the floor's reflection of
+  the window keeps its depth; the carried-on picture shows as a mirror image at the near mirrors' edges late in the
+  move); shots 3–4 at 150, 165, 180, 260, 400, 588 (the far eaves' underside to either side of the belfry from 180
+  on; at 165 it is half dissolved in).
+- **Shot 21's door:** `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m4_sets_g '<stills.py --stage door_shut>'` (lowest
+  RAM available 32.4 GB, peak VRAM 31.3 GB): three takes overlaid on `renders/m4/exterior/plate21_shut_f0001.png`:
+  **1108** picked (1108 and 1110 keep the tower's edges, the doorway and the wall's foot, no plinth; 1109 paints the
+  tower wider on the left). `repaint_door_open` now takes `repaint_door_shut_s1108` as its second reference; its
+  batch (`m4_sets_h`) follows.
+- **Review files:** the earlier vault and mirror-world moves are in `archive/m4/sets_v1/`.
+  **Sent to the human:** the three moves, their sheets and the heap fit picture.

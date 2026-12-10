@@ -2,15 +2,17 @@
 [INFO ] mpfb.init ..............................: Build info 20261010
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
-room plate: clean plate on 60.7 % of the picture
-00:03.089  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+paint fit repaint_vault_room_plate: background paint on the object 5.87 % of it, object paint on the background 4.06 %; the object covers 33.5 % of the picture
+00:05.572  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Info: Saved as "vault_paint.blend"
 built: 4 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:04.530  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t_f0001.png'
+00:06.305  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t_f0001.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t_f0001.png
-00:05.947  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t_f0120.png'
+00:06.984  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t_f0060.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t_f0060.png
+00:07.668  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t_f0120.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/t_f0120.png
 
 Blender quit
-capped.sh: peak RSS 1270 MB
+capped.sh: peak RSS 1350 MB

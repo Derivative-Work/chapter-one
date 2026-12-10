@@ -1,0 +1,6 @@
+=== 23:24:09 .venv/bin/python -I scripts/stills.py --stage door_shut
+repaint_door_shut seed 1108: assets/gen/stills/repaint_door_shut/repaint_door_shut_s1108.png (104.2 s)
+repaint_door_shut seed 1109: assets/gen/stills/repaint_door_shut/repaint_door_shut_s1109.png (97.1 s)
+repaint_door_shut seed 1110: assets/gen/stills/repaint_door_shut/repaint_door_shut_s1110.png (96.1 s)
+Memory: lowest available 32.4 GB, peak swap 2.1 GB, peak VRAM 31.3 GB
+After stop: 36525 MB available

@@ -350,3 +350,29 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   earlier ones are in `archive/m4/` (decisions 27).
 - **Why:** M4.
 
+
+## 30. 2026-12-09 — Two more faults: the vault's pillars and its gold; the mirrors read as flat pictures
+
+- **What:** After the four moves of production log 50 were sent, the human wrote: "two more faults: vault pillars are
+  being confused with the piles of gold during repainting", and "mirror world needs mirrored geometry at the mirrors
+  or similar so that the repaint looks like it's through the mirror rather than a flat surface with a picture on top".
+- **Found:** both true. The vault's heaps were built about half a metre higher against the pillars than the repaint
+  paints them, so each pillar's painted foot lay on the gold; and the gap behind each pillar was one blurred fill of
+  wall and gold. The mirrors and the glass floor carried their reflections as paint on their own surfaces.
+- **Done:** the heaps fitted to the painted pillar feet and the far pillars measured again; behind each pillar the
+  wall and the gold each carry on with their own paint; the land cut out of the mirrors and set back behind their
+  frames; the hall built again upside down under the floor (decisions 29; production log 51). Both moves
+  re-rendered and sent.
+- **Why:** M4.
+
+## 31. 2026-12-09 — Shots 3–4: "you're missing part of its back side"
+
+- **What:** While the agent was on the two faults above, the human wrote: "also recheck the roof from shots 3-4:
+  you're missing part of its back side".
+- **Found:** known and the agent's choice (decisions 27, "the roof's far half is not built for shots 3 and 4"): the
+  faces that face away from the whole move were left out, because the cover shows sky where a camera below the
+  eaves would see their underside. It reads as a roof with a piece missing.
+- **Done:** the far half is built and takes the near half's paint turned half way round the roof's axis; phases B
+  and C of shots 3–4 re-rendered and the move sent. The opening phase, keyed on the cover, is left as the cover
+  paints it (decisions 29; production log 51).
+- **Why:** M4.

@@ -6,12 +6,16 @@ the far end through which the valley burns (shot 38). After the picked paintings
 
 Built (decisions 23): the floor, two side walls with five arched recesses each holding a mirror set back from the
 wall's face, pilasters between them, a barrel vault with ribs, the end wall with its window, and behind the window a
-backdrop carrying the burning valley. In the plain render the mirrors and floor reflect; in the painted set the
-reflections are paint. Run under scripts/capped.sh.
+backdrop carrying the burning valley. In the plain render the mirrors and floor reflect. In the painted set the
+glass is taken out: each wall mirror opens onto its picture set back behind it, and the floor onto the hall built
+again upside down beneath it, so what a mirror shows moves as a reflection does (human interventions 30). Run under
+scripts/capped.sh.
 """
 import math
 import sys
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import world_common as wc  # noqa: E402
@@ -134,12 +138,50 @@ cam.data.lens = SHOT_LENS
 cams = [PM] + wc.push_move(cam, KEY_POS, KEY_AIM, END_POS, END_AIM, S.frame_end)
 wc.STROKES = KV.get("strokes", "1") == "1"
 paint = wc.load(ROOT / PAINT)
-hall = wc.joined("hall", parts["hall"] + parts["mirrors"], cuts=0)
-# two layers, each with its own colours (decisions 27): the hall, and the valley far behind its window (bare paint)
-hall_paint, back_plate = wc.layers(ROOT / PAINT, None, [hall], PM, K, ROOT / "assets/gen/cutouts/repaint_mirror_window_plate.png")
-for o in parts["window"]:
-    wc.project_paint(o, back_plate, PM, K, cams, 0)
-wc.project_paint(hall, hall_paint, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
+CUT = ROOT / "assets/gen/cutouts"
+floor = next(o for o in parts["hall"] if o.name == "floor")
+shell = wc.joined("hall", [o for o in parts["hall"] if o is not floor], cuts=0)
+mirrors = wc.joined("mirrors", parts["mirrors"], cuts=3)  # fine enough to carry its frames' outlines
+back = parts["window"][0]
+# the hall, and the valley far behind its window (decisions 27): split while the mirrors and the floor still stand
+hall_paint, back_plate = wc.layers(ROOT / PAINT, None, [shell, mirrors, floor], PM, K, CUT / "repaint_mirror_window_plate.png")
+
+# What a mirror shows lies behind it (human interventions 30; decisions 29). As paint on the glass itself, each
+# reflection stuck to its surface like a picture pasted on a wall. So the glass is taken out. In the wall mirrors, the
+# frames, the mullions and the white wall they reflect stay on the glass's plane, and the burning land they show is
+# cut out of it and set back D_GLASS behind it, each pane's picture carried on past the pane's edges. The floor is
+# an opening onto the hall built again upside down beneath it, which the key camera sees exactly where the repaint
+# paints its reflection.
+D_GLASS = float(KV.get("depth", 0.7))  # deep enough to see the land slide behind the frames, shallow enough that a pane never runs out of its own picture
+bpy.data.objects.remove(floor)
+behind = [cut_wall(f"behind_{nm}", (sgn * (HW + 0.2 + D_GLASS), Y0 - 9, -2.0), (0, Y1 - Y0 + 15, 0), (0, 0, Z_SPRING + 3.5), 150, 35, white, lambda s, z: False)
+          for sgn, nm in ((-1, "left"), (1, "right"))]
+under = [wc.mirrored(o, o.name + "_under") for o in (shell, mirrors, back)]
+pp = wc.pixels(paint)[..., :3]
+mh, mw = pp.shape[0] // 2, pp.shape[1] // 2
+up = lambda m: np.repeat(np.repeat(m, 2, 0), 2, 1)[:pp.shape[0], :pp.shape[1]]
+shrink = lambda m, r: 1 - wc._dilate(1 - m, r)
+# the land in the glass, by its colours: warm and saturated, or near black, or deep blue; the frames and the reflected
+# wall are white and grey
+on_glass = up(wc.key_mask([mirrors], PM, K, mw, mh, hiders=[shell]))
+mx, mn = pp.max(-1), pp.min(-1)
+sat, warm = (mx - mn) / np.maximum(mx, 1e-3), pp[..., 0] > 1.1 * pp[..., 2]
+land = ((warm & (sat > 0.25)) | (mx < 0.22) | (~warm & (sat > 0.55) & (mx < 0.5))).astype(np.float32) * on_glass
+land = wc._dilate(shrink(wc._dilate(shrink(wc._dilate(land, 4), 4), 0), 3), 3)  # holes closed, specks dropped
+land = (wc._soft(land, 3, 2) > 0.5).astype(np.float32)  # corners rounded
+stays = wc._save(np.repeat((1 - wc._soft(land, 1, 1))[..., None], 3, -1), CUT / "repaint_mirror_frames.png")  # white: frame and reflected wall
+wc.project_paint(mirrors, paint, PM, K, cams, 0, alpha=stays)
+land_plate = wc.rows_fill(paint, shrink(land, 2), CUT / "repaint_mirror_land_plate.png", least=0.0001)
+for o in behind:
+    wc.project_paint(o, land_plate, PM, K, cams, 0)
+# under the floor: the hall and its mirrors as they are painted in the floor, and the valley through the window
+seen_valley = up(wc.key_mask([under[2]], PM, K, mw, mh, hiders=[shell, mirrors, back, under[0], under[1]] + behind))
+wc.project_paint(under[2], wc.rows_fill(paint, shrink(seen_valley, 3), CUT / "repaint_mirror_valley_under_plate.png", least=0.0001), PM, K, cams, 0)
+for o in under[:2]:
+    wc.project_paint(o, paint, PM, K, cams, 0)  # a reflection is smooth: bare paint, no strokes
+wc._save(np.stack([land, seen_valley, on_glass], -1), CUT / "repaint_mirror_keep.png")  # a check picture: red the land cut out of the mirrors, green the valley in the floor, blue the glass
+wc.project_paint(back, back_plate, PM, K, cams, 0)
+wc.project_paint(shell, hall_paint, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/mirror_paint.blend"))

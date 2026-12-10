@@ -73,7 +73,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   picked picture, never to the words of its prompt (the cover's roof has six sides, its prompt said eight: human
   interventions 29): overlay the build on the picture's own lines (hips, edges, courses) and count before repainting,
   and refit the build to the picked repaint before projecting it (decisions 28: `scripts/fit_roof.py`,
-  `scripts/fit_arcade.py`; a clean plate that paints the background differently is left out). **Outside** (decisions 26): the approved cover is the
+  `scripts/fit_arcade.py`, `scripts/fit_heap.py`; a clean plate that paints the background differently is left out).
+  Behind an object, each surface carries on with its own paint (`world_common.own_plate`, `rows_fill`), never one
+  fill for all; what a mirror or a glass floor shows is built behind it (decisions 29; human interventions 30). **Outside** (decisions 26): the approved cover is the
   exterior's first key frame and is projected as it is, on a set fitted to its camera (`config/exterior_fit.json`);
   the land is one height field, and each key camera gets a relief of what it sees (`world_common.relief`); a long
   move is cut into phases, each re-keyed from a repaint of the phase before and dissolved at the joins

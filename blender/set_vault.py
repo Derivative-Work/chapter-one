@@ -9,6 +9,7 @@ the door as a disc proud of the wall in a stone ring with a bar and hinges, the 
 paint; the mounds are meshes fine enough to move for shot 37), the lantern as a small solid on a chain. The door is
 unmarked: no emblem, no lettering (guardrails). Run under scripts/capped.sh.
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -52,10 +53,14 @@ parts["room"] += [wall("floor", (-W / 2, -D / 2 - 2, 0), (W, 0, 0), (0, D + 2, 0
 # its pillars are slimmer and stand farther from the camera, the far pair a little closer together than the near pair,
 # so each long lintel runs slightly inward. Read off the repaint's pillar edges and cap heights from the key camera.
 PS = 0.47  # a pillar's side
-PILLARS = {(-1, 0): (-3.40, 0.69), (1, 0): (3.40, 0.69), (-1, 1): (-3.13, 3.24), (1, 1): (3.13, 3.24)}
+# The far pair measured again on the repaint's own edges (human interventions 30): each is painted 60 px wide where the
+# first fit built 76, the left one 14 px and the right one 11 px to the right of where they stood.
+PILLARS = {(-1, 0): (-3.40, 0.69), (1, 0): (3.40, 0.69), (-1, 1): (-2.97, 3.24), (1, 1): (3.22, 3.24)}
+PS_ROW = {0: PS, 1: 0.38}  # the far pair is painted slimmer
 for (sx, iy), (x, y) in PILLARS.items():
-    parts["pillars"].append(wc.obox(f"pillar_{sx}{iy}", (x, y, (H - 0.5) / 2), X, Y, Z, (PS, PS, H - 0.5), stone, cuts=3))
-    parts["pillars"].append(wc.obox(f"cap_{sx}{iy}", (x, y, H - 0.58), X, Y, Z, (PS + 0.22, PS + 0.22, 0.16), stone, cuts=1))
+    ps = PS_ROW[iy]
+    parts["pillars"].append(wc.obox(f"pillar_{sx}{iy}", (x, y, (H - 0.5) / 2), X, Y, Z, (ps, ps, H - 0.5), stone, cuts=3))
+    parts["pillars"].append(wc.obox(f"cap_{sx}{iy}", (x, y, H - 0.58), X, Y, Z, (ps + 0.22, ps + 0.22, 0.16), stone, cuts=1))
 for sx in (-1, 1):
     near, far = Vector((*PILLARS[(sx, 0)], H - 0.25)), Vector((*PILLARS[(sx, 1)], H - 0.25))
     along = (far - near).normalized()
@@ -82,6 +87,10 @@ b = parts["door"][-1]
 b.rotation_euler, b.location = (math.radians(90), 0, 0), (0, YD - 0.24, DOOR_Z)
 
 # ---- the gold: two mounds either side of the path, higher toward the side walls ----
+_fit = json.load(open(ROOT / "config/vault_fit.json")) if KV.get("fit", "1") == "1" and (ROOT / "config/vault_fit.json").exists() else {}
+HEAP_FIT, REACH = _fit.get("pillars", {}), _fit.get("reach", (0.45, 1.1))
+
+
 def heap(x, y):
     """The gold's height. Read off the picked repaint's gold line from the key camera: against the back wall it stands
     0.6 m high 1.9 m from the path's middle, 0.85 m at 2.3 m and about 1.25 m from 2.9 m out to the corners and along
@@ -91,7 +100,15 @@ def heap(x, y):
     back = 1.25 * sm((ax - 1.2) / 1.7)
     toward = sm((y + 1.2) / 3.6)
     ripple = 0.04 * np.sin(x * 3.1 + y * 1.7) * np.cos(y * 2.3 - x * 0.9) * sm((ax - 1.2) / 1.0)
-    return back * toward + 0.25 * sm((ax - 1.0) / 1.5) * (1 - toward) + ripple
+    h = back * toward + 0.25 * sm((ax - 1.0) / 1.5) * (1 - toward) + ripple
+    # Against each pillar the heap stands where the repaint paints the pillar's foot (scripts/fit_heap.py; human
+    # interventions 30): built higher than painted, the heap in front of a pillar took the paint of its foot.
+    for (sx, iy), (xp, yp) in PILLARS.items():
+        c = HEAP_FIT.get(f"{sx}_{iy}")
+        if c:
+            w = 1 - sm((np.hypot(x - xp, y - yp) - REACH[0]) / REACH[1])
+            h = h + w * (c["a"] + c["bx"] * (x - xp) + c["by"] * (y - yp))
+    return np.maximum(h, 0.0)
 
 
 for sgn, nm in ((-1, "left"), (1, "right")):
@@ -147,8 +164,24 @@ gold_ob = wc.joined("gold", parts["gold"], cuts=0)
 room = wc.joined("room", parts["room"] + parts["door"], cuts=0)
 front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, ROOT / "assets/gen/cutouts/repaint_vault_room_plate.png", seamless=True,
                                     hiders=[gold_ob])  # the heaps bury the pillars' feet: the coins painted there are the heaps', not a hole to fill
-wc.project_paint(room, plate, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
-wc.project_paint(gold_ob, plate, PM, K, cams, *wc.px_stroke(4.5, K, 1536, 4.5, 14.0, q=Q), 92)  # short strokes: coins, not streaks
+# Behind the pillars the room and the gold each take their own paint (human interventions 30; decisions 29): what the
+# key camera saw of each beside the gap, carried on sideways into it. One fill from the gap's rim put a blur of wall
+# and gold behind every pillar, and it read as the pillar's foot melting into the heap. Outside the gaps the plate
+# is left as it is, so the coins spread over the floor still run across the heaps' edges unbroken.
+pp = wc.pixels(plate)
+mh, mw = pp.shape[0] // 2, pp.shape[1] // 2
+up = lambda m: np.repeat(np.repeat(m, 2, 0), 2, 1)[:pp.shape[0], :pp.shape[1]]
+seen_front = up(wc.key_mask([front], PM, K, mw, mh, hiders=[gold_ob]))
+seen_gold = up(wc.key_mask([gold_ob], PM, K, mw, mh, hiders=[front]))
+# the gaps: where the pillars stood, and wherever layers() took pillar-coloured paint off the plate beside them
+gap = wc._dilate(np.maximum(seen_front, (np.abs(pp[..., :3] - wc.pixels(paint)[..., :3]).max(-1) > 0.02).astype(np.float32)), 5)
+shrink = lambda m: 1 - wc._dilate(1 - m, 2)
+keep_gold, keep_room = shrink(seen_gold) * (1 - gap), shrink((1 - seen_gold) * (1 - seen_front)) * (1 - gap)
+wc._save(np.stack([keep_gold, gap, keep_room], -1), ROOT / "assets/gen/cutouts/repaint_vault_own_keep.png")  # a check picture: red the gold kept, green the gaps, blue the room kept
+plate_gold = wc.own_plate(plate, keep_gold, ROOT / "assets/gen/cutouts/repaint_vault_gold_plate.png", only=gap)
+plate_room = wc.own_plate(plate, keep_room, ROOT / "assets/gen/cutouts/repaint_vault_room_own_plate.png", only=gap)
+wc.project_paint(room, plate_room, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
+wc.project_paint(gold_ob, plate_gold, PM, K, cams, *wc.px_stroke(4.5, K, 1536, 4.5, 14.0, q=Q), 92)  # short strokes: coins, not streaks
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(4.0, K, 1536, q=Q), 91, facing=True)
 wc.paint_light()
 wc.render_setup(KV)
