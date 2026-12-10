@@ -212,11 +212,11 @@ if PAINT:
     ROOM = sorted([o for o in meshes if o not in FRONT and o not in SHELVES and o is not lamp_card], key=lambda o: o.name != "wall")
     front, shelves, room, lamp_ob = wc.joined("front", FRONT), wc.joined("shelves", SHELVES), wc.joined("room", ROOM), wc.joined("lamp", [lamp_card])
     paint = wc.load(ROOT / PAINT)
-    plate = wc.room_plate(ROOT / PAINT, ROOT / CLEAN, [front, lamp_ob], pm, k, ROOT / "assets/gen/cutouts/repaint_library_room_plate.png")
+    front_paint, plate = wc.layers(ROOT / PAINT, ROOT / CLEAN, [front, lamp_ob], pm, k, ROOT / "assets/gen/cutouts/repaint_library_room_plate.png")
     wc.project_paint(room, plate, pm, k, cams, float(KV.get("dens", 46)), 0.105, 0.023, 90)
     wc.project_paint(shelves, plate, pm, k, cams, float(KV.get("dens_shelves", 100)), 0.055, 0.012, 92)
-    wc.project_paint(front, paint, pm, k, cams, float(KV.get("dens_front", 120)), 0.06, 0.014, 91)
-    wc.project_paint(lamp_ob, paint, pm, k, cams, 0)  # the lamp is small and sharp-edged: the bare paint, no strokes
+    wc.project_paint(front, front_paint, pm, k, cams, float(KV.get("dens_front", 120)), 0.06, 0.014, 91)
+    wc.project_paint(lamp_ob, front_paint, pm, k, cams, 0)  # the lamp is small and sharp-edged: the bare paint, no strokes
     wc.paint_light()
 
 wc.render_setup(KV)

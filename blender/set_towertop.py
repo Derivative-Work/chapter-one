@@ -177,10 +177,15 @@ wc.STROKES = KV.get("strokes", "1") == "1"
 paint = wc.load(ROOT / PAINT)
 FRONT = [o for o in parts if o.name in ("newel", "kerb", "kerb_end")]
 front = wc.joined("front", FRONT, cuts=1)
-room = wc.joined("room", [o for o in parts if o not in FRONT], cuts=0)
-plate = wc.room_plate(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, ROOT / "assets/gen/cutouts/repaint_towertop_room_plate.png", seamless=True)
-wc.project_paint(room, plate, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q), 90)
-wc.project_paint(front, paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
+sky = [o for o in parts if o.name == "sky"][0]
+room = wc.joined("room", [o for o in parts if o not in FRONT and o is not sky], cuts=0)
+# three layers, each with its own colours (decisions 27): the newel and kerb, the room, the night beyond the arches
+CUT = ROOT / "assets/gen/cutouts"
+front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, CUT / "repaint_towertop_room_plate.png", seamless=True)
+room_paint, sky_plate = wc.layers(CUT / "repaint_towertop_room_plate.png", None, [room], PM, K, CUT / "repaint_towertop_sky_plate.png")
+wc.project_paint(sky, sky_plate, PM, K, cams, 0)
+wc.project_paint(room, room_paint, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q), 90)
+wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/towertop_paint.blend"))

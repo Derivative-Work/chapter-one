@@ -850,3 +850,35 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
 - **Looked at** on a violet ground: all thirteen are clean to their painted edge. `fig_engineer_candle` keeps the
   candle's painted glow (it is part of the card). Hoods are empty or in shadow on every card: no face.
 
+## 48. 2026-12-09 — M4: projected paint split by object and checked; repaints of the tower-top, the vault and the mirror-world; clouds; shot 21's door built (GPU)
+
+- **Why:** the human saw sky on the tower's roof in the first move of shots 3–4 (human interventions 28;
+  `archive/m4/ext_s34_move_v1_sky_on_roof.mp4`). Decisions 27.
+- **Changed:** `blender/world_common.py`: `layers()` (the front objects' own paint and the plate behind them, from one
+  key frame, with the fit printed and drawn to `<plate>_fit.png`), `key_mask()` with hiders, a softer push-pull fill,
+  an evened sky depth in `relief()`; `lathe()` takes unequal corner angles. Every set script
+  (`set_exterior.py`, `set_library.py`, `set_stair.py`, `set_towertop.py`, `set_vault.py`, `set_mirror.py`) projects
+  its front objects with `front` and the rest with `plate`. `set_exterior.py`: shot 21's doorway cut through the
+  shaft, with its stone surround, a hinged leaf, the passage and the stair's foot inside (`shot=21`, `door=0|1`);
+  `plate key=F` renders the plain set from the move's camera at frame F.
+- **Plain plates:** `scripts/capped.sh 6 blender -b --python blender/set_exterior.py -- plate shot=21 door=0|1`
+  → `renders/m4/exterior/plate21_shut_f0001.png`, `plate21_open_f0001.png`;
+  `scripts/capped.sh 6 blender -b --python blender/set_towertop.py -- plate` (again, with its night-sky backdrop);
+  `scripts/capped.sh 6 blender -b --python blender/set_vault.py -- plate hide=pillars,lamp tag=plate_bare`
+  → `renders/m4/vault/plate_bare_f0001.png`.
+- **Repaints** (FLUX.2 [dev], seeds 1108 and 1109 each; prompts in `log/prompts/stills/`):
+  `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m4_sets_b '<stills.py --stage ext_s6>' '<--stage sprite_cloud>' '<--stage towertop>' '<--stage vault>' '<--stage mirror>'`
+  (lowest RAM available 26.9 GB, peak VRAM 31.3 GB; `log/render_logs/m4_sets_b_*`);
+  `scripts/comfy_batch.sh m4_sets_c '<--stage ext_b>' '<--stage ext_s6>' '<--stage door_shut>' '<--stage vault_clean>'`
+  (27.5 GB, 30.9 GB; `log/render_logs/m4_sets_c_*`).
+- **Agent's working picks** (not human picks; each checked against its plain render for layout, and for faces,
+  logos, hands and text: none): `repaint_towertop_s1108`, `repaint_vault_s1108`, `repaint_mirror_s1108` (its near
+  mirrors drift a little from the built recesses). Clouds: all three, cut with
+  `.venv/bin/python -I scripts/cloud_alpha.py assets/gen/stills/sprite_cloud/sprite_cloud_s<seed>.png cloud_<seed> 22 70`
+  → `assets/gen/cutouts/cloud_1108.png`, `cloud_1109.png`, `cloud_1110.png`.
+- **Rejected, kept in `archive/m4/`:** both batches' `repaint_ext_s6` and batch c's `repaint_ext_b` (made from the
+  eight-sided roof: `ext_v1/`, `ext_v2_octagon/`; production log 49); `repaint_vault_clean` (asked to paint the
+  pillars out by words alone, it kept them: `vault_clean_v1/`; now repainted from a render without pillars);
+  `repaint_door_shut` (a stepped plinth and no slopes behind, unlike the built foot: `door_v1/`; the prompt now names
+  the plain foot and the slopes).
+

@@ -115,6 +115,9 @@ if PLATE:
     S.world.use_nodes = True
     S.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.05, 0.07, 0.3, 1)
     S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
+    for group in KV.get("hide", "").split(","):  # hide=pillars,lamp: the room behind them, the source of its clean plate
+        for o in parts.get(group, []):
+            o.hide_render = True
     wc.render_setup(KV, 1536, 864)
     wc.render("still", KV, ROOT / "renders/m4/vault", KV.get("tag", "plate"))
     sys.exit(0)
@@ -129,10 +132,10 @@ paint = wc.load(ROOT / PAINT)
 front = wc.joined("pillars", parts["pillars"] + parts["lamp"], cuts=1)
 gold_ob = wc.joined("gold", parts["gold"], cuts=0)
 room = wc.joined("room", parts["room"] + parts["door"], cuts=0)
-plate = wc.room_plate(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, ROOT / "assets/gen/cutouts/repaint_vault_room_plate.png", seamless=True)
+front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, ROOT / "assets/gen/cutouts/repaint_vault_room_plate.png", seamless=True)
 wc.project_paint(room, plate, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
-wc.project_paint(gold_ob, plate, PM, K, cams, *wc.px_stroke(3.5, K, 1536, 3.5, 11.0, q=Q), 92)  # short strokes: coins, not streaks
-wc.project_paint(front, paint, PM, K, cams, *wc.px_stroke(4.0, K, 1536, q=Q), 91, facing=True)
+wc.project_paint(gold_ob, plate, PM, K, cams, *wc.px_stroke(4.5, K, 1536, 4.5, 14.0, q=Q), 92)  # short strokes: coins, not streaks
+wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(4.0, K, 1536, q=Q), 91, facing=True)
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/vault_paint.blend"))

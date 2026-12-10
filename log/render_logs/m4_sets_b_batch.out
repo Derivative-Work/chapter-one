@@ -1,0 +1,18 @@
+=== 20:35:31 .venv/bin/python -I scripts/stills.py --stage ext_s6
+repaint_ext_s6 seed 1108: assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1108.png (107.2 s)
+repaint_ext_s6 seed 1109: assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png (97.2 s)
+=== 20:38:59 .venv/bin/python -I scripts/stills.py --stage sprite_cloud
+sprite_cloud seed 1108: assets/gen/stills/sprite_cloud/sprite_cloud_s1108.png (38.1 s)
+sprite_cloud seed 1109: assets/gen/stills/sprite_cloud/sprite_cloud_s1109.png (29.4 s)
+sprite_cloud seed 1110: assets/gen/stills/sprite_cloud/sprite_cloud_s1110.png (29.0 s)
+=== 20:40:38 .venv/bin/python -I scripts/stills.py --stage towertop
+repaint_towertop seed 1108: assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png (105.2 s)
+repaint_towertop seed 1109: assets/gen/stills/repaint_towertop/repaint_towertop_s1109.png (97.2 s)
+=== 20:44:04 .venv/bin/python -I scripts/stills.py --stage vault
+repaint_vault seed 1108: assets/gen/stills/repaint_vault/repaint_vault_s1108.png (105.2 s)
+repaint_vault seed 1109: assets/gen/stills/repaint_vault/repaint_vault_s1109.png (97.1 s)
+=== 20:47:29 .venv/bin/python -I scripts/stills.py --stage mirror
+repaint_mirror seed 1108: assets/gen/stills/repaint_mirror/repaint_mirror_s1108.png (105.2 s)
+repaint_mirror seed 1109: assets/gen/stills/repaint_mirror/repaint_mirror_s1109.png (97.4 s)
+Memory: lowest available 26.9 GB, peak swap 2.0 GB, peak VRAM 31.3 GB
+After stop: 32254 MB available

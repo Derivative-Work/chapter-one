@@ -67,7 +67,11 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   the built set, have the image model repaint that render with the layout kept (`config/stills.json` stage `repaint`),
   make a clean plate with the foreground objects painted out, and project both from the key camera onto the same
   geometry; the paint carries the light (flat white world, no lamps); a move stays inside what its key frame saw.
-  Check every repaint against its render for drift before use. **Outside** (decisions 26): the approved cover is the
+  Check every repaint against its render for drift before use, and split its paint by object with
+  `world_common.layers` (decisions 27; human interventions 28): look at each key frame's `_fit.png` and its printed
+  shares before rendering a move, so no object carries its neighbour's colours (sky on a roof). Fit geometry to the
+  picked picture, never to the words of its prompt (the cover's roof has six sides, its prompt said eight: human
+  interventions 29): overlay the build on the picture's own lines (hips, edges, courses) and count before repainting. **Outside** (decisions 26): the approved cover is the
   exterior's first key frame and is projected as it is, on a set fitted to its camera (`config/exterior_fit.json`);
   the land is one height field, and each key camera gets a relief of what it sees (`world_common.relief`); a long
   move is cut into phases, each re-keyed from a repaint of the phase before and dissolved at the joins

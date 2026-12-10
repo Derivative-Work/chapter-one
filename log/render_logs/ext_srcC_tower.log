@@ -2,13 +2,14 @@
 [INFO ] mpfb.init ..............................: Build info 20261010
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
-relief land {'1': 42116, '2': 14126, '3': 73079, 'skirt': 557} hit 50 %
-room plate: clean plate on 15.6 % of the picture
-00:05.944  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+relief land {'1': 42116, '2': 14121, '3': 73084, 'skirt': 557} hit 50 %
+paint fit ext_key150_land_plate: background paint on the object 5.57 % of it, object paint on the background 9.46 %; the object covers 11.4 % of the picture
+00:07.675  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Info: Saved as "exterior_paint.blend"
 built: 6 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:08.426  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/srcC_tower_f0370.png'
+00:09.745  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/srcC_tower_f0370.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/srcC_tower_f0370.png
 
 Blender quit
+capped.sh: peak RSS 2705 MB

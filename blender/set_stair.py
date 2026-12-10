@@ -152,9 +152,9 @@ if PAINT:
     paint = wc.load(ROOT / PAINT)
     col = wc.joined("column_front", [column], cuts=0)
     room = wc.joined("room", [wall, steps])
-    plate = wc.room_plate(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [col], pm, k, ROOT / "assets/gen/cutouts/repaint_stair_room_plate.png")
+    front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [col], pm, k, ROOT / "assets/gen/cutouts/repaint_stair_room_plate.png")
     wc.project_paint(room, plate, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 90, margin=0.75)
-    wc.project_paint(col, paint, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 91, margin=0.75)
+    wc.project_paint(col, front_paint, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 91, margin=0.75)
     wc.paint_light()
 
 wc.render_setup(KV)

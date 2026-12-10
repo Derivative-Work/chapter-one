@@ -195,3 +195,23 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | repaint_ext_s6 (refs: renders/m4/exterior/plate6_f0001.png, concept_cover) | 1108 | 1536×864 | `assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1108.png` | 107.2 | 2026-12-09T20:37:19-05:00 |
 | repaint_ext_s6 (refs: renders/m4/exterior/plate6_f0001.png, concept_cover) | 1109 | 1536×864 | `assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png` | 97.2 | 2026-12-09T20:38:56-05:00 |
 | sprite_cloud | 1108 | 1536×640 | `assets/gen/stills/sprite_cloud/sprite_cloud_s1108.png` | 38.1 | 2026-12-09T20:39:37-05:00 |
+| sprite_cloud | 1109 | 1536×640 | `assets/gen/stills/sprite_cloud/sprite_cloud_s1109.png` | 29.4 | 2026-12-09T20:40:06-05:00 |
+| sprite_cloud | 1110 | 1536×640 | `assets/gen/stills/sprite_cloud/sprite_cloud_s1110.png` | 29.0 | 2026-12-09T20:40:35-05:00 |
+| repaint_towertop (refs: renders/m4/towertop/plate_f0001.png, set_towertop) | 1108 | 1536×864 | `assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png` | 105.2 | 2026-12-09T20:42:24-05:00 |
+| repaint_towertop (refs: renders/m4/towertop/plate_f0001.png, set_towertop) | 1109 | 1536×864 | `assets/gen/stills/repaint_towertop/repaint_towertop_s1109.png` | 97.2 | 2026-12-09T20:44:01-05:00 |
+| repaint_vault (refs: renders/m4/vault/plate_f0001.png, set_vault) | 1108 | 1536×864 | `assets/gen/stills/repaint_vault/repaint_vault_s1108.png` | 105.2 | 2026-12-09T20:45:49-05:00 |
+| repaint_vault (refs: renders/m4/vault/plate_f0001.png, set_vault) | 1109 | 1536×864 | `assets/gen/stills/repaint_vault/repaint_vault_s1109.png` | 97.1 | 2026-12-09T20:47:26-05:00 |
+| repaint_mirror (refs: renders/m4/mirror/plate_f0001.png, set_mirror) | 1108 | 1536×864 | `assets/gen/stills/repaint_mirror/repaint_mirror_s1108.png` | 105.2 | 2026-12-09T20:49:15-05:00 |
+| repaint_mirror (refs: renders/m4/mirror/plate_f0001.png, set_mirror) | 1109 | 1536×864 | `assets/gen/stills/repaint_mirror/repaint_mirror_s1109.png` | 97.4 | 2026-12-09T20:50:52-05:00 |
+| repaint_ext_b (refs: renders/m4/exterior/srcB_none_f0150.png, concept_cover) | 1108 | 1440×1440 | `assets/gen/stills/repaint_ext_b/repaint_ext_b_s1108.png` | 129.2 | 2026-12-09T21:49:20-05:00 |
+| repaint_ext_b (refs: renders/m4/exterior/srcB_none_f0150.png, concept_cover) | 1109 | 1440×1440 | `assets/gen/stills/repaint_ext_b/repaint_ext_b_s1109.png` | 123.2 | 2026-12-09T21:51:23-05:00 |
+| repaint_ext_s6 (refs: renders/m4/exterior/plate6_f0001.png, concept_cover) | 1108 | 1536×864 | `assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1108.png` | 104.2 | 2026-12-09T21:53:10-05:00 |
+| repaint_ext_s6 (refs: renders/m4/exterior/plate6_f0001.png, concept_cover) | 1109 | 1536×864 | `assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png` | 96.4 | 2026-12-09T21:54:46-05:00 |
+| repaint_door_shut (refs: renders/m4/exterior/plate21_shut_f0001.png, set_tower) | 1108 | 1536×864 | `assets/gen/stills/repaint_door_shut/repaint_door_shut_s1108.png` | 105.2 | 2026-12-09T21:56:35-05:00 |
+| repaint_door_shut (refs: renders/m4/exterior/plate21_shut_f0001.png, set_tower) | 1109 | 1536×864 | `assets/gen/stills/repaint_door_shut/repaint_door_shut_s1109.png` | 96.4 | 2026-12-09T21:58:11-05:00 |
+| repaint_vault_clean (refs: assets/gen/stills/repaint_vault/repaint_vault_s1108.png) | 1108 | 1536×864 | `assets/gen/stills/repaint_vault_clean/repaint_vault_clean_s1108.png` | 76.1 | 2026-12-09T21:59:30-05:00 |
+| repaint_vault_clean (refs: assets/gen/stills/repaint_vault/repaint_vault_s1108.png) | 1109 | 1536×864 | `assets/gen/stills/repaint_vault_clean/repaint_vault_clean_s1109.png` | 68.2 | 2026-12-09T22:00:39-05:00 |
+| repaint_ext_b (refs: renders/m4/exterior/srcB_none_f0150.png, concept_cover) | 1108 | 1440×1440 | `assets/gen/stills/repaint_ext_b/repaint_ext_b_s1108.png` | 131.3 | 2026-12-09T22:04:15-05:00 |
+| repaint_ext_b (refs: renders/m4/exterior/srcB_none_f0150.png, concept_cover) | 1109 | 1440×1440 | `assets/gen/stills/repaint_ext_b/repaint_ext_b_s1109.png` | 122.3 | 2026-12-09T22:06:17-05:00 |
+| repaint_ext_s6 (refs: renders/m4/exterior/plate6_f0001.png, concept_cover) | 1108 | 1536×864 | `assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1108.png` | 103.4 | 2026-12-09T22:08:04-05:00 |
+| repaint_ext_s6 (refs: renders/m4/exterior/plate6_f0001.png, concept_cover) | 1109 | 1536×864 | `assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png` | 96.1 | 2026-12-09T22:09:40-05:00 |

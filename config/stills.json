@@ -574,7 +574,7 @@
     "concept_cover"
    ],
    "_note": "shots 3-4, key frame B (frame 150 of the move into the cover): the cover projected on the built set and rendered from there, repainted so the move can carry on past what the cover's own pixels hold (decisions 26)",
-   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same round tower of pale honey-coloured stone blocks with an arcaded belfry under a red-tiled eight-sided pointed roof, in the same place and at the same size, the same river winding through the valley on the left, the same fields, hedgerows and trees, the same green hillside at the tower's foot with dark trees below it, the same amber and violet sunset sky with long thin clouds. Paint it crisply: the courses of stone blocks, the rows of roof tiles, the small columns and arches of the belfry with warm lamplight inside, the tower standing firmly on the grass with a soft shadow at its foot, leaves and hedges in small confident strokes. Where the first reference is smeared or streaked, paint what belongs there: grass, trees, riverbank. Use the brushwork and palette of the second reference picture"
+   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same round tower of pale honey-coloured stone blocks with an arcaded belfry under a red-tiled six-sided pointed roof, its three near faces meeting at two hips exactly as in the first picture, in the same place and at the same size, the same river winding through the valley on the left, the same fields, hedgerows and trees, the same green hillside at the tower's foot with dark trees below it, the same amber and violet sunset sky with long thin clouds. Paint it crisply: the courses of stone blocks, the rows of roof tiles, the small columns and arches of the belfry with warm lamplight inside, the tower standing firmly on the grass with a soft shadow at its foot, leaves and hedges in small confident strokes. Where the first reference is smeared or streaked, paint what belongs there: grass, trees, riverbank. Use the brushwork and palette of the second reference picture"
   },
   "repaint_ext_c": {
    "stage": "ext_c",
@@ -589,7 +589,7 @@
     "concept_cover"
    ],
    "_note": "shots 3-4, key frame C (frame 370 of the move): key frame B projected on the built set and rendered from there, repainted for the approach to the belfry (decisions 26)",
-   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same round tower of pale honey-coloured stone blocks with an arcaded belfry under a red-tiled eight-sided pointed roof, in the same place and at the same size, the same river winding through the valley on the left, the same fields, hedgerows and trees, the same green hillside at the tower's foot, the same amber and violet sunset sky with long thin clouds. Paint it crisply: the courses of stone blocks, the rows of roof tiles, the timber brackets under the eaves, the small columns and round arches of the belfry with warm lamplight inside and a bronze bell just visible between them, leaves and hedges in small confident strokes. Where the first reference is blank white along the top, continue the deep indigo evening sky and finish the roof's point with its small ball finial. Where the first reference is smeared or streaked, paint what belongs there: grass, trees, riverbank. Use the brushwork and palette of the second reference picture"
+   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same round tower of pale honey-coloured stone blocks with an arcaded belfry under a red-tiled six-sided pointed roof, its three near faces meeting at two hips exactly as in the first picture, in the same place and at the same size, the same river winding through the valley on the left, the same fields, hedgerows and trees, the same green hillside at the tower's foot, the same amber and violet sunset sky with long thin clouds. Paint it crisply: the courses of stone blocks, the rows of roof tiles, the timber brackets under the eaves, the small columns and round arches of the belfry with warm lamplight inside and a bronze bell just visible between them, leaves and hedges in small confident strokes. Where the first reference is blank white along the top, continue the deep indigo evening sky and finish the roof's point with its small ball finial. Where the first reference is smeared or streaked, paint what belongs there: grass, trees, riverbank. Use the brushwork and palette of the second reference picture"
   },
   "sprite_cloud": {
    "stage": "sprite_cloud",
@@ -615,7 +615,7 @@
     "concept_cover"
    ],
    "_note": "shot 6's key frame (the tower from below, 16 mm, from among the treetops under the lawn), repainted with a sky clear of clouds: the clouds are separate cards (sprite_cloud)",
-   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same round tower of pale honey-coloured stone blocks seen from below, in the same place and at the same size, with its ring of small round arches and the underside of its red-tiled eight-sided roof, timber brackets under the eaves and a small ball finial on the roof's point, standing on the same grassy hilltop, with dark treetops at the lower left and a green slope at the lower right. Behind it a clear evening sky with no clouds at all: deep indigo at the top shading through violet to warm amber low down, with a few faint stars. The low sun lights the tower's left side warm amber and leaves its right side in violet shadow. Use the brushwork and palette, and the look of the tower, of the second reference picture"
+   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same round tower of pale honey-coloured stone blocks seen from below, in the same place and at the same size, with its ring of small round arches and the underside of its red-tiled six-sided roof, timber brackets under the eaves and a small ball finial on the roof's point, standing on the same grassy hilltop, with dark treetops at the lower left and a green slope at the lower right. Behind it a clear evening sky with no clouds at all: deep indigo at the top shading through violet to warm amber low down, with a few faint stars. The low sun lights the tower's left side warm amber and leaves its right side in violet shadow. Use the brushwork and palette, and the look of the tower, of the second reference picture"
   },
   "repaint_towertop": {
    "stage": "towertop",
@@ -661,6 +661,51 @@
    ],
    "_note": "the mirror-world's key frame (shot 38; 16 mm), repainted, the burning valley in its window",
    "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same bright vaulted hall seen from the same viewpoint, the same tall arched mirrors set in the walls to left and right between slim silver pilasters, the same white ribbed barrel vault overhead, the same polished glass floor reflecting everything, and at the far end the same tall arched window, through which a river valley burns at night: orange flames and smoke on both banks of a dark river. The mirrors and the floor repeat the hall and catch the fire's glow. Each thing in the same place and at the same size. Paint the light as an illustrator would, in broad flat patches of colour with visible brushwork: cool white and pale blue on the plaster, silver highlights on the mirror frames, the fire's orange caught in the glass, loose edges, nothing photographic and nothing computer-rendered. Use the brushwork and palette of the second reference picture"
+  },
+  "repaint_door_shut": {
+   "stage": "door_shut",
+   "size": [
+    1536,
+    864
+   ],
+   "takes": 2,
+   "style": "set",
+   "refs": [
+    "renders/m4/exterior/plate21_shut_f0001.png",
+    "set_tower"
+   ],
+   "_note": "shot 21's first key frame: the tower door shut (16 mm, low on the grass, to the right of the door's axis); its paint is used for the leaf",
+   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the foot of the same round tower of pale honey-coloured stone blocks, seen from the same low viewpoint on the grass, its wall rising straight out of the grass with no plinth and no step, filling the middle of the picture, with the same pointed-arch doorway in a plain surround of dressed stone, in the same place and at the same size. The same short grass in front of it; at the left, behind the tower, the same grassy slope rising against the sky, and at the right the same low green hill on the horizon. Above them a clear evening sky, deep indigo shading through violet to warm amber low down. The low sun lights the tower's wall warm amber. The door is shut: one leaf of heavy vertical oak planks with two black iron strap hinges on its left edge and an iron ring handle, no marks and no lettering on it. Use the brushwork and palette, and the look of the tower and its door, of the second reference picture"
+  },
+  "repaint_door_open": {
+   "stage": "door_open",
+   "size": [
+    1536,
+    864
+   ],
+   "takes": 2,
+   "style": "set",
+   "refs": [
+    "renders/m4/exterior/plate21_open_f0001.png",
+    "assets/gen/stills/repaint_door_shut/repaint_door_shut_s1108.png"
+   ],
+   "_note": "shot 21's second key frame, the same camera: the door thrown open; everything but the leaf takes this paint. Second reference: the picked shut-door repaint",
+   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the foot of the same round tower of pale honey-coloured stone blocks, seen from the same low viewpoint on the grass, its wall rising straight out of the grass with no plinth and no step, filling the middle of the picture, with the same pointed-arch doorway in a plain surround of dressed stone, in the same place and at the same size. The same short grass in front of it; at the left, behind the tower, the same grassy slope rising against the sky, and at the right the same low green hill on the horizon. Above them a clear evening sky, deep indigo shading through violet to warm amber low down. The low sun lights the tower's wall warm amber. The door stands open: its one leaf of oak planks is swung inward against the left side of the stone passage through the thick wall, and through the doorway the foot of a spiral stair shows in warm amber lamplight: a round stone column, the first stone steps winding up to the right behind it, a flagstone floor. Warm light spills from the doorway onto the threshold and the grass. Paint the tower's wall, the stone surround, the grass, the slopes and the sky exactly as they are in the second reference picture, which is the same view with the door shut"
+  },
+  "repaint_vault_clean": {
+   "stage": "vault_clean",
+   "size": [
+    1536,
+    864
+   ],
+   "takes": 2,
+   "style": "set",
+   "refs": [
+    "renders/m4/vault/plate_bare_f0001.png",
+    "assets/gen/stills/repaint_vault/repaint_vault_s1108.png"
+   ],
+   "_note": "the vault's clean plate (decisions 24, 27): the room rendered without its pillars, beams and lantern, repainted to match the picked repaint. The first try (the picked repaint with the pillars painted out by words alone) kept the pillars: archive/m4/vault_clean_v1",
+   "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: an empty low stone room with no pillars and no lamp, seen from the same viewpoint, with the same great round iron door in the same place in the back wall of stone blocks, plain and unmarked, the same heaps of gold coins rising to left and right and the same bare flagstone path between them leading to the door, under a plain flat stone ceiling. Paint the door, the stone walls, the gold coins, the floor, the colours and the light exactly as they are in the second reference picture, which shows the same room: warm amber light on the gold and the path, deep indigo and blue shadow on the walls. No pillars, no columns, no beams and no lantern anywhere"
   }
  }
 }

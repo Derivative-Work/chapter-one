@@ -308,51 +308,180 @@ def _push_pull(val, wt):
     cw = pw.reshape(h2, 2, w2, 2).sum((1, 3))
     cv = pv.reshape(h2, 2, w2, 2, -1).sum((1, 3)) / np.maximum(cw, 1e-6)[..., None]
     known = np.minimum(cw, 1.0)
-    up = np.repeat(np.repeat(_push_pull(cv * known[..., None], known), 2, 0), 2, 1)[:h, :w]
+    up = _soft(np.repeat(np.repeat(_push_pull(cv * known[..., None], known), 2, 0), 2, 1)[:h, :w], 1)  # softened: no blocks in the fill
     return val + up * (1 - wt)[..., None]
 
 
-def room_plate(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False):
-    """The plate for what stands behind: paint everywhere, except where an occluder stood in front from the key camera,
-    where clean (matched to paint's colours) fills in. The mask is ray-cast at quarter size, grown and feathered."""
-    A, B = pixels(load(paint)).copy(), pixels(load(clean)).copy()
-    hh, ww = A.shape[:2]
-    mh, mw, asp = hh // 4, ww // 4, ww / hh
-    mask = np.zeros((mh, mw), np.float32)
-    for ob in occluders:
+def _dilate(m, r):
+    """Grow a 0/1 mask by a square of half-width r (shrink it: 1 - _dilate(1 - m, r)). The picture's edge carries on."""
+    if r <= 0:
+        return m.copy()
+    p = np.pad(m, r, mode="edge")
+    for ax in (0, 1):
+        acc = p.copy()
+        for d in range(1, r + 1):
+            acc = np.maximum(acc, np.maximum(np.roll(p, d, ax), np.roll(p, -d, ax)))
+        p = acc
+    return p[r:-r, r:-r]
+
+
+def _soft(a, r=1, times=1):
+    """Box blur of half-width r, the picture's edge carrying on."""
+    for _ in range(times):
+        for ax in (0, 1):
+            pad = [(r, r) if i == ax else (0, 0) for i in range(a.ndim)]
+            p = np.pad(a, pad, mode="edge")
+            a = sum(np.take(p, range(d, d + a.shape[ax]), axis=ax) for d in range(2 * r + 1)) / (2 * r + 1)
+    return a
+
+
+def _from_edge(cand, seed, steps):
+    """The part of cand joined to seed, within steps pixels of it."""
+    cur = cand * seed
+    for _ in range(steps):
+        nxt = _dilate(cur, 1) * cand
+        if nxt.sum() == cur.sum():
+            break
+        cur = nxt
+    return cur
+
+
+def key_mask(obs, pm, k, mw, mh, hiders=()):
+    """Where obs cover the key camera's picture: mh x mw of 0 and 1, row 0 at the top. A pixel where one of hiders
+    stands nearer than obs (a tower's foot behind the brow of a hill) does not count."""
+    near, asp = np.full((mh, mw), np.inf, np.float32), mw / mh
+    dirs = [[cam_ray(pm, k, asp, (x + 0.5) / mw, 1 - (y + 0.5) / mh).normalized() for x in range(mw)] for y in range(mh)]
+    for ob in obs:
         inv = ob.matrix_world.inverted()
-        o, r = inv @ pm.translation, inv.to_3x3()
+        o, r, sc = inv @ pm.translation, inv.to_3x3(), ob.matrix_world.to_scale().x
         for y in range(mh):
             for x in range(mw):
-                if not mask[y, x] and ob.ray_cast(o, (r @ cam_ray(pm, k, asp, (x + 0.5) / mw, 1 - (y + 0.5) / mh)).normalized())[0]:
-                    mask[y, x] = 1
-    grown = mask.copy()
-    for dy in range(-grow, grow + 1):  # the painted object is a little larger than the built one
-        for dx in range(-grow, grow + 1):
-            grown = np.maximum(grown, np.roll(np.roll(mask, dy, 0), dx, 1))
-    for ax in (0, 1):
-        grown = sum(np.roll(grown, d, ax) for d in range(-2, 3)) / 5
-    m = np.repeat(np.repeat(grown, 4, 0), 4, 1)[:hh, :ww, None]
-    keep = m[..., 0] < 0.01
-    for c in range(3):
-        B[..., c] = (B[..., c] - B[..., c][keep].mean()) / (B[..., c][keep].std() + 1e-6) * A[..., c][keep].std() + A[..., c][keep].mean()
-    if seamless:  # carry the paint's own colour across the hole: the difference at its rim, spread inward
-        q = lambda a: a[:mh * 4, :mw * 4].reshape(mh, 4, mw, 4, -1).mean((1, 3))
-        known = (grown < 0.01).astype(np.float32)
-        fill = _push_pull((q(A[..., :3]) - q(B[..., :3])) * known[..., None], known)
-        for _ in range(3):
-            for ax in (0, 1):
-                fill = sum(np.roll(fill, d_, ax) for d_ in (-1, 0, 1)) / 3
-        up = np.repeat(np.repeat(fill, 4, 0), 4, 1)
-        B[:mh * 4, :mw * 4, :3] += up
-    mixed = np.clip(A * (1 - m) + B * m, 0, 1)
-    mixed[..., 3] = 1
-    im = bpy.data.images.new(Path(out_path).stem, ww, hh)
-    im.pixels.foreach_set(np.ascontiguousarray(mixed[::-1]).ravel())
-    im.filepath_raw, im.file_format = str(out_path), "PNG"
+                hit, loc, _n, _i = ob.ray_cast(o, r @ dirs[y][x])
+                if hit:
+                    near[y, x] = min(near[y, x], (loc - o).length * sc)
+    for ob in hiders:
+        inv = ob.matrix_world.inverted()
+        o, r, sc = inv @ pm.translation, inv.to_3x3(), ob.matrix_world.to_scale().x
+        for y, x in zip(*np.nonzero(np.isfinite(near))):
+            hit, loc, _n, _i = ob.ray_cast(o, r @ dirs[y][x])
+            if hit and (loc - o).length * sc < near[y, x] - 0.02:
+                near[y, x] = np.inf
+    return np.isfinite(near).astype(np.float32)
+
+
+def _save(arr, path):
+    """Write h x w x 3 or 4 floats (row 0 at the top) as a PNG and return the image."""
+    hh, ww = arr.shape[:2]
+    px = np.ones((hh, ww, 4), np.float32)
+    px[..., :arr.shape[2]] = np.clip(arr, 0, 1)
+    im = bpy.data.images.new(Path(path).stem, ww, hh)
+    im.pixels.foreach_set(np.ascontiguousarray(px[::-1]).ravel())
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    im.filepath_raw, im.file_format = str(path), "PNG"
     im.save()
-    print("room plate: clean plate on", round(float(m.mean()) * 100, 1), "% of the picture", flush=True)
     return im
+
+
+def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, band=28, hiders=()):
+    """Split a key frame's paint between the objects in front (occluders) and what stands behind them, so each gets
+    its own colours (human interventions 28). Returns (front, plate).
+
+    A repaint never follows the built outline exactly. Where the built object is larger than the painted one, the
+    background's paint would land on the object; where it is smaller, the object's paint would land on the background.
+    Within `band` pixels of the built outline, each pixel is compared with the object's colours carried out from well
+    inside it and with the background's (the clean plate; without one, the paint carried in from well outside):
+      front: the paint, with the object's own colours spread over background-coloured pixels inside its outline and
+             past its outline, so its edge never samples the background;
+      plate: the paint, with the clean plate (matched to the paint's colours; seamless: its difference at the rim
+             carried across) wherever an occluder stood, grown by `grow`, and wherever the object's paint spilt past
+             the outline. Without a clean plate the hole is filled from its rim.
+    Prints what it moved and writes <out_path stem>_fit.png: magenta = background paint that was on the object, cyan =
+    object paint that was on the background, white = the built outline."""
+    A = pixels(load(paint)).copy()
+    hh, ww = A.shape[:2]
+    has_clean = clean is not None and Path(clean).resolve() != Path(paint).resolve()
+    B = pixels(load(clean)).copy() if has_clean else A.copy()
+    mh, mw = hh // 2, ww // 2
+    half = lambda a: a[:mh * 2, :mw * 2].reshape(mh, 2, mw, 2, -1).mean((1, 3))
+    full = lambda a: np.pad(np.repeat(np.repeat(a, 2, 0), 2, 1), [(0, hh - mh * 2), (0, ww - mw * 2)] + [(0, 0)] * (a.ndim - 2), mode="edge")
+    mask = key_mask(occluders, pm, k, mw, mh, hiders)  # hiders: what may stand in front of the occluders (the land before a tower's foot)
+    g, bh = max(1, round(grow / 2)), band // 2
+    hole0 = _dilate(mask, g)
+
+    def match(hole):
+        """The background behind `hole`, full size: the clean plate brought to the paint's colours, or a fill from the rim."""
+        known = (hole < 0.01).astype(np.float32)
+        if not has_clean:
+            return full(_push_pull(half(A[..., :3]) * known[..., None], known))
+        Bm, keep = B[..., :3].copy(), full(known) > 0.5
+        for c in range(3):
+            Bm[..., c] = (Bm[..., c] - Bm[..., c][keep].mean()) / (Bm[..., c][keep].std() + 1e-6) * A[..., c][keep].std() + A[..., c][keep].mean()
+        if seamless:  # carry the paint's own colour across the hole: the difference at its rim, spread inward
+            Bm += full(_soft(_push_pull((half(A[..., :3]) - half(Bm)) * known[..., None], known), 1, 3))
+        return Bm
+
+    Ph = half(A[..., :3])
+    inner = 1 - _dilate(1 - mask, bh)
+    zone = _dilate(mask, bh) * (1 - inner)
+    wrong_in = wrong_out = np.zeros_like(mask)
+    if inner.sum() > 50:
+        far = (_dilate(mask, bh) < 0.5).astype(np.float32)
+        if has_clean:
+            # The clean plate as the background's colours: matched to the paint overall and in its broad tones only (from
+            # well away from the object). match()'s seamless fill would copy the paint itself outside the hole, and
+            # nothing painted past the outline could then be told from the background.
+            away = (_dilate(mask, 3 * bh) < 0.5).astype(np.float32)
+            Bm, keep = B[..., :3].copy(), full(away) > 0.5
+            for c in range(3):
+                Bm[..., c] = (Bm[..., c] - Bm[..., c][keep].mean()) / (Bm[..., c][keep].std() + 1e-6) * A[..., c][keep].std() + A[..., c][keep].mean()
+            bg = half(Bm) + _soft(_push_pull((Ph - half(Bm)) * away[..., None], away), 8, 2)
+        else:
+            bg = _push_pull(Ph * far[..., None], far)
+        ob_est = _push_pull(Ph * inner[..., None], inner)
+        Pb = _soft(Ph, 1)
+        d_ob, d_bg = np.linalg.norm(Pb - ob_est, axis=-1), np.linalg.norm(Pb - _soft(bg, 1), axis=-1)
+        if has_clean:  # the clean plate says what the background looks like right here
+            c_in = mask * zone * (d_bg < 0.14) * (d_ob > d_bg + 0.08)
+            c_out = (1 - mask) * _dilate(mask, 3 * bh) * (d_bg > 0.20)  # further out too: what differs from the clean plate and joins the object is the object's (a bracket's end, a finial)
+        else:
+            c_in = mask * zone * (d_bg < 0.12) * (d_ob > d_bg + 0.10)
+            c_out = (1 - mask) * zone * (d_ob < 0.12) * (d_bg > d_ob + 0.10)
+        wrong_in = _from_edge(c_in.astype(np.float32), _dilate(1 - mask, 2), bh + 2)
+        wrong_out = reach = _from_edge(c_out.astype(np.float32), _dilate(mask, 2), 3 * bh + 2)
+        # a pixel nearer the outline than a wrong one beside it is wrong too: no islands left between it and the edge
+        deep_in = sum(1 - _dilate(1 - mask, r) for r in range(1, bh + 1)) + mask
+        deep_out = sum(1 - _dilate(mask, r) for r in range(1, bh + 1)) + (1 - mask)
+        wrong_in = mask * zone * (deep_in <= _dilate(deep_in * wrong_in, 4)) * (_dilate(wrong_in, 4) > 0)
+        wrong_out = np.maximum(reach, (1 - mask) * zone * (deep_out <= _dilate(deep_out * wrong_out, 4)) * (_dilate(wrong_out, 4) > 0))
+        # along the outline the misfit changes slowly: a little further along, whatever is as near the edge and does not
+        # look like the object (the clean plate may differ from the paint there: other trees) is the background's too
+        wrong_in = np.maximum(wrong_in, mask * zone * (deep_in <= _dilate(deep_in * wrong_in, 12)) * (_dilate(wrong_in, 12) > 0) * (d_ob > 0.18))
+    # the object's paint: its own pixels, carried over the rest
+    own = full((1 - _dilate(1 - mask, 1)) * (1 - _dilate(wrong_in, 2)))  # not the dark line a painter leaves at an edge
+    front = A.copy()
+    front[..., :3] = _push_pull(A[..., :3] * own[..., None], own)
+    stem = Path(out_path).with_suffix("")
+    im_front = _save(front, f"{stem}_front.png")
+    # what stands behind
+    hole = np.maximum(hole0, _dilate(wrong_out, 2))
+    m = _soft(full(_soft(hole, 1))[..., None], 1)
+    plate = A.copy()
+    plate[..., :3] = A[..., :3] * (1 - m) + match(hole) * m
+    im_plate = _save(plate, out_path)
+    fit = Ph * 0.55 + 0.25
+    fit[wrong_in > 0.5], fit[wrong_out > 0.5] = (1, 0, 1), (0, 1, 1)
+    fit[(_dilate(mask, 1) - mask) > 0.5] = (1, 1, 1)
+    _save(fit, f"{stem}_fit.png")
+    n_ob = max(float(mask.sum()), 1.0)
+    print(f"paint fit {Path(out_path).stem}: background paint on the object {100 * wrong_in.sum() / n_ob:.2f} % of it, "
+          f"object paint on the background {100 * wrong_out.sum() / n_ob:.2f} %; the object covers {100 * mask.mean():.1f} % of the picture"
+          + ("" if inner.sum() > 50 else " (too thin to check)"), flush=True)
+    return im_front, im_plate
+
+
+def room_plate(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False):
+    """The plate half of layers()."""
+    return layers(paint, clean, occluders, pm, k, out_path, grow, seamless)[1]
 
 
 def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, seed=0, spacing=10, margin=1.12, facing=False):
@@ -553,9 +682,12 @@ def solid(name, verts, faces, mat=None, cuts=0):
     return ob
 
 
-def lathe(name, profile, n=64, centre=(0.0, 0.0), mat=None, a0=0.0):
-    """A surface of revolution about the vertical through centre: profile is (radius, z) pairs from the foot up."""
-    verts = [(centre[0] + r * math.cos(a0 + 2 * math.pi * i / n), centre[1] + r * math.sin(a0 + 2 * math.pi * i / n), z) for r, z in profile for i in range(n)]
+def lathe(name, profile, n=64, centre=(0.0, 0.0), mat=None, a0=0.0, angles=None):
+    """A surface of revolution about the vertical through centre: profile is (radius, z) pairs from the foot up.
+    angles (radians, counter-clockwise): the corners of a many-sided one whose sides are not all alike."""
+    angles = list(angles) if angles else [a0 + 2 * math.pi * i / n for i in range(n)]
+    n = len(angles)
+    verts = [(centre[0] + r * math.cos(a), centre[1] + r * math.sin(a), z) for r, z in profile for a in angles]
     faces = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(profile) - 1) for i in range(n)]
     return solid(name, verts, faces, mat)
 

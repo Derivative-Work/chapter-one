@@ -1,0 +1,13 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'1': 18697, '2': 6247, '3': 32469, 'skirt': 373} hit 50 %
+/home/antiai-aiclub/Projects/chapter-one/blender/set_exterior.py:383: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+00:03.148  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+built: 33 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:05.223  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/plate150_f0150.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/plate150_f0150.png
+capped.sh: peak RSS 2400 MB

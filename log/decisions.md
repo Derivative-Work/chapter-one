@@ -431,3 +431,47 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   what its source did not have (the tower's shadow on the lawn at B, two bells in the belfry at C): these fade in
   over a dissolve. Accepted here; to be judged in the move.
 
+## 27. 2026-12-09 — Projected paint is split by object, and its fit to the built outlines is measured (agent; human interventions 28)
+
+- **Problem:** a repaint keeps the layout but never follows the built outline to the pixel. Projected from the key
+  camera, paint within a few pixels of an outline lands on the wrong side of it: sky on the roof where the built roof
+  is wider than the painted one, roof on the sky where it is narrower. Growing the clean plate's hole by a fixed five
+  pixels only covered the second case, and only up to five pixels.
+- **Decision:** `world_common.layers` replaces `room_plate`. From the key camera it ray-casts the outline of the
+  objects in front, and within 28 pixels of it compares every pixel of the paint with the object's colours (carried
+  out from well inside it) and with the background's (the clean plate; without one, the paint carried in from well
+  outside). It returns two pictures: **front**, in which the object's own colours cover background-coloured pixels
+  inside the outline and carry on past it, and **plate**, in which the clean plate also replaces object-coloured
+  pixels outside the outline; without a clean plate the hole is filled from its rim instead of keeping the object's
+  ghost. Objects in front are projected with the front picture, everything behind with the plate.
+- **The check:** every run prints the share of the object that carried background paint and of the background that
+  carried the object's, and writes `<plate>_fit.png` (magenta: background paint that was on the object; cyan: the
+  reverse; white: the built outline). The fit picture is looked at for every key frame before its move is rendered,
+  and a misfit wider than the band means the geometry or the take is wrong, not the paint.
+- **Limits:** the filled bands are smooth colour until strokes cover them; edges inside one object (the eaves over
+  the belfry, a near pilaster against a far wall in a set projected as one piece) are not checked.
+- **The roof, refitted (same day):** the fit pictures of all three key frames showed the same band on the roof's
+  right slope and a wedge under the eaves, so the misfit was in the set, not in the takes. `scripts/fit_roof.py` fits
+  the roof's rings to the roof as painted on the cover (its outline taken from the cover against its clean plate):
+  the roof turned 6° and moved a quarter of a metre left of the shaft's axis, the upper break drawn in; the pixels
+  where the built and painted roofs disagree fell from 9,568 to 4,504 of 74,826. The finial was rebuilt to the
+  painted one's height.
+- **The roof's far half is not built for shots 3 and 4.** A camera below the eaves would see the underside of the
+  far half of a round roof to either side of the belfry; the cover shows sky there. Rather than give that underside
+  colours the cover does not have, the faces that face away from the whole move are left out, and the near eaves get
+  boards underneath (the dark band with brackets the cover has above the belfry). The other exterior key frames
+  (shots 6, 21) are repaints of their own renders and keep the whole roof.
+- **A fault in the check, fixed before use:** the clean plate was first compared after its seamless match to the
+  paint, which copies the paint itself outside the hole, so nothing painted past an outline could differ from it (the
+  brackets' ends stayed in the sky as ghosts). The comparison now uses the clean plate matched in overall and broad
+  tones only. `key_mask` no longer counts parts of an object that the land hides (a tower's buried foot).
+- **Six sides, not eight (human interventions 29):** the refit above still assumed the eight sides of the cover's
+  prompt. The picked cover has six. `scripts/fit_roof.py` now fits a six-sided roof to the outline and to the two
+  painted hips either side of the middle face (read off the cover where they meet the upper break and the eaves).
+  A regular hexagon cannot put both its hips and its eave tips on the painted ones from the cover's camera (the roof
+  is painted with almost no perspective): the middle face is left free to be narrower than the faces beside it
+  (it spans 50° instead of 60°). Result: 4,415 of 74,826 pixels disagree, the hips 4 px rms from the painted ones
+  (a regular hexagon: 5,390 and 7 px, eaves short of the painted tips; the eight-sided roof: 4,504, with a hip where
+  the cover has the middle of a face, so no built hip lay on a painted one). **Rule kept from this:** geometry is fitted to the picked picture
+  and checked by overlay on its lines (hips, courses, edges), never taken from the words of the prompt that made it.
+

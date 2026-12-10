@@ -320,3 +320,33 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   valley (shots 3, 4, 6).
 - **Why:** M4.
 
+## 28. 2026-12-09 — Shots 3–4's move: "I'm seeing the sky on the tower's roof"
+
+- **What:** On the first render of the move from the cover into the belfry (`archive/m4/ext_s34_move_v1_sky_on_roof.mp4`),
+  the human wrote: "hm while reprojecting to paint, check to make sure that the colors are actually ending up on the
+  right object -- on the shots 3-4 you just sent I'm seeing the sky on the tower's roof..."
+- **Found:** true in all three key frames. The built roof's right slope is up to 20 pixels wider than the painted
+  one (of 1440), so a band of the sky's paint landed on the roof; the same at the tower's foot (grass on stone), under
+  the eaves, and along the lectern's top edge and the orb. The agent had checked each repaint's outline against its
+  render by eye and passed them.
+- **The agent's reading:** a standing rule for every projected set, not a fix for one shot: each object must get its
+  own colours, and the fit of every key frame's paint to the built outlines is measured and looked at before a move
+  is rendered (decisions 27).
+- **Why:** M4.
+
+## 29. 2026-12-09 — "one has a hexagonal roof while another has an octagonal one"
+
+- **What:** While the agent was refitting the roof (human interventions 28), the human wrote: "check the tower more
+  closely -- it looks like there's a geometry mismatch between versions. one has a hexagonal roof while another has
+  an octagonal one, causing some warping in the repaint".
+- **Found:** true, and the agent's fault at the source. The cover's prompt asked for an eight-sided roof; the picked
+  cover has six sides (three faces show, the middle one half the roof's width). The agent built the roof from the
+  prompt's words, not from the picture, and repeated "eight-sided" in the prompts of key frames B and C and of shot 6.
+  So the painted hips never lay on built hips (the eight-sided roof had a hip where the cover has the middle of a
+  face), the repaints were pulled between a six-sided reference
+  and eight-sided words and geometry, and shot 6's plate and repaint were plainly octagonal.
+- **Done:** the roof is six-sided, fitted to the cover's outline and to its two painted hips (4 px rms); the three
+  repaint prompts say six-sided; key frames B, C and shot 6 are re-sourced and repainted from the refitted set; the
+  earlier ones are in `archive/m4/` (decisions 27).
+- **Why:** M4.
+

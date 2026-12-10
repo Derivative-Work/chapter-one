@@ -1,0 +1,8 @@
+=== 22:02:04 .venv/bin/python -I scripts/stills.py --stage ext_b
+repaint_ext_b seed 1108: assets/gen/stills/repaint_ext_b/repaint_ext_b_s1108.png (131.3 s)
+repaint_ext_b seed 1109: assets/gen/stills/repaint_ext_b/repaint_ext_b_s1109.png (122.3 s)
+=== 22:06:20 .venv/bin/python -I scripts/stills.py --stage ext_s6
+repaint_ext_s6 seed 1108: assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1108.png (103.4 s)
+repaint_ext_s6 seed 1109: assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png (96.1 s)
+Memory: lowest available 29.2 GB, peak swap 2.0 GB, peak VRAM 30.5 GB
+After stop: 36043 MB available

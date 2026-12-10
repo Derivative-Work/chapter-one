@@ -131,9 +131,11 @@ cams = [PM] + wc.push_move(cam, KEY_POS, KEY_AIM, END_POS, END_AIM, S.frame_end)
 wc.STROKES = KV.get("strokes", "1") == "1"
 paint = wc.load(ROOT / PAINT)
 hall = wc.joined("hall", parts["hall"] + parts["mirrors"], cuts=0)
-for o in parts["window"]:  # the valley is far behind the glass: its paint is the repaint's too, bare
-    wc.project_paint(o, paint, PM, K, cams, 0)
-wc.project_paint(hall, paint, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
+# two layers, each with its own colours (decisions 27): the hall, and the valley far behind its window (bare paint)
+hall_paint, back_plate = wc.layers(ROOT / PAINT, None, [hall], PM, K, ROOT / "assets/gen/cutouts/repaint_mirror_window_plate.png")
+for o in parts["window"]:
+    wc.project_paint(o, back_plate, PM, K, cams, 0)
+wc.project_paint(hall, hall_paint, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/mirror_paint.blend"))
