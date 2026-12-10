@@ -1139,3 +1139,28 @@ Three faults the human named after production log 50's moves; the reasons and th
   his back to the camera: that shot needs him from the front or the side (no such take yet). The slide is blank
   until its picture and words are set in code. The tower-top's faults of production log 50 stand.
   **Sent to the human:** the move and its sheet.
+
+## 56. 2026-12-10 — M4: shot 24, the row of shouting Engineers in the library; a first try at shot 48's candles set aside (GPU, about 15 min)
+
+- **Changed:** `world_common.figure(..., trim=<px>)` takes that many pixels off a cut-out's edge all round (in
+  memory; the cut-out files are untouched). `set_library.py cast=24`: five `fig_engineer_shout` cards across the
+  room behind the lectern (x −1.9 to 1.9, 1.3 m behind it, 2.05 m to the fist), trimmed by 7 px.
+  `set_towertop.py` takes `push=` (how far the camera goes toward the pool) and `cast=48`: eight
+  `fig_engineer_candle` cards in two arcs along the right of the floor, mirrored to face the pool.
+- **Bare tests** (`strokes=0`): the library row `tag=t24 frames=1,96` (`log/render_logs/library_t24.log`), twice:
+  first with the row 4.8 m wide and untrimmed (the outer cards stood inside the bookcases and were cut by their
+  shelves; every card had a pale rim against the room), then as above. The tower-top
+  `… n=67 push=0.15 fig=fig_founder_arms cast=48 frames=1,67 tag=t48` (`log/render_logs/towertop_t48.log`).
+- **Shot 48 set aside:** in the test the candle cut-out's painted glow is a pale disk with a hard edge in front
+  of each figure and its rim is thick; eight of them overlap into one mass at the right of the frame. The cut-out
+  needs its glow as soft light (or a retake on a dark ground) and the rows need room: not rendered.
+- **Shot 24:**
+  `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 tag=s24 n=76 dens=40 cast=24 paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png > log/render_logs/library_s24.log`
+  (peak RSS 21.9 GB) → `renders/m4/library/s24_0001…0076.png`; encoded with the master from song time 90.667 s →
+  `review/m4/library_s24_move.mp4|.jpg`.
+- **Looked at:** frames 1 and 76: five identical Engineers, fists up, clear of the bookcases, the middle one behind
+  the lectern.
+- **Faults left:** a thin pale line still shows round the cards at the end of the push; the cards do not move on
+  the shout (the fists could rise on it); the row hides the window's lower half. The other cut-outs
+  (`fig_engineer_salute`, `fig_hire`, `fig_engineer_candle`) have the same rim and will need the trim.
+  **Sent to the human:** the move and its sheet.

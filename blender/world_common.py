@@ -249,11 +249,17 @@ def cutout_card(name, img, width, mat, n=56, z=0.0):
     return ob, height
 
 
-def figure(name, path, height, foot, toward, n=180, strength=1.0):
+def figure(name, path, height, foot, toward, n=180, strength=1.0, trim=0):
     """A figure as a flat card, like a theatre flat (brief: no rigs): the cut-out painting at `path`, `height` tall,
     standing on `foot` and turned about the vertical to face the point `toward`. Its paint is its light (emission, cut
-    by the picture's own alpha), as on every projected surface."""
+    by the picture's own alpha), as on every projected surface. trim: pixels taken off the cut-out's edge all round
+    (the pale rim of the ground it was cut from shows against a dark room)."""
     img = load(path)
+    if trim:
+        px = pixels(img).copy()
+        px[..., 3] = _soft(1 - _dilate(1 - (px[..., 3] > 0.5).astype(np.float32), trim), 1, 1)
+        img = bpy.data.images.new(f"{name}_trimmed", img.size[0], img.size[1], alpha=True)
+        img.pixels.foreach_set(px[::-1].ravel())
     m = bpy.data.materials.new("fig_" + name)
     m.use_nodes = True
     nt = m.node_tree

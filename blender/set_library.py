@@ -220,6 +220,9 @@ if PAINT:
     if KV.get("fig"):  # a figure as a flat card behind the lectern, facing the key camera (shots 9, 18, 34)
         fy, fh = float(KV.get("fig_y", 0.62)), float(KV.get("fig_h", 1.86))
         wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", fh, (float(KV.get("fig_x", 0.0)), fy, 0.0), KEY[0])
+    if KV.get("cast") == "24":  # shots 24, 26, 41: a row of identical Engineers across the room behind the lectern, fists up
+        for i, x_ in enumerate((-1.9, -0.95, 0.0, 0.95, 1.9)):  # clear of the bookcases to either side
+            wc.figure(f"shout_{i}", ROOT / "assets/gen/cutouts/fig_engineer_shout.png", 2.05, (x_, float(KV.get("row_y", 1.3)), 0.0), (x_, -9.0, 0.0), trim=int(KV.get("trim", 7)))
     wc.paint_light()
 
 wc.render_setup(KV)

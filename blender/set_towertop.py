@@ -190,7 +190,7 @@ if PLATE:
 
 
 # ---- the painted set (decisions 24): the repaint projected from the key camera; the move is shot 54's push toward the stage ----
-END_POS, END_AIM = KEY_POS.lerp(Vector((POOL.x, POOL.y, 1.75)), 0.42), Vector((POOL.x, POOL.y + 0.4, 1.9))
+END_POS, END_AIM = KEY_POS.lerp(Vector((POOL.x, POOL.y, 1.75)), float(KV.get("push", 0.42))), Vector((POOL.x, POOL.y + 0.4, 1.9))
 cam.data.lens = SHOT_LENS
 cams = [PM] + wc.push_move(cam, KEY_POS, KEY_AIM, END_POS, END_AIM, S.frame_end)
 wc.STROKES = KV.get("strokes", "1") == "1"
@@ -218,6 +218,10 @@ wc.project_paint(room, room_paint, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q)
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
 if KV.get("fig"):  # a figure as a flat card in the spotlight's pool, facing the key camera (shots 47, 54)
     wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", float(KV.get("fig_h", 2.3)), (POOL.x + float(KV.get("fig_x", 0.0)), POOL.y + float(KV.get("fig_y", 0.0)), 0.0), KEY_POS)
+if KV.get("cast") == "48":  # shot 48: the Engineers with candles, in two arcs along the right of the floor, turned to the pool
+    for i, (a_, r_) in enumerate([(-30, 2.95), (-10, 3.0), (10, 3.0), (30, 2.95), (50, 2.9), (-20, 2.2), (2, 2.25), (26, 2.2)]):
+        ob = wc.figure(f"candle_{i}", ROOT / "assets/gen/cutouts/fig_engineer_candle.png", 1.8, (r_ * math.cos(math.radians(a_)), r_ * math.sin(math.radians(a_)), 0.0), KEY_POS)
+        ob.scale.x = -1  # the painting faces right; they face the pool, to the left
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/towertop_paint.blend"))
