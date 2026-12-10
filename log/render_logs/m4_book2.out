@@ -1,0 +1,6 @@
+=== 12:21:36 .venv/bin/python -I scripts/stills.py --stage book2
+repaint_book_thin seed 1108: assets/gen/stills/repaint_book_thin/repaint_book_thin_s1108.png (112.0 s)
+repaint_book_thin seed 1109: assets/gen/stills/repaint_book_thin/repaint_book_thin_s1109.png (96.5 s)
+repaint_book_thin seed 1110: assets/gen/stills/repaint_book_thin/repaint_book_thin_s1110.png (96.2 s)
+Memory: lowest available 32.3 GB, peak swap 3.6 GB, peak VRAM 30.7 GB
+After stop: 36702 MB available

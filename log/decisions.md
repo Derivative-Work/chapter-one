@@ -650,3 +650,33 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **Picks, all the agent's and open to the human** (`config/picks.json`): the stage Founder
   `fig_founder_stage_s1110`, the Author in profile `fig_author_profile_s1108` and from the back
   `fig_author_back_s1108`.
+
+## 35. 2026-12-10 — The book close-ups: the page's words clear of the strokes; cameras on the key frame's own lines of sight; both sides of the book equally thick (agent; open for the human)
+
+- **Deviation from the brief (shot 19, "the thick, unread back half"):** in the picked painting of the book
+  (`repaint_book_s1109`) both sides are equally thick, though its plain key frame had a thin read side and a thick
+  unread side. A second batch asking for that in words (`repaint_book_thin`, 3 takes) gave loose curling leaves and a
+  tilted lectern, and was not used. The build is fitted to the picked painting (decisions 28), so the book is open in
+  its middle to the eye, at chapter one by its heading. Shot 19 still tilts down the unread side's stacked edges to
+  the ribbon. **Open for the human:** accept, or have the key frame painted again until the read side is thin.
+- **The open pages carry no brushstrokes.** Strokes on the page blotted its heading out (as they did the slide's
+  small title), and lifting the heading 6 mm did not clear them. The stacks of pages have no top face; their tops are
+  the page sheets, in bare paint, and the heading is ink over the sheet. The stacks' edges, the boards, the lectern
+  and the floor are stroked as everywhere.
+- **A close-up's camera stands on the key camera's own line of sight to what it looks at** (`along()` in
+  `blender/set_book.py`), and its frame keeps the book's lines level. A camera moved sideways or lower saw past the
+  lectern's edge and under its lip, where the paint is the lectern's own thrown on through (the floor showed a
+  second lectern edge). Kept level with the floor instead, a camera that looks steeply down turns the page in the
+  frame whenever it looks aside.
+- **Behind the book** (decisions 29) the floor carries on with its own boards (`wc.own_plate`), and the lectern's top
+  with its own wood, each row run from the wood at one side of the book to the wood at the other (`wood_fill`): rows
+  mirrored from the narrow strips of lectern beside the book made stripes. This shows when the book is shut (shot 40).
+- **The ribbon's tail** over the lectern and its lip is not built: it stays in the lectern's paint. Built 2 mm above
+  the wood, it lay under the wood's strokes.
+- **Paper theatre for what moves:** a page is a stiff sheet turning about the gutter (three turn in shot 5; the top
+  one lifts under the Author's hand in shots 35, 64 and 77, with a soft shade on the page under it); the hands are
+  flat cards lying on the page (the Author's rides the page as it lifts); the Founder's shadow (shot 20) is his
+  hooded profile as a dark sheet that slides in along its own length; the slam (shot 40) is the read side swung over
+  onto the unread side, landing on "spoilers!" (frame 11), the Founder's hand coming down flat with it. The shut
+  cover is plain dark red.
+- **The page's heading** is "CHAPTER ONE" alone (`config/sleeve.json` `page_5`), in the slide's uncial.

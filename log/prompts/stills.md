@@ -286,3 +286,9 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | fig_author_back (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1108 | 1024×1536 | `assets/gen/stills/fig_author_back/fig_author_back_s1108.png` | 127.7 | 2026-12-10T11:07:06-05:00 |
 | fig_author_back (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1109 | 1024×1536 | `assets/gen/stills/fig_author_back/fig_author_back_s1109.png` | 112.6 | 2026-12-10T11:08:58-05:00 |
 | fig_author_back (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1110 | 1024×1536 | `assets/gen/stills/fig_author_back/fig_author_back_s1110.png` | 105.2 | 2026-12-10T11:10:44-05:00 |
+| repaint_book (refs: renders/m4/book/plate_f0001.png, set_library) | 1108 | 1536×864 | `assets/gen/stills/repaint_book/repaint_book_s1108.png` | 109.3 | 2026-12-10T12:14:11-05:00 |
+| repaint_book (refs: renders/m4/book/plate_f0001.png, set_library) | 1109 | 1536×864 | `assets/gen/stills/repaint_book/repaint_book_s1109.png` | 96.2 | 2026-12-10T12:15:47-05:00 |
+| repaint_book (refs: renders/m4/book/plate_f0001.png, set_library) | 1110 | 1536×864 | `assets/gen/stills/repaint_book/repaint_book_s1110.png` | 96.1 | 2026-12-10T12:17:23-05:00 |
+| repaint_book_thin (refs: archive/m4/book_plate_v2/plate_f0001.png, set_library) | 1108 | 1536×864 | `assets/gen/stills/repaint_book_thin/repaint_book_thin_s1108.png` | 112.0 | 2026-12-10T12:23:28-05:00 |
+| repaint_book_thin (refs: archive/m4/book_plate_v2/plate_f0001.png, set_library) | 1109 | 1536×864 | `assets/gen/stills/repaint_book_thin/repaint_book_thin_s1109.png` | 96.5 | 2026-12-10T12:25:04-05:00 |
+| repaint_book_thin (refs: archive/m4/book_plate_v2/plate_f0001.png, set_library) | 1110 | 1536×864 | `assets/gen/stills/repaint_book_thin/repaint_book_thin_s1110.png` | 96.2 | 2026-12-10T12:26:41-05:00 |

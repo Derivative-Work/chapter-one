@@ -14,15 +14,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 WORDS = json.load(open("config/sleeve.json"))["page_5"]
-W, H = 1110, 1440  # a page of the book is 0.37 m by 0.48 m (blender/set_book.py)
+W, H = 1110, 1220  # the book's top page is 0.347 m by 0.381 m (blender/set_book.py, fitted to the picked repaint)
 INK = (52, 34, 44)
-font = ImageFont.truetype("remotion/public/fonts/UncialAntiqua-Regular.ttf", 118)
+font = ImageFont.truetype("remotion/public/fonts/UncialAntiqua-Regular.ttf", 98)  # the heading keeps inside the leaves that lie over it in shot 5
 im = Image.new("RGB", (W, H), (255, 255, 255))
 d = ImageDraw.Draw(im)
 tw = d.textlength(WORDS, font=font)
 y = round(H * 0.27)
 d.text(((W - tw) / 2, y), WORDS, font=font, fill=INK)
-ry, half = y + 190, 150
+ry, half = y + 160, 130
 d.line((W / 2 - half, ry, W / 2 - 22, ry), fill=INK, width=4)
 d.line((W / 2 + 22, ry, W / 2 + half, ry), fill=INK, width=4)
 d.polygon([(W / 2, ry - 13), (W / 2 + 13, ry), (W / 2, ry + 13), (W / 2 - 13, ry)], fill=INK)

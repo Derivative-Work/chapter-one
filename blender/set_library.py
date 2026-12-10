@@ -256,14 +256,33 @@ if PAINT:
         if KV.get("fig_sway"):
             for c in figs:
                 sway(c, float(KV["fig_sway"]))
-    for i, spec in enumerate(t for t in KV.get("cards", "").split("/") if t):  # more cards: <cut-out>,x,y,z,height[,sway degrees]
+    def rise(ob, dz, f0, f1):
+        """Lift a card or a glow by dz metres between two frames, eased (a thing picked up and held high)."""
+        z0 = ob.location.z
+        for f in range(1, S.frame_end + 1):
+            t = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
+            ob.location.z = z0 + dz * t * t * (3 - 2 * t)
+            ob.keyframe_insert("location", frame=f)
+
+    for i, spec in enumerate(t for t in KV.get("cards", "").split("/") if t):  # more cards: <cut-out>,x,y,z,height[,sway degrees[,rise metres,from frame,to frame]]
         nm, *v = spec.split(",")
         ob = wc.figure(f"card_{i}", ROOT / f"assets/gen/cutouts/{nm}.png", float(v[3]), tuple(float(t) for t in v[:3]), START[0])
-        if len(v) > 4:
+        if len(v) > 4 and float(v[4]):
             sway(ob, float(v[4]))
-    if KV.get("glow"):  # a soft light: glow=x,y,z,radius,strength glow_rgb=r,g,b
+        if len(v) > 7:
+            rise(ob, float(v[5]), float(v[6]), float(v[7]))
+    if KV.get("glow"):  # a soft light: glow=x,y,z,radius,strength glow_rgb=r,g,b [glow_rise=metres,from,to] [glow_to=strength,from,to]
         gv = [float(t) for t in KV["glow"].split(",")]
-        wc.glow("glow", tuple(gv[:3]), gv[3], colour=tuple(float(t) for t in KV.get("glow_rgb", "1.0,0.9,0.62").split(",")), strength=gv[4], toward=START[0])
+        g_ob = wc.glow("glow", tuple(gv[:3]), gv[3], colour=tuple(float(t) for t in KV.get("glow_rgb", "1.0,0.9,0.62").split(",")), strength=gv[4], toward=START[0])
+        if KV.get("glow_rise"):
+            rise(g_ob, *(float(t) for t in KV["glow_rise"].split(",")))
+        if KV.get("glow_to"):  # it brightens
+            g1, f0, f1 = (float(t) for t in KV["glow_to"].split(","))
+            mu = next(n_ for n_ in g_ob.data.materials[0].node_tree.nodes if n_.type == "MATH" and n_.operation == "MULTIPLY")
+            for f in range(1, S.frame_end + 1):
+                t = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
+                mu.inputs[1].default_value = gv[4] + (g1 - gv[4]) * t * t * (3 - 2 * t)
+                mu.inputs[1].keyframe_insert("default_value", frame=f)
     if KV.get("window"):  # shot 8: the room seen through a dark arched opening 0.6 m before the key camera, which the camera goes up to
         cx, cy, cz, hw = KEY[0].x, KEY[0].y + 0.6, KEY[0].z + 0.06, 0.22
         hole = [(-hw, -0.27), (hw, -0.27), (hw, 0.05)] + [(hw * math.cos(math.radians(a_)), 0.05 + hw * math.sin(math.radians(a_))) for a_ in range(10, 180, 10)] + [(-hw, 0.05)]

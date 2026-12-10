@@ -1,0 +1,60 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 1.67 %; the object covers 22.0 % of the picture
+floor_seen faces 26 area 26.0 flow 1601
+Warning: Tool cannot be set with an empty space
+stand_seen faces 380 area 3.6 flow 510
+Warning: Tool cannot be set with an empty space
+book_seen faces 124 area 0.4 flow 206
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:239: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:47.569  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "book_paint.blend"
+built: 22 objects, 3 brushstroke layers
+strokes frozen into meshes
+00:56.701  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0001.png'
+00:58.266  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0002.png'
+00:59.824  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0003.png'
+01:01.377  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0004.png'
+01:02.933  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0005.png'
+01:04.488  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0006.png'
+01:06.056  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0007.png'
+01:07.639  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0008.png'
+01:09.225  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0009.png'
+01:10.793  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0010.png'
+01:12.364  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0011.png'
+01:13.946  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0012.png'
+01:15.546  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0013.png'
+01:17.119  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0014.png'
+01:18.688  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0015.png'
+01:20.271  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0016.png'
+01:21.835  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0017.png'
+01:23.451  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0018.png'
+01:25.051  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0019.png'
+01:26.648  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0020.png'
+01:28.237  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0021.png'
+01:29.819  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0022.png'
+01:31.407  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0023.png'
+01:32.989  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0024.png'
+01:34.569  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0025.png'
+01:36.154  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0026.png'
+01:37.737  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0027.png'
+01:39.304  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0028.png'
+01:40.858  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0029.png'
+01:42.434  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0030.png'
+01:44.006  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0031.png'
+01:45.591  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0032.png'
+01:47.175  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0033.png'
+01:48.753  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0034.png'
+01:50.315  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0035.png'
+01:51.898  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0036.png'
+01:53.501  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0037.png'
+01:55.078  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0038.png'
+01:56.660  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s40_0039.png'
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+capped.sh: peak RSS 15845 MB

@@ -1454,3 +1454,64 @@ Three faults the human named after production log 50's moves; the reasons and th
   view from above needs its own key frame); the turn is three cards, so it jumps; in shot 18 the Author is hidden
   below the chest by the lectern; the Author does not look at the camera in shot 34 (meant).
   **Sent to the human:** the three moves.
+
+## 64. 2026-12-10 — M4: the book close-ups (shots 5, 19, 20, 35, 40, 64, 76, 77) (GPU, about 10 min of stills and 35 min of renders)
+
+- **The book's key frame repainted:** `scripts/comfy_batch.sh m4_book '.venv/bin/python -I scripts/stills.py --stage book'`
+  → `assets/gen/stills/repaint_book/repaint_book_s1108…s1110.png` (3 takes, about 100 s each; lowest available RAM
+  29.1 GB, peak VRAM 30.6 GB; `log/render_logs/m4_book.out`). All three: blank pages, no text, no marks. **Picked
+  `repaint_book_s1109`** (the agent's, open to the human; `config/picks.json`): its lectern and book lie where the
+  plain frame's do; s1108 adds a pool of lamplight and a different lectern, s1110 a lectern with scrolled sides.
+  All three gave the book two equally thick sides. A second batch asked for the thin read side in words
+  (`config/stills.json` `repaint_book_thin`, stage `book2`; `scripts/comfy_batch.sh m4_book2 '… --stage book2'` →
+  `assets/gen/stills/repaint_book_thin/`, `log/render_logs/m4_book2.out`): loose curling leaves, a tilted or turned
+  lectern; none used (decisions 35).
+- **The build fitted to the picked painting** (decisions 28): each painted edge cast back from the key camera onto
+  the page's plane gave the sizes now in `blender/set_book.py` (both sides 5 cm thick, the pages fanning out to the
+  boards, the boards 0.41 m by 0.47 m). Check: `scripts/capped.sh 8 blender -b --python blender/set_book.py -- plate res=1536x864 spp=48 tag=fit1`
+  → `renders/m4/book/fit1_f0001.png`; `scripts/overlay.py` → `review/m4/book_fit.jpg` (the build's edges on the
+  painting: lectern, boards, page blocks and ribbon all on their painted lines). The first plain frame is in
+  `archive/m4/book_plate_v2/`.
+- **The paint split** (decisions 27, 29): the book in front; behind it the lectern with its own wood carried on
+  under the book (`wood_fill`) and the floor with its own boards (`wc.own_plate`). Printed fit: background paint on
+  the book 0.00 %, book paint on the background 1.49–1.69 % (the painted pages' wavy heads past the built straight
+  ones), moved to the book's layer. Check pictures: `assets/gen/cutouts/repaint_book_stand_plate_fit.png`,
+  `_front.png`, `repaint_book_stand_own_plate.png`, `repaint_book_floor_plate.png`, `repaint_book_own_keep.png`.
+- **Bare tests** (`scratch/book_tests.sh <round> <shot:n:frames>…`, `strokes=0`, about 1 min a shot, 2–5 GB;
+  logs `log/render_logs/book_t<shot><round>.log`), rounds a–f, and what each showed (decisions 35):
+  the ribbon ran through the lectern's lip; the turned leaves overhung the read side; shot 19's low end view and
+  shots 35's sideways view showed paint thrown through onto hidden surfaces (cameras now stand on the key camera's
+  lines of sight, level with the book); the Founder's shadow moved off the page instead of onto it and did not read
+  as a figure (now his hooded profile); the fill under the book was a dark blur, then stripes (now `wood_fill`).
+- **Stroked tests** `k5a`, `k5b`, `k5c`, `k35b`, `k35c` (`still`, 3 frames, 10.9–19.1 GB): strokes on the page
+  blotted its heading out, also with the page sheets lifted 6 mm; the stacks now have no top face and the open pages
+  are bare sheets.
+- **Renders** (`scratch/book_batch.sh`): `scripts/capped.sh 22 blender -b --python blender/set_book.py -- anim res=960x540 spp=24 bake=1 paint=assets/gen/stills/repaint_book/repaint_book_s1109.png page=assets/gen/code/page_chapter_one.png tag=s<shot> shot=<shot> n=<frames> > log/render_logs/book_s<shot>.log`
+  → `renders/m4/book/s<shot>_0001…`, 1.7–2 s a frame, encoded with the master → `review/m4/book_s<shot>_move.mp4|.jpg`:
+
+  | shot | frames | song time | peak RSS | what happens |
+  |---|---|---|---|---|
+  | 5 | 114 | 24.5 s | 17.8 GB | three leaves turn; the page reads CHAPTER ONE; the camera comes down to it |
+  | 19 | 84 | 75.417 s | 22.0 GB | from the heading down the page to the stacked edges and the ribbon |
+  | 20 | 37 | 78.917 s | 17.6 GB | the Founder's hooded shadow slides across the open book |
+  | 35 | 38 | 128.542 s | 19.3 GB | the Author's hand on the page; the page lifts 18° |
+  | 40 | 39 | 157.667 s | 15.8 GB | the read side slams over on "spoilers!" (frame 11), the Founder's hand on the cover |
+  | 64 | 52 | 259.25 s | 19.5 GB | the Author's hand; the page starts to lift from frame 20 |
+  | 76 | 65 | 308.125 s | 18.4 GB | the Author's hand rests on the page |
+  | 77 | 103 | 310.833 s | 19.7 GB | the page lifts 34° under the hand |
+
+  Shots 5, 19, 20 and 40 were rendered twice: in the first run the ribbon's tail was missing where it lay under the
+  lectern's strokes (`archive/m4/book_v1/`, with its logs).
+- **Cut-outs:** `fig_author_hand_bare`, `fig_founder_hand_bare` (`scripts/derim.py … reach=40 grey=34 floor=115`).
+  `scripts/page.py`: the heading smaller (98 pt), so the leaves that lie over it in shot 5 hide it.
+- **For the next library shots:** `scripts/orb.py` (new) cuts the crystal from its plinth →
+  `assets/gen/cutouts/popup_orb.png`, `popup_plinth.png`, `review/m4/orb_split.jpg`; `blender/set_library.py`
+  cards can rise (`…,sway,rise,from,to`) and the glow can rise and brighten (`glow_rise=`, `glow_to=`).
+- **Looked at:** every shot's first, middle and last frames and the frames in the table's last column.
+- **Faults left:** both sides of the book are equally thick (decisions 35, open); shot 19 peaked at 22.0 GB under
+  the 22 GB cap (it passed twice; a third run may not); the ribbon's tail on the lectern is cut ragged by the
+  wood's strokes; the turned leaves' foot is straight where the painted page's foot is wavy (a pale corner at the
+  gutter, shot 5's end); the lectern's top where the book lay (shot 40) is plain banded wood; the shut cover is
+  plain; a turning page is a stiff sheet and does not curl (brief, shot 35: "starts to curl"); the Founder's hand
+  keeps a thin blue rim of its painted shadow.
+  **Sent to the human:** the eight moves.

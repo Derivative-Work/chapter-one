@@ -88,6 +88,10 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   with a pose guide, the image model repaints the take's own pose. A cut-out's paper rim comes off with
   `scripts/derim.py`. The slide's picture is made by `scripts/slide.py`; the shouting
   Engineer's pumping fist by `scripts/pump.py`.
+  **Close-ups** (decisions 35; `blender/set_book.py`): the camera stands on the key camera's own line of sight to
+  what it looks at (`along()`), never to one side of it or lower; words from code lie on a bare sheet, never on or
+  under a stroked surface (strokes stand over anything laid on their surface, however high); the page's heading is
+  `scripts/page.py`, the crystal apart from its plinth `scripts/orb.py`.
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).

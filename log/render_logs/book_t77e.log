@@ -1,0 +1,20 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 1.69 %; the object covers 22.1 % of the picture
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:226: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:14.325  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "book_paint.blend"
+built: 10 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:15.110  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t77e_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t77e_f0001.png
+00:15.846  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t77e_f0060.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t77e_f0060.png
+00:16.600  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t77e_f0103.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t77e_f0103.png
+
+Blender quit
+capped.sh: peak RSS 1365 MB

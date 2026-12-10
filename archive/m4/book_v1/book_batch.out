@@ -1,0 +1,9 @@
+book_s5 exit 0 capped.sh: peak RSS 17788 MB
+book_s19 exit 0 capped.sh: peak RSS 21673 MB
+book_s20 exit 0 capped.sh: peak RSS 17534 MB
+book_s35 exit 0 capped.sh: peak RSS 19293 MB
+book_s40 exit 0 capped.sh: peak RSS 15776 MB
+book_s64 exit 0 capped.sh: peak RSS 19537 MB
+book_s76 exit 0 capped.sh: peak RSS 18351 MB
+book_s77 exit 0 capped.sh: peak RSS 19744 MB
+done
