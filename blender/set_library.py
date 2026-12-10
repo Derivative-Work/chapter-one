@@ -8,6 +8,7 @@ wall; the lamp hangs from the ceiling as a card that turns to the camera. Stroke
 run along its lines (decisions 22, 23). q scales every stroke density: the whole room at full density does not fit in
 RAM, so the orbit uses a lower q and each shot will stroke only what its camera sees. Run under scripts/capped.sh.
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -184,6 +185,7 @@ if MODE == "orbit" or ("frames" in KV and not PAINT):  # a full turn just inside
 else:
     cam.location = tuple(polar(float(KV.get("cam_a", -90)), float(KV.get("cam_r", 2.6)), 1.75))
 S.camera = cam
+TM = json.loads((ROOT / "timing/map.json").read_text())
 
 if PAINT:
     # Decisions 24. The room takes a plate that is the repaint wherever the key camera saw the room and the clean plate
@@ -194,14 +196,20 @@ if PAINT:
     END = (Vector((0.4, -1.7, 1.75)), Vector((0, 0.2, 1.9)))  # a push toward the lectern, inside what the key frame saw
     S.frame_end = int(KV.get("n", 96))
     cam.animation_data_clear()
-    for f in range(1, S.frame_end + 1, 4):
+    cam.location, aim.location = KEY
+    pm, k = wc.cam_matrices(cam, (1,))[0], cam.data.lens / cam.data.sensor_width  # the paint is thrown from the key camera
+    START = KEY
+    if KV.get("close"):  # shots 26, 41: the row from nearer, over the lectern, with a longer lens: a part of what the key frame saw
+        START = (Vector((0.1, -2.4, 1.75)), Vector((0, 1.3, 1.5)))
+        END = (Vector((0.25, -2.0, 1.75)), Vector((0, 1.3, 1.54)))
+        cam.data.lens = float(KV.get("lens", 30))
+    for f in sorted({*range(1, S.frame_end + 1, 4), S.frame_end}):
         t = (f - 1) / (S.frame_end - 1)
         e = t * t * (3 - 2 * t)
-        cam.location, aim.location = KEY[0].lerp(END[0], e), KEY[1].lerp(END[1], e)
+        cam.location, aim.location = START[0].lerp(END[0], e), START[1].lerp(END[1], e)
         cam.keyframe_insert("location", frame=f)
         aim.keyframe_insert("location", frame=f)
     cams = wc.cam_matrices(cam, (1, S.frame_end // 2, S.frame_end))
-    pm, k = cams[0], cam.data.lens / cam.data.sensor_width
     wc.activate(lamp_card)
     bpy.ops.object.visual_transform_apply()
     lamp_card.constraints.clear()
@@ -220,9 +228,22 @@ if PAINT:
     if KV.get("fig"):  # a figure as a flat card behind the lectern, facing the key camera (shots 9, 18, 34)
         fy, fh = float(KV.get("fig_y", 0.62)), float(KV.get("fig_h", 1.86))
         wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", fh, (float(KV.get("fig_x", 0.0)), fy, 0.0), KEY[0])
-    if KV.get("cast") == "24":  # shots 24, 26, 41: a row of identical Engineers across the room behind the lectern, fists up
+    if KV.get("cast") == "24":  # shots 24, 26, 41, 66: a row of identical Engineers across the room behind the lectern
+        # Each is three cards, the poses of scripts/pump.py, shown one at a time: the fist is down, and goes up on each
+        # word of the shot's shout (timing/map.json) and stays up for a third of a second. All five move as one.
+        first = next(s_["start_frame"] for s_ in TM["shots"] if str(s_["id"]) == KV["shot"])
+        hits = sorted(w["frame"] - first + 1 for l in TM["lines"] if l["text"] in ("Chapter one!", "No spoilers!") for w in l["words"] if first <= w["frame"] < first + S.frame_end)
+        print("the shout's words fall on frames", hits)
+
+        def fist(f):
+            return max((2 if 0 <= f - h < 8 else 1 if -2 <= f - h < 11 else 0) for h in hits) if hits else 2
+
         for i, x_ in enumerate((-1.9, -0.95, 0.0, 0.95, 1.9)):  # clear of the bookcases to either side
-            wc.figure(f"shout_{i}", ROOT / "assets/gen/cutouts/fig_engineer_shout.png", 2.05, (x_, float(KV.get("row_y", 1.3)), 0.0), (x_, -9.0, 0.0), trim=int(KV.get("trim", 7)))
+            cards = [wc.figure(f"shout_{i}_{j}", ROOT / f"assets/gen/cutouts/fig_engineer_shout_pump{j}.png", 2.05, (x_, float(KV.get("row_y", 1.3)), 0.0), (x_, -9.0, 0.0), trim=int(KV.get("trim", 1))) for j in range(3)]
+            for f in range(1, S.frame_end + 1):
+                for j, c in enumerate(cards):
+                    c.hide_render = c.hide_viewport = j != fist(f)
+                    c.keyframe_insert("hide_render", frame=f)
     wc.paint_light()
 
 wc.render_setup(KV)

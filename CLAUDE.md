@@ -86,7 +86,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   own body, its own arms turned about the shoulder, over legs repainted from a collage drawn in that pose
   (`scripts/walk_collage.py`, `scripts/m4_walk.sh`; gaits `stride` and, for the stair, `climb`); asked in words or
   with a pose guide, the image model repaints the take's own pose. A cut-out's paper rim comes off with
-  `scripts/derim.py`. The slide's picture is made by `scripts/slide.py`.
+  `scripts/derim.py`. The slide's picture is made by `scripts/slide.py`; the shouting
+  Engineer's pumping fist by `scripts/pump.py`.
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).

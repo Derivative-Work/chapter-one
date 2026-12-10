@@ -1335,3 +1335,49 @@ Three faults the human named after production log 50's moves; the reasons and th
   boils from pose to pose; in shot 54 the Founder hides part of the slide's words and the strokes blot the
   book's small title; shot 21's lamplight is on before the door opens (as before).
   **Sent to the human:** the four moves, the four pose sheets and the slide.
+
+## 61. 2026-12-10 — M4: the Engineers' fists go up on the shout (shots 24, 26); the stage Founder at the slide (shot 47); two more views of the Author (GPU, about 19 min of stills and 25 min of renders)
+
+- **Stills:** `scripts/comfy_batch.sh m4_figures2 '.venv/bin/python -I scripts/stills.py --stage figures2'`
+  (`log/render_logs/m4_figures2.out`, 10:52–11:10; 10 takes at 104–128 s; lowest available RAM 31.0 GB, peak swap
+  3.8 GB, peak VRAM 30.9 GB; 35.4 GB available after the stop) → `assets/gen/stills/fig_founder_stage/` (4),
+  `fig_author_profile/` (3), `fig_author_back/` (3); prompts in `log/prompts/stills/`.
+  **Picked by the agent, open to the human** (`config/picks.json`): `fig_founder_stage_s1110` (side on, one hand
+  out to the slide, one on the hip, face a black shape in the hood), `fig_author_profile_s1108`,
+  `fig_author_back_s1108`. **Rejected:** `fig_founder_stage_s1109` (three hands);
+  `fig_author_back_s1110` (holds a book with marks on its page: no painted text) and `fig_author_back_s1109`,
+  `fig_author_profile_s1109` (front views on textured paper, not what was asked). The rest are spare.
+  Cut out: `.venv/bin/python -I scripts/cutouts.py assets/gen/stills/<item>/<pick>.png <item> 46 soft=1` →
+  `assets/gen/cutouts/fig_founder_stage.png`, `fig_author_profile.png`, `fig_author_back.png`, and
+  `scripts/derim.py … fig_author_back_bare reach=30 grey=22` (a thin gold rim taken off).
+- **The pump:** `scripts/pump.py` (new) makes the shouting Engineer a paper puppet of three poses on one canvas:
+  the raised arm cut along outlines fitted by eye (`check` → `review/m4/shout_pump_fit.jpg`) into an upper arm
+  that turns about the shoulder (26 degrees down at pose 0) and a forearm with its fist that goes with the elbow;
+  the body lies over both. It also takes off the paper the rim remover left beside the other arm. →
+  `assets/gen/cutouts/fig_engineer_shout_pump0…2.png` (718×1424), `review/m4/shout_pump.jpg`.
+- **Changed:** `set_library.py cast=24 shot=<id>`: each of the five Engineers is the three pump cards shown one
+  at a time; the fist is down, goes up on each word of the shot's shout (the word frames of "Chapter one!" and
+  "No spoilers!" in `timing/map.json`) and stays up for 8 frames; all five as one. `close=1` (shots 26, 41): the
+  row from nearer with a longer lens (30 mm) over the lectern, a part of what the key frame saw. The paint is
+  now thrown from the key camera whatever the move's first frame is.
+- **Bare tests:** `… set_library.py -- still … strokes=0 tag=t26p n=72 shot=26 close=1 cast=24 frames=1,8,13,16,24,72`
+  (`log/render_logs/library_t26p.log`); `… set_towertop.py -- still … n=128 push=0.3 fig=fig_founder_stage
+  fig_h=1.95 fig_x=0.8 slide=… strokes=0 frames=1,128 tag=t47a` (`towertop_t47a.log`).
+- **Shot 24:** `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 tag=s24 n=76 dens=40 shot=24 cast=24 paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png > log/render_logs/library_s24.log`
+  (peak RSS 13.4 GB) → `renders/m4/library/s24_0001…0076.png`; `review/m4/library_s24_move.mp4|.jpg` (song time 90.667 s).
+- **Shot 26:** the same with `tag=s26 n=72 shot=26 close=1`. The cap stopped it twice (RSS 22.5 GB: after frame 1,
+  then after frame 43; the first run's frame and log are in `archive/m4/library_s26_killed/`); the rest was
+  rendered with `range=44,72` (peak RSS 22.5 GB; `log/render_logs/library_s26_part1.log`, `_part2.log`). The two
+  runs join without a step (mean change from frame 43 to 44: 4.09 levels, between its neighbours' 4.12 and 4.05).
+  → `renders/m4/library/s26_0001…0072.png`; `review/m4/library_s26_move.mp4|.jpg` (100.167 s).
+- **Shot 47:** `scripts/capped.sh 20 blender -b --python blender/set_towertop.py -- anim paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png q=0.85 res=960x540 spp=16 n=128 push=0.3 fig=fig_founder_stage fig_h=1.95 fig_x=0.6 slide=assets/gen/code/slide_47.png tag=s47 > log/render_logs/towertop_s47.log`
+  (peak RSS 7.4 GB) → `renders/m4/towertop/s47_0001…0128.png`; `review/m4/towertop_s47_move.mp4|.jpg` (179.083 s).
+- **Looked at:** shot 24 frames 1–76 (no pale rim; fists up at frame 1, down, up again at 25, down); shot 26
+  frames 1–72 (the row fills the frame behind the book; fists up on both words); shot 47 frames 1, 43, 86, 128
+  (the Founder stands beside the slide with his hand out to it; every word of the slide reads).
+- **Archived:** shot 24 with the rimmed cards (`archive/m4/library_s24_rim/`).
+- **Faults left:** the library render's memory grows frame by frame and reaches the 22 GB cap on a shot of about
+  45 frames or more in the close view (render long library shots in two ranges); the pump is a paper puppet's
+  (two stiff pieces); in shot 47 the Founder stands at the pool's edge, not in its middle, and the strokes blot
+  the book's small title on the slide; shots 41 and 66 (the same row) are not rendered yet.
+  **Sent to the human:** the three moves and the pump sheet.

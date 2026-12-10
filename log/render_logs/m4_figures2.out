@@ -1,1 +1,13 @@
 === 10:52:15 .venv/bin/python -I scripts/stills.py --stage figures2
+fig_founder_stage seed 1108: assets/gen/stills/fig_founder_stage/fig_founder_stage_s1108.png (110.2 s)
+fig_founder_stage seed 1109: assets/gen/stills/fig_founder_stage/fig_founder_stage_s1109.png (104.2 s)
+fig_founder_stage seed 1110: assets/gen/stills/fig_founder_stage/fig_founder_stage_s1110.png (104.1 s)
+fig_founder_stage seed 1111: assets/gen/stills/fig_founder_stage/fig_founder_stage_s1111.png (103.3 s)
+fig_author_profile seed 1108: assets/gen/stills/fig_author_profile/fig_author_profile_s1108.png (113.5 s)
+fig_author_profile seed 1109: assets/gen/stills/fig_author_profile/fig_author_profile_s1109.png (113.9 s)
+fig_author_profile seed 1110: assets/gen/stills/fig_author_profile/fig_author_profile_s1110.png (113.4 s)
+fig_author_back seed 1108: assets/gen/stills/fig_author_back/fig_author_back_s1108.png (127.7 s)
+fig_author_back seed 1109: assets/gen/stills/fig_author_back/fig_author_back_s1109.png (112.6 s)
+fig_author_back seed 1110: assets/gen/stills/fig_author_back/fig_author_back_s1110.png (105.2 s)
+Memory: lowest available 31.0 GB, peak swap 3.8 GB, peak VRAM 30.9 GB
+After stop: 35398 MB available
