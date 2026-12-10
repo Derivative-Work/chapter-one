@@ -1792,3 +1792,17 @@ Three faults the human named after production log 50's moves; the reasons and th
   gone; the tower, the sky and the land are stroked as before; the lectern and the crystal in the first frame are
   as before. **Every W and O shot of the shot list now has a render** (64 shots: 58 W, 6 O; shots 3 and 4 are
   `ext_s34`, shot 7 is `stair_repaint_move`).
+
+## 70. 2026-12-10 — M4: the stringout, every shot in order with the edit's sound (no GPU)
+
+- `.venv/bin/python -I scripts/stringout.py` → `review/m4/stringout.mp4` (9,803 frames, 408.45 s, 960×540, 101 MB) and
+  `review/m4/stringout.txt` (what stands at each shot's place). The 64 W and O shots are their review moves
+  (`review/m4/*_move.mp4`; shots 3 and 4 are the two parts of `ext_s34`, shot 7 is `stair_repaint_move`), each cut
+  to its shot's frames from `timing/map.json`; the 23 K shots and the capture (78b) are plain slates with the shot's
+  number and the brief's line, to be made at M5. The sound is the edit's (`remotion/public/gen/edit.wav`).
+- **A review aid for M4's gate, not the animatic**: no look layer, no captions, no stamps, no dissolves between
+  shots, and the Suno page appears nowhere. Looked at: a frame from the middle of twelve shots
+  (1, 3, 4, 5, 9, 25, 34, 50, 65, 74, 78b, 84), each at its place.
+- Seen while checking lengths: the review moves of shots 23 and 70 are a frame short of their renders (61 and 38
+  frames are rendered; the encode's `-shortest` dropped the last). The stringout holds their last frame; the
+  renders are whole.
