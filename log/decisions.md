@@ -552,3 +552,17 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   against the sky, a column against a wall), where it was made for.
 - **The check stays the same:** look at each key frame's `_fit.png` and at its `_front.png` close up, not only at
   the printed shares: the shares said 15 % here, and the fault was the split's, not the build's.
+
+## 31. 2026-12-10 — Figures: bare cut-out cards, marching on the pulse (agent; open for the human)
+
+- **A figure is its cut-out painting on a flat card** (brief: theatre flats, no rigs, no lip sync), shown as it was
+  painted: emission through its own alpha, no brushstroke layer (the cut-out is already a gouache painting; strokes
+  would smear hands and hoods at this size), no cast shadow (the walking takes carry a soft painted one at the feet).
+- **Marching** is the card sliding along its path, one stride to each pulse of the bar grid in `timing/map.json`,
+  rising a few centimetres between pulses and landing on them: the lockstep is the music's. All cards of a file are
+  parallel where the camera holds still (shot 21), and turn to the camera where they pass close by it (shot 22).
+- **Shot 22's framing** is the agent's choice: the stair is 2.2 m across, so a camera on it cannot hold a file of
+  whole figures. The file climbs past the camera on a wider lens (15 mm, inside shot 7's 13 mm key frame): hoods,
+  backs and boots going by in step, the Founder ahead and out of sight early.
+- **Open:** whether single-pose cards are enough for the marches, or a second walking pose per figure should be
+  generated and swapped on each pulse (two poses, still no rig).

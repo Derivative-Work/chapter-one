@@ -13,6 +13,8 @@ import math
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import world_common as wc  # noqa: E402
 from world_common import ROOT, Vector, bpy  # noqa: E402
@@ -141,9 +143,12 @@ if PLATE or PAINT:
     pm, k = cam.matrix_world.copy(), KEY_LENS / cam.data.sensor_width
 if PAINT:
     S.frame_end = int(KV.get("n", 77))  # shot 7 is 3.2 s
-    cam.data.lens = SHOT_LENS
-    for f in range(1, S.frame_end + 1, 4):
-        a = CLIMB[0] + (CLIMB[1] - CLIMB[0]) * (f - 1) / (S.frame_end - 1)
+    cam.data.lens = float(KV.get("lens", SHOT_LENS))
+    if "climb" in KV:  # another shot on the same key frame: its own climb, inside what the key frame saw
+        CLIMB = tuple(float(v) for v in KV["climb"].split(","))
+    climb_at = lambda f: CLIMB[0] + (CLIMB[1] - CLIMB[0]) * (f - 1) / (S.frame_end - 1)
+    for f in list(range(1, S.frame_end, 4)) + [S.frame_end]:
+        a = climb_at(f)
         cam.location, aim.location = pose(a)
         cam.keyframe_insert("location", frame=f)
         aim.keyframe_insert("location", frame=f)
@@ -155,6 +160,33 @@ if PAINT:
     front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [col], pm, k, ROOT / "assets/gen/cutouts/repaint_stair_room_plate.png")
     wc.project_paint(room, plate, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 90, margin=0.75)
     wc.project_paint(col, front_paint, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 91, margin=0.75)
+    if KV.get("march"):
+        # Shot 22: the Founder and the Engineers climb in file past the camera, flat cards turned to it (brief: theatre
+        # flats, no rigs), one step of the stair to each pulse of the music (timing/map.json). The paintings walk to the
+        # right; the stair winds away to the left, so the cards are mirrored.
+        import json
+        tm = json.loads((ROOT / "timing/map.json").read_text())
+        f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == KV["march"])["start_frame"]
+        beats = [p_ * tm["fps"] - f0 + 1 for p_ in tm["grid"]["pulses_edit_s"]]
+        A0, GAP_A, R_FIG = float(KV.get("a0", 50)), float(KV.get("gap", 2)) * DA, float(KV.get("r_fig", 1.2))
+
+        def climbed(f):
+            n_ = int(np.searchsorted(beats, f, side="right")) - 1
+            ph = (f - beats[n_]) / (beats[n_ + 1] - beats[n_])
+            return DA * (n_ + ph), abs(math.sin(math.pi * ph))
+
+        cards = [("founder", "fig_founder", 1.92)] + [(f"engineer_{i}", "fig_engineer", 1.8) for i in range(int(KV.get("engineers", 4)))]
+        for n_, (nm, pic, tall) in enumerate(cards):
+            ob = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, (0, 0, 0), (0, -1, 0))
+            ob.scale.x = -1
+            for f in range(1, S.frame_end + 1):
+                turn, lift = climbed(f)
+                a = KEY_A + A0 + turn - climbed(1)[0] - n_ * GAP_A
+                q = polar(a, R_FIG, helix_z(a) + 0.03 * lift)
+                d = pose(climb_at(f))[0] - q
+                ob.location, ob.rotation_euler = q, (math.radians(90), 0, math.atan2(d.x, -d.y))
+                ob.keyframe_insert("location", frame=f)
+                ob.keyframe_insert("rotation_euler", frame=f)
     wc.paint_light()
 
 wc.render_setup(KV)

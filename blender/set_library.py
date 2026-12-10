@@ -217,6 +217,9 @@ if PAINT:
     wc.project_paint(shelves, plate, pm, k, cams, float(KV.get("dens_shelves", 100)), 0.055, 0.012, 92)
     wc.project_paint(front, front_paint, pm, k, cams, float(KV.get("dens_front", 120)), 0.06, 0.014, 91)
     wc.project_paint(lamp_ob, front_paint, pm, k, cams, 0)  # the lamp is small and sharp-edged: the bare paint, no strokes
+    if KV.get("fig"):  # a figure as a flat card behind the lectern, facing the key camera (shots 9, 18, 34)
+        fy, fh = float(KV.get("fig_y", 0.62)), float(KV.get("fig_h", 1.86))
+        wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", fh, (float(KV.get("fig_x", 0.0)), fy, 0.0), KEY[0])
     wc.paint_light()
 
 wc.render_setup(KV)

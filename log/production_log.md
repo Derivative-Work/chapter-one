@@ -1083,3 +1083,42 @@ Three faults the human named after production log 50's moves; the reasons and th
 - **Faults left:** the library's move runs 0.2 GB under the memory cap: any longer or wider move in this room
   needs coarser strokes still. The stair's faults of production log 41 stand (swirling strokes on the big stones).
   **Sent to the human:** both moves and their sheets.
+
+## 54. 2026-12-10 — M4: the figures stand in the sets as flat cards: the Author at the lectern, the march in at the door (shot 21) and up the stair (shot 22) (GPU, about 40 min)
+
+- **Changed:** `world_common.figure(name, path, height, foot, toward)`: a cut-out painting (`assets/gen/cutouts/fig_*.png`,
+  production log 47) as a flat mesh cut to its outline, its paint as emission through its own alpha, turned about the
+  vertical to face a point; no strokes (the cut-outs are paintings already), no shadow cast. Decisions 31.
+- **The Author in the library** (shots 9, 18, 34 use this view): `set_library.py` takes `fig=<cut-out>` (`fig_x`,
+  `fig_y`, `fig_h`): the card stands 0.62 m behind the lectern, 1.86 m tall, facing the key camera. Bare test
+  `… still … strokes=0 fig=fig_author frames=1,96 tag=fig0` (`log/render_logs/library_fig0.log`); the move:
+  `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 tag=author dens=40 fig=fig_author paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png > log/render_logs/library_author.log`
+  (peak RSS 21.9 GB) → `renders/m4/library/author_0001…0096.png` → `review/m4/library_author_move.mp4|.jpg`.
+- **Shot 21, the march in:** `set_exterior.py shot=21` adds the Founder and four Engineers (`march=0` leaves them
+  out; `engineers=`, `stride=`, `gap=`, `lead=`, `out=`, `enter=`): the walking cut-outs in file along the wall's
+  foot from the left, round into the doorway and down the passage, all parallel and facing the key camera. One
+  stride (0.62 m) to each pulse of `timing/map.json`'s grid inside the shot (pulses 9.5 frames apart here), a
+  3.5 cm rise between pulses; the Founder is in the doorway at frame 40. Bare test
+  `… still shot=21 … strokes=0 frames=1,25,40,55,70,89 tag=t21m` (`log/render_logs/ext_t21m.log`). The shot:
+  `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=21 paint=assets/gen/stills/repaint_door_open/repaint_door_open_s1110.png leaf=assets/gen/stills/repaint_door_shut/repaint_door_shut_s1108.png q=0.85 res=960x540 spp=16 tag=s21 > log/render_logs/ext_s21_march.log`
+  (peak RSS 11.9 GB) → `renders/m4/exterior/s21_0001…0089.png`; encoded with the master from song time 80.458 s
+  (the shot's place in the edit) → `review/m4/ext_s21_move.mp4|.jpg`. The door-only frames and move of production
+  log 52 are in `archive/m4/ext_s21_door_only/`.
+- **Shot 22, the climb:** `set_stair.py` takes `march=<shot id>` (`engineers=`, `a0=`, `gap=`, `r_fig=`),
+  `climb=<from,to>` and `lens=`: the same five cards climb past the camera, mirrored (the stair winds away to the
+  left), turned to the camera every frame, one step of the stair (20°, 17 cm) to each pulse, two steps apart. The
+  camera holds near shot 7's key frame (90° to 98°) on 15 mm. First test on shot 7's 22 mm showed only torsos
+  (`tag=t22`, six frames); on 15 mm, sixteen small frames across the shot showed the file passing and winding up
+  round the column. The shot:
+  `scripts/capped.sh 22 blender -b --python blender/set_stair.py -- anim res=960x540 spp=24 tag=s22 march=22 n=95 climb=90,98 lens=15 r_fig=1.05 paint=assets/gen/stills/repaint_stair_s7/repaint_stair_s7_s1109.png clean=assets/gen/stills/repaint_stair_s7_clean/repaint_stair_s7_clean_s1108.png > log/render_logs/stair_s22.log`
+  (peak RSS 11.9 GB) → `renders/m4/stair/s22_0001…0095.png`; encoded with the master from song time 84.167 s →
+  `review/m4/stair_s22_move.mp4|.jpg`.
+- **Looked at:** the library at 1, 32, 64, 96 (the Author stands behind the lectern, hidden below the board, the
+  hand over the book); shot 21 at 1, 14, 30, 45, 65, 89 (the Founder leads, is in the doorway as the leaf comes to
+  rest, goes down the passage; the Engineers follow in file); shot 22 at 1, 19, 38, 57, 76, 95.
+- **Faults left:** no figure has more than one pose: a card walks by sliding and rising, its legs never change.
+  Shot 21: the cards keep their full brightness inside the dark passage. Shot 22: the nearest card passes about a
+  metre from the camera, fills a third of the frame and shows the pale rim of its cut-out; heads are cut by the top
+  of the frame except the nearest; the Founder is gone by frame 40. The Author does not turn or move yet (shot 8
+  asks for a turn to camera).
+  **Sent to the human:** the three moves and their sheets.

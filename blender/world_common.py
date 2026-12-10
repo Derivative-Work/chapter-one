@@ -249,6 +249,30 @@ def cutout_card(name, img, width, mat, n=56, z=0.0):
     return ob, height
 
 
+def figure(name, path, height, foot, toward, n=180, strength=1.0):
+    """A figure as a flat card, like a theatre flat (brief: no rigs): the cut-out painting at `path`, `height` tall,
+    standing on `foot` and turned about the vertical to face the point `toward`. Its paint is its light (emission, cut
+    by the picture's own alpha), as on every projected surface."""
+    img = load(path)
+    m = bpy.data.materials.new("fig_" + name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    t, e, tr, mix = (nt.nodes.new(k) for k in ("ShaderNodeTexImage", "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"))
+    t.image, t.extension = img, "CLIP"
+    e.inputs["Strength"].default_value = strength
+    nt.links.new(t.outputs["Color"], e.inputs["Color"])
+    nt.links.new(t.outputs["Alpha"], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(e.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    ob, _h = cutout_card(name, img, height * img.size[0] / img.size[1], m, n=n)
+    d = Vector(toward) - Vector(foot)
+    ob.location, ob.rotation_euler = foot, (math.radians(90), 0, math.atan2(d.x, -d.y))
+    ob.visible_shadow = False
+    return ob
+
+
 def grid_plane(name, w, h, nx, ny, mat):
     """A plane in local x (across, centred) and y (up from 0), UVs 0..1, subdivided so it can carry flow."""
     verts = [((ix / nx - 0.5) * w, iy / ny * h, 0.0) for iy in range(ny + 1) for ix in range(nx + 1)]

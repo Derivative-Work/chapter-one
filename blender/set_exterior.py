@@ -379,6 +379,44 @@ if SHOT == "21":
     for n_, (key, dist) in enumerate({"0": 5.0, "1": 26.0, "2": 61.0, "3": 250.0, "skirt": 0}.items()):
         if key in lands:
             wc.project_paint(lands[key], plate, PM21, K21, cams, *(stroke_at(dist, 5.2, 23.5, K21, 1536) if dist else (0, 0, 0)), 74 + n_)
+    if KV.get("march", "1") == "1":
+        # The Founder and the Engineers march in: flat cards in file (brief: theatre flats, no rigs), along the wall's
+        # foot from the left, round into the doorway and down the passage. One step to each pulse of the music
+        # (timing/map.json): a card rises a little between pulses and lands on them; nothing else moves in it.
+        import json
+        tm = json.loads((ROOT / "timing/map.json").read_text())
+        f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == "21")["start_frame"]
+        beats = [p_ * tm["fps"] - f0 + 1 for p_ in tm["grid"]["pulses_edit_s"]]  # in this shot's frames
+        STRIDE, GAP, LEAD = float(KV.get("stride", 0.62)), float(KV.get("gap", 1.2)), float(KV.get("lead", 2.6))
+        out = float(KV.get("out", 1.5))  # how far out from the wall the file walks
+        bez = lambda t_: (D0 + DOOR_U * out - DOOR_T * 1.1) * (1 - t_) ** 2 + (D0 + DOOR_U * out) * 2 * t_ * (1 - t_) + (D0 + DOOR_U * 0.3) * t_ ** 2
+        path = [D0 + DOOR_U * out - DOOR_T * 14.0] + [bez(t_) for t_ in np.linspace(0, 1, 24)] + [D0 - DOOR_U * 4.0]
+        seg = np.cumsum([0.0] + [(path[i + 1] - path[i]).length for i in range(len(path) - 1)])
+        s_door = float(seg[-2])  # the distance along the path at which a card is in the doorway
+
+        def at(dist):
+            dist = min(max(dist, 0.0), float(seg[-1]) - 1e-3)
+            i = int(np.searchsorted(seg, dist, side="right")) - 1
+            q = path[i].lerp(path[i + 1], (dist - seg[i]) / (seg[i + 1] - seg[i]))
+            r_ = math.hypot(q.x, q.y)
+            q.z = 0.03 if r_ < R_FOOT + 0.15 else max(float(land(np.array(q.x), np.array(q.y))), 0.0)
+            return q
+
+        def walked(f):  # distance walked by frame f: a stride between each two pulses, eased so the foot plants
+            n_ = int(np.searchsorted(beats, f, side="right")) - 1
+            ph = (f - beats[n_]) / (beats[n_ + 1] - beats[n_])
+            return STRIDE * (n_ + ph), abs(math.sin(math.pi * ph))
+
+        d1, _ = walked(1)
+        ENTER = float(KV.get("enter", 40))  # the frame at which the Founder is in the doorway
+        cards = [("founder", "fig_founder", 1.92)] + [(f"engineer_{i}", "fig_engineer", 1.8) for i in range(int(KV.get("engineers", 4)))]
+        for n_, (nm, pic, tall) in enumerate(cards):
+            ob = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, D0 + DOOR_U * out, KEY_POS)  # all parallel, as flats stand
+            for f in range(1, N21 + 1):
+                d, lift = walked(f)
+                q = at(s_door - (walked(ENTER)[0] - d) - n_ * GAP - (LEAD - GAP if n_ else 0.0))
+                ob.location = (q.x, q.y, q.z + 0.035 * lift)
+                ob.keyframe_insert("location", frame=f)
     wc.paint_light()
     wc.render_setup(KV)
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/exterior_shot21.blend"))
