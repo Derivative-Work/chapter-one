@@ -376,3 +376,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   and C of shots 3–4 re-rendered and the move sent. The opening phase, keyed on the cover, is left as the cover
   paints it (decisions 29; production log 51).
 - **Why:** M4.
+
+## 32. 2026-12-10 — The roof's back from the first frame; three or four walking poses
+
+- **What:** Asked whether the roof's back should be there from the first frame of shots 3–4 even though the opening
+  would then differ from the cover painting, and whether single-pose cards were enough for the marches or a second
+  walking pose should be swapped in on each pulse (decisions 31), the human answered: "Yes fix the roof's back, and
+  add walking frames (maybe 3 or 4 of them so it's not as jarring as 2)".
+- **Done:** see production log 57 on.
+- **Why:** M4.

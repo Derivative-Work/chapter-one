@@ -8,10 +8,10 @@ RES=${1:-res=960x540}; Q=${2:-q=0.85}
 B="scripts/capped.sh 22 blender -b --python blender/set_exterior.py --"
 A="paint=assets/gen/stills/concept_cover/concept_cover_v3_s1110.png clean=assets/gen/stills/ext_cover_clean/ext_cover_clean_s1108.png"
 D=renders/m4/exterior; L=log/render_logs
-# far=0: the cover and the phase keyed on it leave the roof's far half out, as the cover's painter did; from the second
-# key frame on it is built (human interventions 31), and comes in with the first dissolve.
-$B still $A $Q far=0 seen=1,180 res=2160x2160 lens=35 spp=48 frames=1 tag=cover > $L/ext_cover.log 2>&1; echo "cover $?"
-$B anim $A $Q far=0 seen=1,180 range=1,180 $RES spp=16 tag=s34a > $L/ext_s34a.log 2>&1; echo "a $?"
+# The roof's far half is built from the first frame (human interventions 31, 32): the cover's painter left it out, so
+# the world's first frame differs from the cover under the eaves, to either side of the belfry (far=0 leaves it out).
+$B still $A $Q seen=1,180 res=2160x2160 lens=35 spp=48 frames=1 tag=cover > $L/ext_cover.log 2>&1; echo "cover $?"
+$B anim $A $Q seen=1,180 range=1,180 $RES spp=16 tag=s34a > $L/ext_s34a.log 2>&1; echo "a $?"
 $B anim key=150 paint=assets/gen/cutouts/repaint_ext_b_matched.png clean=$D/srcB_tower_f0150.png $Q seen=150,400 range=150,400 $RES spp=16 tag=s34b > $L/ext_s34b.log 2>&1; echo "b $?"
 $B anim key=370 paint=assets/gen/cutouts/repaint_ext_c_matched.png clean=$D/srcC_tower_f0370.png $Q seen=370,588 range=370,588 $RES spp=16 tag=s34c > $L/ext_s34c.log 2>&1; echo "c $?"
 mkdir -p $D/frames && mv $D/s34?_[0-9][0-9][0-9][0-9].png $D/frames/

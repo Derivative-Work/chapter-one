@@ -566,3 +566,29 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   backs and boots going by in step, the Founder ahead and out of sight early.
 - **Open:** whether single-pose cards are enough for the marches, or a second walking pose per figure should be
   generated and swapped on each pulse (two poses, still no rig).
+
+## 32. 2026-12-10 — A walk in four painted poses; the roof's back from the first frame (human; method by the agent)
+
+- **Decided by the human** (human interventions 32): the roof's far half is there from the first frame of shots 3–4,
+  and a marching figure gets "3 or 4" walking frames, not one and not two.
+- **The roof:** phase A, keyed on the cover, is now rendered with the far half too (`far=0` no longer passed in
+  `scripts/m4_ext34.sh`). The world's first frame therefore differs from the cover painting under the eaves, to
+  either side of the belfry, where the cover's painter left sky. This replaces the last point of decisions 29.
+- **The walk is four poses over two steps:** 1 a stride (the figure's picked take), 2 passing (standing on one
+  straight leg, the other shin trailing), 3 the stride with the legs changed over, 4 passing with the knee coming
+  through. A stride is shown on each pulse of the bar grid and a passing pose between pulses, so each pose is held
+  for about five frames. Still flat cards and no rig (brief): each pose is its own card, and one is shown at a time
+  (`world_common.walker`, `step`).
+- **How the poses are painted.** Asked for the picked take in another pose, in words (v1) or with a mannequin drawn
+  by code as a second reference (v2), the image model repainted the take's own stride, or followed the mannequin and
+  changed the figure's size, arms and cape with it. So the pose is built into the picture the model repaints, as the
+  sets' key frames are (decisions 24): `scripts/walk_collage.py` keeps the take's own body above the hem where it is,
+  paints its legs out and draws plain flat legs from the hip in the pose wanted; the model repaints that with the
+  layout kept; the take's own body is then laid back over the repaint. Nothing above the hem changes from pose to
+  pose, so only the legs move; the hip and leg lengths are fitted to the picked take (`check`), not assumed.
+- **Pose 1 is repainted too:** the take's own legs are longer behind than in front and nearly black, so beside
+  three repainted poses they jumped. All four pairs of legs now come from one drawn leg and one repaint; the take's
+  own legs are kept for the figure standing as a single card.
+- **Limits:** the arms do not swing (they are above the hem, and the near arm lies over the body); the four poses
+  stand equally tall, so the card keeps the small rise between pulses it had as a single card (decisions 31); the
+  cards still slide at an even speed, so a planted foot slips a little under a held pose.

@@ -1164,3 +1164,24 @@ Three faults the human named after production log 50's moves; the reasons and th
   the shout (the fists could rise on it); the row hides the window's lower half. The other cut-outs
   (`fig_engineer_salute`, `fig_hire`, `fig_engineer_candle`) have the same rim and will need the trim.
   **Sent to the human:** the move and its sheet.
+
+## 57. 2026-12-10 — M4: shots 3–4 with the roof's far half from the first frame (GPU, about 4 min)
+
+- **Why:** human interventions 32 ("Yes fix the roof's back"); decisions 32.
+- **Changed:** `scripts/m4_ext34.sh` no longer passes `far=0` to the cover view and to phase A, so the far half of
+  the roof and of the boards under its eaves (production log 51) is built in all three phases.
+- **Archived first:** phase A as sent (`s34a_0001…0180`), the joined frames 1–180, the cover view and the review
+  files → `archive/m4/ext_s34_noback_a/`.
+- **Runs** (the two phase-A lines of the script; phases B and C are unchanged and were not re-rendered):
+  `scripts/capped.sh 22 blender -b --python blender/set_exterior.py -- still paint=assets/gen/stills/concept_cover/concept_cover_v3_s1110.png clean=assets/gen/stills/ext_cover_clean/ext_cover_clean_s1108.png q=0.85 seen=1,180 res=2160x2160 lens=35 spp=48 frames=1 tag=cover > log/render_logs/ext_cover.log`
+  (peak RSS 15.0 GB) → `renders/m4/exterior/cover_f0001.png`;
+  `… anim <same paint and clean> q=0.85 seen=1,180 range=1,180 res=960x540 spp=16 tag=s34a > log/render_logs/ext_s34a.log`
+  (peak RSS 19.3 GB) → `renders/m4/exterior/frames/s34a_0001…0180.png`; then
+  `.venv/bin/python -I scripts/join_phases.py renders/m4/exterior/frames s34 s34a:1-180 s34b:150-400 s34c:370-588`
+  and the script's encode with the master's first 24.5 s → `review/m4/ext_s34_move.mp4|.jpg`.
+- **Looked at:** the cover view beside the archived one, and the roof in frames 1, 80, 150, 165 and 180: the dark
+  underside of the far eaves now shows to either side of the belfry from the first frame, where the cover has
+  sky, and passes into phase B's without a jump at the dissolve (150–180).
+- **Fault left:** the world's first frame is no longer the cover painting exactly (the human's choice): where the
+  flat cover hands over to the world, the roof's back will appear under the eaves unless the hand-over hides it.
+  **Sent to the human:** the move and its sheet.
