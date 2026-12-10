@@ -1415,3 +1415,42 @@ Three faults the human named after production log 50's moves; the reasons and th
 - **Faults left:** in shot 68 the Founder hides the fourth Engineer and his feet are below the frame; shot 66 is
   33 frames of the full push, so it moves fast; the saluting row does not move at all.
   **Sent to the human:** the four moves.
+
+## 63. 2026-12-10 — M4: the Author's shots in the library (8, 18, 34); the book close-up set begun (GPU, about 27 min of renders)
+
+- **Renders,** each `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 dens=40 bake=1 <below> paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png > log/render_logs/library_<tag>.log`
+  (queued by `scratch/lib_batch.sh`), → `renders/m4/library/<tag>_0001…`, encoded with the master →
+  `review/m4/library_<tag>_move.mp4|.jpg`:
+  - **Shot 18** (the Author sings to camera): `tag=s18 n=115 shot=18 close=1 fig=fig_author fig_sway=1.0` (peak RSS
+    17.6 GB; song time 70.625 s). The close view over the book; the card rocks one degree, once to two pulses.
+  - **Shot 34** (the Author alone with the book): `tag=s34 n=128 rev=1 fig=fig_author_profile fig_x=0.75 fig_y=0.0`
+    (16.4 GB; 123.208 s). The Author in profile beside the lectern, head bowed to the book; the camera pulls back.
+  - **Shot 8** (through a window into the library, the Author turning to camera): `tag=s8 n=77 window=1
+    view=0,-2.5,1.75,0,0,2.0/0,-1.95,1.75,0,0.2,1.92 fig=fig_author_back_bare turn=fig_author_profile:40,fig_author:52`
+    (16.6 GB; 35.583 s). A dark arched opening 0.6 m before the key camera, which the camera goes up to and through;
+    the Author's card is the back view, then the profile from frame 40, then the front from frame 52.
+- **Bare tests:** `t18` (frames 1, 115), `t34` (1, 128), `t8` (1, 30, 45, 77; first run failed on the window
+  frame's mesh: one UV per face corner was needed, fixed), `log/render_logs/library_t18.log`, `_t34.log`, `_t8.log`.
+  The two bust close-ups, not rendered yet: `t23`, `t23b` (the Founder's bust behind the lectern, the crystal on
+  its plinth on the book, a soft glow: `cards=fig_founder_bust_bare,-0.28,0.36,1.12,0.66/popup_crystal_tight,0.12,0.0,1.19,0.36
+  glow=0.12,-0.06,1.44,0.4,0.32 view=… lens=45`) and `t62`, `t62b` (the Author's bust under the lamp). In the first
+  tries the busts hung in the air with a pale rim and the glow washed the frame out.
+- **Cut-outs:** `scripts/derim.py` takes `floor=` (how dark a grey rim may be) →
+  `fig_author_bust_bare` (`reach=40 grey=34 floor=115`, 3.2 % off; two weaker tries in
+  `archive/m4/derim_tries/`), `fig_founder_bust_bare` (`reach=30 grey=22`).
+- **The book close-up set begun** (shots 5, 19, 20, 35, 40, 64, 76, 77): `blender/set_book.py` (new): the
+  library's lectern on a boarded floor and on it the book open at chapter one, a thin read side and a thick unread
+  side, the ribbon in the gutter and over the lectern's lip; pages as stiff sheets that turn about the gutter, a
+  hand as a flat card lying on the page, a shadow as a dark sheet; seed `m4_book`. Its plain key frame:
+  `scripts/capped.sh 8 blender -b --python blender/set_book.py -- plate res=1536x864 spp=48 tag=plate > log/render_logs/book_plate.log`
+  → `renders/m4/book/plate_f0001.png` (the first, overexposed and framed too tight, in `archive/m4/book_plate_v1/`).
+  `config/stills.json` item `repaint_book` (stage `book`, 3 takes). `scripts/page.py` (new) →
+  `assets/gen/code/page_chapter_one.png`, `review/m4/page_chapter_one.jpg`: the page's heading from
+  `config/sleeve.json` `page_5` ("CHAPTER ONE", added there from the brief's shot 5), in the slide's uncial, with a
+  rule and a lozenge; nothing else on the page.
+- **Looked at:** shot 18 frames 1, 115; shot 34 frames 1, 128; shot 8 frames 1, 30, 45, 77 (the room through the
+  arch, the Author's back, his profile, his face to the camera with one hand out).
+- **Faults left:** shot 8's window is a flat dark shape, low in the wall and not the "high window" of the brief (a
+  view from above needs its own key frame); the turn is three cards, so it jumps; in shot 18 the Author is hidden
+  below the chest by the lectern; the Author does not look at the camera in shot 34 (meant).
+  **Sent to the human:** the three moves.

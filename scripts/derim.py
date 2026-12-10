@@ -6,10 +6,11 @@ From the transparent ground inwards, every pixel of the rim's colour (pale peach
 blue) that is joined to the ground is made transparent; the grey, blue, brown and black of the figure are not of that colour and stop
 it, and the cream of a candle and the orange of its flame are kept with `keep` pixels round them. The edge is then drawn in a pixel and feathered, and the picture
 cropped. The source cut-out is left as it is.
-Usage: .venv/bin/python -I scripts/derim.py <cutout.png> <out name> [reach=40] [keep=3] [grey=<spread>]
+Usage: .venv/bin/python -I scripts/derim.py <cutout.png> <out name> [reach=40] [keep=3] [grey=<spread>] [floor=150]
        reach: how far in from the ground, in pixels, the rim's colour is followed (a glow reaches farther than a rim)
        grey: the rim is a border of the pale ground itself, a little shaded (a painted paper edge or soft shadow), and
        not peach: pale pixels whose three colours lie within <spread> of each other are rim instead
+       floor: with grey, how dark the rim may be (its least colour value; a shaded rim goes down to 120)
 """
 import sys
 from pathlib import Path
@@ -28,7 +29,7 @@ out = ndimage.binary_dilation(al < (200 if "grey" in kv else 128), iterations=4)
 rim = (r > 205) & (g > 150) & (g < 236) & (b > 70) & (b < 200) & (r - b > 45)
 rim |= (r > 215) & (b > 165) & (r - b < 80)  # the old ground shut in between the figure and its rim, tinted by a glow
 if "grey" in kv:
-    rim = (np.minimum(np.minimum(r, g), b) > 150) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < int(kv["grey"]))
+    rim = (np.minimum(np.minimum(r, g), b) > int(kv.get("floor", 150))) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < int(kv["grey"]))
 light = ndimage.binary_dilation((g > 236) & (r > 236) | (r > 215) & (b < 70), iterations=KEEP)  # wax and flame, and the glow right at them
 near = ndimage.distance_transform_edt(~out) <= REACH
 gone = ndimage.binary_propagation(out, mask=out | (rim & near)) & ~light  # through the glow, then the candle put back

@@ -276,7 +276,7 @@ if PAINT:
         we = wm.node_tree.nodes.new("ShaderNodeEmission")
         we.inputs["Color"].default_value = (0.012, 0.012, 0.035, 1)
         wm.node_tree.links.new(we.outputs[0], wm.node_tree.nodes["Material Output"].inputs["Surface"])
-        wc.mesh_object("window_frame", verts, faces, [(0, 0)] * len(verts), wm).visible_shadow = False
+        wc.mesh_object("window_frame", verts, faces, [(0, 0)] * (4 * len(faces)), wm).visible_shadow = False
     if KV.get("cast") == "24":  # shots 24, 26, 41, 66: a row of identical Engineers across the room behind the lectern
         # Each is three cards, the poses of scripts/pump.py, shown one at a time: the fist is down, and goes up on each
         # word of the shot's shout (timing/map.json) and stays up for a third of a second. All five move as one.
