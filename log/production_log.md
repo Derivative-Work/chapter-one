@@ -1244,3 +1244,24 @@ Three faults the human named after production log 50's moves; the reasons and th
   swings forward nearly straight, the Engineer's knee is lifted) because each is one take of its own collage; the
   Engineer's own pale outline is still there (shot 22's near card, trimmed by 4 px, shows less of it).
   **Sent to the human:** both moves, their sheets and the two pose sheets.
+
+## 59. 2026-12-10 — M4: shot 48, the Engineers with candles at the top of the tower (GPU, about 3 min)
+
+- **Why:** set aside in production log 56 (the cut-out's painted glow a hard pale disk, a thick rim, the rows one
+  mass).
+- **Changed:** the cards are `fig_engineer_candle_bare` (production log 58: `scripts/derim.py`, rim and painted
+  glow off). `world_common.glow`: a soft disc of added light with no edge. `set_towertop.py cast=48`: seven cards,
+  four along the right wall and three along the left behind the stairwell, all turned to the pool; a glow of
+  0.42 m at each flame (found in the cut-out: 0.335 of the card's width from its centre line, 0.761 of its height),
+  breathing by a tenth every three frames, each on its own seed (`config/seeds.json` `m4_towertop` + 48 + n).
+- **Bare test:** `scripts/capped.sh 20 blender -b --python blender/set_towertop.py -- still paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png q=0.85 res=960x540 spp=16 n=67 push=0.15 fig=fig_founder_arms cast=48 strokes=0 frames=1,67 tag=t48`
+  (`log/render_logs/towertop_t48.log`; it wrote over the two frames of production log 56's test, which had the
+  same tag: the agent's slip, that test's look is described there).
+- **Shot 48:** `… anim <same paint> q=0.85 res=960x540 spp=16 n=67 push=0.15 fig=fig_founder_arms cast=48 tag=s48 > log/render_logs/towertop_s48.log`
+  (peak RSS 7.8 GB) → `renders/m4/towertop/s48_0001…0067.png`; encoded with the master from song time 184.417 s →
+  `review/m4/towertop_s48_move.mp4|.jpg`.
+- **Looked at:** frames 1 and 67: two rows flank the Founder, every candle and flame whole, no pale rim, the glows
+  soft; the left row's feet are behind the stairwell's kerb.
+- **Faults left:** the seven are one painting (the right row mirrored); they do not move as they chant; the
+  Founder is the raised-arms take from shot 54, so 48 and 54 share a pose; the slide is blank until code sets it.
+  **Sent to the human:** the move and its sheet.

@@ -279,6 +279,32 @@ def figure(name, path, height, foot, toward, n=180, strength=1.0, trim=0):
     return ob
 
 
+def glow(name, at, radius, colour=(1.0, 0.72, 0.32), strength=0.5, toward=(0, -1, 0)):
+    """A soft light with no edge, such as a candle's: a disc turned to the point `toward` that adds its colour to
+    what is behind it, strongest at its centre and gone at `radius` (a cut-out's painted glow is a pale disk with a
+    hard edge: production log 56)."""
+    m = bpy.data.materials.new("glow_" + name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    tc, gr, pw, mu, em, tr, add = (nt.nodes.new(k) for k in ("ShaderNodeTexCoord", "ShaderNodeTexGradient", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeAddShader"))
+    gr.gradient_type, pw.operation, mu.operation = "SPHERICAL", "POWER", "MULTIPLY"
+    pw.inputs[1].default_value, mu.inputs[1].default_value = 2.0, strength
+    em.inputs["Color"].default_value = (*colour, 1)
+    nt.links.new(tc.outputs["Object"], gr.inputs["Vector"])
+    nt.links.new(gr.outputs["Fac"], pw.inputs[0])
+    nt.links.new(pw.outputs[0], mu.inputs[0])
+    nt.links.new(mu.outputs[0], em.inputs["Strength"])
+    nt.links.new(tr.outputs[0], add.inputs[0])
+    nt.links.new(em.outputs[0], add.inputs[1])
+    nt.links.new(add.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    ob = mesh_object(name, [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)], [(0, 0), (1, 0), (1, 1), (0, 1)], m)
+    d = Vector(toward) - Vector(at)
+    ob.location, ob.scale, ob.rotation_euler = at, (radius, radius, radius), (math.radians(90), 0, math.atan2(d.x, -d.y))
+    ob.visible_shadow = False
+    return ob
+
+
 def walker(name, stem, height, foot, toward, **kw):
     """A walking figure: the poses of its walk (scripts/walk_cycle.py: assets/gen/cutouts/<stem>_walk.json), one flat
     card each on one empty that stands, turns and moves as a single card does. `height` is the card height the

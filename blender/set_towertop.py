@@ -218,10 +218,26 @@ wc.project_paint(room, room_paint, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q)
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
 if KV.get("fig"):  # a figure as a flat card in the spotlight's pool, facing the key camera (shots 47, 54)
     wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", float(KV.get("fig_h", 2.3)), (POOL.x + float(KV.get("fig_x", 0.0)), POOL.y + float(KV.get("fig_y", 0.0)), 0.0), KEY_POS)
-if KV.get("cast") == "48":  # shot 48: the Engineers with candles, in two arcs along the right of the floor, turned to the pool
-    for i, (a_, r_) in enumerate([(-30, 2.95), (-10, 3.0), (10, 3.0), (30, 2.95), (50, 2.9), (-20, 2.2), (2, 2.25), (26, 2.2)]):
-        ob = wc.figure(f"candle_{i}", ROOT / "assets/gen/cutouts/fig_engineer_candle.png", 1.8, (r_ * math.cos(math.radians(a_)), r_ * math.sin(math.radians(a_)), 0.0), KEY_POS)
-        ob.scale.x = -1  # the painting faces right; they face the pool, to the left
+if KV.get("cast") == "48":
+    # Shot 48: the Engineers with candles, in a row along each side wall, turned to the Founder in the pool. The cards
+    # are the candle cut-out with its painted paper rim and painted glow taken off (scripts/derim.py); each candle's
+    # light is a soft disc of added light at its flame (wc.glow).
+    pic = wc.load(ROOT / "assets/gen/cutouts/fig_engineer_candle_bare.png")
+    TALL, FLAME = 1.8, (float(KV.get("flame_x", 0.335)), float(KV.get("flame_z", 0.761)))  # the flame, as fractions of the card from its centre line and its foot
+    wide = TALL * pic.size[0] / pic.size[1]
+    right = [(2.75, -0.1), (2.8, 0.75), (2.65, 1.55), (2.35, 2.2)]
+    left = [(-2.75, 1.25), (-2.45, 1.95), (-1.95, 2.5)]
+    for i, (x_, y_, flip) in enumerate([(*p_, True) for p_ in right] + [(*p_, False) for p_ in left]):
+        ob = wc.figure(f"candle_{i}", ROOT / "assets/gen/cutouts/fig_engineer_candle_bare.png", TALL, (x_, y_, 0.0), KEY_POS)
+        side = -1 if flip else 1  # the painting faces right; the right-hand row faces the pool, to the left
+        ob.scale.x = side
+        across = Vector((math.cos(ob.rotation_euler.z), math.sin(ob.rotation_euler.z), 0.0))
+        at = Vector((x_, y_, TALL * FLAME[1])) + across * side * wide * FLAME[0] + (KEY_POS - Vector((x_, y_, KEY_POS.z))).normalized() * 0.05
+        g = wc.glow(f"candle_glow_{i}", at, float(KV.get("glow_r", 0.42)), strength=float(KV.get("glow", 0.55)), toward=KEY_POS)
+        rng = np.random.default_rng(wc.SEEDS["m4_towertop"] + 48 + i)  # each flame flickers on its own: the disc breathes by a tenth
+        for f in range(1, S.frame_end + 3, 3):
+            g.scale = (float(KV.get("glow_r", 0.42)) * (1 + 0.1 * float(rng.uniform(-1, 1))),) * 3
+            g.keyframe_insert("scale", frame=f)
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/towertop_paint.blend"))
