@@ -6,7 +6,8 @@ kept, the mask is eroded a pixel and feathered,
 and the result is cropped to the object with a margin. No model: the edge is the painting's own.
 With soft=1 the ground also takes the soft shadow some takes paint round a figure: pale, unsaturated, smooth pixels
 joined to the ground already found (the figure's own pale cloth is cut off from it by the figure's edge).
-Usage: .venv/bin/python -I scripts/cutouts.py <in.png> <name> [tolerance=28] [soft=1]
+With crop=0 the cut-out keeps the picture's own size and place (the poses of a walk must stay in register).
+Usage: .venv/bin/python -I scripts/cutouts.py <in.png> <name> [tolerance=28] [soft=1] [crop=0]
 """
 import sys
 from pathlib import Path
@@ -42,7 +43,8 @@ out.putalpha(m)
 ys, xs = np.where(np.array(m) > 8)
 pad = 24
 box = (max(0, xs.min() - pad), max(0, ys.min() - pad), min(w, xs.max() + pad), min(h, ys.max() + pad))
-out = out.crop(box)
+if "crop=0" not in sys.argv[4:]:
+    out = out.crop(box)
 dest = Path("assets/gen/cutouts") / f"{name}.png"
 dest.parent.mkdir(parents=True, exist_ok=True)
 out.save(dest)

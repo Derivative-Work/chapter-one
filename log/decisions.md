@@ -592,3 +592,36 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **Limits:** the arms do not swing (they are above the hem, and the near arm lies over the body); the four poses
   stand equally tall, so the card keeps the small rise between pulses it had as a single card (decisions 31); the
   cards still slide at an even speed, so a planted foot slips a little under a held pose.
+
+## 33. 2026-12-10 — The walk worked out as eight poses with planted feet; the arms swing; a climb for the stair (human; method by the agent)
+
+- **Decided by the human** (human interventions 33): the arms swing, and the faults the agent had listed are fixed:
+  a held pose slid over the ground, the stair was climbed in the level-ground poses, the fourth pose differed
+  between the two figures, shots 48 and 54 shared the Founder's raised arms.
+- **Eight poses, not four** (the agent's choice; the human had said "3 or 4"): a foot stays planted under a held
+  pose only if the card stops with it, and a card that moves on in four jumps to two steps (once in five frames)
+  jerks. With eight poses each is held two or three frames and the card moves on by a quarter of a step at each
+  change, by exactly as much as the hip goes forward in the drawing, so the standing foot stays where it is on the
+  ground and the figure still moves evenly. The poses "boil" a little, as painted animation does.
+- **The poses are worked out, not drawn by eye** (`scripts/walk_collage.py`): one walk cycle in numbers. A foot on
+  the ground stays put while the hip goes forward at an even pace; the standing leg stays straight and the hip
+  vaults over it; the heel comes up when the leg is at full stretch; the other foot swings through; the knee comes
+  from the two lengths of the leg. Both figures get the same cycle, so no pose differs between them any more, and
+  the same stride (0.48 m to a footfall), so a file stays in step.
+- **The climb** is a second gait drawn for this stair: one step of `blender/set_stair.py` (0.172 m up, 0.367 m
+  along at the figures' radius) to each footfall, the front knee lifted to the next step, the body raised early in
+  the step. A card on the stair goes on and up with each change of pose and its standing sole stays on its tread.
+- **The arms are the take's own,** not repainted (a repainted hand is a risk: malformed hands are a reject): each
+  arm is cut out along a line fitted to the picked take by eye (`armcheck`), turned about its shoulder, and laid
+  back, the far arm behind the body, the near arm in front of it and under the Founder's cape; the cloth under the
+  near arm is filled in from the cloth beside it, mirrored. The near arm swings back as the near foot lands and
+  forward as the far foot does, 16 degrees either side of straight down; the far arm shows only at the forward end
+  of its swing.
+- **Legs as before** (decisions 32): plain legs drawn in each pose under the take's own body, repainted by the
+  image model with the layout kept, and the take's own body laid back over the repaint.
+- **The paper rim** the Engineer's take is painted with is taken off the walking cards (`walk_cycle.py rim=1`) and
+  off the salute, the hire and the shout (`scripts/derim.py`, now with a rule for a grey rim).
+- **Shot 48 is the rows alone,** as the brief has it; the raised arms are shot 54's. The candle cards rock a little
+  from side to side as they chant.
+- **Limits:** a swung arm is the same painted arm turned, so its elbow does not bend and its light does not
+  change; the cloth filled in under the arm is a guess; the stair's poses are drawn for one radius of the spiral.

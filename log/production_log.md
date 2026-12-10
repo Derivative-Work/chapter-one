@@ -1265,3 +1265,73 @@ Three faults the human named after production log 50's moves; the reasons and th
 - **Faults left:** the seven are one painting (the right row mirrored); they do not move as they chant; the
   Founder is the raised-arms take from shot 54, so 48 and 54 share a pose; the slide is blank until code sets it.
   **Sent to the human:** the move and its sheet.
+
+## 60. 2026-12-10 — M4: the walk as eight worked-out poses with swinging arms and planted feet; a climb for the stair; shots 21, 22, 48 and 54 re-rendered (GPU, about 45 min of repaints and 12 min of renders)
+
+- **Why:** human interventions 33 ("Also make the arms swing, and fix the other faults you noticed"); decisions 33.
+- **Changed:**
+  - `scripts/walk_collage.py`, rewritten. The walk is one cycle of eight poses in numbers (`gait`, `leg`, `ik`):
+    a planted foot, an even hip, a straight standing leg, the knee from the leg's two lengths; gaits `stride`
+    (0.48 m to a footfall) and `climb` (one step of `set_stair.py` at r 1.05 m: 0.172 m up, 0.367 m along). The
+    arms (`armcheck`, `arms`): each arm cut out along an outline fitted by eye, turned about its shoulder (16
+    degrees either side), the far arm behind the body and the near arm in front, under the Founder's cape; the
+    cloth under the near arm filled from the cloth beside it (`mirror_fill`). `collage` draws the legs under the
+    posed body; `compose` lays the posed body back over the picked repaint; `meta` prints the numbers a set needs.
+  - `scripts/cutouts.py crop=0` (the cut-out keeps the picture's frame, so the poses stay in register).
+    `scripts/walk_cycle.py`, rewritten: cleans the eight cut-outs (ground shut in between the legs; with `rim=1`
+    the Engineer's paper rim), cuts them to one box, writes `<fig>_<gait>.json` (the ground under the hip in each
+    pose, the advance and rise to a footfall) and a sheet with the poses as walked. `scripts/m4_walk.sh` runs both
+    gaits for both figures.
+  - `config/stills.json` stage `gait`: 32 items (`fig_founder|fig_engineer` × `stride|climb` × 0–7), each a
+    repaint of its collage alone. `config/picks.json`: the one take of each (seed 1108), the agent's.
+  - `world_common.walker(..., gait=)` hangs each pose's card on an empty at the ground under the hip and returns
+    the walk's advance, rise and plant in metres; `step` shows the pose and returns the footfalls it stands for.
+    `set_exterior.py` (shot 21) and `set_stair.py` (shot 22) move the card on by that, not by the clock, so it
+    goes forward a quarter of a step at each change of pose; on the stair the card is set so that the landing
+    sole's middle is over the middle of a tread.
+  - `scripts/derim.py grey=<spread>`: a rule for a rim of shaded pale ground (not peach), and the result is never
+    more solid than the source. → `fig_hire_bare` (`reach=30 grey=22`), `fig_engineer_salute_bare` (`reach=7
+    grey=16`), `fig_engineer_shout_bare` (defaults), `fig_founder_arms_bare` (`reach=90 grey=26`).
+  - `scripts/slide.py` → `assets/gen/code/slide_47.png` (1600×1188), `review/m4/slide_47.jpg`: the lectern
+    book's dark red cover with the title from `config/sleeve.json` `album` and the words from `slide_47`, in the
+    edit's own fonts. `set_towertop.py slide=<png>` lays it over the painted cloth as a sheet that tints what is
+    behind it, so the cloth's folds and strokes stay. `cast=48`: no Founder needed; the candle cards rock 1.4
+    degrees about their feet, once to two pulses, each a shade out of step, their glows going with them.
+- **Collages:** `.venv/bin/python -I scripts/walk_collage.py armcheck` → `review/m4/walk_armfit.jpg`; `… arms` →
+  `assets/gen/poses/<fig>_arms<0..4>.png`, `review/m4/walk_arms.jpg`; `… collage` →
+  `assets/gen/poses/<fig>_<gait><0..7>.png`, `review/m4/walk_collages_stride.jpg`, `walk_collages_climb.jpg`.
+- **Repaints:** `scripts/comfy_batch.sh m4_gait '.venv/bin/python -I scripts/stills.py --stage gait --seeds 1108'`
+  (`log/render_logs/m4_gait.out`; 32 takes at about 77 s; lowest available RAM 31.3 GB, peak swap 3.7 GB, peak
+  VRAM 31.0 GB; 35.2 GB available after the stop) → `assets/gen/stills/<item>/<item>_s1108.png`; prompts in
+  `log/prompts/stills/`. Every take kept its collage's legs; none rejected.
+- **Cards:** `scripts/m4_walk.sh` (run here pose by pose as the takes arrived) →
+  `assets/gen/cutouts/fig_founder_stride0…7.png` (723×1465), `fig_founder_climb0…7.png`,
+  `fig_engineer_stride0…7.png` (669×1356), `fig_engineer_climb0…7.png` (607×1362), the four `.json`, and
+  `review/m4/fig_founder_stride.jpg`, `fig_founder_climb.jpg`, `fig_engineer_stride.jpg`, `fig_engineer_climb.jpg`.
+- **Bare tests** (`strokes=0`, new tags): `… set_exterior.py -- still shot=21 … frames=40,43,45,48,70 tag=t21w8`
+  (`log/render_logs/exterior_t21w8.log`); `… set_stair.py -- still … frames=20,23,25,28,50,80 tag=t22w8`
+  (`stair_t22w8.log`); `… set_towertop.py -- still … n=67 push=0.15 cast=48 slide=assets/gen/code/slide_47.png
+  frames=1,34,67 tag=t48sway` (`towertop_t48sway.log`).
+- **Shot 21:** `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=21 paint=assets/gen/stills/repaint_door_open/repaint_door_open_s1110.png leaf=assets/gen/stills/repaint_door_shut/repaint_door_shut_s1108.png q=0.85 res=960x540 spp=16 tag=s21 > log/render_logs/exterior_s21.log`
+  (peak RSS 12.2 GB) → `renders/m4/exterior/s21_0001…0089.png`; `review/m4/ext_s21_move.mp4|.jpg` (song time 80.458 s).
+- **Shot 22:** `scripts/capped.sh 22 blender -b --python blender/set_stair.py -- anim res=960x540 spp=24 tag=s22 march=22 n=95 climb=90,98 lens=15 r_fig=1.05 paint=assets/gen/stills/repaint_stair_s7/repaint_stair_s7_s1109.png clean=assets/gen/stills/repaint_stair_s7_clean/repaint_stair_s7_clean_s1108.png > log/render_logs/stair_s22.log`
+  (peak RSS 12.5 GB) → `renders/m4/stair/s22_0001…0095.png`; `review/m4/stair_s22_move.mp4|.jpg` (84.167 s).
+- **Shot 48:** `scripts/capped.sh 20 blender -b --python blender/set_towertop.py -- anim paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png q=0.85 res=960x540 spp=16 n=67 push=0.15 cast=48 slide=assets/gen/code/slide_47.png tag=s48 > log/render_logs/towertop_s48.log`
+  (peak RSS 7.8 GB) → `renders/m4/towertop/s48_0001…0067.png`; `review/m4/towertop_s48_move.mp4|.jpg` (184.417 s).
+- **Shot 54:** `… anim <same paint> q=0.85 res=960x540 spp=16 n=81 fig=fig_founder_arms_bare slide=assets/gen/code/slide_47.png tag=s54 > log/render_logs/towertop_s54.log`
+  (peak RSS 7.3 GB) → `renders/m4/towertop/s54_0001…0081.png`; `review/m4/towertop_s54_move.mp4|.jpg` (212.833 s).
+  Rendered twice: the first, with `fig_founder_arms`, showed white paper between the arms and the hood and along
+  the legs (`archive/m4/towertop_s54_rim/`).
+- **Looked at:** the four pose sheets (a walk and a climb that read as such; both figures alike pose for pose;
+  the poses as walked set their footfalls on one line); shot 21 frames 30–57 (poses change every two or three
+  frames, arms swing, soles on the grass and the flags); shot 22 frames 40–67 (knees lift, soles land on treads);
+  shot 48 frames 1–67 (two rows, an empty pool, the slide reads); shot 54 frames 1, 27, 54, 81.
+- **Archived:** the four-pose renders and cards (`archive/m4/ext_s21_4pose/`, `stair_s22_4pose/`,
+  `towertop_s48_founder/`, `walk_4pose/`), shot 54 with a blank slide (`towertop_s54_blank_slide/`), the rim
+  remover's tries (`derim_tries/`).
+- **Faults left:** a swung arm is one painted arm turned (no elbow bend); under the Founder's cape a flat dark
+  patch stands in for the sleeve's top, and the cloth filled in under the Engineer's arm has soft mirrored folds;
+  a few pale specks remain at the Engineer's knees and at the front of his skirt in the climb; the legs' paint
+  boils from pose to pose; in shot 54 the Founder hides part of the slide's words and the strokes blot the
+  book's small title; shot 21's lamplight is on before the door opens (as before).
+  **Sent to the human:** the four moves, the four pose sheets and the slide.

@@ -1,0 +1,25 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit ext_shot21_leaf_plate: background paint on the object 0.24 % of it, object paint on the background 7.02 %; the object covers 3.8 % of the picture
+leaf layer leaf_seen False None
+leaf layer leaf_seen - Brushstrokes False None
+leaf layer leaf_seen - Brushstrokes-FLOW False None
+relief land {'0': 15883, '1': 9044, '2': 3191, '3': 22388, 'skirt': 390} hit 47 %
+paint fit ext_shot21_land_plate: background paint on the object 1.49 % of it, object paint on the background 0.77 %; the object covers 38.8 % of the picture
+00:20.166  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "exterior_shot21.blend"
+built: 54 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:24.181  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0040.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0040.png
+00:25.965  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0043.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0043.png
+00:27.801  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0045.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0045.png
+00:29.527  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0048.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0048.png
+00:31.333  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0070.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/t21w8_f0070.png
+capped.sh: peak RSS 1768 MB

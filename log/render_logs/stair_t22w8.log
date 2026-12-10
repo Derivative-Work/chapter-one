@@ -1,0 +1,26 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:99: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_stair_room_plate: background paint on the object 2.16 % of it, object paint on the background 0.81 %; the object covers 22.8 % of the picture
+00:10.432  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "stair_paint.blend"
+built: 49 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:11.382  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0020.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0020.png
+00:12.246  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0023.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0023.png
+00:13.108  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0025.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0025.png
+00:13.960  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0028.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0028.png
+00:14.804  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0050.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0050.png
+00:15.646  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0080.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22w8_f0080.png
+
+Blender quit
+capped.sh: peak RSS 2010 MB

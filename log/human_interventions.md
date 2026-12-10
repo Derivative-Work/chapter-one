@@ -385,3 +385,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   add walking frames (maybe 3 or 4 of them so it's not as jarring as 2)".
 - **Done:** see production log 57 on.
 - **Why:** M4.
+
+## 33. 2026-12-10 — "Also make the arms swing, and fix the other faults you noticed"
+
+- **What:** Sent the roof's back from the first frame, the four-pose walk in shots 21 and 22 and shot 48, with the
+  faults the agent knew of (the arms do not swing; a held pose slides over the ground; the stair climb uses the
+  level-ground poses; the fourth pose differs between the two figures; shots 48 and 54 share the Founder's
+  raised-arms pose and the slide is blank), the human wrote: "Also make the arms swing, and fix the other faults you
+  noticed. Keep going as far as you can for now; I'll let you know if I identify issues as I find them".
+- **Done:** see production log 60 on.
+- **Why:** M4.

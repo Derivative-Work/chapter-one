@@ -6,8 +6,10 @@ From the transparent ground inwards, every pixel of the rim's colour (pale peach
 blue) that is joined to the ground is made transparent; the grey, blue, brown and black of the figure are not of that colour and stop
 it, and the cream of a candle and the orange of its flame are kept with `keep` pixels round them. The edge is then drawn in a pixel and feathered, and the picture
 cropped. The source cut-out is left as it is.
-Usage: .venv/bin/python -I scripts/derim.py <cutout.png> <out name> [reach=40] [keep=3]
+Usage: .venv/bin/python -I scripts/derim.py <cutout.png> <out name> [reach=40] [keep=3] [grey=<spread>]
        reach: how far in from the ground, in pixels, the rim's colour is followed (a glow reaches farther than a rim)
+       grey: the rim is a border of the pale ground itself, a little shaded (a painted paper edge or soft shadow), and
+       not peach: pale pixels whose three colours lie within <spread> of each other are rim instead
 """
 import sys
 from pathlib import Path
@@ -22,9 +24,11 @@ REACH, KEEP = int(kv.get("reach", 40)), int(kv.get("keep", 3))
 im = Image.open(src).convert("RGBA")
 a = np.asarray(im).astype(int)
 r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
-out = ndimage.binary_dilation(al < 128, iterations=4)  # past the feathered edge, which has the old ground's grey
+out = ndimage.binary_dilation(al < (200 if "grey" in kv else 128), iterations=4)  # past the feathered edge, which has the old ground's grey
 rim = (r > 205) & (g > 150) & (g < 236) & (b > 70) & (b < 200) & (r - b > 45)
 rim |= (r > 215) & (b > 165) & (r - b < 80)  # the old ground shut in between the figure and its rim, tinted by a glow
+if "grey" in kv:
+    rim = (np.minimum(np.minimum(r, g), b) > 150) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < int(kv["grey"]))
 light = ndimage.binary_dilation((g > 236) & (r > 236) | (r > 215) & (b < 70), iterations=KEEP)  # wax and flame, and the glow right at them
 near = ndimage.distance_transform_edt(~out) <= REACH
 gone = ndimage.binary_propagation(out, mask=out | (rim & near)) & ~light  # through the glow, then the candle put back
@@ -34,7 +38,7 @@ size = ndimage.sum(keep, lab, range(1, n + 1))
 keep = np.isin(lab, 1 + np.where(size > 120)[0])  # the figure, and a flame standing clear of it
 m = Image.fromarray((keep * 255).astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.0))
 res = im.copy()
-res.putalpha(m)
+res.putalpha(Image.fromarray(np.minimum(np.asarray(m), al).astype("uint8")))  # never more solid than the source
 ys, xs = np.where(np.array(m) > 8)
 res = res.crop((max(0, xs.min() - 24), max(0, ys.min() - 24), min(im.size[0], xs.max() + 24), min(im.size[1], ys.max() + 24)))
 dest = Path("assets/gen/cutouts") / f"{name}.png"

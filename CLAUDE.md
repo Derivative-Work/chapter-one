@@ -80,10 +80,13 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   exterior's first key frame and is projected as it is, on a set fitted to its camera (`config/exterior_fit.json`);
   the land is one height field, and each key camera gets a relief of what it sees (`world_common.relief`); a long
   move is cut into phases, each re-keyed from a repaint of the phase before and dissolved at the joins
-  (`scripts/m4_ext34.sh`). Figures are flat cards: no rigs, no lip sync. A walking figure is four cards, the poses of
-  one walk, shown one at a time on the pulse (`world_common.walker`; decisions 32): each pose is the picked take's own
-  body over legs repainted from a collage drawn in that pose (`scripts/walk_collage.py`, `scripts/m4_walk.sh`); asked
-  in words or with a pose guide, the image model repaints the take's own pose.
+  (`scripts/m4_ext34.sh`). Figures are flat cards: no rigs, no lip sync. A walking figure is eight cards, the poses of
+  one worked-out walk, shown one at a time, a footfall on the pulse; the card moves on with each change of pose so
+  the standing foot stays planted (`world_common.walker`, `step`; decisions 32, 33): each pose is the picked take's
+  own body, its own arms turned about the shoulder, over legs repainted from a collage drawn in that pose
+  (`scripts/walk_collage.py`, `scripts/m4_walk.sh`; gaits `stride` and, for the stair, `climb`); asked in words or
+  with a pose guide, the image model repaints the take's own pose. A cut-out's paper rim comes off with
+  `scripts/derim.py`. The slide's picture is made by `scripts/slide.py`.
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).

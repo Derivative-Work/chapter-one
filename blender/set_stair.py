@@ -163,32 +163,38 @@ if PAINT:
     if KV.get("march"):
         # Shot 22: the Founder and the Engineers climb in file past the camera, flat cards turned to it (brief: theatre
         # flats, no rigs), one step of the stair to each pulse of the music (timing/map.json). The paintings walk to the
-        # right; the stair winds away to the left, so the cards are mirrored.
+        # right; the stair winds away to the left, so the cards are mirrored. Each figure is eight cards, the poses of
+        # one climb drawn for this stair's rise and tread (scripts/walk_collage.py, gait 'climb'); the card goes on
+        # and up with each change of pose and its standing foot stays on its step (human interventions 33).
         import json
         tm = json.loads((ROOT / "timing/map.json").read_text())
         f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == KV["march"])["start_frame"]
         beats = [p_ * tm["fps"] - f0 + 1 for p_ in tm["grid"]["pulses_edit_s"]]
         A0, GAP_A, R_FIG = float(KV.get("a0", 50)), float(KV.get("gap", 2)) * DA, float(KV.get("r_fig", 1.2))
 
-        def climbed(f):
+        def climbed(f):  # footfalls by frame f: one on each pulse
             n_ = int(np.searchsorted(beats, f, side="right")) - 1
-            ph = (f - beats[n_]) / (beats[n_ + 1] - beats[n_])
-            return DA * (n_ + ph), abs(math.sin(math.pi * ph)), n_ + ph
+            return n_ + (f - beats[n_]) / (beats[n_ + 1] - beats[n_])
 
         cards = [("founder", "fig_founder", 1.92)] + [(f"engineer_{i}", "fig_engineer", 1.8) for i in range(int(KV.get("engineers", 4)))]
         for n_, (nm, pic, tall) in enumerate(cards):
-            poses = None
-            if KV.get("poses", "4") != "1":  # the four poses of the walk, a stride on every pulse (decisions 32)
-                ob, poses = wc.walker(nm, pic, tall, (0, 0, 0), (0, -1, 0), trim=int(KV.get("trim", 4)))
+            walk, start, up = None, KEY_A + A0 - n_ * GAP_A, 0.0
+            if KV.get("poses", "8") != "1":
+                walk = wc.walker(nm, pic, tall, (0, 0, 0), (0, -1, 0), gait="climb", trim=int(KV.get("trim", 4)))
+                ob, up = walk.root, RISE / 2  # the empty is on the line through the middles of the treads
+                if abs(walk.rise - RISE) > 0.004 or abs(walk.advance - math.radians(DA) * R_FIG) > 0.01:
+                    print(f"NOTE: the climb was drawn for a rise of {walk.rise:.3f} m and a tread of {walk.advance:.3f} m; here {RISE:.3f} and {math.radians(DA) * R_FIG:.3f}")
+                # on a footfall the landing sole's middle is over the middle of a tread
+                first = wc.step(walk, 1, climbed(1))
+                off = start - DA * first + math.degrees(walk.plant / R_FIG) - DA / 2
+                start -= (off + DA / 2) % DA - DA / 2
             else:
-                ob = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, (0, 0, 0), (0, -1, 0))
+                ob, first = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, (0, 0, 0), (0, -1, 0)), climbed(1)
             ob.scale.x = -1
             for f in range(1, S.frame_end + 1):
-                turn, lift, steps = climbed(f)
-                if poses:
-                    wc.step(poses, f, steps)
-                a = KEY_A + A0 + turn - climbed(1)[0] - n_ * GAP_A
-                q = polar(a, R_FIG, helix_z(a) + 0.03 * lift)
+                steps = wc.step(walk, f, climbed(f)) if walk else climbed(f)
+                a = start + DA * (steps - first)
+                q = polar(a, R_FIG, helix_z(a) + up)
                 d = pose(climb_at(f))[0] - q
                 ob.location, ob.rotation_euler = q, (math.radians(90), 0, math.atan2(d.x, -d.y))
                 ob.keyframe_insert("location", frame=f)

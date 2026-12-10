@@ -1,106 +1,117 @@
-"""The poses of one figure's walk, brought to one scale and one canvas so that flat cards can be swapped in place
-(human interventions 32; decisions 32).
+"""The poses of one figure's walk as flat cards that can be swapped in place (human interventions 32, 33; decisions
+32, 33).
 
-Each pose is a cut-out (scripts/cutouts.py) of a separate painting, so its figure comes at its own size and place. The
-first cut-out, the figure's picked walking take, sets the size: poses 1 and 3 are the strides (both feet down, legs
-apart) and are scaled to its height from hood to sole; poses 2 and 4 are the passing poses (one leg straight under the
-body) and come out `rise` taller, as a walker stands taller between footfalls. All four are set on one canvas with the
-soles on one line and the hood's centre on the canvas's centre line, which is where the card's centre goes.
-Writes assets/gen/cutouts/<name>_walk<1..n>.png, <name>_walk.json (the files and the card's height relative to the
-first cut-out's) and a sheet review/m4/<name>_walk.jpg: the poses side by side, then laid over each other.
-Usage: .venv/bin/python -I scripts/walk_cycle.py <name> <cutout> <cutout> ... [rise=0.03] [scale=1,1,1,1] [natural=1] [like=<cutout>] [hole=250]
-       scale: a correction to each pose's size, for a take whose figure is painted stockier or slighter than the first
-       natural=1: the poses are already at one scale (scripts/walk_collage.py: one body, the legs repainted) and are
-       only set on one canvas, soles on one line; a pose standing on a straight leg is then taller by its own drawing
+Each pose is a cut-out (scripts/cutouts.py with crop=0) of scripts/walk_collage.py's composed picture: the take's own
+body with its arms swung, over legs repainted in that pose. All of a gait's poses are in the take's own frame, so they
+are in register as they come; here they are cleaned (the pale ground shut in between two legs taken out; with rim=1
+the paper rim some takes paint round the figure taken off), cut to one box, and written with the numbers a set needs
+to walk them: where in the card the ground under the hip is in each pose, and how far the hip goes forward and up to
+a footfall. A card stood on that ground point and moved on by one n-th of two footfalls' advance at each change of
+pose keeps its standing foot planted (world_common.walker).
+Writes assets/gen/cutouts/<fig>_<gait><0..n-1>.png, <fig>_<gait>.json and review/m4/<fig>_<gait>.jpg: the poses side
+by side with the ground line, and below them the poses as walked, each moved on by its share of a step, so that a
+foot that slides or leaves the ground shows.
+Usage: .venv/bin/python -I scripts/walk_cycle.py <fig> <gait> [rim=1] [hole=250]
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
-name = sys.argv[1]
-files = [a for a in sys.argv[2:] if "=" not in a]
-kv = dict(a.split("=", 1) for a in sys.argv[2:] if "=" in a)
-RISE, PAD = float(kv.get("rise", 0.03)), 24
-SCALE = [float(v) for v in kv["scale"].split(",")] if "scale" in kv else [1.0] * len(files)
-NATURAL, HOLE = kv.get("natural") == "1", int(kv.get("hole", 250))
+fig, gait = sys.argv[1], sys.argv[2]
+kv = dict(a.split("=", 1) for a in sys.argv[3:])
+HOLE, RIM, PAD = int(kv.get("hole", 250)), kv.get("rim") == "1", 24
+num = json.loads(subprocess.run([sys.executable, "-I", "scripts/walk_collage.py", "meta", fig, gait], capture_output=True, text=True, check=True).stdout)
+n = num["poses"]
 
 
-def measure(im):
-    al = np.asarray(im)[..., 3] > 127
-    ys, xs = np.where(al)
-    top, bot = ys.min(), ys.max() + 1
-    head = al[top:top + int(0.15 * (bot - top))]
-    hx = np.where(head)[1]
-    return top, bot, xs.min(), xs.max() + 1, float(hx.mean()), int(hx.max() - hx.min())
-
-
-def punch(im):
+def punch(a):
     """The pale ground shut in between two legs (the cut-out keeps what the flood from the edges cannot reach): pale,
-    unsaturated patches of some size lying wholly in the lowest three tenths of the figure are made transparent."""
-    a = np.asarray(im).copy()
+    unsaturated patches of some size lying wholly in the lowest four tenths of the figure are made transparent."""
     ys = np.where(a[..., 3] > 127)[0]
-    line = int(ys.min() + 0.7 * (ys.max() - ys.min()))
+    line = int(ys.min() + 0.6 * (ys.max() - ys.min()))
     rgb = a[..., :3].astype(int)
     pale = (rgb.min(-1) > 170) & (rgb.max(-1) - rgb.min(-1) < 30) & (a[..., 3] > 127)
-    lab, n = ndimage.label(pale)
-    for k in range(1, n + 1):
+    lab, m = ndimage.label(pale)
+    for k in range(1, m + 1):
         yy = np.where(lab == k)[0]
         if yy.min() > line and yy.size > HOLE:
-            hole = ndimage.binary_dilation(lab == k, iterations=3)
-            a[..., 3] = np.where(hole, 0, a[..., 3])
-    a[..., 3] = (ndimage.gaussian_filter(a[..., 3].astype(np.float32), 0.8)).astype(np.uint8) * (a[..., 3] > 0)
-    return Image.fromarray(a, "RGBA")
+            a[..., 3] = np.where(ndimage.binary_dilation(lab == k, iterations=3), 0, a[..., 3])
+    return a
 
 
-poses, first_h = [], None
-for i, f in enumerate(files):
-    im = punch(Image.open(f).convert("RGBA"))
-    top, bot, left, right, hx, hood = measure(im)
-    if first_h is None:
-        first_h, first_canvas = bot - top, im.size[1]
-    want = (bot - top if NATURAL else first_h * (1 + RISE * (i % 2))) * SCALE[i]
-    s = want / (bot - top)
-    pm = np.asarray(im).astype(np.float32) / 255  # resized premultiplied: no pale fringe from the cut-away ground
-    pm[..., :3] *= pm[..., 3:]
-    size = (round(im.size[0] * s), round(im.size[1] * s))
-    big = np.stack([np.asarray(Image.fromarray(pm[..., c]).resize(size, Image.LANCZOS)) for c in range(4)], -1)
-    big[..., :3] /= np.maximum(big[..., 3:], 1e-4)
-    im = Image.fromarray((np.clip(big, 0, 1) * 255).round().astype(np.uint8), "RGBA")
-    top, bot, left, right, hx, hood2 = measure(im)
-    poses.append((im, top, bot, left, right, hx))
-    print(f"pose {i + 1}: {Path(f).name}, x{s:.3f}, figure {bot - top} px tall, hood {hood2} px wide")
+def derim(a, reach=7):
+    """The rim of pale warm paper round the figure (the take paints it as a paper cut-out): from the transparent
+    ground inwards, as far as `reach` pixels, what is of the rim's colour (cream to tan: warm, and green nearly as
+    strong as red, which a hand's orange is not) is made transparent."""
+    rgb = a[..., :3].astype(int)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    out = ndimage.binary_dilation(a[..., 3] < 128, iterations=2)
+    rim = (r - b > 20) & (g > 0.76 * r) & (r > 85)
+    near = ndimage.distance_transform_edt(~out) <= reach
+    gone = ndimage.binary_propagation(out, mask=out | (rim & near))
+    keep = ndimage.binary_opening(~gone, iterations=2)
+    lab, m = ndimage.label(keep)
+    keep = lab == 1 + int(np.argmax(ndimage.sum(keep, lab, range(1, m + 1))))
+    a[..., 3] = np.minimum(a[..., 3], (ndimage.gaussian_filter(ndimage.binary_erosion(keep).astype(np.float32), 0.9) * 255).astype(np.uint8))
+    return a
 
-half = max(max(hx - left, right - hx) for _, _, _, left, right, hx in poses)
-tall = max(bot - top for _, top, bot, *_ in poses)
-W, H = int(2 * half) + 2 * PAD, tall + 2 * PAD
-out = []
-for i, (im, top, bot, left, right, hx) in enumerate(poses):
-    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    canvas.paste(im, (round(W / 2 - hx), H - PAD - bot))
-    dest = Path("assets/gen/cutouts") / f"{name}_walk{i + 1}.png"
-    canvas.save(dest)
-    out.append(canvas)
-    print(dest, canvas.size)
-meta = {"_doc": "scripts/walk_cycle.py: the poses of one walk on one canvas. poses 1, 3: strides (shown on the pulse); "
-                "2, 4: passing (between pulses). height_ratio: the canvas's height over the first cut-out's (or over `like`'s, "
-                "a cut-out at the same scale), to multiply the card height that cut-out was given.",
-        "poses": [f"assets/gen/cutouts/{name}_walk{i + 1}.png" for i in range(len(out))],
-        "height_ratio": H / (Image.open(kv["like"]).size[1] if "like" in kv else first_canvas), "sources": files,
-        "rise": RISE, "scale": SCALE}
-Path(f"assets/gen/cutouts/{name}_walk.json").write_text(json.dumps(meta, indent=1) + "\n")
 
-ground = (58, 44, 92)
-sheet = Image.new("RGB", (W * (len(out) + 1), H), ground)
-for i, c in enumerate(out):
-    sheet.paste(c, (i * W, 0), c)
-    ghost = c.copy()
-    ghost.putalpha(Image.fromarray((np.asarray(c)[..., 3] * 0.45).astype(np.uint8)))
-    sheet.paste(ghost, (len(out) * W, 0), ghost)
-sheet.thumbnail((2400, 2400))
+ims = []
+for k in range(n):
+    a = np.asarray(Image.open(f"assets/gen/cutouts/{fig}_{gait}{k}_cut.png").convert("RGBA")).copy()
+    a = punch(a)
+    if RIM:
+        a = derim(a)
+    ims.append(a)
+alpha = np.max([a[..., 3] for a in ims], axis=0) > 8
+ys, xs = np.where(alpha)
+x0, y0 = max(0, xs.min() - PAD), max(0, ys.min() - PAD)
+x1, y1 = min(alpha.shape[1], xs.max() + PAD), min(alpha.shape[0], max(ys.max(), int(max(num["ground_y"]))) + PAD)
+W, H = x1 - x0, y1 - y0
+cards = []
+for k, a in enumerate(ims):
+    im = Image.fromarray(a[y0:y1, x0:x1], "RGBA")
+    dest = Path("assets/gen/cutouts") / f"{fig}_{gait}{k}.png"
+    im.save(dest)
+    cards.append(im)
+    soles = np.where(a[..., 3] > 127)[0].max()
+    print(dest, im.size, f"lowest sole {soles - num['ground_y'][k]:+.0f} px from the ground under the hip")
+meta = {"_doc": "scripts/walk_cycle.py: the poses of one walk in register on one canvas; pose 0 is a footfall (the near foot "
+                "landing), pose n/2 the other. origin_x, ground_y[k]: the ground under the hip in pose k, in the canvas's pixels "
+                "from its left and top. advance_px, rise_px: what the hip gains to a footfall; plant_px: how far ahead of the hip "
+                "the landing sole's middle is. height_ratio: the canvas's height over the take's own cut-out's, to multiply the "
+                "card height that cut-out was given.",
+        "poses": [f"assets/gen/cutouts/{fig}_{gait}{k}.png" for k in range(n)], "canvas": [int(W), int(H)],
+        "origin_x": int(num["hip"][0] - x0), "ground_y": [g - int(y0) for g in num["ground_y"]],
+        "advance_px": num["advance_px"], "rise_px": num["rise_px"], "plant_px": num["plant_px"],
+        "height_ratio": H / Image.open(f"assets/gen/cutouts/{fig}.png").size[1]}
+Path(f"assets/gen/cutouts/{fig}_{gait}.json").write_text(json.dumps(meta, indent=1) + "\n")
+
+# the sheet: the poses in a row, then as walked
+z = 0.42
+cw, ch = int(W * z), int(H * z)
+adv, rise = num["advance_px"] * 2 / n * z, num["rise_px"] * 2 / n * z
+span = int(cw + adv * (2 * n)) + 40
+top = int(rise * 2 * n) + 20
+sheet = Image.new("RGB", (max(cw * n, span), ch + top + ch + 30), (58, 44, 92))
+d = ImageDraw.Draw(sheet)
+small = [c.resize((cw, ch), Image.LANCZOS) for c in cards]
+for k, c in enumerate(small):
+    sheet.paste(c, (k * cw, 0), c)
+    gy = meta["ground_y"][k] * z
+    d.line([(k * cw + 6, gy), ((k + 1) * cw - 6, gy)], fill=(255, 210, 120), width=1)
+for i in range(2 * n + 1):  # two full rounds, each pose over the one before
+    k = i % n
+    x, y = 20 + adv * i, ch + 10 + top - rise * i
+    c = small[k].copy()
+    if i % (n // 2):  # the footfalls whole, the poses between them half through
+        c.putalpha(Image.fromarray((np.asarray(c)[..., 3] * 0.35).astype(np.uint8)))
+    sheet.paste(c, (int(x), int(y - (meta["ground_y"][k] * z - ch))), c)
 Path("review/m4").mkdir(parents=True, exist_ok=True)
-sheet.save(f"review/m4/{name}_walk.jpg", quality=90)
-print(f"review/m4/{name}_walk.jpg")
+sheet.save(f"review/m4/{fig}_{gait}.jpg", quality=90)
+print(f"review/m4/{fig}_{gait}.jpg")

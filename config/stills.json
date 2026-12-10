@@ -1,5 +1,5 @@
 {
- "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone. Stage 'surf_library' (M4, decisions 23): flat-on paintings of single surfaces, mapped onto built geometry; references are the cover and the set's picked painting; two takes, the agent picks. Stage 'repaint': a plain render of a built set, repainted by the model with the layout kept, to be projected back onto that set's geometry from the same camera (decisions 24); a ref with a slash is a file path. Stage 'walk' (M4, human interventions 32): the two walking figures in three more poses of the same walk, each a repaint of a collage (scripts/walk_collage.py: the picked take's own body over plain legs drawn in the pose), so that a marching card can change pose on and between the pulses.",
+ "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone. Stage 'surf_library' (M4, decisions 23): flat-on paintings of single surfaces, mapped onto built geometry; references are the cover and the set's picked painting; two takes, the agent picks. Stage 'repaint': a plain render of a built set, repainted by the model with the layout kept, to be projected back onto that set's geometry from the same camera (decisions 24); a ref with a slash is a file path. Stage 'walk' (M4, human interventions 32): the two walking figures in three more poses of the same walk, each a repaint of a collage (scripts/walk_collage.py: the picked take's own body over plain legs drawn in the pose), so that a marching card can change pose on and between the pulses. Stage 'gait' (M4, human interventions 33; decisions 33): the two walking figures in the eight poses of one worked-out walk, on level ground ('stride') and up the stair ('climb'), each a repaint of a collage (scripts/walk_collage.py: the picked take's own body, its arms swung, over plain legs drawn in the pose); it replaces stage 'walk'. Stage 'figures2' (M4): further views of the Founder and the Author for shots 47, 8, 9 and 34, each with the cover and the figure's picked take as references.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -826,6 +826,467 @@
    "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure stands on one straight leg with its foot flat on the ground, and the other leg is lifted forward with its knee bent and its foot off the ground. Two legs and two feet only, no shadow on the ground. Painted in the same gouache style, brushwork and colours as the reference picture",
    "v": 5,
    "_note": "v1 (the picked take as the only reference) and v2 (with a mannequin drawn by scripts/pose_guide.py as a second reference) repainted the take's own stride or changed the whole figure; v3 repainted a collage (scripts/walk_collage.py: the take's own upper body over plain legs in the pose) with the take as a second reference, and the take's stride came back; v4 is the collage alone (production log 57); v5: the knee lower (22 degrees, not 34), which no longer stands out beside the skirt as a box"
+  },
+  "fig_founder_stride0": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_stride0.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; a long stride with the legs wide apart, the front foot landing on its heel and the back foot pushing off from its toe. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_stride1": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_stride1.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the front leg straight with its foot flat on the ground, and the back leg bent at the knee with its foot lifting off the ground behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_stride2": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_stride2.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure stands on one straight leg with its foot flat on the ground, and the other leg is bent at the knee beside it with its foot lifted off the ground. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_stride3": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_stride3.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the back leg straight with its heel lifting from the ground, and the other leg bent at the knee and swinging forward with its foot in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_stride4": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_stride4.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; a long stride with the legs wide apart, the front foot landing on its heel and the back foot pushing off from its toe. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_stride5": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_stride5.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the front leg straight with its foot flat on the ground, and the back leg bent at the knee with its foot lifting off the ground behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_stride6": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_stride6.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure stands on one straight leg with its foot flat on the ground, and the other leg is bent at the knee beside it with its foot lifted off the ground. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_stride7": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_stride7.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the back leg straight with its heel lifting from the ground, and the other leg bent at the knee and swinging forward with its foot in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_climb0": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_climb0.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: the front leg bent with its knee raised high and its foot set flat on a higher step, the back leg straight with its foot on a lower step. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_climb1": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_climb1.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on its bent front leg, and the back leg is bent with its foot lifted off the step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_climb2": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_climb2.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on one bent leg, and the other leg is bent beside it with its foot lifted in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_climb3": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_climb3.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on one nearly straight leg, and the other knee is raised high in front with its foot in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_climb4": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_climb4.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: the front leg bent with its knee raised high and its foot set flat on a higher step, the back leg straight with its foot on a lower step. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_climb5": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_climb5.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on its bent front leg, and the back leg is bent with its foot lifted off the step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_climb6": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_climb6.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on one bent leg, and the other leg is bent beside it with its foot lifted in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_climb7": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_climb7.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on one nearly straight leg, and the other knee is raised high in front with its foot in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_stride0": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_stride0.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; a long stride with the legs wide apart, the front foot landing on its heel and the back foot pushing off from its toe. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_stride1": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_stride1.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the front leg straight with its foot flat on the ground, and the back leg bent at the knee with its foot lifting off the ground behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_stride2": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_stride2.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure stands on one straight leg with its foot flat on the ground, and the other leg is bent at the knee beside it with its foot lifted off the ground. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_stride3": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_stride3.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the back leg straight with its heel lifting from the ground, and the other leg bent at the knee and swinging forward with its foot in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_stride4": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_stride4.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; a long stride with the legs wide apart, the front foot landing on its heel and the back foot pushing off from its toe. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_stride5": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_stride5.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the front leg straight with its foot flat on the ground, and the back leg bent at the knee with its foot lifting off the ground behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_stride6": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_stride6.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure stands on one straight leg with its foot flat on the ground, and the other leg is bent at the knee beside it with its foot lifted off the ground. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_stride7": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_stride7.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the back leg straight with its heel lifting from the ground, and the other leg bent at the knee and swinging forward with its foot in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_climb0": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_climb0.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: the front leg bent with its knee raised high and its foot set flat on a higher step, the back leg straight with its foot on a lower step. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_climb1": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_climb1.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on its bent front leg, and the back leg is bent with its foot lifted off the step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_climb2": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_climb2.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on one bent leg, and the other leg is bent beside it with its foot lifted in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_climb3": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_climb3.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on one nearly straight leg, and the other knee is raised high in front with its foot in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_climb4": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_climb4.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: the front leg bent with its knee raised high and its foot set flat on a higher step, the back leg straight with its foot on a lower step. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_climb5": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_climb5.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on its bent front leg, and the back leg is bent with its foot lifted off the step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_climb6": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_climb6.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on one bent leg, and the other leg is bent beside it with its foot lifted in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_engineer_climb7": {
+   "stage": "gait",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_climb7.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure in side profile facing right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown: it stands on one nearly straight leg, and the other knee is raised high in front with its foot in the air. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture"
+  },
+  "fig_founder_stage": {
+   "stage": "figures2",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover",
+    "assets/gen/stills/fig_founder/fig_founder_s1109.png"
+   ],
+   "subject": "The Founder presenting on a stage: the same figure as in the second reference picture, in the same clothes (the same short amber-gold cape, plain dark tunic, dark blue trousers and tall black boots, the same plain close-fitting amber-gold hood that leaves the whole upper face in deep shadow), ordinary adult proportions, standing full length and turned three-quarters towards the viewer, feet apart, chin up, one arm stretched out to the side with the open hand held palm up as if showing off something behind them, the other hand resting on the hip, like a showman unveiling a wonder. Each hand has four fingers and a thumb. Painted in the same gouache style, brushwork and colours as the first reference picture, but a different picture: do not copy its composition",
+   "_note": "shot 47 (production log 56: the Founder's other takes are a walking profile and a back view)"
+  },
+  "fig_author_profile": {
+   "stage": "figures2",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "concept_cover",
+    "assets/gen/stills/fig_author/fig_author_s1109.png"
+   ],
+   "subject": "The Author seen from the side: the same figure as in the second reference picture, in the same clothes (the same long plain indigo hooded robe with a rust-red lining, the hood up and the whole face lost in deep shadow inside it), ordinary adult proportions, standing full length in strict side profile facing left, the head bowed a little as if reading, both hands hidden inside the long sleeves and held together in front. Painted in the same gouache style, brushwork and colours as the first reference picture, but a different picture: do not copy its composition",
+   "_note": "shot 8, the Author turning to camera: the turn's first card"
+  },
+  "fig_author_back": {
+   "stage": "figures2",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 3,
+   "style": "figure",
+   "refs": [
+    "concept_cover",
+    "assets/gen/stills/fig_author/fig_author_s1109.png"
+   ],
+   "subject": "The Author seen from behind: the same figure as in the second reference picture, in the same clothes (the same long plain indigo hooded robe, the hood up), ordinary adult proportions, standing full length with the back towards the viewer, the back of the hood and the long folds of the robe towards the viewer, the head bowed a little as if reading, the arms in front of the body and out of sight. Painted in the same gouache style, brushwork and colours as the first reference picture, but a different picture: do not copy its composition",
+   "_note": "shots 9, 34: the Author at the lectern seen from behind"
   }
  }
 }

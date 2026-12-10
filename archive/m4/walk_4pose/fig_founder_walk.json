@@ -1,0 +1,23 @@
+{
+ "_doc": "scripts/walk_cycle.py: the poses of one walk on one canvas. poses 1, 3: strides (shown on the pulse); 2, 4: passing (between pulses). height_ratio: the canvas's height over the first cut-out's (or over `like`'s, a cut-out at the same scale), to multiply the card height that cut-out was given.",
+ "poses": [
+  "assets/gen/cutouts/fig_founder_walk1.png",
+  "assets/gen/cutouts/fig_founder_walk2.png",
+  "assets/gen/cutouts/fig_founder_walk3.png",
+  "assets/gen/cutouts/fig_founder_walk4.png"
+ ],
+ "height_ratio": 1.0104022191400832,
+ "sources": [
+  "assets/gen/cutouts/fig_founder_walk1_cut.png",
+  "assets/gen/cutouts/fig_founder_walk2_cut.png",
+  "assets/gen/cutouts/fig_founder_walk3_cut.png",
+  "assets/gen/cutouts/fig_founder_walk4_cut.png"
+ ],
+ "rise": 0.03,
+ "scale": [
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ]
+}

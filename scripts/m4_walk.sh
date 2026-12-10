@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# M4, the walking figures' four poses (human interventions 32; decisions 32): from the picked repaints of the collages
-# (config/picks.json: <fig>_walk<1..4>) to four cards on one canvas.
-# No GPU, no Blender. Usage: scripts/m4_walk.sh [fig ...]   (default: fig_founder fig_engineer)
+# M4, the walking figures' poses (human interventions 32, 33; decisions 32, 33): from the picked repaints of the
+# collages (config/picks.json: <fig>_<gait><0..7>) to eight cards in register for each figure and gait.
+# No GPU, no Blender. Usage: scripts/m4_walk.sh [gait ...]   (default: stride climb)
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 PY=".venv/bin/python -I"
-for fig in "${@:-fig_founder fig_engineer}"; do for fig in $fig; do
-  cuts=()
-  for n in 1 2 3 4; do
-    pick=$($PY -c "import json,sys; print(json.load(open('config/picks.json'))['stills']['${fig}_walk$n'])")
-    $PY scripts/walk_collage.py compose $fig $n assets/gen/stills/${fig}_walk$n/$pick.png
-    $PY scripts/cutouts.py assets/gen/poses/${fig}_walk${n}_whole.png ${fig}_walk${n}_cut 46 soft=1
-    cuts+=(assets/gen/cutouts/${fig}_walk${n}_cut.png)
+gaits=("$@"); [ ${#gaits[@]} -gt 0 ] || gaits=(stride climb)
+for gait in "${gaits[@]}"; do for fig in fig_founder fig_engineer; do
+  for k in 0 1 2 3 4 5 6 7; do
+    pick=$($PY -c "import json; print(json.load(open('config/picks.json'))['stills']['${fig}_$gait$k'])")
+    $PY scripts/walk_collage.py compose $fig $gait $k assets/gen/stills/${fig}_$gait$k/$pick.png
+    $PY scripts/cutouts.py assets/gen/poses/${fig}_$gait${k}_whole.png ${fig}_$gait${k}_cut 46 soft=1 crop=0
   done
-  $PY scripts/walk_cycle.py $fig "${cuts[@]}" natural=1 like=assets/gen/cutouts/$fig.png
+  rim=0; [ $fig = fig_engineer ] && rim=1  # the Engineer's take is painted with a paper rim
+  $PY scripts/walk_cycle.py $fig $gait rim=$rim
 done; done

@@ -158,6 +158,7 @@ for j in range(NY):
         faces.append((b, b + 1, b + NX + 2, b + NX + 1))
 slide = wc.solid("slide", verts, faces, cloth)
 parts.append(slide)
+SLIDE_GRID = [Vector(v) - S_OUT * 0.025 for v in verts], list(faces), [((b % (NX + 1)) / NX, (b // (NX + 1)) / NY) for f_ in faces for b in f_]
 parts.append(wc.obox("slide_pole", S_OUT * SLIDE_Y + Vector((0, 0, SLIDE_Z + SLIDE_H + 0.03)), S_ALONG, S_OUT, (0, 0, 1), (SLIDE_W + 0.3, 0.05, 0.05), wood, cuts=1))
 parts.append(wc.lathe("sky", [(30.0, -25.0), (30.0, 30.0)], n=48, mat=wc.flat_mat("night", (0.02, 0.03, 0.22), emit=1.0)))  # the night beyond the arches: it takes the repaint's sky
 POOL = Vector((1.2, 1.2, 0.0))  # where the spotlight falls: in front of the slide, clear of the stairwell
@@ -216,12 +217,40 @@ sky_plate = wc.rows_fill(sky_plate, sky_keep, CUT / "repaint_towertop_sky_plate.
 wc.project_paint(sky, sky_plate, PM, K, cams, 0)
 wc.project_paint(room, room_paint, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q), 90)
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
+if KV.get("slide"):
+    # The slide's picture (scripts/slide.py: every word from code): a sheet just in front of the painted cloth that
+    # lets the cloth through, tinted by the picture, as a lantern's light falls on cloth: the cloth's own folds and
+    # brushwork stay, the book and the words darken it. flip=1 if the picture comes out mirrored.
+    sm = bpy.data.materials.new("slide_picture")
+    sm.use_nodes = True
+    nt_ = sm.node_tree
+    nt_.nodes.remove(nt_.nodes["Principled BSDF"])
+    ti, tb = nt_.nodes.new("ShaderNodeTexImage"), nt_.nodes.new("ShaderNodeBsdfTransparent")
+    ti.image, ti.extension = wc.load(ROOT / KV["slide"]), "EXTEND"
+    nt_.links.new(ti.outputs["Color"], tb.inputs["Color"])
+    nt_.links.new(tb.outputs["BSDF"], nt_.nodes["Material Output"].inputs["Surface"])
+    sv, sf, suv = SLIDE_GRID
+    if KV.get("flip", "0") == "1":
+        suv = [(1 - u_, v_) for u_, v_ in suv]
+    pic = wc.mesh_object("slide_picture", [tuple(v_) for v_ in sv], sf, suv, sm)
+    pic.visible_shadow = False
 if KV.get("fig"):  # a figure as a flat card in the spotlight's pool, facing the key camera (shots 47, 54)
     wc.figure("fig", ROOT / f"assets/gen/cutouts/{KV['fig']}.png", float(KV.get("fig_h", 2.3)), (POOL.x + float(KV.get("fig_x", 0.0)), POOL.y + float(KV.get("fig_y", 0.0)), 0.0), KEY_POS)
 if KV.get("cast") == "48":
-    # Shot 48: the Engineers with candles, in a row along each side wall, turned to the Founder in the pool. The cards
-    # are the candle cut-out with its painted paper rim and painted glow taken off (scripts/derim.py); each candle's
-    # light is a soft disc of added light at its flame (wc.glow).
+    # Shot 48: the Engineers with candles, in a row along each side wall, turned to the pool (the brief's shot is the
+    # rows alone: the Founder's raised arms are shot 54's). The cards are the candle cut-out with its painted paper rim
+    # and painted glow taken off (scripts/derim.py); each candle's light is a soft disc of added light at its flame
+    # (wc.glow). As they chant the cards rock a little from side to side about their feet, once to two pulses of
+    # the music (timing/map.json), each a shade out of step with the others (human interventions 33).
+    import json
+    tm = json.loads((ROOT / "timing/map.json").read_text())
+    f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == "48")["start_frame"]
+    beats = [p_ * tm["fps"] - f0 + 1 for p_ in tm["grid"]["pulses_edit_s"]]
+
+    def pulses(f):
+        n_ = int(np.searchsorted(beats, f, side="right")) - 1
+        return n_ + (f - beats[n_]) / (beats[n_ + 1] - beats[n_])
+    SWAY = math.radians(float(KV.get("sway", 1.4)))
     pic = wc.load(ROOT / "assets/gen/cutouts/fig_engineer_candle_bare.png")
     TALL, FLAME = 1.8, (float(KV.get("flame_x", 0.335)), float(KV.get("flame_z", 0.761)))  # the flame, as fractions of the card from its centre line and its foot
     wide = TALL * pic.size[0] / pic.size[1]
@@ -238,6 +267,12 @@ if KV.get("cast") == "48":
         for f in range(1, S.frame_end + 3, 3):
             g.scale = (float(KV.get("glow_r", 0.42)) * (1 + 0.1 * float(rng.uniform(-1, 1))),) * 3
             g.keyframe_insert("scale", frame=f)
+        bpy.context.view_layer.update()
+        g.parent, g.matrix_parent_inverse = ob, ob.matrix_world.inverted()  # the flame's light goes with the card
+        late = float(rng.uniform(-0.12, 0.12))
+        for f in range(1, S.frame_end + 1):
+            ob.rotation_euler.y = SWAY * math.sin(math.pi * (pulses(f) + late))  # in the card's own plane
+            ob.keyframe_insert("rotation_euler", frame=f)
 wc.paint_light()
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/towertop_paint.blend"))

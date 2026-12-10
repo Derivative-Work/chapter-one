@@ -6,6 +6,7 @@ Usage inside a set script:  from world_common import *  after parsing args with 
 """
 import json
 import math
+import types
 import sys
 from pathlib import Path
 
@@ -305,30 +306,39 @@ def glow(name, at, radius, colour=(1.0, 0.72, 0.32), strength=0.5, toward=(0, -1
     return ob
 
 
-def walker(name, stem, height, foot, toward, **kw):
-    """A walking figure: the poses of its walk (scripts/walk_cycle.py: assets/gen/cutouts/<stem>_walk.json), one flat
-    card each on one empty that stands, turns and moves as a single card does. `height` is the card height the
-    figure's first cut-out was given. Returns the empty and its cards; `step` shows one card at a frame."""
-    meta = json.loads((ROOT / f"assets/gen/cutouts/{stem}_walk.json").read_text())
+def walker(name, stem, height, foot, toward, gait="stride", **kw):
+    """A walking figure: the poses of one walk (scripts/walk_cycle.py: assets/gen/cutouts/<stem>_<gait>.json), one
+    flat card each on one empty that stands, turns and moves as a single card does. `height` is the card height the
+    figure's own cut-out was given. The empty is the ground under the figure's hip: each card hangs on it so that its
+    standing sole is on that ground. Returns a record: root, cards, n, and in metres advance and rise (what the hip
+    gains to a footfall) and plant (how far ahead of the hip the landing sole's middle is). `step` shows one card at a
+    frame and says how far the figure has come."""
+    meta = json.loads((ROOT / f"assets/gen/cutouts/{stem}_{gait}.json").read_text())
     root = bpy.data.objects.new(name, None)
     S.collection.objects.link(root)
+    (W, H), tall = meta["canvas"], height * meta["height_ratio"]
+    m = tall / H  # metres to a pixel
     cards = []
     for i, p in enumerate(meta["poses"]):
-        c = figure(f"{name}_pose{i + 1}", ROOT / p, height * meta["height_ratio"], (0, 0, 0), (0, -1, 0), **kw)
-        c.location, c.rotation_euler, c.parent = (0, 0, 0), (0, 0, 0), root
+        c = figure(f"{name}_pose{i}", ROOT / p, tall, (0, 0, 0), (0, -1, 0), **kw)
+        c.location, c.rotation_euler, c.parent = ((W / 2 - meta["origin_x"]) * m, -(H - meta["ground_y"][i]) * m, 0), (0, 0, 0), root
         cards.append(c)
     d = Vector(toward) - Vector(foot)
     root.location, root.rotation_euler = foot, (math.radians(90), 0, math.atan2(d.x, -d.y))
-    return root, cards
+    return types.SimpleNamespace(root=root, cards=cards, n=len(cards), advance=meta["advance_px"] * m,
+                                 rise=meta["rise_px"] * m, plant=meta["plant_px"] * m)
 
 
-def step(cards, frame, steps):
-    """Show the pose for `steps` footfalls walked (a fraction between footfalls): strides on the footfalls, the
-    passing poses between them, round the whole walk every two steps."""
-    i = int(math.floor(2 * steps + 0.5)) % len(cards)
-    for j, c in enumerate(cards):
-        c.hide_render = c.hide_viewport = j != i
+def step(walk, frame, steps):
+    """Show the pose for `steps` footfalls walked (a fraction between footfalls): pose 0 on a footfall, half the
+    poses to each step. Returns the footfalls the shown pose stands for (steps, in halves, quarters... of a step):
+    a card moved on by that many advances, and not by `steps`, keeps its standing foot where it is on the ground
+    while the pose holds (human interventions 33; decisions 33)."""
+    k = int(math.floor(walk.n / 2 * steps + 0.5))
+    for j, c in enumerate(walk.cards):
+        c.hide_render = c.hide_viewport = j != k % walk.n
         c.keyframe_insert("hide_render", frame=frame)
+    return k / (walk.n / 2)
 
 
 def grid_plane(name, w, h, nx, ny, mat):
