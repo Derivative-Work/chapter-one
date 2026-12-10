@@ -834,3 +834,19 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   The painted branches were dry-run with the plain plates as paint (`strokes=0`): all four moves stay inside their
   key frames; the mirror walk was shortened to 2.2 m (near mirrors smear when approached) and the vault push to 1.8 m.
 
+## 47. 2026-12-09 — M4: the figure cards cut out of their grounds (CPU)
+
+- **Why:** figures are flat cards (brief; CLAUDE.md): each picked figure painting becomes a card with its own edge.
+- **Run:** for each of the thirteen picks in `config/picks.json` (`fig_author`, `fig_author_bust`, `fig_author_hand`,
+  `fig_founder`, `fig_founder_arms`, `fig_founder_bust`, `fig_founder_hand`, `fig_engineer`, `fig_engineer_shout`,
+  `fig_engineer_salute`, `fig_engineer_candle`, `fig_hire`, `prop_synth`):
+  `.venv/bin/python -I scripts/cutouts.py assets/gen/stills/<item>/<pick>.png <item> [tolerance] [soft=1]`
+  → `assets/gen/cutouts/<item>.png`. Tolerance 28 by default; 46 for `fig_author_bust`, `fig_author_hand`,
+  `fig_founder_arms`, `fig_hire`, `fig_engineer_candle`, `fig_founder_bust` (pieces of the ground were kept at 28);
+  46 with `soft=1` for the two walking figures `fig_engineer` and `fig_founder`.
+- **Changed:** `scripts/cutouts.py` gains `soft=1`: both walking takes have a soft shadow painted round the figure,
+  which a tolerance from the ground's colour kept as a pale blob; pale, unsaturated, smooth pixels joined to the
+  ground are now taken with it, up to the figure's edge.
+- **Looked at** on a violet ground: all thirteen are clean to their painted edge. `fig_engineer_candle` keeps the
+  candle's painted glow (it is part of the card). Hoods are empty or in shadow on every card: no face.
+

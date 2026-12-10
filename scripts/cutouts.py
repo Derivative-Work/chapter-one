@@ -4,7 +4,9 @@ The 'paper' style in config/stills.json prompts the object alone on a flat pale 
 from the corners and edges (tolerance on the distance from each start's colour), only the largest connected piece is
 kept, the mask is eroded a pixel and feathered,
 and the result is cropped to the object with a margin. No model: the edge is the painting's own.
-Usage: .venv/bin/python -I scripts/cutouts.py <in.png> <name> [tolerance=28]
+With soft=1 the ground also takes the soft shadow some takes paint round a figure: pale, unsaturated, smooth pixels
+joined to the ground already found (the figure's own pale cloth is cut off from it by the figure's edge).
+Usage: .venv/bin/python -I scripts/cutouts.py <in.png> <name> [tolerance=28] [soft=1]
 """
 import sys
 from pathlib import Path
@@ -15,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 src, name = Path(sys.argv[1]), sys.argv[2]
 tol = int(sys.argv[3]) if len(sys.argv) > 3 else 28
+SOFT = "soft=1" in sys.argv[4:]
 im = Image.open(src).convert("RGB")
 w, h = im.size
 work = im.copy()
@@ -23,6 +26,14 @@ for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (0, h //
     ImageDraw.floodfill(work, xy, KEY, thresh=tol)
 a = np.array(work)
 mask = ~((a[..., 0] == 255) & (a[..., 1] == 0) & (a[..., 2] == 255))
+if SOFT:
+    f = np.asarray(im).astype(float)
+    grey = ndimage.gaussian_filter(f.mean(-1), 1.5)
+    slope = np.hypot(ndimage.sobel(grey, 0), ndimage.sobel(grey, 1)) / 8
+    pale = (f.min(-1) > 178) & (f.max(-1) - f.min(-1) < 26)
+    ground = ndimage.binary_propagation(~mask, mask=~mask | (pale & (slope < 2.2)))
+    ground = ndimage.binary_dilation(ground, iterations=5, mask=~mask | pale)  # up to the figure's edge
+    mask = ~ground
 lab, n = ndimage.label(mask)  # keep the object: the largest connected piece, with its holes filled
 mask = ndimage.binary_fill_holes(lab == (1 + int(np.argmax(ndimage.sum(mask, lab, range(1, n + 1))))))
 m = Image.fromarray((mask * 255).astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
