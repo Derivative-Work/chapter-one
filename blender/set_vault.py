@@ -48,14 +48,20 @@ parts["room"] += [wall("floor", (-W / 2, -D / 2 - 2, 0), (W, 0, 0), (0, D + 2, 0
                   wall("wall_right", (W / 2, -D / 2 - 2, 0), (0, D + 2, 0), (0, 0, H), 56, 14, stone_d)]
 
 # ---- pillars with caps, and the lintels they carry ----
-PX, PY = (-3.0, 3.0), (-0.2, 2.5)
-for ix, x in enumerate(PX):
-    for iy, y in enumerate(PY):
-        parts["pillars"].append(wc.obox(f"pillar_{ix}{iy}", (x, y, (H - 0.5) / 2), X, Y, Z, (0.62, 0.62, H - 0.5), stone, cuts=3))
-        parts["pillars"].append(wc.obox(f"cap_{ix}{iy}", (x, y, H - 0.58), X, Y, Z, (0.84, 0.84, 0.16), stone, cuts=1))
-    parts["pillars"].append(wc.obox(f"lintel_long_{ix}", (x, (PY[0] + PY[-1]) / 2, H - 0.25), X, Y, Z, (0.6, PY[-1] - PY[0] + 1.6, 0.5), stone, cuts=3))
-for iy, y in enumerate(PY):
-    parts["pillars"].append(wc.obox(f"lintel_cross_{iy}", (0, y, H - 0.22), X, Y, Z, (W, 0.5, 0.44), stone, cuts=3))
+# Fitted to the picked repaint (repaint_vault_s1108), not to the first build (CLAUDE.md: geometry follows the picture):
+# its pillars are slimmer and stand farther from the camera, the far pair a little closer together than the near pair,
+# so each long lintel runs slightly inward. Read off the repaint's pillar edges and cap heights from the key camera.
+PS = 0.47  # a pillar's side
+PILLARS = {(-1, 0): (-3.40, 0.69), (1, 0): (3.40, 0.69), (-1, 1): (-3.13, 3.24), (1, 1): (3.13, 3.24)}
+for (sx, iy), (x, y) in PILLARS.items():
+    parts["pillars"].append(wc.obox(f"pillar_{sx}{iy}", (x, y, (H - 0.5) / 2), X, Y, Z, (PS, PS, H - 0.5), stone, cuts=3))
+    parts["pillars"].append(wc.obox(f"cap_{sx}{iy}", (x, y, H - 0.58), X, Y, Z, (PS + 0.22, PS + 0.22, 0.16), stone, cuts=1))
+for sx in (-1, 1):
+    near, far = Vector((*PILLARS[(sx, 0)], H - 0.25)), Vector((*PILLARS[(sx, 1)], H - 0.25))
+    along = (far - near).normalized()
+    parts["pillars"].append(wc.obox(f"lintel_long_{sx}", (near + far) / 2, along.cross(Z), along, Z, (PS, (far - near).length + 1.6, 0.5), stone, cuts=3))
+for iy in (0, 1):
+    parts["pillars"].append(wc.obox(f"lintel_cross_{iy}", (0, PILLARS[(1, iy)][1], H - 0.22), X, Y, Z, (W, 0.5, 0.44), stone, cuts=3))
 
 # ---- the door: a round iron leaf proud of the wall, in a ring of stones, with two hinge straps and a bar ----
 YD = D / 2
@@ -77,10 +83,15 @@ b.rotation_euler, b.location = (math.radians(90), 0, 0), (0, YD - 0.24, DOOR_Z)
 
 # ---- the gold: two mounds either side of the path, higher toward the side walls ----
 def heap(x, y):
-    side = np.clip((np.abs(x) - 0.9) / 3.2, 0, 1)  # nothing on the path; rising toward the walls
-    lumps = 0.55 * np.exp(-((np.abs(x) - 3.6) ** 2 + (y + 0.2) ** 2) / 3.0) + 0.6 * np.exp(-((np.abs(x) - 2.4) ** 2 + (y - 3.4) ** 2) / 2.0) + 0.35 * np.exp(-((np.abs(x) - 4.4) ** 2 + (y + 3.0) ** 2) / 4.0)
-    ripple = 0.05 * np.sin(x * 3.1 + y * 1.7) * np.cos(y * 2.3 - x * 0.9)
-    return (side ** 1.4) * (0.75 + lumps + 0.12 * np.sin(y * 0.8 + np.sign(x))) + ripple * side
+    """The gold's height. Read off the picked repaint's gold line from the key camera: against the back wall it stands
+    0.6 m high 1.9 m from the path's middle, 0.85 m at 2.3 m and about 1.25 m from 2.9 m out to the corners and along
+    the side walls; half a metre at the near pillars' feet; a low spread of coins nearer still."""
+    ax = np.abs(x)
+    sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    back = 1.25 * sm((ax - 1.2) / 1.7)
+    toward = sm((y + 1.2) / 3.6)
+    ripple = 0.04 * np.sin(x * 3.1 + y * 1.7) * np.cos(y * 2.3 - x * 0.9) * sm((ax - 1.2) / 1.0)
+    return back * toward + 0.25 * sm((ax - 1.0) / 1.5) * (1 - toward) + ripple
 
 
 for sgn, nm in ((-1, "left"), (1, "right")):
@@ -90,9 +101,9 @@ for sgn, nm in ((-1, "left"), (1, "right")):
                                   [(j * 61 + i, j * 61 + i + 1, (j + 1) * 61 + i + 1, (j + 1) * 61 + i) for j in range(140) for i in range(60)], gold))
 
 # ---- the lantern on its chain ----
-LAMP = Vector((0.0, 0.6, H - 0.6))
+LAMP = Vector((0.05, -0.2, 2.85))  # where the repaint hangs it: nearer the camera than the near cross lintel, close under the ceiling
 parts["lamp"] += [wc.lathe("lantern", [(0.02, -0.26), (0.13, -0.22), (0.15, 0.1), (0.1, 0.2), (0.03, 0.27)], n=8, centre=(LAMP.x, LAMP.y), mat=brass),
-                  wc.obox("chain", (LAMP.x, LAMP.y, H - 0.22), X, Y, Z, (0.025, 0.025, 0.44), iron, cuts=1)]
+                  wc.obox("chain", (LAMP.x, LAMP.y, (H + LAMP.z + 0.27) / 2), X, Y, Z, (0.025, 0.025, H - LAMP.z - 0.27), iron, cuts=1)]
 parts["lamp"][0].location.z = LAMP.z
 
 # ---- camera: the painting's view down the path to the door (shot 28), from a little above eye height ----
@@ -124,6 +135,8 @@ if PLATE:
 
 
 # ---- the painted set (decisions 24): the repaint projected from the key camera; the move is a push down the path to the door ----
+# No clean plate by default: the one made (repaint_vault_clean) paints lower heaps than the repaint, so heap geometry in
+# front of a pillar's foot took its wall colour. The gaps behind the pillars are filled from their rims in the repaint.
 END_POS, END_AIM = Vector((0.0, -1.6, 1.5)), Vector((0, 4, 1.5))
 cam.data.lens = SHOT_LENS
 cams = [PM] + wc.push_move(cam, KEY_POS, KEY_AIM, END_POS, END_AIM, S.frame_end)
@@ -132,7 +145,8 @@ paint = wc.load(ROOT / PAINT)
 front = wc.joined("pillars", parts["pillars"] + parts["lamp"], cuts=1)
 gold_ob = wc.joined("gold", parts["gold"], cuts=0)
 room = wc.joined("room", parts["room"] + parts["door"], cuts=0)
-front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, ROOT / "assets/gen/cutouts/repaint_vault_room_plate.png", seamless=True)
+front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, ROOT / "assets/gen/cutouts/repaint_vault_room_plate.png", seamless=True,
+                                    hiders=[gold_ob])  # the heaps bury the pillars' feet: the coins painted there are the heaps', not a hole to fill
 wc.project_paint(room, plate, PM, K, cams, *wc.px_stroke(6.0, K, 1536, q=Q), 90)
 wc.project_paint(gold_ob, plate, PM, K, cams, *wc.px_stroke(4.5, K, 1536, 4.5, 14.0, q=Q), 92)  # short strokes: coins, not streaks
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(4.0, K, 1536, q=Q), 91, facing=True)

@@ -1,0 +1,139 @@
+{
+ "z_sill": 0.783,
+ "openings": [
+  {
+   "centre": 6.768,
+   "half": 6.335,
+   "spring": 2.142,
+   "rise": 0.894
+  },
+  {
+   "centre": 24.146,
+   "half": 7.479,
+   "spring": 2.11,
+   "rise": 1.067
+  },
+  {
+   "centre": 44.821,
+   "half": 8.123,
+   "spring": 2.057,
+   "rise": 1.074
+  },
+  {
+   "centre": 67.7,
+   "half": 9.5,
+   "spring": 2.119,
+   "rise": 1.0,
+   "hidden": true
+  },
+  {
+   "centre": 93.7,
+   "half": 9.5,
+   "spring": 2.119,
+   "rise": 1.0,
+   "hidden": true
+  },
+  {
+   "centre": 117.273,
+   "half": 7.322,
+   "spring": 2.083,
+   "rise": 1.106
+  },
+  {
+   "centre": 137.155,
+   "half": 6.575,
+   "spring": 2.128,
+   "rise": 1.095
+  },
+  {
+   "centre": 154.325,
+   "half": 5.527,
+   "spring": 2.247,
+   "rise": 0.861
+  },
+  {
+   "centre": 170.61,
+   "half": 5.549,
+   "spring": 2.403,
+   "rise": 0.853
+  },
+  {
+   "centre": 188.648,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 206.686,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 224.723,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 242.761,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 260.799,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 278.837,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 296.875,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 314.912,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 332.95,
+   "half": 6.455,
+   "spring": 2.119,
+   "rise": 1.0,
+   "unseen": true
+  },
+  {
+   "centre": 350.988,
+   "half": 5.791,
+   "spring": 2.101,
+   "rise": 0.931
+  }
+ ],
+ "slide": {
+  "angle": 80.747,
+  "d": 3.2,
+  "w": 2.67,
+  "z": 0.936,
+  "h": 1.983
+ },
+ "_doc": "The tower-top's arcade and slide as the picked repaint paints them (scripts/fit_arcade.py). openings: each one's centre and half-width in degrees round the wall, the height its arch springs at, and its rise as a share of a half-round arch. slide: the cloth's plane is square to the radius at angle (degrees), d metres from the axis; its width, foot height and height in metres.",
+ "source": "assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png"
+}

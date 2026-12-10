@@ -369,6 +369,107 @@ def key_mask(obs, pm, k, mw, mh, hiders=()):
     return np.isfinite(near).astype(np.float32)
 
 
+def backdrop(img, pm, k, radius=1500.0):
+    """A sphere round the key camera carrying its picture: wherever a move finds a gap in the set (past a relief's
+    edge, between two of its bands), it shows the picture's own pixel there and not the blank world."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=48, radius=radius)
+    me = bpy.data.meshes.new("backdrop")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("backdrop", me)
+    S.collection.objects.link(ob)
+    ob.location = pm.translation
+    bpy.context.view_layer.update()
+    project_paint(ob, img, pm, k, [pm], 0)
+    return ob
+
+
+def _openings_fill(arr, keep, head=60, least=0.002, inset=3):
+    """rows_fill's arithmetic: arr h x w x 3, keep h x w of 0 and 1; the filled picture."""
+    hh, ww = arr.shape[:2]
+    kp, parent, runs, prev = keep > 0.5, [], [], []
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for y in range(hh):  # the kept patches, one per opening: runs of kept pixels joined row to row
+        idx, cur = np.where(kp[y])[0], []
+        if len(idx):
+            br = np.where(np.diff(idx) > 1)[0]
+            for s, e in zip(np.r_[idx[0], idx[br + 1]], np.r_[idx[br], idx[-1]]):
+                i = len(parent)
+                parent.append(i)
+                for ps, pe, pi in prev:
+                    if ps <= e and pe >= s:
+                        parent[find(pi)] = find(i)
+                cur.append((s, e, i))
+                runs.append((y, s, e, i))
+        prev = cur
+    comps = {}
+    for y, s, e, i in runs:
+        comps.setdefault(find(i), []).append((y, s, e))
+    X, Y = np.meshgrid(np.arange(ww), np.arange(hh))
+    best, out, flat = np.full((hh, ww), 1e9, np.float32), arr.copy(), np.zeros((hh, ww), bool)
+    fold = lambda k, n: np.where(k % (2 * n) < n, k % (2 * n), 2 * n - 1 - k % (2 * n))  # back and forth across n pixels
+    for rs in comps.values():
+        if sum(e - s + 1 for _y, s, e in rs) < least * hh * ww:  # a sliver is no opening
+            continue
+        m = np.zeros((hh, ww), bool)
+        for y, s, e in rs:
+            m[y, s:e + 1] = True
+        ysel, xsel = np.where(m.any(1))[0], np.where(m.any(0))[0]
+        t, b, x0, x1 = ysel[0], ysel[-1], xsel[0], xsel[-1]
+        rs_, re_ = np.zeros(hh, int), -np.ones(hh, int)
+        for y, s, e in rs:  # each row's longest run: an ear a capital leaves beside it is not the opening
+            if e - s > re_[y] - rs_[y]:
+                rs_[y], re_[y] = s, e
+        thin = re_ - rs_ > 6 * inset
+        rs_, re_ = np.where(thin, rs_ + inset, rs_), np.where(thin, re_ - inset, re_)  # and not its very rim, where the paint mixes with the jamb's
+        wide = np.where((re_ - rs_)[t:b + 1] >= 0.7 * (re_ - rs_)[t:b + 1].max())[0] + t  # its rows of full width: not the arch's head
+        d = np.hypot(np.maximum(np.maximum(x0 - X, X - x1), 0), np.maximum(np.maximum(t - Y, Y - b), 0))
+        take = (d < best) & ~kp
+        xa, xb = int(np.median(rs_[wide])), int(np.median(re_[wide]))  # its sides, without the ears a capital leaves
+        inx = (X >= xa) & (X <= xb) & m.any(0)[None]
+        # beside the opening: its own row, mirrored about its edge
+        yb = max(wide[-1] - 2 * inset, wide[0])  # its lowest full row, clear of the sill's own line
+        yy = np.clip(Y, wide[0], yb)
+        s_, e_ = rs_[yy], re_[yy]
+        sx = np.where(X < s_, s_ + fold(s_ - X - 1, e_ - s_ + 1), np.where(X > e_, e_ - fold(X - e_ - 1, e_ - s_ + 1), X))
+        sy = yy
+        # above and in its notches: its own column, the head's stars mirrored. Below: the haze of its lowest full row
+        ms = np.where(m, Y, -1)
+        above = np.maximum.accumulate(ms, 0)  # the nearest kept row at or above
+        below = np.minimum.accumulate(np.where(m, Y, 10 ** 9)[::-1], 0)[::-1]  # and at or below
+        ct, cb = np.where(m.any(0), m.argmax(0), 0), np.where(m.any(0), hh - 1 - m[::-1].argmax(0), 0)
+        span = np.maximum(np.minimum(head, cb - ct + 1 - inset), 1)[None]
+        col = np.where(above < 0, np.minimum(ct[None] + inset, cb[None]) + fold(ct[None] - Y - 1, span), np.where(Y - above <= below - Y, above, below))
+        under = inx & (below > hh) & (above >= 0)
+        sy = np.where(under, yb, np.where(inx, col, sy))
+        sx = np.where(under, np.clip(X, rs_[yb], re_[yb]), np.where(inx, X, sx))
+        out[take] = arr[sy[take], sx[take]]
+        flat[take] = ((inx & (above >= 0)) | (~inx & (Y != yy)))[take]  # carried straight up or down: evened sideways below
+        best[take] = d[take]
+    even = np.stack([_soft(out[..., c], 6, 2) for c in range(3)], -1)
+    out = np.where(flat[..., None], even, out)
+    w = _soft(keep.astype(np.float32), 2, 2)[..., None]
+    return arr * w + out * (1 - w)
+
+
+def rows_fill(img, keep, path):
+    """A far backdrop seen through openings (a sky through arches): what lies outside keep (h x w, 1 where the picture
+    surely shows the backdrop) is filled opening by opening, each pixel from the kept patch nearest to it. Beside an
+    opening: that opening's own row, mirrored about its edge, so its sky carries on, grain and all, behind what stood
+    there. Above it: its own column's head, mirrored. Below it and in its notches: its own column, carried straight
+    on. A fill from the rim, one colour per row, or each run's mean left a smooth patch behind every column as the
+    camera moved (the painter shades and speckles each opening's sky on its own, pale at its own sill); runs fetched
+    from far along a row left zigzags. Returns the image saved at path."""
+    return _save(_openings_fill(pixels(img)[..., :3].copy(), keep), path)
+
+
 def _save(arr, path):
     """Write h x w x 3 or 4 floats (row 0 at the top) as a PNG and return the image."""
     hh, ww = arr.shape[:2]
@@ -442,7 +543,10 @@ def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, ban
         d_ob, d_bg = np.linalg.norm(Pb - ob_est, axis=-1), np.linalg.norm(Pb - _soft(bg, 1), axis=-1)
         if has_clean:  # the clean plate says what the background looks like right here
             c_in = mask * zone * (d_bg < 0.14) * (d_ob > d_bg + 0.08)
-            c_out = (1 - mask) * _dilate(mask, 3 * bh) * (d_bg > 0.20)  # further out too: what differs from the clean plate and joins the object is the object's (a bracket's end, a finial)
+            # further out too: what differs from the clean plate, joins the object and is nearer its colours than the
+            # plate's is the object's (a bracket's end, a finial). Nearer its colours: a clean plate also differs where
+            # it simply painted the background otherwise (the vault's heaps), and that is not the object's paint.
+            c_out = (1 - mask) * _dilate(mask, 3 * bh) * (d_bg > 0.20) * (d_ob < d_bg)
         else:
             c_in = mask * zone * (d_bg < 0.12) * (d_ob > d_bg + 0.10)
             c_out = (1 - mask) * zone * (d_ob < 0.12) * (d_bg > d_ob + 0.10)

@@ -67,6 +67,10 @@ for sgn, nm in ((-1, "left"), (1, "right")):
     for b in range(N_BAY + 1):
         parts["hall"].append(wc.obox(f"pilaster_{nm}_{b}", (sgn * (HW - 0.07), Y0 + BAY * b, Z_SPRING / 2), X, Y, Z, (0.14, 0.34, Z_SPRING), chrome, cuts=2))
 
+    # the recesses' arches rise past the wall's top: a board over the wall's thickness closes them (without it the
+    # white world showed through above every mirror)
+    parts["hall"].append(wc.obox(f"wall_cap_{nm}", (sgn * (HW + 0.11), (Y0 - 3 + Y1) / 2, Z_SPRING + 0.01), X, Y, Z, (0.26, Y1 - Y0 + 3, 0.02), white, cuts=2))
+
 # ---- the vault: a half barrel with a rib over every pilaster ----
 NV, NY = 36, 64
 verts = [(HW * math.cos(math.pi * i / NV), Y0 - 3 + (Y1 - Y0 + 3) * j / NY, Z_SPRING + HW * 0.8 * math.sin(math.pi * i / NV)) for j in range(NY + 1) for i in range(NV + 1)]
@@ -85,7 +89,7 @@ for b in range(N_BAY + 1):
     parts["hall"].append(wc.solid(f"rib_{b}", rv, rf, chrome))
 
 # ---- the end wall, its window, and the burning valley behind it ----
-W_HALF, W_SILL, W_SPRING = 1.25, 0.55, 3.3
+W_HALF, W_SILL, W_SPRING = 1.5, 0.55, 3.7  # as wide and as tall as the picked repaint paints it (repaint_mirror_s1108)
 end = cut_wall("wall_end", (-HW, Y1, 0), (2 * HW, 0, 0), (0, 0, Z_SPRING + HW * 0.8), 120, 120, white,
                lambda s, z: arch(s, z, HW, W_HALF, W_SILL, W_SPRING) or (z > Z_SPRING and ((s - HW) / HW) ** 2 + ((z - Z_SPRING) / (HW * 0.8)) ** 2 > 1))
 sol = end.modifiers.new("depth", "SOLIDIFY")

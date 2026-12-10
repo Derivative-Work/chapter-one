@@ -178,13 +178,13 @@ def look(pos, aim):
 if SHOT == "6":
     # ---- shot 6: the tower from below, painted clouds racing through the sky (76 frames) ----
     # The key camera stands on the lawn and looks up the shaft on a 14 mm lens; the shot is 18 mm and creeps toward the
-    # tower's foot, inside the key frame. The clouds are cut-out cards between the tower and the far sky, each stroked,
-    # crossing at their own distances.
+    # tower's foot, inside the key frame. The clouds are painted cards between the tower and the far sky, crossing at
+    # their own distances.
     S.frame_end = N6 = int(KV.get("n", 76))
     for o in fg_parts + [orb]:
         bpy.data.objects.remove(o)
-    KEY_POS, KEY_AIM, KEY_LENS, SHOT_LENS = Vector((-10.0, -22.0, 0.6)), Vector((0.0, 0, 13.5)), 16, 20  # 24 m out, among the treetops under the lawn: far enough for the roof's point to clear its eaves
-    END_POS = KEY_POS.lerp(Vector((0, 0, 3.0)), 0.07)
+    KEY_POS, KEY_AIM, KEY_LENS, SHOT_LENS = Vector((-10.0, -22.0, 0.6)), Vector((0.0, 0, 13.5)), 16, 21  # 24 m out, among the treetops under the lawn: far enough for the roof's point to clear its eaves
+    END_POS = KEY_POS.lerp(Vector((0, 0, 3.0)), 0.05)  # a short creep on a 21 mm lens: farther or wider, the treetops under the camera slid in from beyond the key frame's corner
     cam.location, cam.rotation_euler, cam.data.lens = KEY_POS, look(KEY_POS, KEY_AIM), KEY_LENS
     PM6, K6, ASP = wc.cam_matrices(cam, [1])[0], KEY_LENS / cam.data.sensor_width, 16 / 9
     if PLATE:
@@ -210,9 +210,12 @@ if SHOT == "6":
     lands = wc.relief("land", land, PM6, K6, ASP, n=int(KV.get("grid", 360)))
     front, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [tower], PM6, K6, ROOT / "assets/gen/cutouts/ext_shot6_land_plate.png", seamless=True, hiders=[lands[k_] for k_ in ("0", "1") if k_ in lands])
     wc.project_paint(tower, front, PM6, K6, cams, *stroke_at(27.0, 3.0, 14.0, K6, 1536), 60, facing=True)
-    for n_, (key, dist) in enumerate({"0": 6.0, "1": 26.0, "2": 61.0, "3": 250.0, "skirt": 0}.items()):
+    # the nearest ground is left unstroked: as the camera creeps forward its corner slides in from beyond the key
+    # frame's edge, where strokes find no paint and came out white
+    for n_, (key, dist) in enumerate({"0": 0, "1": 26.0, "2": 61.0, "3": 250.0, "skirt": 0}.items()):
         if key in lands:
             wc.project_paint(lands[key], plate, PM6, K6, cams, *(stroke_at(dist, 5.2, 23.5, K6, 1536) if dist else (0, 0, 0)), 61 + n_)
+    wc.backdrop(plate, PM6, K6)  # behind everything: the relief has gaps past its near treetops, and the creep looked through one
     # the clouds: each card faces the key camera and slides across the picture, the near ones faster
     import random
     rng = random.Random(wc.SEED + 6)
@@ -221,20 +224,25 @@ if SHOT == "6":
     for i in range(int(KV.get("clouds", 7)) if sprites else 0):
         img = wc.load(sprites[i % len(sprites)])
         dist = 110 + 22 * i + rng.uniform(-8, 8)
-        width = dist * rng.uniform(0.9, 1.5)
-        card, height = wc.cutout_card(f"cloud_{i}", img, width, wc.image_mat(f"cloud_{i}", img), n=90)
+        width = dist * rng.uniform(0.7, 1.1)
+        height = width * img.size[1] / img.size[0]
+        # A whole card with the painting's own soft edge (its alpha), unstroked: strokes on a cut card broke the
+        # clouds into flecks and took black from the transparent pixels round them (production log 50).
+        mat = wc.image_mat(f"cloud_{i}", img, alpha=True, emit=1.0)
+        bsdf = mat.node_tree.nodes["Principled BSDF"]
+        mat.node_tree.links.remove(bsdf.inputs["Base Color"].links[0])
+        bsdf.inputs["Base Color"].default_value = (0, 0, 0, 1)
+        card = wc.grid_plane(f"cloud_{i}", width, height, 2, 2, mat)
         if i % 2:
             card.scale.x = -1
         card.rotation_euler = PM6.to_euler()
-        v = rng.uniform(-0.42, 0.42)  # where it crosses: a fraction of the key frame's height from its middle
         span = dist / K6  # the key frame's width at this distance
+        v = rng.uniform(0.06, 0.40)  # where it crosses, as a fraction of the key frame's height above its middle: in the sky, clear of the trees and the hill
         centre = PM6.translation + fwd * dist + up * (v * span / ASP - height / 2)
         phase, travel = rng.uniform(-0.3, 0.3), 0.75 * (170 / dist)  # the fraction of the picture's width it crosses in the shot
         for f, t in ((1 - 3 * N6, -3.5), (4 * N6, 3.5)):  # keys far outside the shot: the speed inside it is even
             card.location = centre + right * span * (phase + travel * t)
             card.keyframe_insert("location", frame=f)
-        wc.strokes(card, image=img, density=stroke_at(dist, 6, 28, K6, 1536)[0], length=stroke_at(dist, 6, 28, K6, 1536)[1], width=stroke_at(dist, 6, 28, K6, 1536)[2],
-                   seed=70 + i, flow=wc.grain(card, "x", n=7), hide_surface=True)
     wc.paint_light()
     wc.render_setup(KV)
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/exterior_shot6.blend"))

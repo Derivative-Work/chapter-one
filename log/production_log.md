@@ -897,7 +897,7 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   `scripts/capped.sh 16 blender -b --python blender/set_exterior.py -- still paint=<cover> clean=<cover clean 1108> strokes=0 res=1440x1440 lens=35 spp=16 frames=150 hide=none|tower tag=srcB_none|srcB_tower`;
   repaint `scripts/comfy_batch.sh m4_sets_d '<stills.py --stage ext_b>' '<--stage ext_s6>'` (lowest RAM available
   29.2 GB, peak VRAM 30.5 GB); each take overlaid on `plate key=150` (`renders/m4/exterior/plate150_f0150.png`):
-  **1108** (both follow the built hips; 1109's right eave is a little short);
+  **1108** (both takes follow the built hips and outline; the first was taken);
   `.venv/bin/python -I scripts/match_plate.py assets/gen/stills/repaint_ext_b/repaint_ext_b_s1108.png renders/m4/exterior/srcB_none_f0150.png assets/gen/cutouts/repaint_ext_b_matched.png`.
 - **Key frame C (frame 370):** sources from phase B
   (`still key=150 paint=assets/gen/cutouts/repaint_ext_b_matched.png clean=renders/m4/exterior/srcB_tower_f0150.png … frames=370 hide=none|tower tag=srcC_none|srcC_tower`);
@@ -912,9 +912,9 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   `review/m4/ext_s34_move.mp4`, `review/m4/ext_s34_move.jpg`.
 - **Paint fit** (background paint on the object / object paint on the background, as shares): key 0 6.2 % / 8.4 %,
   key 150 5.6 % / 9.5 %, key 370 3.8 % / 15.2 %. The fit pictures show thin bands along the outlines on keys 0 and
-  150. On key 370 the large marked patches are sky beside the upper roof where the clean plate (rendered from phase
-  B, which ran out of painted sky at the cover's top edge) is paler than the repaint: marked, replaced by the matched
-  plate, not visible in the frames.
+  150. On key 370 the large marked patches are sky beside the upper roof, not roof paint; the likely cause
+  (not tested) is that the clean plate, rendered from phase B, runs out of painted sky at the cover's top edge and
+  is paler there than the repaint. That sky is replaced by the matched plate; frames 450, 520 and 588 show no patch.
 - **Looked at** (frames 1, 160, 300, 385, 450, 520, 588): three roof faces meeting at two hips in every phase, tiles
   and hips in register across both dissolves, no sky on the roof, no roof on the sky. The bells appear with phase C.
 - **Other takes of batch e, f:** `repaint_vault_clean` **1109** (1108 kept the pillars); `repaint_door_shut` and
@@ -923,3 +923,50 @@ contact sheets. Its notes are in `scratch/m2_remotion_notes.md`; the choices are
   and with key frame C as the look reference; three takes each.
 - **Sent to the human:** the move, its sheet and the roof fit picture.
 
+
+## 50. 2026-12-09 — M4: the vault, the tower-top and the mirror-world refitted to their repaints; shot 6, and the four moves rendered (GPU, 2–5 min each)
+
+The rule from the roof (human interventions 29: fit the geometry to the picked picture) applied to the other painted
+sets. A repaint of a plain, untextured render moves things more than a repaint of a painted source does, so each
+set's build was overlaid on its picked take and refitted where the two disagreed (decisions 28). No ComfyUI batch in
+this step; one Blender at a time, each under `scripts/capped.sh 20`.
+
+- **Shot 6 (the tower from below), `repaint_ext_s6_s1109`:**
+  `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16 tag=s6 > log/render_logs/ext_s6.log`
+  (peak RSS 7.7 GB) → `renders/m4/exterior/s6_0001…0076.png`. Changes on the way: the clouds are whole soft cards
+  kept to the sky, unstroked (as strokes on cut cards they broke into flecks, and one crossed the trees); the key
+  lens 16 mm and the shot's 21 mm with a shorter creep; the nearest land band unstroked; a white jagged patch at the
+  lower left was a gap in the relief showing the white world, closed by `world_common.backdrop` (the key picture on
+  a sphere round the key camera). Paint fit 1.89 % / 2.95 %.
+- **The tower-top, `repaint_towertop_s1108`:** the take paints eight openings of unequal width and height and a
+  wider, lower slide than built.
+  `.venv/bin/python -I scripts/fit_arcade.py assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png review/m4/towertop_arcade_fit.jpg`
+  fits each painted opening on its own (centre, half-width, spring, rise) and the slide → `config/towertop_fit.json`:
+  of the pixels painted as open sky (every third pixel), 14,475 of 19,050 disagreed with the first build and 1,733
+  of 19,042 disagree with the fitted one; sill 0.783 m; slide at 80.7°, 2.67 m wide, 1.98 m high. The sky test takes
+  blue with no more red than green, so the violet of shadowed stone is not counted as night.
+  `scripts/capped.sh 20 blender -b --python blender/set_towertop.py -- anim paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png q=0.85 res=960x540 spp=16 tag=p > log/render_logs/towertop_p.log`
+  (peak RSS 10.1 GB) → `renders/m4/towertop/p_0001…0120.png`. Paint fit: room 8.52 % / 6.15 %, sky 0.36 % / 0.38 %.
+  The sky hidden behind the columns is filled opening by opening (`world_common.rows_fill`, decisions 28); bare test
+  stills with `still … strokes=0 spp=8 frames=1,60,120 tag=t` (`log/render_logs/towertop_t.log`), check picture
+  `assets/gen/cutouts/repaint_towertop_sky_keep.png`.
+- **The vault, `repaint_vault_s1108`:** the take moves the four pillars and the lantern and paints lower heaps. The
+  pillars, lintels, lantern and heaps were refitted to it by overlay (`blender/set_vault.py`: `PILLARS`, `LAMP`,
+  `heap`). The clean plate `repaint_vault_clean_s1109` is not used (it paints different heaps; decisions 28); the
+  heaps are passed to `layers` as hiders, so the coins painted over a pillar's buried foot stay the heaps'.
+  `scripts/capped.sh 20 blender -b --python blender/set_vault.py -- anim paint=assets/gen/stills/repaint_vault/repaint_vault_s1108.png q=0.85 res=960x540 spp=16 tag=p > log/render_logs/vault_p.log`
+  (peak RSS 7.4 GB) → `renders/m4/vault/p_0001…0120.png`. Paint fit 6.91 % / 4.11 % (with the clean plate: 20–42 %).
+- **The mirror-world, `repaint_mirror_s1108`:** boards close the recess arches where they rise past the wall top
+  (white wedges of the world showed through); the end window widened and raised to the painted one.
+  `scripts/capped.sh 20 blender -b --python blender/set_mirror.py -- anim paint=assets/gen/stills/repaint_mirror/repaint_mirror_s1108.png q=0.85 res=960x540 spp=16 tag=p > log/render_logs/mirror_p.log`
+  (peak RSS 11.9 GB) → `renders/m4/mirror/p_0001…0120.png`. Paint fit 0.06 % / 0.03 %.
+- **Looked at** (frames 1, 40 or 60, 80, 120 of each move, and each fit picture). Faults left in: the tower-top's
+  floor where the newel stood and the wall under the slide's lower edge are smooth fills (no clean plate), and the
+  room under the slide's edge shows a pale smudge late in the move; the sky below the painted sills is plain haze;
+  the mirror-world's nearest mirrors smear at the frame edges late in the move, and short dark dashes remain at the
+  tops of the near recesses; the vault's lantern leaves the top of the frame as the camera passes under it. The
+  tower-top's ceiling is still a round roof on rafters, not the inside of the six-sided roof.
+- **Review files** (ffmpeg, `-framerate 24 -c:v libx264 -crf 17`; sheets by `scripts/frames_sheet.py`: the take,
+  the fit picture and four frames): `review/m4/ext_s6_move.mp4|.jpg`, `towertop_repaint_move.mp4|.jpg`,
+  `vault_repaint_move.mp4|.jpg`, `mirror_repaint_move.mp4|.jpg`, `towertop_arcade_fit.jpg`.
+- **Not done:** shot 21's door. The retake batch (`door_shut`, then `door_open`) is next.

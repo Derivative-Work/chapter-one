@@ -9,9 +9,12 @@ column rising through the floor as a newel, a low stone kerb round the well), a 
 round arches in a wall with depth, a conical roof on rafters, and a blank cloth hung at the back for the slide (its
 words come from code). Run under scripts/capped.sh.
 """
+import json
 import math
 import sys
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import world_common as wc  # noqa: E402
@@ -22,8 +25,12 @@ Q = float(KV.get("q", 1.0))
 PAINT, PLATE = KV.get("paint"), MODE == "plate"
 S = wc.start("m4_towertop", frames=int(KV.get("n", 120)), strokes=False)
 R_IN, R_OUT = 3.6, 3.9  # the wall's faces
-Z_SILL, Z_SPRING, Z_WALL, Z_APEX = 0.9, 2.3, 3.3, 6.3
+# The arcade and the slide follow the picked repaint, not the first build (CLAUDE.md: geometry is fitted to the picked
+# picture): scripts/fit_arcade.py reads each painted opening's place, width, springing and rise, and the cloth's size.
+FIT = json.load(open(ROOT / "config/towertop_fit.json")) if (ROOT / "config/towertop_fit.json").exists() and KV.get("fit", "1") == "1" else None
+Z_SILL, Z_SPRING, Z_WALL, Z_APEX = (FIT["z_sill"] if FIT else 0.9), 2.3, 3.3, 6.3
 N_ARCH = 18
+OPENINGS = FIT["openings"] if FIT else [dict(centre=360 / N_ARCH * (i + 0.5), half=360 / N_ARCH * 0.36, spring=Z_SPRING, rise=1.0) for i in range(N_ARCH)]
 R_STAIR, R_COL, RISE, DA = 2.2, 0.45, 0.172, 20.0  # as in set_stair.py
 WELL = (100.0, 220.0)  # the stairwell: six steps of 20 degrees; the top step is at 220 (front left), going down and away to the back
 
@@ -87,36 +94,45 @@ parts.append(wc.lathe("parapet", [(R_IN, 0.0), (R_IN, Z_SILL - 0.06), (R_IN - 0.
                                  (R_OUT, Z_SILL - 0.06), (R_OUT, -0.5)], n=144, mat=stone))
 NAW, NZW = 1440, 100
 BAY = 360 / N_ARCH
-HALF = BAY * 0.36  # half an opening, in degrees: the rest of the bay is the column
-R_ARC = math.radians(HALF) * (R_IN + R_OUT) / 2  # the arch's radius in metres along the wall
+
+
+def in_opening(a, z):
+    """Is this point of the wall (degrees round it, height) inside one of the openings?"""
+    for o in OPENINGS:
+        da = abs((a - o["centre"] + 180) % 360 - 180)
+        if da < o["half"]:
+            s = math.radians(da) * (R_IN + R_OUT) / 2
+            r_arc = math.radians(o["half"]) * (R_IN + R_OUT) / 2  # the arch's half-width in metres along the wall
+            return z < o["spring"] or (s / r_arc) ** 2 + ((z - o["spring"]) / (r_arc * o["rise"])) ** 2 < 1
+    return False
+
+
 verts, faces = [], []
 for j in range(NZW + 1):
     for i in range(NAW):
         verts.append(polar(360 * i / NAW, R_IN, Z_SILL + (Z_WALL - Z_SILL) * j / NZW))
 for j in range(NZW):
     for i in range(NAW):
-        a, z = 360 * (i + 0.5) / NAW, Z_SILL + (Z_WALL - Z_SILL) * (j + 0.5) / NZW
-        da = abs((a % BAY) - BAY / 2)  # degrees from the middle of this bay's opening
-        s = math.radians(da) * (R_IN + R_OUT) / 2
-        if da < HALF and (z < Z_SPRING or s * s + (z - Z_SPRING) ** 2 < R_ARC * R_ARC):
-            continue
-        faces.append((j * NAW + i, j * NAW + (i + 1) % NAW, (j + 1) * NAW + (i + 1) % NAW, (j + 1) * NAW + i))
+        if not in_opening(360 * (i + 0.5) / NAW, Z_SILL + (Z_WALL - Z_SILL) * (j + 0.5) / NZW):
+            faces.append((j * NAW + i, j * NAW + (i + 1) % NAW, (j + 1) * NAW + (i + 1) % NAW, (j + 1) * NAW + i))
 arcade = wc.solid("arcade", verts, faces, stone)
 sol = arcade.modifiers.new("depth", "SOLIDIFY")
 sol.thickness, sol.offset = R_OUT - R_IN, 1.0
 wc.activate(arcade)
 bpy.ops.object.modifier_apply(modifier="depth")
 parts.append(arcade)
-for i in range(N_ARCH):  # a capital block on every column, where the arches spring
-    a = math.radians(BAY * i)
-    parts.append(wc.obox(f"capital_{i}", polar(BAY * i, (R_IN + R_OUT) / 2, Z_SPRING - 0.06), (math.cos(a), math.sin(a), 0), (-math.sin(a), math.cos(a), 0), (0, 0, 1),
-                         (R_OUT - R_IN + 0.14, math.radians(BAY - 2 * HALF) * R_IN + 0.12, 0.12), stone, cuts=0))
+for i, o in enumerate(OPENINGS):  # a capital block on every column, where the arches either side of it spring
+    nxt = OPENINGS[(i + 1) % len(OPENINGS)]
+    lo, hi = o["centre"] + o["half"], o["centre"] + (nxt["centre"] - o["centre"]) % 360 - nxt["half"]
+    mid_a, a = (lo + hi) / 2, math.radians((lo + hi) / 2)
+    parts.append(wc.obox(f"capital_{i}", polar(mid_a, (R_IN + R_OUT) / 2, (o["spring"] + nxt["spring"]) / 2 - 0.06), (math.cos(a), math.sin(a), 0), (-math.sin(a), math.cos(a), 0), (0, 0, 1),
+                         (R_OUT - R_IN + 0.14, math.radians(hi - lo) * R_IN + 0.12, 0.12), stone, cuts=0))
 
 # ---- roof: a cone of boards on rafters, a ring beam on the wall ----
 parts.append(wc.lathe("roof", [(R_OUT, Z_WALL)] + [(R_OUT * (1 - t / 8), Z_WALL + (Z_APEX - Z_WALL) * t / 8) for t in range(1, 8)] + [(0.02, Z_APEX)], n=72, mat=wood_d))
 parts.append(wc.lathe("ring_beam", [(R_IN - 0.1, Z_WALL - 0.16), (R_IN - 0.1, Z_WALL), (R_OUT, Z_WALL)], n=72, mat=wood))
 slope = math.atan2(Z_APEX - Z_WALL, R_OUT)
-for i in range(N_ARCH):
+for i in range(N_ARCH if PLATE else 0):  # rafters for the plain render only: the repaint's rafters lie elsewhere, and flat on the boards they carry no fault
     a = math.radians(BAY * i)
     along = Vector((-math.cos(a) * math.cos(slope), -math.sin(a) * math.cos(slope), math.sin(slope)))
     side = Vector((-math.sin(a), math.cos(a), 0))
@@ -125,20 +141,24 @@ for i in range(N_ARCH):
 
 # ---- the slide: a blank cloth on a pole, hung in front of the back arches ----
 SLIDE_W, SLIDE_H, SLIDE_Z, SLIDE_Y = 2.5, 1.7, 1.15, R_IN - 0.28
+SLIDE_A = 90.0  # the cloth is square to the room's radius at this angle, SLIDE_Y from the axis
+if FIT:
+    SLIDE_A, SLIDE_Y, SLIDE_W, SLIDE_Z, SLIDE_H = (FIT["slide"][k_] for k_ in ("angle", "d", "w", "z", "h"))
+S_OUT, S_ALONG = Vector((math.cos(math.radians(SLIDE_A)), math.sin(math.radians(SLIDE_A)), 0)), Vector((math.sin(math.radians(SLIDE_A)), -math.cos(math.radians(SLIDE_A)), 0))
 verts, faces = [], []
 NX, NY = 24, 16
 for j in range(NY + 1):
     for i in range(NX + 1):
         x = (i / NX - 0.5) * SLIDE_W
         sag = 0.05 * math.sin(math.pi * i / NX) * (1 - j / NY)  # the cloth bellies a little toward the foot
-        verts.append((x, SLIDE_Y - sag - 0.05 * (x / SLIDE_W) ** 2 * 4, SLIDE_Z + SLIDE_H * j / NY))
+        verts.append(S_ALONG * x + S_OUT * (SLIDE_Y - sag - 0.05 * (x / SLIDE_W) ** 2 * 4) + Vector((0, 0, SLIDE_Z + SLIDE_H * j / NY)))
 for j in range(NY):
     for i in range(NX):
         b = j * (NX + 1) + i
         faces.append((b, b + 1, b + NX + 2, b + NX + 1))
 slide = wc.solid("slide", verts, faces, cloth)
 parts.append(slide)
-parts.append(wc.obox("slide_pole", (0, SLIDE_Y, SLIDE_Z + SLIDE_H + 0.03), (1, 0, 0), (0, 1, 0), (0, 0, 1), (SLIDE_W + 0.3, 0.05, 0.05), wood, cuts=1))
+parts.append(wc.obox("slide_pole", S_OUT * SLIDE_Y + Vector((0, 0, SLIDE_Z + SLIDE_H + 0.03)), S_ALONG, S_OUT, (0, 0, 1), (SLIDE_W + 0.3, 0.05, 0.05), wood, cuts=1))
 parts.append(wc.lathe("sky", [(30.0, -25.0), (30.0, 30.0)], n=48, mat=wc.flat_mat("night", (0.02, 0.03, 0.22), emit=1.0)))  # the night beyond the arches: it takes the repaint's sky
 POOL = Vector((1.2, 1.2, 0.0))  # where the spotlight falls: in front of the slide, clear of the stairwell
 
@@ -176,13 +196,23 @@ cams = [PM] + wc.push_move(cam, KEY_POS, KEY_AIM, END_POS, END_AIM, S.frame_end)
 wc.STROKES = KV.get("strokes", "1") == "1"
 paint = wc.load(ROOT / PAINT)
 FRONT = [o for o in parts if o.name in ("newel", "kerb", "kerb_end")]
-front = wc.joined("front", FRONT, cuts=1)
 sky = [o for o in parts if o.name == "sky"][0]
-room = wc.joined("room", [o for o in parts if o not in FRONT and o is not sky], cuts=0)
+REST = [o for o in parts if o not in FRONT and o is not sky]  # sorted before joining: joining removes the objects joined
+front = wc.joined("front", FRONT, cuts=1)
+room = wc.joined("room", REST, cuts=0)
 # three layers, each with its own colours (decisions 27): the newel and kerb, the room, the night beyond the arches
 CUT = ROOT / "assets/gen/cutouts"
 front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, CUT / "repaint_towertop_room_plate.png", seamless=True)
 room_paint, sky_plate = wc.layers(CUT / "repaint_towertop_room_plate.png", None, [room], PM, K, CUT / "repaint_towertop_sky_plate.png")
+# The night beyond the arches: where the wall hid it, each opening's own sky carries on sideways (wc.rows_fill).
+sp = wc.pixels(plate)  # read from the room's picture: in the sky plate the filled gaps are as blue as the sky
+night = ((sp[..., 2] > 1.7 * sp[..., 0]) & (sp[..., 2] > 1.15 * sp[..., 1]) & (sp[..., 2] > 0.15) & (sp[..., 0] - sp[..., 1] < 0.03)).astype(np.float32)  # blue, not the violet of shadowed stone
+night = 1 - wc._dilate(1 - wc._dilate(night, 3), 3)  # the stars are part of it
+# and only where the built wall leaves the sky open: a column's shadowed side is as blue as the night
+wall = np.repeat(np.repeat(wc.key_mask([room, front], PM, K, sp.shape[1] // 2, sp.shape[0] // 2), 2, 0), 2, 1)[:sp.shape[0], :sp.shape[1]]
+sky_keep = (1 - wc._dilate(1 - night, 4)) * (1 - wc._dilate(wall, 5))
+wc._save(np.stack([sky_keep, wall, night], -1), CUT / "repaint_towertop_sky_keep.png")  # a check picture: red the sky kept, green the built wall, blue the painted night
+sky_plate = wc.rows_fill(sky_plate, sky_keep, CUT / "repaint_towertop_sky_plate.png")
 wc.project_paint(sky, sky_plate, PM, K, cams, 0)
 wc.project_paint(room, room_paint, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q), 90)
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)

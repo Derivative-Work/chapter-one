@@ -475,3 +475,28 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   the cover has the middle of a face, so no built hip lay on a painted one). **Rule kept from this:** geometry is fitted to the picked picture
   and checked by overlay on its lines (hips, courses, edges), never taken from the words of the prompt that made it.
 
+
+## 28. 2026-12-09 — A set is refitted to its picked repaint; what to put behind an object without a clean plate (agent; human interventions 29)
+
+- **Problem:** decisions 24 assumed a repaint keeps its render's layout. Repaints of plain renders do not: the
+  vault's pillars and lantern moved, the tower-top's arches came out unequal and its slide larger, the mirror-world's
+  window larger. Projected on the first build, each put paint on the wrong object.
+- **Decision:** after a take is picked, the build is overlaid on it and refitted before anything is projected:
+  by a fit script where the shapes can be measured (`scripts/fit_roof.py`, `scripts/fit_arcade.py`, their results in
+  `config/`), by hand from the overlay otherwise (the vault). A take the set cannot be refitted to without breaking
+  another shot (shot 21's door: the tower itself painted wider) is rejected and retaken.
+- **Clean plates:** a clean plate is used only if it paints the background as the repaint does. The vault's painted
+  lower heaps, so heap geometry in front of a pillar's foot took wall colour; it is left out, and `layers` fills
+  the gap from its rim. Objects that stand in front of the object in front (the heaps over the pillars' feet) are
+  passed as hiders, so their paint is not treated as a hole.
+- **A backdrop seen through openings** (the tower-top's night sky): a rim fill, one colour per row, or each
+  opening's mean left a visible patch behind every column as the camera moved, because each opening's sky is shaded
+  on its own, pale at its own sill. `world_common.rows_fill` keeps the sky where the picture is night-blue and the
+  built wall leaves it open, and fills the rest opening by opening: beside an opening its own rows mirrored about
+  its edge, above it its own head mirrored, below it the haze of its lowest full row.
+- **Gaps in a relief:** `world_common.backdrop` puts the key picture on a sphere round the key camera, so a gap
+  between the relief's bands shows the picture's own colour, not the white world.
+- **The `layers` spill rule** now counts paint outside the outline as the object's only if it is nearer the
+  object's colours than the clean plate's (`d_ob < d_bg`), so a clean plate that differs from the repaint cannot
+  flag the background wholesale.
+- **Clouds** are whole soft cards without strokes: strokes on cut-out cards broke them into flecks.
