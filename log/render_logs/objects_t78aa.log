@@ -1,0 +1,20 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_objects.py:39: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/antiai-aiclub/Projects/chapter-one/blender/set_objects.py:72: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Saved as "objects_shot78a.blend"
+built: 27 objects, 0 brushstroke layers
+00:02.545  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/t78aa_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/t78aa_f0001.png
+00:02.676  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/t78aa_f0040.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/t78aa_f0040.png
+00:02.783  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/t78aa_f0096.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/t78aa_f0096.png
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+capped.sh: peak RSS 784 MB

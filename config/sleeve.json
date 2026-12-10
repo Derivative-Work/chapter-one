@@ -40,7 +40,10 @@
  },
  "etching_78a": {
   "word": "SUNO",
-  "caption": "Hindi and Urdu: listen."
+  "caption": "Hindi and Urdu: listen.",
+  "track": "THE TORMENT NEXUS SUITE: CHAPTER ONE",
+  "take": "320986F5",
+  "_note": "track and take as Suno names them (docs/suno/clip.json: its title, and the first eight characters of the take's id), added in M4 for the dead wax (decisions 37)"
  },
  "slide_47": "INSPIRED BY A CLASSIC",
  "page_5": "CHAPTER ONE",

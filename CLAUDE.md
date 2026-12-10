@@ -97,6 +97,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   `scales.py`, `covers.py`, `underdrawing.py`, `constellations.py`, `counter.py`; a card can show piece by piece from
   a grey `_order.png` beside it (`fill=`). A sheet of light or tint meant for the whole picture hangs at the lens,
   not in the scene. Things that move (cards, pours, tumbling books) are bare paint: strokes stay on surfaces at rest.
+  **Outside objects** (decisions 37; `blender/set_objects.py`): the LP bin, the turntable and the gatefold are
+  rendered plainly in Eevee, without paint or strokes; their printed faces are code-made (`scripts/sleeve_art.py`,
+  `record_art.py`, `gatefold_art.py`).
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).

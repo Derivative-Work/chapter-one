@@ -1584,3 +1584,46 @@ Three faults the human named after production log 50's moves; the reasons and th
   `towertop_t51a`) and the synthesizer as the figure in the pool (shot 49; `towertop_t49a`).
 - **Six prop pictures asked for** (`config/stills.json` stage `props2`: a bell, a banner, a bay of scaffolding, a
   crane, a conveyor belt, a box with a blank tag), queued between the library's renders and the vault's.
+
+## 66. 2026-12-10 — M4: the outside objects, the LP bin and the turntable (shots 1, 2, 78, 78a, 79); the crystal's windows (shot 36) and the coda's page (shot 77a) (GPU, about 50 min of Cycles renders; the objects in Eevee, under 2 min)
+
+- **A new set for what lies outside the story**, `blender/set_objects.py`: the library's LP bins and the turntable,
+  rendered plainly in Eevee without strokes or projected paint (the brief's type O), so that leaving the story reads
+  as leaving it. Seed `m4_objects` 1122. Every run is
+  `scripts/capped.sh 6 blender -b --python blender/set_objects.py -- anim shot=<shot> res=960x540 spp=64 tag=s<shot> > log/render_logs/objects_s<shot>.log`;
+  frames in `renders/m4/objects/s<shot>_0001…`; each set to the edit's own sound (`remotion/public/gen/edit.wav`) at
+  its place in the edit → `review/m4/objects_s<shot>_move.mp4`, sheet `.jpg`. Eevee beside the Cycles queue: under
+  1 GB each, about 0.4 s a frame.
+  - **Shot 1** (the bins, 96 frames, edit 0–4 s): five bins of thirty sleeves on a table, seven more behind, blank
+    dividers; a slow drift toward the middle bin (peak RSS 993 MB).
+  - **Shot 2** (edit 4–8 s): the five front sleeves of the middle bin tip forward on the edit's five flick sounds
+    (frames 11, 24, 36, 47, 56 of the shot) and the album rises out of the bin (944 MB).
+  - **Shot 78** (120 frames, edit 337.958 s): the record at 33⅓ turns a minute, the needle coming down over the first
+    nine frames and riding in to the run-out (858 MB). Rendered twice: the arm's rest stood away from the arm; it now
+    stands under the arm where the arm comes to rest in shot 79 (first frames in `archive/m4/objects_s78_v1/`).
+  - **Shot 78a** (96 frames, edit 342.958 s): the dead wax close up. The etching passes under the lens: the word
+    held for a second and a half, then the track's name and the take (837 MB).
+  - **Shot 79** (72 frames, edit 354.958 s): on the edit's click (frame 37 of the shot) the arm lifts, swings out and
+    settles on its rest (833 MB; first frames, without the rest under the arm, in `archive/m4/objects_s79_v1/`).
+- **The sleeves** are made by code, `.venv/bin/python -I scripts/sleeve_art.py` → `assets/gen/code/sleeves/front_00…23.png`,
+  `album_front.png` (the approved cover with the library's call-number sticker), `back.png`, `review/m4/sleeves.jpg`:
+  24 invented fronts of plain shapes and no words. Eight painted fronts are asked of the image model
+  (`config/stills.json` `bin_sleeve_1…8`, new style `sleeve`, stage `props2`) and go into every third place when
+  they have been checked; shots 1 and 2 are rendered again then.
+- **The record** is made by code, `.venv/bin/python -I scripts/record_art.py` → `assets/gen/code/record/label.png`
+  (the label, every word from `config/sleeve.json`), `etch.png` (the run-out's spiral and locked groove and the
+  etching, from `etching_78a`), `review/m4/record.jpg`.
+- **Tests** (stills, looked at): `log/render_logs/objects_t1a`, `t1b`, `t2a`, `t78a`, `t78aa`, `t78ab`, `t79a.log`.
+  The first bin test was burnt out (lamps of 520 W and 260 W; now 80 and 36); the first dead-wax view lay under the
+  cartridge and its scroll never reached the take (now the view is at the record's front left and the record turns
+  slowly while the word is read, then faster).
+- **Shot 36** (the crystal fills with windows; the last of `scratch/lib_batch4.sh`'s library shots):
+  `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 dens=40 bake=1 tag=s36 n=172 shot=36 cards=popup_plinth,0.0,0.0,1.225,0.136/popup_orb,0.0,-0.01,1.3535,0.2025/popup_orb_windows,0.0,-0.014,1.3535,0.2025 fill=2:8:150 glow=0.0,0.03,1.455,0.5,0.25 glow_to=0.7,8,160 glow_rgb=1.0,0.82,0.5 view=0.03,-1.3,1.62,0.0,0.0,1.44/0.02,-0.58,1.56,0.0,0.0,1.455 lens=45 paint=… clean=…`
+  (the library's usual paint and clean plate; peak RSS 13,100 MB; song time 130.125 s) → `renders/m4/library/s36_0001…0172.png`,
+  `review/m4/library_s36_move.mp4`, `.jpg`. The windows light one by one in their fixed order as the camera closes.
+- **Shot 77a** (the coda: the page turned, the next one only an underdrawing):
+  `scripts/capped.sh 22 blender -b --python blender/set_book.py -- anim res=960x540 spp=24 bake=1 paint=assets/gen/stills/repaint_book/repaint_book_s1109.png page=assets/gen/code/page_chapter_one.png page2=assets/gen/code/page_chapter_two.png tag=s77a shot=77a n=356`
+  (19,878 MB; 315.125 s) → `renders/m4/book/s77a_0001…0356.png`, `review/m4/book_s77a_move.mp4`, `.jpg`.
+- **The prop pictures are being painted** (`scratch/props_batch.sh`: `scripts/comfy_batch.sh m4_props2 '.venv/bin/python -I scripts/stills.py --stage props2'`,
+  started 14:40 when the library queue ended; no Blender runs beside it). The vault, mirror, hires, exterior and
+  tower-top queues follow it.

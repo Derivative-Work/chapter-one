@@ -715,3 +715,26 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   tower's right, where the cover shows open grass. **Shots 49 and 51** are in the tower-top room of shots 47 and 54.
 - **Shot 16's glass rises through the page** and shot 39's voice rises out of the glass: both are cards that slide
   up, as a pull-tab pop-up does.
+
+## 37. 2026-12-10 — The outside objects: Eevee, sleeves by code, the record's label and etching, the dead wax read slowly (agent; open for the human)
+
+- **Plain renders in Eevee** for the six outside shots (production log 66): no projected paint, no strokes, a room
+  with a table, two soft lamps. The brief asks for them plain so that leaving the story reads as leaving it.
+- **The other sleeves in the bin are made by code** (decisions 36: no painted text, and nothing that could pass for a
+  real album): plain shapes in a period palette, no word, no band. Eight painted fronts are added from the image
+  model if they pass the checks. **The album's own front is the approved cover without lettering**, with only the
+  library's call-number sticker (the call number the due-date card carries): a title set on the front would be a
+  design of its own that nobody has approved. Open for the human: a lettered front, if wanted, comes from
+  `config/sleeve.json`.
+- **The label** carries the band, the album, its subtitle, "SIDE ONE" and "Chapter One 5:30", all from
+  `config/sleeve.json`; no catalogue number, no speed, no rights line (none is in the config and none is invented).
+- **The etching** reads the word the brief gives, then the track's name and the take, which are added to
+  `config/sleeve.json` `etching_78a`: `THE TORMENT NEXUS SUITE: CHAPTER ONE` and `320986F5`, the first eight characters of the
+  take's id on Suno (`docs/suno/clip.json`). A run-out etching is where a pressing's matrix number sits, and the
+  take's id is this record's. Open for the human: either can come off by emptying the field.
+- **The record turns slowly in the macro** (0.3° a frame while the word is read, then 1.3°): at 33⅓ turns a minute
+  the etching would pass in a ninth of a second. Shot 78 before it and shot 79 after it turn at true speed; the cut
+  to the macro is a cut to a different kind of looking. The view is at the record's front left, clear of the
+  cartridge, which at the run-out covers the dead wax at the front.
+- **The turntable has no marks**: a walnut plinth, a black deck, a plain platter and arm, a red cartridge body with
+  nothing on it.

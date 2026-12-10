@@ -1,0 +1,538 @@
+"""M4, the outside objects (type O): rendered plainly in Eevee, no brushstrokes, so leaving the story reads as leaving it.
+
+  blender -b --python blender/set_objects.py -- <still|anim> shot=1 [frames=..] [res=960x540] [spp=64]
+      shot 1: a wide shot of the library's LP bins on a long table, every sleeve invented (scripts/sleeve_art.py)
+  ... shot=2   the sleeves in the middle bin tip forward one by one, on the frames of the edit's sleeve flicks
+               (timing/map.json sounds sleeve_flick_1..5), until the album stands clear and rises on its own
+  ... shot=78  a turntable with no maker's mark: the needle comes down in the run-out groove and rides it in
+  ... shot=78a a macro of the dead wax, the record turning slowly: the etching comes past, word, track and take
+               (scripts/record_art.py; every word from config/sleeve.json)
+  ... shot=79  the arm lifts on the click (timing/map.json sound tone_arm) and swings out
+  ... shot=65  the gatefold opens on the table and the world stands up out of it as a pop-up, sheet behind sheet
+               (scripts/gatefold_art.py), the figures last
+  ... shot=67  the same pop-up from its near corner, where the Author stands small at the sleeve's edge
+  ... shot=74 n=<frames>  the last part of shot 74: from square over the printed world (the frame the pull-back out
+               of the world ends on) up and over the open sleeve and down on the due-date card as the edit frames it
+  ... shot=75  the card, the light going down
+
+Sizes are real ones: a sleeve is 315 mm square; a bin holds thirty, leaning back. Nothing carries a word but the
+album's call-number sticker (config/sleeve.json). Seed m4_objects. Run under scripts/capped.sh.
+"""
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import world_common as wc  # noqa: E402
+from world_common import ROOT, Vector, bpy  # noqa: E402
+
+MODE, KV = wc.args()
+KV.setdefault("matte", "0")
+SHOT = KV.get("shot", "1")
+TM = json.loads((ROOT / "timing/map.json").read_text())
+SHOT_MAP = {str(s["id"]): s for s in TM["shots"]}
+S = wc.start("m4_objects", frames=int(KV.get("n", SHOT_MAP[SHOT]["frames"])), strokes=False)
+rng = random.Random(wc.SEED)
+ART = ROOT / "assets/gen/code/sleeves"
+OUT = ROOT / "renders/m4/objects"
+
+
+# ---- materials: plain, lit ----
+def plain(name, rgb, rough=0.6, spec=0.3):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    b.inputs["Roughness"].default_value, b.inputs["Specular IOR Level"].default_value = rough, spec
+    return m
+
+
+def printed(name, path, rough=0.5):
+    m = plain(name, (1, 1, 1), rough, 0.35)
+    t = m.node_tree.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(str(path), check_existing=True)
+    m.node_tree.links.new(t.outputs["Color"], m.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    return m
+
+
+def box(name, lo, hi, mat):
+    (x0, y0, z0), (x1, y1, z1) = lo, hi
+    verts = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)]
+    return wc.mesh_object(name, verts, faces, [(0, 0), (1, 0), (1, 1), (0, 1)] * 6, mat)
+
+
+def eevee(w=1920, h=1080):
+    W, H = (int(v) for v in KV.get("res", f"{w}x{h}").split("x"))
+    engines = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+    S.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in engines else "BLENDER_EEVEE_NEXT"
+    S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = W, H, 100
+    S.view_settings.view_transform = "Standard"
+    S.eevee.taa_render_samples = int(KV.get("spp", 64))
+    for attr, val in (("use_raytracing", True), ("use_shadows", True)):
+        if hasattr(S.eevee, attr):
+            setattr(S.eevee, attr, val)
+    S.world = bpy.data.worlds.new("room")
+    S.world.use_nodes = True
+    S.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.56, 0.6, 1)
+    S.world.node_tree.nodes["Background"].inputs["Strength"].default_value = float(KV.get("ambient", 0.22))
+    if SHOT == "75":  # the room's light goes down with the lamps
+        st = S.world.node_tree.nodes["Background"].inputs["Strength"]
+        for f, k_ in ((1, 1.0), (S.frame_end - 6, 0.06), (S.frame_end, 0.04)):
+            st.default_value = float(KV.get("ambient", 0.22)) * k_
+            st.keyframe_insert("default_value", frame=f)
+
+
+def area(name, loc, aim, size, power, rgb=(1, 1, 1)):
+    bpy.ops.object.light_add(type="AREA", location=loc)
+    L = bpy.context.object
+    L.name, L.data.size, L.data.energy, L.data.color = name, size, power, rgb
+    L.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    return L
+
+
+def camera(pos, aim, lens):
+    bpy.ops.object.camera_add(location=pos)
+    c = bpy.context.object
+    c.data.lens, c.data.sensor_width, c.data.clip_start = lens, 36, 0.02
+    c.rotation_euler = (Vector(aim) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+    S.camera = c
+    return c
+
+
+def move(c, f, pos, aim):
+    c.location = pos
+    c.rotation_euler = (Vector(aim) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+    c.keyframe_insert("location", frame=f)
+    c.keyframe_insert("rotation_euler", frame=f)
+
+
+if SHOT in ("1", "2"):
+    # ---- the room: a floor, a wall, a long table ----
+    TOP = 0.78
+    WOOD, PLY, WALL, FLOOR, CREAM = plain("table", (0.30, 0.17, 0.09), 0.45), plain("ply", (0.62, 0.47, 0.30), 0.6), plain("wall", (0.50, 0.56, 0.50), 0.9, 0.1), plain("floor", (0.22, 0.17, 0.13), 0.5), plain("board", (0.84, 0.80, 0.68), 0.7)
+    box("floor", (-6, -6, -0.02), (6, 1.3, 0), FLOOR)
+    box("wall", (-6, 1.3, 0), (6, 1.4, 3.2), WALL)
+    box("skirting", (-6, 1.27, 0), (6, 1.3, 0.12), WOOD)
+    box("table_top", (-1.25, -0.08, TOP - 0.04), (1.25, 0.62, TOP), WOOD)
+    for sx in (-1.17, 1.11):
+        for sy in (-0.02, 0.5):
+            box("leg", (sx, sy, 0), (sx + 0.06, sy + 0.06, TOP - 0.04), WOOD)
+    box("rail", (-1.2, 0.0, TOP - 0.14), (1.2, 0.03, TOP - 0.04), WOOD)
+    # a second table against the wall behind, its bins seen over the first: the room goes on
+    box("table_top_b", (-1.6, 0.88, TOP - 0.04), (2.2, 1.27, TOP), WOOD)
+    for sx in (-1.55, 2.1):
+        box("leg_b", (sx, 0.9, 0), (sx + 0.06, 0.96, TOP - 0.04), WOOD)
+
+    # ---- the bins and their sleeves ----
+    SL, TH, N_SL, PITCH, LEAN = 0.315, 0.004, 30, 0.0105, math.radians(12)
+    BW, BD, WALL_T, FRONT_H, BACK_H = 0.345, 0.46, 0.012, 0.15, 0.235
+    fronts = sorted(ART.glob("front_*.png"))
+    M_BACK, M_ALBUM = printed("sleeve_back", ART / "back.png"), printed("album_front", ART / "album_front.png")
+    M_FRONT = [printed(p.stem, p) for p in fronts]
+    ALBUM_AT = 5  # the album is the sixth sleeve of the middle bin
+    sleeves = {}
+
+    def sleeve(name, front, x, y, z, lean):
+        w, h = SL / 2, SL
+        verts = [(-w, 0, 0), (w, 0, 0), (w, 0, h), (-w, 0, h), (-w, TH, 0), (w, TH, 0), (w, TH, h), (-w, TH, h)]
+        faces = [(0, 1, 2, 3), (5, 4, 7, 6), (1, 5, 6, 2), (4, 0, 3, 7), (3, 2, 6, 7), (4, 5, 1, 0)]
+        ob = wc.mesh_object(name, verts, faces, [(0, 0), (1, 0), (1, 1), (0, 1)] * 6, front)
+        ob.data.materials.append(M_BACK)
+        ob.data.materials.append(CREAM)
+        for pi, mi in enumerate((0, 1, 2, 2, 2, 2)):
+            ob.data.polygons[pi].material_index = mi
+        ob.location, ob.rotation_euler = (x, y, z), (-lean, 0, 0)
+        return ob
+
+    def bin_at(name, cx, y0, n=N_SL, album=False):
+        z = TOP
+        box(name + "_floor", (cx - BW / 2, y0, z), (cx + BW / 2, y0 + BD, z + WALL_T), PLY)
+        box(name + "_front", (cx - BW / 2, y0, z), (cx + BW / 2, y0 + WALL_T, z + FRONT_H), PLY)
+        box(name + "_back", (cx - BW / 2, y0 + BD - WALL_T, z), (cx + BW / 2, y0 + BD, z + BACK_H), PLY)
+        for sgn in (-1, 1):  # the sides slope from the low front to the high back
+            x_in, x_out = cx + sgn * (BW / 2 - WALL_T), cx + sgn * BW / 2
+            verts = [(x_in, y0, z), (x_in, y0 + BD, z), (x_in, y0 + BD, z + BACK_H), (x_in, y0, z + FRONT_H),
+                     (x_out, y0, z), (x_out, y0 + BD, z), (x_out, y0 + BD, z + BACK_H), (x_out, y0, z + FRONT_H)]
+            faces = [(0, 1, 2, 3), (5, 4, 7, 6), (0, 4, 5, 1), (3, 2, 6, 7), (1, 5, 6, 2), (4, 0, 3, 7)]
+            wc.mesh_object(f"{name}_side{sgn}", verts, faces, [(0, 0), (1, 0), (1, 1), (0, 1)] * 6, PLY)
+        for i in range(n):
+            y = y0 + 0.095 + i * PITCH
+            mat = M_ALBUM if album and i == ALBUM_AT else M_FRONT[rng.randrange(len(M_FRONT))]
+            ob = sleeve(f"{name}_sleeve_{i}", mat, cx + rng.uniform(-0.004, 0.004), y, z + WALL_T + (rng.uniform(0, 0.006) if rng.random() < 0.3 else 0), LEAN + math.radians(rng.uniform(-0.6, 0.6)))
+            sleeves[(name, i)] = ob
+            if i in (11, 21):  # a blank divider card, a little taller than the sleeves
+                d = box(f"{name}_divider_{i}", (-SL / 2, 0, 0), (SL / 2, 0.0015, SL + 0.022), CREAM)
+                d.location, d.rotation_euler = (cx, y + PITCH / 2, z + WALL_T), (-LEAN, 0, 0)
+
+    XS = [(i - 2) * 0.47 for i in range(5)]
+    for i, cx in enumerate(XS):
+        bin_at(f"bin_{i}", cx, 0.0, album=i == 2)
+    for i in range(7):
+        bin_at(f"binb_{i}", -1.35 + i * 0.5, 0.86, n=22)
+
+    area("key", (0.6, -1.6, 2.9), (0, 0.2, TOP), 2.2, float(KV.get("key", 80)), (1.0, 0.95, 0.86))
+    area("window", (-3.2, -0.6, 2.0), (0, 0.2, 1.0), 1.6, float(KV.get("fill", 36)), (0.8, 0.88, 1.0))
+    N = S.frame_end
+    if SHOT == "1":
+        cam = camera((0.95, -2.5, 1.62), (0.05, 0.3, 0.92), 32)
+        move(cam, 1, (0.95, -2.5, 1.62), (0.05, 0.3, 0.92))
+        move(cam, N, (0.72, -2.15, 1.56), (0.03, 0.3, 0.93))
+    else:
+        f0 = SHOT_MAP["2"]["start_frame"]
+        flicks = sorted(s["frame"] - f0 + 1 for s in TM["sounds"] if s["id"].startswith("sleeve_flick"))
+        print("flicks on frames", flicks, flush=True)
+        y_wall = WALL_T + 0.002
+        for k, f in enumerate(flicks[:ALBUM_AT]):
+            ob = sleeves[("bin_2", k)]
+            rest = math.atan2(ob.location.y - y_wall - k * (TH + 0.001), FRONT_H - WALL_T)  # it comes to rest on the front wall, on the sleeves tipped before it
+            for ff, a in ((f - 1, ob.rotation_euler.x), (f + 4, rest + math.radians(2.5)), (f + 6, rest - math.radians(0.8)), (f + 8, rest)):
+                ob.rotation_euler.x = a
+                ob.keyframe_insert("rotation_euler", frame=ff)
+        album = sleeves[("bin_2", ALBUM_AT)]
+        RISE0 = flicks[ALBUM_AT - 1] + 8
+        z0 = album.location.z
+        for ff, dz, a in ((RISE0, 0.0, album.rotation_euler.x), (RISE0 + 14, 0.09, math.radians(-9)), (N - 4, 0.25, math.radians(-5)), (N, 0.255, math.radians(-5))):
+            album.location.z, album.rotation_euler.x = z0 + dz, a
+            album.keyframe_insert("location", frame=ff)
+            album.keyframe_insert("rotation_euler", frame=ff)
+        cam = camera((0.1, -0.74, 1.47), (0.0, 0.1, 1.0), 35)
+        move(cam, 1, (0.12, -0.74, 1.47), (0.0, 0.1, 1.0))
+        move(cam, N, (0.06, -0.8, 1.5), (0.0, 0.13, 1.17))
+
+if SHOT in ("78", "78a", "79"):
+    # ---- the turntable: a plinth, a platter, the record, a tone arm; no maker's mark anywhere ----
+    TOP = 0.78
+    REC = ROOT / "assets/gen/code/record"
+    WOOD, BLACK, METAL, RUBBER, WALLM = plain("table", (0.30, 0.17, 0.09), 0.45), plain("plinth", (0.03, 0.03, 0.035), 0.35, 0.5), plain("metal", (0.62, 0.62, 0.64), 0.28, 0.8), plain("rubber", (0.02, 0.02, 0.02), 0.85, 0.2), plain("wall", (0.50, 0.56, 0.50), 0.9, 0.1)
+    METAL.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.9
+    box("table_top", (-0.9, -0.45, TOP - 0.04), (0.9, 0.5, TOP), WOOD)
+    box("wall", (-4, 0.9, 0), (4, 1.0, 3.2), WALLM)
+    box("plinth", (-0.225, -0.18, TOP), (0.265, 0.18, TOP + 0.055), plain("walnut", (0.16, 0.08, 0.04), 0.4))
+    box("deck", (-0.22, -0.175, TOP + 0.055), (0.26, 0.175, TOP + 0.062), BLACK)
+    Z_DECK = TOP + 0.062
+
+    def cyl(name, r, z0, z1, mat, at=(0.0, 0.0), n=96):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=n, radius=r, depth=z1 - z0, location=(at[0], at[1], (z0 + z1) / 2))
+        o = bpy.context.object
+        o.name = name
+        o.data.materials.append(mat)
+        if n >= 48:
+            bpy.ops.object.shade_auto_smooth()
+        return o
+
+    def ring(name, r0, r1, z, mat, n=180):
+        verts = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z) for i in range(n) for r in (r0, r1)]
+        faces = [(2 * i, 2 * i + 1, 2 * ((i + 1) % n) + 1, 2 * ((i + 1) % n)) for i in range(n)]
+        uvs = [((verts[k][0] / 0.0625 + 1) / 2, (verts[k][1] / 0.0625 + 1) / 2) for f_ in faces for k in f_]  # the etching's picture is 125 mm across
+        return wc.mesh_object(name, verts, faces, uvs, mat)
+
+    cyl("platter", 0.152, Z_DECK + 0.004, Z_DECK + 0.024, METAL)
+    cyl("mat", 0.148, Z_DECK + 0.024, Z_DECK + 0.027, RUBBER)
+    Z_REC = Z_DECK + 0.0285
+    cyl("spindle", 0.0036, Z_REC, Z_REC + 0.012, METAL, n=24)
+    LIGHT_AZ = math.radians(float(KV.get("glint", 62)))  # where the light that rakes the grooves stands, round the spindle
+
+    def vinyl(name, grooved, etch=None):
+        """Black vinyl: the grooves throw two bright wedges, toward the light and away from it, that stay where
+        they are while the record turns (they are worked out from where a point is in the room, not on the
+        record); the dead wax is smooth, and what is scribed in it (a grey picture) catches the light."""
+        m = plain(name, (0.006, 0.006, 0.007), 0.22 if grooved else 0.12, 0.6)
+        nt = m.node_tree
+        geo, sep = nt.nodes.new("ShaderNodeNewGeometry"), nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Position"], sep.inputs[0])
+
+        def math_(op, a_, b_=None, clamp=False):
+            n_ = nt.nodes.new("ShaderNodeMath")
+            n_.operation, n_.use_clamp = op, clamp
+            for i_, v_ in enumerate((a_, b_)):
+                if v_ is None:
+                    continue
+                if isinstance(v_, (int, float)):
+                    n_.inputs[i_].default_value = v_
+                else:
+                    nt.links.new(v_, n_.inputs[i_])
+            return n_.outputs[0]
+
+        x, y = sep.outputs["X"], sep.outputs["Y"]
+        r = math_("SQRT", math_("ADD", math_("MULTIPLY", x, x), math_("MULTIPLY", y, y)))
+        across = math_("DIVIDE", math_("SUBTRACT", math_("MULTIPLY", y, math.cos(LIGHT_AZ)), math_("MULTIPLY", x, math.sin(LIGHT_AZ))), r)
+        wedge = math_("POWER", math_("SUBTRACT", 1.0, math_("MULTIPLY", across, across), clamp=True), 26.0 if grooved else 6.0)
+        if grooved:  # the bands a record's music leaves: denser and looser grooves, ring by ring
+            noise = nt.nodes.new("ShaderNodeTexNoise")
+            noise.noise_dimensions = "1D"
+            noise.inputs["Scale"].default_value, noise.inputs["Detail"].default_value = 900.0, 3.0
+            nt.links.new(r, noise.inputs["W"])
+            wedge = math_("MULTIPLY", wedge, math_("ADD", math_("MULTIPLY", noise.outputs[0], 0.9), 0.25))
+            strength = math_("MULTIPLY", wedge, float(KV.get("sheen", 0.55)))
+        else:
+            strength = math_("MULTIPLY", wedge, 0.05)
+        if etch:
+            t = nt.nodes.new("ShaderNodeTexImage")
+            t.image = bpy.data.images.load(str(etch), check_existing=True)
+            t.image.colorspace_settings.name = "Non-Color"
+            lit = math_("MULTIPLY", t.outputs["Color"], math_("ADD", math_("MULTIPLY", wedge, 0.9), 0.22))
+            strength = math_("ADD", strength, lit)
+            bump = nt.nodes.new("ShaderNodeBump")
+            bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 0.6, 0.0002
+            nt.links.new(t.outputs["Color"], bump.inputs["Height"])
+            nt.links.new(bump.outputs[0], nt.nodes["Principled BSDF"].inputs["Normal"])
+        b = nt.nodes["Principled BSDF"]
+        b.inputs["Emission Color"].default_value = (0.78, 0.8, 0.86, 1)
+        nt.links.new(strength, b.inputs["Emission Strength"])
+        return m
+
+    record = bpy.data.objects.new("record", None)
+    S.collection.objects.link(record)
+    parts = [cyl("vinyl_body", 0.1508, Z_REC - 0.0012, Z_REC - 0.0001, BLACK, n=180),
+             ring("vinyl_edge", 0.1463, 0.1508, Z_REC, vinyl("vinyl_lead", False)),
+             ring("vinyl_grooves", 0.0603, 0.1463, Z_REC, vinyl("vinyl_grooves", True)),
+             ring("dead_wax", 0.0498, 0.0603, Z_REC, vinyl("dead_wax", False, REC / "etch.png"))]
+    lab = ring("label", 0.0036, 0.05, Z_REC + 0.00005, printed("record_label", REC / "label.png", 0.6))
+    uv = lab.data.uv_layers[0].data
+    for loop in lab.data.loops:  # the label's own picture is 100 mm across
+        co = lab.data.vertices[loop.vertex_index].co
+        uv[loop.index].uv = ((co.x / 0.05 + 1) / 2, (co.y / 0.05 + 1) / 2)
+    for o in parts + [lab]:
+        o.parent = record
+
+    # the tone arm: a pillar at the back right, a tube to a headshell, a counterweight; it turns about the pillar and lifts
+    PIV, ARM_L = Vector((0.205, 0.095, 0.0)), 0.23
+    to_c = math.atan2(-PIV.y, -PIV.x)
+    yaw_for = lambda rad: to_c + math.acos((PIV.length ** 2 + ARM_L ** 2 - rad ** 2) / (2 * PIV.length * ARM_L))  # the arm's heading with the needle `rad` from the spindle
+    Z_ARM = Z_REC + 0.022
+    cyl("arm_pillar", 0.016, Z_DECK, Z_ARM - 0.006, METAL, at=(PIV.x, PIV.y), n=48)
+    cyl("arm_base", 0.03, Z_DECK, Z_DECK + 0.006, BLACK, at=(PIV.x, PIV.y), n=48)
+    arm = bpy.data.objects.new("arm", None)
+    S.collection.objects.link(arm)
+    arm.location = (PIV.x, PIV.y, Z_ARM)
+    arm.rotation_mode = "ZYX"
+
+    def along_x(name, r, x0, x1, mat, z=0.0):
+        o = cyl(name, r, x0, x1, mat, n=32)
+        o.rotation_euler, o.location = (0, math.radians(90), 0), ((x0 + x1) / 2, 0, z)
+        o.parent = arm
+        return o
+
+    along_x("arm_tube", 0.0042, -0.03, 0.205, METAL)
+    along_x("arm_weight", 0.016, -0.075, -0.035, BLACK)
+    cyl("arm_gimbal", 0.012, -0.008, 0.008, BLACK, n=32).parent = arm
+    for nm, lo, hi, mt in (("headshell", (0.2, -0.011, -0.003), (0.25, 0.011, 0.002), BLACK), ("cartridge", (0.212, -0.008, -0.017), (0.243, 0.008, -0.003), plain("cartridge", (0.5, 0.08, 0.06), 0.4)),
+                           ("finger_lift", (0.235, 0.011, -0.001), (0.241, 0.03, 0.001), METAL)):
+        box(nm, lo, hi, mt).parent = arm
+    tip = cyl("stylus", 0.0006, -0.022, -0.017, METAL, n=12)
+    tip.location, tip.parent = (ARM_L, 0, -0.0195), arm
+    R_REST = 0.186  # where the needle hangs when the arm is on its rest, clear of the platter
+    rest_at = PIV + Vector((math.cos(yaw_for(R_REST)), math.sin(yaw_for(R_REST)), 0)) * 0.15
+    box("arm_rest", (rest_at.x - 0.007, rest_at.y - 0.007, Z_DECK), (rest_at.x + 0.007, rest_at.y + 0.007, Z_ARM - 0.0042 + 0.15 * math.sin(math.radians(1.3))), BLACK)
+    LIFT = math.radians(2.6)  # the needle 10 mm clear of the record
+
+    def arm_key(f, rad, up):
+        arm.rotation_euler = (0, -LIFT * up, yaw_for(rad))
+        arm.keyframe_insert("rotation_euler", frame=f)
+
+    def spin(f, deg):
+        record.rotation_euler = (0, 0, -math.radians(deg))  # clockwise from above
+        record.keyframe_insert("rotation_euler", frame=f)
+
+    area("key", (0.5, -0.9, 2.2), (0, 0, TOP), 1.2, float(KV.get("key", 70)), (1.0, 0.95, 0.86))
+    area("window", (-2.2, 0.2, 1.7), (0, 0, TOP), 1.4, float(KV.get("fill", 40)), (0.8, 0.88, 1.0))
+    N = S.frame_end
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
+    RPM = 100 / 3
+    if SHOT == "78":
+        # the needle comes down in the run-out groove and rides it in to the closed ring, which is a little off
+        # centre, so the arm sways once a turn; two turns and a bit
+        for f in range(1, N + 1):
+            spin(f, (f - 1) / 24 * RPM * 6)
+            t = (f - 1) / 24
+            rad = max(0.0535, 0.0603 - 0.0034 * max(t - 0.4, 0) * RPM / 60 * 2.2) + 0.0005 * math.sin(2 * math.pi * t * RPM / 60)
+            arm_key(f, rad, max(1 - (f - 1) / 9, 0) ** 2)
+        cam = camera((0.30, -0.62, TOP + 0.42), (0.03, -0.01, Z_REC), 40)
+        move(cam, 1, (0.30, -0.62, TOP + 0.42), (0.03, -0.01, Z_REC))
+        move(cam, N, (0.25, -0.52, TOP + 0.36), (0.03, -0.02, Z_REC))
+    elif SHOT == "78a":
+        # A macro, the record turning slowly under it: the camera comes down on the dead wax at the front of the
+        # record as the word arrives there, and the track and the take follow it through the frame.
+        VIEW_AZ = math.radians(float(KV.get("view_az", 236)))  # where on the record the camera looks: front left, clear of the cartridge
+        WORD_AT, HOLD = float(KV.get("word_at", 6.0)), int(KV.get("hold", 30))  # degrees into the etching that sit there on frame HOLD
+        SLOW, FAST = float(KV.get("slow", 0.3)), float(KV.get("rate", 1.3))  # degrees a frame: while the word is read, then for the track and the take
+
+        def turned(f):
+            if f <= HOLD + 12:
+                return (f - HOLD) * SLOW
+            return 12 * SLOW + (f - HOLD - 12) * FAST
+
+        for f in range(1, N + 1):
+            spin(f, 270 + WORD_AT - math.degrees(VIEW_AZ) + turned(f))
+            arm_key(f, 0.0535, 0)
+        out_ = Vector((math.cos(VIEW_AZ), math.sin(VIEW_AZ), 0))
+        spot = out_ * 0.0568 + Vector((0, 0, Z_REC))
+        cam = camera((0, -1, 1), spot, 85)
+        move(cam, 1, spot + out_ * 0.3 + Vector((0, 0, 0.24)), spot - out_ * 0.03)
+        move(cam, HOLD, spot + out_ * 0.1 + Vector((0, 0, 0.105)), spot)
+        move(cam, N, spot + out_ * 0.092 + Vector((0, 0, 0.1)), spot)
+    else:
+        # shot 79: the record still turning, the arm lifts on the click and swings out to its rest
+        click = next(s_["frame"] for s_ in TM["sounds"] if s_["id"] == "tone_arm") - SHOT_MAP["79"]["start_frame"] + 1
+        print("the arm lifts on frame", click, flush=True)
+        for f in range(1, N + 1):
+            spin(f, (f - 1) / 24 * RPM * 6)
+            t = (f - 1) / 24
+            up = min(max((f - click) / 7, 0), 1)
+            out = min(max((f - click - 9) / 22, 0), 1)
+            out = out * out * (3 - 2 * out)
+            rad = (0.0535 + 0.0005 * math.sin(2 * math.pi * t * RPM / 60) * (1 - up)) * (1 - out) + R_REST * out
+            down = min(max((f - click - 31) / 8, 0), 1)  # and settles on its rest
+            arm_key(f, rad, up * up * (3 - 2 * up) * (1 - 0.5 * down * down * (3 - 2 * down)))
+        cam = camera((0.34, -0.5, TOP + 0.3), (0.09, 0.0, Z_REC + 0.01), 45)
+        move(cam, 1, (0.34, -0.5, TOP + 0.3), (0.09, 0.0, Z_REC + 0.01))
+        move(cam, N, (0.36, -0.53, TOP + 0.31), (0.1, 0.0, Z_REC + 0.012))
+
+if SHOT in ("65", "67", "74", "75"):
+    # ---- the gatefold on the table, its gutter across the view: the near panel carries the library's pocket and
+    # card, the far panel (the lid) the printed world; out of it the world stands up as a pop-up (shots 65, 67) ----
+    TOP, P, TH = 0.78, 0.315, 0.003
+    G = ROOT / "assets/gen/code/gatefold"
+    LAY = json.loads((G / "layers.json").read_text())
+    WOOD = plain("table", (0.30, 0.17, 0.09), 0.45)
+    box("table_top", (-1.2, -0.9, TOP - 0.04), (1.2, 0.9, TOP), WOOD)
+    box("floor", (-6, -6, -0.02), (6, 6, 0), plain("floor", (0.22, 0.17, 0.13), 0.5))
+    box("wall", (-6, 2.2, 0), (6, 2.3, 3.2), plain("wall", (0.50, 0.56, 0.50), 0.9, 0.1))
+    CREAM = plain("board", (0.84, 0.80, 0.68), 0.7)
+
+    def panel(name, top_mat, bottom_mat, flip_bottom, z0=0.0):
+        """A sleeve panel lying at y 0..P, its top face one print and its underside another."""
+        w = P / 2
+        verts = [(-w, 0, z0), (w, 0, z0), (w, P, z0), (-w, P, z0), (-w, 0, z0 + TH), (w, 0, z0 + TH), (w, P, z0 + TH), (-w, P, z0 + TH)]
+        faces = [(4, 5, 6, 7), (0, 3, 2, 1), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)]
+        under = [(0, 1), (0, 0), (1, 0), (1, 1)] if flip_bottom else [(0, 0), (0, 1), (1, 1), (1, 0)]
+        ob = wc.mesh_object(name, verts, faces, [(0, 0), (1, 0), (1, 1), (0, 1)] + under + [(0, 0), (1, 0), (1, 1), (0, 1)] * 4, top_mat)
+        ob.data.materials.append(bottom_mat)
+        ob.data.materials.append(CREAM)
+        for pi, mi in enumerate((0, 1, 2, 2, 2, 2)):
+            ob.data.polygons[pi].material_index = mi
+        return ob
+
+    near = panel("panel_near", printed("inner_near", G / "inner_near.png", 0.75), CREAM, False)
+    near.location = (0, -P, TOP)
+    lid = panel("panel_lid", printed("inner_far", G / "inner_far.png", 0.6), printed("album_front", ART / "album_front.png", 0.5), True, z0=-TH)
+    lid.location = (0, 0, TOP + TH)  # hinged along the near panel's top edge: shut, it lies on the near panel, its front up
+
+    def lid_at(f, a):  # a: 0 shut on the near panel, 180 open and flat
+        lid.rotation_euler = (math.radians(180 - a), 0, 0)
+        lid.keyframe_insert("rotation_euler", frame=f)
+
+    PS = 0.30  # the picture's width as the pop-up stands
+
+    def sheet(name, path, x0, x1, top, bottom, y, parent=None, size=PS, x_shift=0.0, raise_=None):
+        """A cut sheet of the pop-up: it lies flat on its panel, pointing away from the camera, and stands on its
+        foot line. Its picture is its light, a little, so the print's colours hold in the room's light."""
+        m = plain("sheet_" + name, (1, 1, 1), 0.8, 0.1)
+        nt = m.node_tree
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image, t.extension = bpy.data.images.load(str(path), check_existing=True), "CLIP"
+        b = nt.nodes["Principled BSDF"]
+        for sock in ("Base Color", "Emission Color"):
+            nt.links.new(t.outputs["Color"], b.inputs[sock])
+        b.inputs["Emission Strength"].default_value = float(KV.get("glow", 0.3))
+        nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
+        w, h = (x1 - x0) * size, (bottom - top) * size
+        ob = wc.grid_plane(name, w, h, 2, 2, m)
+        up = (1 - bottom) * size if raise_ is None else raise_
+        for v in ob.data.vertices:
+            v.co.y += up
+        ob.location = (((x0 + x1) / 2 - 0.5) * size + x_shift, y, 0.0004 if parent else TOP + TH + 0.0004)
+        if parent:
+            ob.parent = parent
+        return ob
+
+    def stand(ob, f0, f1, lean=90.0):
+        """Up off the print between frames f0 and f1, a little past upright and back. Until it lifts it is part of
+        the print under it, and not there as a sheet."""
+        for f, hid in ((1, True), (f0, False)):
+            ob.hide_render = hid
+            ob.keyframe_insert("hide_render", frame=f)
+        for f in range(f0, f1 + 1):
+            u = min(max((f - f0 + 1) / (f1 - f0 + 1), 0), 1) - 1
+            e = 1 + 2.70158 * u ** 3 + 1.70158 * u ** 2
+            ob.rotation_euler = (math.radians(lean * e), 0, 0)
+            ob.scale = (1, 0.25 + 0.75 * min(e, 1.0), 1)
+            ob.keyframe_insert("rotation_euler", frame=f)
+            ob.keyframe_insert("scale", frame=f)
+
+    N = S.frame_end
+    CUT = ROOT / "assets/gen/cutouts"
+    if SHOT in ("65", "67"):
+        L = LAY["layers"]
+        # the world stands on the panel it is printed on (the lid), sheet behind sheet from the gutter back; the
+        # near panel keeps the library's pocket and card in view, and the Author stands at its edge
+        order = [("backdrop", 0.275), ("valley", 0.225), ("hill", 0.175), ("tower", 0.15), ("grass", 0.075), ("orb", 0.062), ("lectern", 0.05)]
+        sheets = {n_: sheet(n_, G / f"{n_}.png", L[n_]["x0"], L[n_]["x1"], L[n_]["top"], L[n_]["bottom"], y_, parent=lid) for n_, y_ in order}
+        figs = []
+        cast = [("founder", "fig_founder_arms_bare", 0.085, 0.0, 0.03, lid)] + [(f"engineer_{k}", "fig_engineer_shout_bare", 0.07, x_k, 0.02, lid) for k, x_k in enumerate((-0.09, -0.048, 0.048, 0.09))]
+        cast += [("author", KV.get("author", "fig_author"), 0.06, -0.125, -0.05, None)]
+        for nm, pic, tall, x_, y_, par in cast:
+            img = bpy.data.images.load(str(CUT / f"{pic}.png"), check_existing=True)
+            ob = sheet(nm, CUT / f"{pic}.png", 0, 1, 0, 1, y_, parent=par, size=tall, raise_=0.0)
+            for v in ob.data.vertices:  # the sheet was made square to its height: give it the cut-out's own width
+                v.co.x *= img.size[0] / img.size[1]
+            ob.location.x = x_
+            figs.append(ob)
+        if SHOT == "65":
+            def lid_angle(f):  # the lid swings up and over, lands, and lifts once more a little before it lies still
+                u = min((f - 1) / 19, 1.0)
+                return 180 * (1 - (1 - u) ** 3) - (abs(5.0 * math.sin((f - 20) / 4 * math.pi)) * max(1 - (f - 20) / 8, 0) if f > 20 else 0)
+
+            for f in range(1, N + 1):
+                lid_at(f, lid_angle(f))
+            for k, (n_, _) in enumerate(order):
+                stand(sheets[n_], 9 + 2 * k, 21 + 2 * k)
+            for k, ob in enumerate(figs):
+                stand(ob, 28 + 2 * k, 38 + 2 * k)
+            cam = camera((0, -1, 1), (0, 0, TOP), 35)
+            move(cam, 1, (0.04, -1.04, TOP + 0.44), (0.0, -0.08, TOP + 0.03))
+            move(cam, N, (0.0, -0.92, TOP + 0.36), (0.0, -0.02, TOP + 0.11))
+        else:
+            lid_at(1, 180)
+            for ob in list(sheets.values()) + figs:
+                ob.rotation_euler = (math.radians(90), 0, 0)
+            cam = camera((0, -1, 1), (0, 0, TOP), 60)
+            move(cam, 1, (-0.36, -0.50, TOP + 0.10), (-0.10, -0.03, TOP + 0.05))
+            move(cam, N, (-0.33, -0.46, TOP + 0.09), (-0.105, -0.035, TOP + 0.045))
+        area("key", (0.5, -1.3, 2.3), (0, 0, TOP), 1.6, float(KV.get("key", 90)), (1.0, 0.95, 0.86))
+        area("window", (-2.2, -0.4, 1.8), (0, 0, TOP), 1.4, float(KV.get("fill", 40)), (0.8, 0.88, 1.0))
+    else:
+        # shots 74 (its last part) and 75: the world is print again. The camera starts square over the printed
+        # panel, on the very frame the pull-back out of the world ends on, lifts to show the sleeve lying open, and
+        # comes down on the card as the edit frames it (layers.json card_frame); in 75 the light goes down.
+        lid_at(1, 180)
+        CF = LAY["card_frame"]
+        LENS = 50.0
+        over = lambda x, y, width: (Vector((x, y, TOP + TH + width * LENS / 36)), Vector((x, y, TOP + TH)))
+        p0, a0 = over(0.0, P / 2, P * 35 / float(KV.get("world_lens", 37)))  # the move's frame is the cover's on a 37 mm lens
+        p1, a1 = over(CF["centre_x_m"], -CF["centre_from_gutter_m"], CF["width_m"])
+        key_l = area("key", (0.5, -1.3, 2.3), (0, 0, TOP), 1.6, float(KV.get("key", 90)), (1.0, 0.95, 0.86))
+        fill_l = area("window", (-2.2, -0.4, 1.8), (0, 0, TOP), 1.4, float(KV.get("fill", 40)), (0.8, 0.88, 1.0))
+        cam = camera(p0, a0, LENS)
+        if SHOT == "74":
+            LAND = N - int(KV.get("hold", 36))
+            for f in range(1, N + 1):
+                u = min((f - 1) / (LAND - 1), 1.0)
+                e = u * u * (3 - 2 * u)
+                lift = math.sin(math.pi * e) ** 1.5  # up and back in the middle of the move, to see the sleeve as an object
+                pos = p0.lerp(p1, e) + Vector((0.0, -0.42 * lift, 0.5 * lift))
+                move(cam, f, pos, a0.lerp(a1, e) + Vector((0, 0.0005, 0)))
+        else:
+            move(cam, 1, p1, a1 + Vector((0, 0.0005, 0)))
+            for f, k_ in ((1, 1.0), (N - 6, 0.06), (N, 0.04)):
+                for L_, base in ((key_l, float(KV.get("key", 90))), (fill_l, float(KV.get("fill", 40)))):
+                    L_.data.energy = base * k_
+                    L_.data.keyframe_insert("energy", frame=f)
+
+eevee()
+OUT.mkdir(parents=True, exist_ok=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / f"renders/m4/objects_shot{SHOT}.blend"))
+wc.render(MODE, KV, OUT, KV.get("tag", f"s{SHOT}"))

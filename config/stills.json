@@ -14,7 +14,8 @@
   "paper": "flat cut-paper pop-up book illustration painted in gouache, visible brushstrokes, warm amber and deep indigo palette, the object alone and whole in the centre on a plain flat pale grey background, even light, no cast shadow, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
   "figure": "a single flat painted theatre-flat cutout figure, 1970s fantasy illustration in gouache with visible brushstrokes, warm amber and deep indigo palette, the whole subject alone and complete in the centre on a plain flat pale grey background, even light, no cast shadow, no scenery, no text, no letters, no numbers, no writing, no logo, no signature, no border, no frame",
   "surface": "painted 1970s fantasy illustration, gouache on board, visible directional brushstrokes that follow the forms, warm amber and deep indigo palette, matte, seen exactly straight on with no perspective and no vanishing point, flat even light with no cast shadows, filling the whole picture from edge to edge, no text, no letters, no numbers, no writing, no logo, no signature, no border, no frame",
-  "sprite": "painted in gouache and airbrush in the manner of a 1970s fantasy illustration, visible soft brushwork, the one subject alone and whole in the centre on a plain flat mid-grey background that fills the rest of the picture, even light, no ground, no horizon, no sky gradient, no stars, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame"
+  "sprite": "painted in gouache and airbrush in the manner of a 1970s fantasy illustration, visible soft brushwork, the one subject alone and whole in the centre on a plain flat mid-grey background that fills the rest of the picture, even light, no ground, no horizon, no sky gradient, no stars, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
+  "sleeve": "the front of an invented 1970s long-playing record sleeve, its printed artwork filling the whole square picture edge to edge, seen flat on, slightly faded offset-print colours, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame, no people"
  },
  "items": {
   "concept_cover": {
@@ -1401,6 +1402,94 @@
    ],
    "_note": "shot 25: the boxes the pop-ups fold into; the price on the tag comes from code",
    "subject": "A closed plain brown cardboard box tied with string, seen from the front and slightly above, with one large blank pale paper tag hanging from the string on its front face; the tag is an empty label with nothing on it. No people. Painted in the same gouache style, brushwork and colours as the reference picture, but a different picture: do not copy its composition"
+  },
+  "bin_sleeve_1": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 1,
+   "style": "sleeve",
+   "_note": "shots 1, 2: one of the invented sleeves in the library's bin; no real cover, no artist's manner, no words",
+   "subject": "A lighthouse on a rocky headland in sea fog, in soft blue-grey watercolour"
+  },
+  "bin_sleeve_2": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 1,
+   "style": "sleeve",
+   "_note": "shots 1, 2: one of the invented sleeves in the library's bin; no real cover, no artist's manner, no words",
+   "subject": "Concentric rings in burnt orange, mustard and brown on a cream ground, a flat geometric design"
+  },
+  "bin_sleeve_3": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 1,
+   "style": "sleeve",
+   "_note": "shots 1, 2: one of the invented sleeves in the library's bin; no real cover, no artist's manner, no words",
+   "subject": "An empty desert road running to low red hills at dusk, in flat poster colours"
+  },
+  "bin_sleeve_4": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 1,
+   "style": "sleeve",
+   "_note": "shots 1, 2: one of the invented sleeves in the library's bin; no real cover, no artist's manner, no words",
+   "subject": "A still life of a bowl of lemons and a blue jug on a checked cloth, in thick oil paint"
+  },
+  "bin_sleeve_5": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 1,
+   "style": "sleeve",
+   "_note": "shots 1, 2: one of the invented sleeves in the library's bin; no real cover, no artist's manner, no words",
+   "subject": "A city skyline at night seen across water, its lights reflected as long streaks, in deep blue and magenta, with no signs"
+  },
+  "bin_sleeve_6": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 1,
+   "style": "sleeve",
+   "_note": "shots 1, 2: one of the invented sleeves in the library's bin; no real cover, no artist's manner, no words",
+   "subject": "Overlapping translucent waves in teal and sea green, an abstract watercolour"
+  },
+  "bin_sleeve_7": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 1,
+   "style": "sleeve",
+   "_note": "shots 1, 2: one of the invented sleeves in the library's bin; no real cover, no artist's manner, no words",
+   "subject": "A mountain meadow of wildflowers under a pale sky, in pastel crayon"
+  },
+  "bin_sleeve_8": {
+   "stage": "props2",
+   "size": [
+    1024,
+    1024
+   ],
+   "takes": 1,
+   "style": "sleeve",
+   "_note": "shots 1, 2: one of the invented sleeves in the library's bin; no real cover, no artist's manner, no words",
+   "subject": "A single red kite high in a plain yellow sky, a flat paper-collage design"
   }
  }
 }
