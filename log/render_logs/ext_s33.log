@@ -1,0 +1,97 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'0': 3123, '1': 9620, '2': 5666, '3': 53897, 'skirt': 756} hit 20 %
+paint fit ext_shot6_land_plate: background paint on the object 1.89 % of it, object paint on the background 2.95 %; the object covers 12.1 % of the picture
+tower_seen faces 9121 area 322.5 flow 435
+Warning: Tool cannot be set with an empty space
+land_1_seen faces 9620 area 1489.6 flow 385
+Warning: Tool cannot be set with an empty space
+land_2_seen faces 5666 area 10310.3 flow 225
+Warning: Tool cannot be set with an empty space
+land_3_seen faces 53897 area 165839.8 flow 626
+/home/antiai-aiclub/Projects/chapter-one/blender/set_exterior.py:276: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:26.290  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "exterior_shot6banners.blend"
+built: 28 objects, 4 brushstroke layers
+00:30.622  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0001.png'
+00:31.701  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0002.png'
+00:33.158  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0003.png'
+00:34.690  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0004.png'
+00:36.298  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0005.png'
+00:37.935  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0006.png'
+00:39.646  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0007.png'
+00:41.306  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0008.png'
+00:42.916  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0009.png'
+00:44.639  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0010.png'
+00:46.202  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0011.png'
+00:47.693  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0012.png'
+00:49.363  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0013.png'
+00:50.973  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0014.png'
+00:52.484  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0015.png'
+00:54.020  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0016.png'
+00:55.671  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0017.png'
+00:57.246  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0018.png'
+00:58.921  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0019.png'
+01:00.432  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0020.png'
+01:01.953  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0021.png'
+01:03.555  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0022.png'
+01:04.954  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0023.png'
+01:06.450  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0024.png'
+01:08.100  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0025.png'
+01:09.671  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0026.png'
+01:11.230  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0027.png'
+01:12.915  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0028.png'
+01:14.440  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0029.png'
+01:16.436  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0030.png'
+01:18.255  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0031.png'
+01:19.872  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0032.png'
+01:21.663  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0033.png'
+01:23.649  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0034.png'
+01:25.169  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0035.png'
+01:26.715  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0036.png'
+01:28.096  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0037.png'
+01:29.474  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0038.png'
+01:30.810  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0039.png'
+01:32.331  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0040.png'
+01:33.738  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0041.png'
+01:35.261  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0042.png'
+01:36.799  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0043.png'
+01:38.324  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0044.png'
+01:39.718  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0045.png'
+01:41.182  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0046.png'
+01:42.618  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0047.png'
+01:44.101  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0048.png'
+01:45.651  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0049.png'
+01:47.103  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0050.png'
+01:48.610  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0051.png'
+01:49.955  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0052.png'
+01:51.326  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0053.png'
+01:53.019  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0054.png'
+01:54.536  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0055.png'
+01:56.113  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0056.png'
+01:57.722  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0057.png'
+01:59.299  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0058.png'
+02:00.900  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0059.png'
+02:02.470  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0060.png'
+02:04.068  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0061.png'
+02:05.730  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0062.png'
+02:07.376  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0063.png'
+02:09.016  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0064.png'
+02:10.810  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0065.png'
+02:12.396  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0066.png'
+02:13.947  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0067.png'
+02:15.507  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0068.png'
+02:17.103  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0069.png'
+02:18.750  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0070.png'
+02:20.335  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0071.png'
+02:21.917  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0072.png'
+02:23.597  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0073.png'
+02:25.217  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0074.png'
+02:26.799  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0075.png'
+02:28.431  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/s33_0076.png'
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+capped.sh: peak RSS 7486 MB

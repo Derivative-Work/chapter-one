@@ -13,6 +13,12 @@
                                                                                        books (72), the gold light (69), banners let down the shaft with the
                                                                                        Founder in the belfry (33), scaffolding and cranes growing (53)
   ... -- <still|anim> paint=<cover> clean=<..> sub=A,B,count [queue=<n>] [hide=fg]      a shot of its own from frames A to B of the move (50: the queue)
+  ... grow_fg=<px>: the land takes the clean plate this far past the lectern's and the crystal's built outlines (16;
+      without it 5, as round the tower): the lectern's painted corner lay on the trees behind it as an orange stain,
+      seen once the camera had passed (frames 60 to 130) and wherever hide=fg
+  ... mirror=<part of the picture's width>: how far from a ridge the curtain behind it takes its paint (0.04; 0.006
+      on the cover's key frame, where the curtain behind the near bank showed as a dashed line of sunlit water
+      across the dark water); under=<r,g,b>: a dark plane far under the land, seen through any gap in the relief
   ... -- <still|anim> key=370 paint=<..> clean=<..> sub=A,B,count lens=<mm> bell=<cut-out>   shot 73: the bell swings in the belfry
   ... -- plate shot=21 door=<0|1> [res=1536x864]                                       shot 21's plain key frames: the door shut, the door open
   ... -- <still|anim> shot=21 paint=<repaint, door open> leaf=<repaint, door shut>     shot 21: the door bursts open (89 frames)
@@ -439,7 +445,9 @@ if SHOT == "6":
                     bay.keyframe_insert("hide_render", frame=f)
                 k_ += 1
         cimg = wc.load(CUTS / f"{KV.get('crane', 'prop_crane')}.png")
-        up_ = ramp("crane_order", True)
+        # crane_order=<grey picture>: the order the crane is built in (scripts/grow_order.py: along the crane from its
+        # foot, the load last); without it a plain ramp from the foot up, which shows the load before its jib
+        up_ = wc.load(ROOT / KV["crane_order"]) if "crane_order" in KV else ramp("crane_order", True)
         f_ = Vector((-KEY_POS.x, -KEY_POS.y, 0)).normalized()
         r_ = Vector((f_.y, -f_.x, 0))
         for j, (across, along, tall, c0, c1, flip) in enumerate(((11.0, 3.0, 10.5, 4, N6 - 50, True), (-11.0, 6.0, 9.0, 30, N6 - 20, False))):  # their jibs toward the tower
@@ -687,9 +695,12 @@ fg = wc.joined("fg", fg_parts + [orb], cuts=1)
 if KEYF:  # the lectern and the orb are behind every later key camera
     bpy.data.objects.remove(fg)
     fg = None
-lands = wc.relief("land", land, PMK, K, 1.0, n=int(KV.get("grid", 360)))
+lands = wc.relief("land", land, PMK, K, 1.0, n=int(KV.get("grid", 360)), mirror=float(KV.get("mirror", 0.04)))
+if KV.get("under"):  # a gap in the relief shows dark land, not the white world
+    wc.grid_plane("under", 4000, 4000, 2, 2, wc.flat_mat("under", tuple(float(v) for v in KV["under"].split(",")), emit=1.0)).location = (0, -2000, VALLEY - 40)
 front, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [tower] + ([fg] if fg else []), PMK, K,
-                         ROOT / f"assets/gen/cutouts/ext_key{KEYF}_land_plate.png", seamless=True, hiders=[lands[k_] for k_ in ("0", "1") if k_ in lands])
+                         ROOT / f"assets/gen/cutouts/ext_key{KEYF}_land_plate.png", seamless=True, hiders=[lands[k_] for k_ in ("0", "1") if k_ in lands],
+                         wide=[fg] if fg and "grow_fg" in KV else (), wide_grow=int(KV.get("grow_fg", 16)))
 
 
 def stroke(dist, wpx, lpx):

@@ -76,7 +76,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   and refit the build to the picked repaint before projecting it (decisions 28: `scripts/fit_roof.py`,
   `scripts/fit_arcade.py`, `scripts/fit_heap.py`; a clean plate that paints the background differently is left out).
   Behind an object, each surface carries on with its own paint (`world_common.own_plate`, `rows_fill`), never one
-  fill for all; what a mirror or a glass floor shows is built behind it (decisions 29; human interventions 30). **Outside** (decisions 26): the approved cover is the
+  fill for all; what a mirror or a glass floor shows is built behind it (decisions 29; human interventions 30). An object the camera leaves behind or a shot hides gets a wider hole in
+  the paint behind it (`layers(wide=)`, `grow_fg=`), and anything added to a projected set hangs nearer than the
+  set's unseen backs, which carry the wrong paint without showing it (decisions 39). **Outside** (decisions 26): the approved cover is the
   exterior's first key frame and is projected as it is, on a set fitted to its camera (`config/exterior_fit.json`);
   the land is one height field, and each key camera gets a relief of what it sees (`world_common.relief`); a long
   move is cut into phases, each re-keyed from a repaint of the phase before and dissolved at the joins
@@ -95,7 +97,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   **Code-made pieces** (decisions 36): what must be exact, in step with the music or lettered is made by a script
   with a check sheet in `review/m4/`, never asked of the image model: `scripts/orb_windows.py`, `coins.py`,
   `scales.py`, `covers.py`, `underdrawing.py`, `constellations.py`, `counter.py`, `box_tag.py`, `unbell.py`, `pullback.py`; a card can show piece by piece from
-  a grey `_order.png` beside it (`fill=`). A sheet of light or tint meant for the whole picture hangs at the lens,
+  a grey `_order.png` beside it (`fill=`); a thing that is built comes in along itself from its foot (`grow_order.py`). A sheet of light or tint meant for the whole picture hangs at the lens,
   not in the scene. Things that move (cards, pours, tumbling books) are bare paint: strokes stay on surfaces at rest.
   **Outside objects** (decisions 37; `blender/set_objects.py`): the LP bin, the turntable and the gatefold are
   rendered plainly in Eevee, without paint or strokes; their printed faces are code-made (`scripts/sleeve_art.py`,

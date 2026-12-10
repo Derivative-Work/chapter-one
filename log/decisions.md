@@ -775,3 +775,22 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   the belfry's arch.
 - **Two painted sleeves rejected** on the guardrails (production log 67), both the agent's reading: a scrawl that
   looks like a signature, and a lone peak.
+
+## 39. 2026-12-10 — What an object leaves behind when the camera passes it; things added in front of a projected set; a reveal follows the object (agent)
+
+- **An object the camera leaves behind, or that a shot hides, gets a wider hole in the paint of what stands behind
+  it** (production log 68): 16 px past its built outline, not 5. A repaint never follows the build exactly, and what
+  the painting has past the build (the lectern's corner, the book's pale edge) is right from the key camera and wrong
+  from anywhere else: it lies on the land behind. Round the tower the hole stays at 5 px: the clean plate's clouds are
+  not the cover's, and a wide ring of them round the tower would show in the first frame.
+- **The curtain behind a ridge takes its paint from right at the ridge** (0.6 % of the picture's width, not 4 %) on
+  the cover's key frame: the height field has a bank where the painting has open water, and paint mirrored from
+  4 % away put sunlit water in a line across the dark water.
+- **Anything added to a projected set hangs nearer than everything the key camera did not see through.** A set
+  fitted to one picture has backs and far sides that carry the wrong paint without showing it (a hill's back carries
+  sky); a card hung behind one of them is hidden by something that looks like nothing. Shot 42's stars hang at 36 m,
+  just behind the tower.
+- **A reveal follows the object, not the picture's rows** (`scripts/grow_order.py`): a thing that is built comes in
+  along itself from its foot, so what hangs comes after what it hangs from.
+- **The hires' cut-out is cleaned once more** (`fig_hire_tight`) and the two shots made with it are rendered
+  again; shot 38 (the mirror hall) keeps `fig_hire_bare`: against the hall's white the rim does not show.

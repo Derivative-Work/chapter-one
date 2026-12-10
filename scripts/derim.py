@@ -6,11 +6,13 @@ From the transparent ground inwards, every pixel of the rim's colour (pale peach
 blue) that is joined to the ground is made transparent; the grey, blue, brown and black of the figure are not of that colour and stop
 it, and the cream of a candle and the orange of its flame are kept with `keep` pixels round them. The edge is then drawn in a pixel and feathered, and the picture
 cropped. The source cut-out is left as it is.
-Usage: .venv/bin/python -I scripts/derim.py <cutout.png> <out name> [reach=40] [keep=3] [grey=<spread>] [floor=150]
+Usage: .venv/bin/python -I scripts/derim.py <cutout.png> <out name> [reach=40] [keep=3] [grey=<spread>] [floor=150] [shut=<px>]
        reach: how far in from the ground, in pixels, the rim's colour is followed (a glow reaches farther than a rim)
        grey: the rim is a border of the pale ground itself, a little shaded (a painted paper edge or soft shadow), and
        not peach: pale pixels whose three colours lie within <spread> of each other are rim instead
        floor: with grey, how dark the rim may be (its least colour value; a shaded rim goes down to 120)
+       shut: with grey, a patch of the rim's colour of at least <px> pixels shut in by the figure (the ground seen
+       between a strap and a back) is taken out too
 """
 import sys
 from pathlib import Path
@@ -33,6 +35,13 @@ if "grey" in kv:
 light = ndimage.binary_dilation((g > 236) & (r > 236) | (r > 215) & (b < 70), iterations=KEEP)  # wax and flame, and the glow right at them
 near = ndimage.distance_transform_edt(~out) <= REACH
 gone = ndimage.binary_propagation(out, mask=out | (rim & near)) & ~light  # through the glow, then the candle put back
+if "shut" in kv:
+    lab, n = ndimage.label(rim & ~gone & (al > 128))
+    size = ndimage.sum(rim, lab, range(1, n + 1))
+    for i in np.where(size >= int(kv["shut"]))[0]:
+        ys, xs = np.where(lab == i + 1)
+        print(f"shut-in patch of {int(size[i])} px at x {xs.min()}-{xs.max()}, y {ys.min()}-{ys.max()} taken out")
+        gone |= lab == i + 1
 keep = ndimage.binary_opening(~gone, iterations=2)  # threads of rim left between two bites
 lab, n = ndimage.label(keep)
 size = ndimage.sum(keep, lab, range(1, n + 1))

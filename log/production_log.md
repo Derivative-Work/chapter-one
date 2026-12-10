@@ -1698,3 +1698,59 @@ Three faults the human named after production log 50's moves; the reasons and th
     key frame now takes its key camera from the whole move. Tests `ext_t73a` (the bell hung inside the belfry's
     core, unseen), `t73b` (a flat sheet behind it broke the painted arches), `t73c`.
   - **Shot 52** (crystals off a belt): `blender/set_towertop.py belt=<crystal> box=<box>`; test `towertop_t52a`.
+
+## 68. 2026-12-10 — M4: the queue's renders looked at: shots 25, 29, 30, 33, 42, 49, 50, 51, 52, 53, 69, 72, 73; five faults found in them and in the Overture, fixed and queued again (GPU: about 55 min of Cycles renders)
+
+- **Rendered** (one Blender at a time, each under `scripts/capped.sh`; the queues `scratch/hires_batch.sh`, `ext_batch.sh`,
+  `top_batch.sh`, `new_batch.sh`; logs `log/render_logs/<name>.log`; frames `renders/m4/<set>/s<shot>_NNNN.png`; each set to
+  the master at its own song time as `review/m4/<name>_move.mp4` with a sheet `.jpg`):
+  - **Shot 25** (the four wonders fold into the page and a priced box stands up where each stood; the boxes close up into a row; song time 93.833 s; peak RSS 14,749 MB): `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 dens=40 bake=1 tag=s25 n=152 shot=25 cards=popup_crystal_tight,-0.33,0.0,1.228,0.26/popup_gold_hall_bare,-0.11,0.0,1.228,0.2/popup_mirror_bare,0.11,0.0,1.228,0.26/popup_glass,0.33,0.0,1.228,0.26/prop_box_tag,-0.33,0.0,1.228,0.17/prop_box_tag,-0.11,0.0,1.228,0.17/prop_box_tag,0.11,0.0,1.228,0.17/prop_box_tag,0.33,0.0,1.228,0.17 pop=0:14:22:fold/1:33:41:fold/2:52:60:fold/3:70:78:fold/4:20:30/5:39:49/6:58:68/7:76:86 pop_hide=1 slide=4:0.03:99:117/5:0.01:99:117/6:-0.01:99:117/7:-0.03:99:117 view=0.05,-1.75,1.65,0.0,0.1,1.42/0.03,-1.45,1.62,0.0,0.1,1.42 lens=45 paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png`
+  - **Shot 29** (books fly to the row of hires; song time 108.75 s; peak RSS 17,143 MB): `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 dens=40 bake=1 tag=s29 n=89 shot=29 cards=fig_hire_bare,-2.2,1.3,0,1.45/fig_hire_bare,-1.7,1.3,0,1.45/fig_hire_bare,-1.2,1.3,0,1.45/fig_hire_bare,-0.7,1.3,0,1.45/fig_hire_bare,0.7,1.3,0,1.45/fig_hire_bare,1.2,1.3,0,1.45/fig_hire_bare,1.7,1.3,0,1.45/fig_hire_bare,2.2,1.3,0,1.45 books=3,0,3,21/2,1,12,30/1,2,21,39/0,3,30,48/3,4,39,57/2,5,48,66/1,6,57,75/0,7,66,84 close=1 lens=24 aim_z=1.72 paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png`
+  - **Shot 30** (a hire opens the book: one page, headed CHAPTER ONE; song time 112.458 s; peak RSS 11,765 MB): `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 dens=40 bake=1 tag=s30 n=57 shot=30 cards=fig_hire_close,1.5,0.6,0,1.45 card_n=480 books=3,0,-30,-10 open=0,10,42 view=1.1,-1.0,1.25,1.26,0.6,1.08/1.15,-0.7,1.2,1.26,0.6,1.08 lens=50 paint=assets/gen/stills/repaint_library_test/repaint_library_test_s1108.png clean=assets/gen/stills/repaint_library_clean/repaint_library_clean_s1109.png`
+  - **Shot 33** (three banners let down the tower one after another, the Founder in the belfry; song time 120.042 s; peak RSS 7,486 MB): `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16 tag=s33 n=76 extra=banners clouds=3`
+  - **Shot 42** (the constellations draw themselves over the tower; song time 161.75 s; peak RSS 7,622 MB): `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16 tag=s42 n=50 extra=stars clouds=0`
+  - **Shot 49** (the synthesizer by the pool of light; song time 187.208 s; peak RSS 7,435 MB): `scripts/capped.sh 20 blender -b --python blender/set_towertop.py -- anim paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png q=0.85 res=960x540 spp=16 n=154 push=0.3 fig=prop_synth fig_h=1.75 slide=assets/gen/code/slide_47.png tag=s49`
+  - **Shot 50** (the queue of hires winding up to the tower; song time 193.625 s; peak RSS 18,948 MB): `scripts/capped.sh 22 blender -b --python blender/set_exterior.py -- anim paint=assets/gen/stills/concept_cover/concept_cover_v3_s1110.png clean=assets/gen/stills/ext_cover_clean/ext_cover_clean_s1108.png q=0.85 sub=100,170,153 res=960x540 spp=16 queue=60 swing=4.5 bends=4 heading=24 run=40 hide=fg tag=s50`
+  - **Shot 51** (the number climbing on the banner; song time 200.0 s; peak RSS 7,460 MB): `scripts/capped.sh 20 blender -b --python blender/set_towertop.py -- anim paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png q=0.85 res=960x540 spp=16 n=77 push=0.5 slide_seq=assets/gen/code/counter_51 tag=s51`
+  - **Shot 52** (crystals ride the belt a place to a pulse and fall into the box; song time 203.208 s; peak RSS 7,473 MB): `scripts/capped.sh 20 blender -b --python blender/set_towertop.py -- anim paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png q=0.85 res=960x540 spp=16 n=77 push=0.24 fig=prop_conveyor fig_h=1.3 belt=popup_orb orb_h=0.42 box=prop_box box_h=0.75 box_dx=0.1 shot=52 tag=s52`
+  - **Shot 53** (scaffolding rises round the tower, two cranes are built; song time 206.417 s; peak RSS 7,858 MB): `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16 tag=s53 n=154 extra=build clouds=5`
+  - **Shot 69** (the world's light turns gold; song time 271.875 s; peak RSS 7,756 MB): `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16 tag=s69 n=39 extra=gold clouds=3`
+  - **Shot 72** (copies of the book rain on the valley; song time 277.5 s; peak RSS 7,904 MB): `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16 tag=s72 n=89 extra=books`
+  - **Shot 73** (the two bells swing in the belfry; song time 281.208 s; peak RSS 17,487 MB): `scripts/capped.sh 22 blender -b --python blender/set_exterior.py -- anim key=370 paint=assets/gen/cutouts/repaint_ext_c_nobell.png clean=renders/m4/exterior/srcC_tower_f0370.png q=0.85 res=960x540 spp=16 sub=560,588,115 lens=60 bell=prop_bell tag=s73`
+- **Before the prop shots were queued**: `.venv/bin/python -I scripts/unbell.py` again (the refill shaped to the two
+  round-headed openings, the pillars and mouldings kept) → `assets/gen/cutouts/repaint_ext_c_nobell.png`,
+  `review/m4/unbell.jpg`; `blender/set_exterior.py bell=`: two bells (`bell_az=-90,-112.5`), cards in the gallery at
+  r 3.05 swung against each other, no sheet behind them (the sheet of the test before broke the painted arches);
+  bare tests `ext_t73c`, `towertop_t52a`, `t52b` (the box brought under the belt's end: `box_dx=0.1`), `library_t25a`.
+- **Looked at, every sheet. Faults found and what was done** (the re-renders are production log 69):
+  1. **Shots 29, 30: a grey rim round the hires** (the cut-out's painted paper shadow, left at the neck, the back and
+     between strap and back). `scripts/derim.py` has the new option `shut=<px>` (a patch of the rim's colour shut in
+     by the figure is taken out too): `.venv/bin/python -I scripts/derim.py assets/gen/cutouts/fig_hire_close.png fig_hire_tight reach=30 grey=20 floor=70 shut=300`
+     → `assets/gen/cutouts/fig_hire_tight.png`. Both shots queued again with it (`scratch/fix_batch.sh`); the first
+     frames, moves and logs are in `archive/m4/library_s29_v1/`, `library_s30_v1/`.
+  2. **Shot 42: the last constellation lost its lower right corner.** The sheet of stars hung 100 m out, and between
+     36 and 100 m a hill's unseen back (it carries sky paint, right from the key camera) stood before it. The sheet
+     now hangs at 36 m, behind the tower and before everything else (`star_dist=36`; bare tests `ext_t42d100`,
+     `t42d36`); queued again (`scratch/fix2_batch.sh`); first frames in `archive/m4/ext_s42_v1/`.
+  3. **Shot 50 and the Overture (frames 60 to 130): an orange stain at the lower left**, and with it a dashed line
+     across the river and a white fleck. With the lectern hidden or left behind, the land behind it showed (a) the
+     lectern's painted corner, which reaches past the built lectern and so stayed in the land's paint; (b) the
+     relief's curtain behind the near bank, which took its paint 4 % of the picture's width away, from the sunlit
+     water; (c) a gap in the relief, through to the white world. `blender/world_common.py layers(wide=, wide_grow=)`
+     and `blender/set_exterior.py grow_fg=16` (the land takes the clean plate 16 px past the lectern's and the
+     crystal's outlines, 5 as before round the tower), `mirror=0.006`, `under=0.05,0.05,0.02` (a dark plane far
+     under the land). Bare tests `ext_tblot` (a first guess, the rim's colour difference: no change, taken out
+     again), `tblot2`, `tblot3`, `tdbg` (each layer in a flat colour: the line is the skirt), `tblot4`. The
+     Overture's first phase (frames 1 to 180), shot 50 and shot 74 (which is the Overture run backwards) are queued
+     again (`scratch/fix3b_batch.sh`); what they replace goes to `archive/m4/ext_s34a_stain/`, `ext_s50_v1/`,
+     `gatefold_s74_v1/`; the land's plate as it was is in `archive/m4/ext_key0_land_plate_v1/`.
+  4. **Shot 53: the right crane's stone hung in the air before its jib was built** (the reveal ran from the foot
+     up, and the load hangs lower than the jib's head). `.venv/bin/python -I scripts/grow_order.py assets/gen/cutouts/prop_crane.png crane_grow_order`
+     → `assets/gen/code/crane_grow_order.png`, `review/m4/crane_grow_order.jpg`: the order follows the crane itself
+     from its foot, so wheel, jib, rope, hook and stone come in that turn (`crane_order=`; bare test `ext_t53c`).
+     Queued again (`scratch/fix4_batch.sh`); first frames in `archive/m4/ext_s53_v1/`.
+- **Kept faults**: in shot 33 the Founder is a card a few pixels tall in the belfry's arch; in shot 49 the
+  synthesizer stands at the edge of the painted pool of light, not in it (the pool is the crystal's, by the plinth);
+  in shot 50 the queue bunches at the tower's foot, and a patch of the meadow left of the tower is brighter than
+  the rest (the crystal's glow in the cover's paint); in shot 72 some books show their covers upside down as they
+  tumble; in shot 52 the crystals pass through the box's bow as they fall in.

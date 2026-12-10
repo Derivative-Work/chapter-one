@@ -646,7 +646,7 @@ def _save(arr, path):
     return im
 
 
-def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, band=28, hiders=(), inside=True):
+def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, band=28, hiders=(), inside=True, wide=(), wide_grow=16):
     """Split a key frame's paint between the objects in front (occluders) and what stands behind them, so each gets
     its own colours (human interventions 28). Returns (front, plate).
 
@@ -663,7 +663,10 @@ def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, ban
     object paint that was on the background, white = the built outline.
     inside=False: nothing inside the built outline is taken for the background's. For objects of several colours that
     fit their painting (a lectern with a dark front edge, a lamp with its chain): the object's colours carried out
-    from its middle do not describe its other parts, which were being taken off it and blurred."""
+    from its middle do not describe its other parts, which were being taken off it and blurred.
+    wide: occluders behind which the plate takes the clean plate `wide_grow` pixels past the built outline, not
+    `grow`. For an object the camera leaves behind or that is hidden: what its painting has past the build (a
+    corner's tip, a book's pale edge) is then seen lying on the land behind it."""
     A = pixels(load(paint)).copy()
     hh, ww = A.shape[:2]
     has_clean = clean is not None and Path(clean).resolve() != Path(paint).resolve()
@@ -674,6 +677,8 @@ def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, ban
     mask = key_mask(occluders, pm, k, mw, mh, hiders)  # hiders: what may stand in front of the occluders (the land before a tower's foot)
     g, bh = max(1, round(grow / 2)), band // 2
     hole0 = _dilate(mask, g)
+    if wide:
+        hole0 = np.maximum(hole0, _dilate(key_mask(list(wide), pm, k, mw, mh, hiders), max(1, round(wide_grow / 2))))
 
     def match(hole):
         """The background behind `hole`, full size: the clean plate brought to the paint's colours, or a fill from the rim."""
