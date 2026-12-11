@@ -81,6 +81,10 @@
   "repaint_towertop_clean": "repaint_towertop_clean_s1108",
   "prop_box_open": "prop_box_open_s1111",
   "fig_founder_reach": "fig_founder_reach_s1108",
-  "fig_founder_arm": "fig_founder_arm_s1108"
+  "fig_founder_arm": "fig_founder_arm_s1108",
+  "repaint_library_close": "repaint_library_close_s1109",
+  "repaint_library_row": "repaint_library_row_s1109",
+  "repaint_library_s62": "repaint_library_s62_s1109",
+  "repaint_stair_s7_treads": "repaint_stair_s7_treads_s1108"
  }
 }

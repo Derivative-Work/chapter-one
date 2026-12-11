@@ -1,0 +1,15 @@
+=== 21:40:24 .venv/bin/python -I scripts/stills.py --stage notes2
+repaint_stair_s7_treads seed 1108: assets/gen/stills/repaint_stair_s7_treads/repaint_stair_s7_treads_s1108.png (76.2 s)
+repaint_stair_s7_treads seed 1109: assets/gen/stills/repaint_stair_s7_treads/repaint_stair_s7_treads_s1109.png (68.1 s)
+repaint_library_close seed 1108: assets/gen/stills/repaint_library_close/repaint_library_close_s1108.png (116.3 s)
+repaint_library_close seed 1109: assets/gen/stills/repaint_library_close/repaint_library_close_s1109.png (112.4 s)
+repaint_library_row seed 1108: assets/gen/stills/repaint_library_row/repaint_library_row_s1108.png (101.2 s)
+repaint_library_row seed 1109: assets/gen/stills/repaint_library_row/repaint_library_row_s1109.png (97.2 s)
+repaint_library_s30 seed 1108: assets/gen/stills/repaint_library_s30/repaint_library_s30_s1108.png (100.4 s)
+repaint_library_s30 seed 1109: assets/gen/stills/repaint_library_s30/repaint_library_s30_s1109.png (97.1 s)
+repaint_library_s62 seed 1108: assets/gen/stills/repaint_library_s62/repaint_library_s62_s1108.png (100.2 s)
+repaint_library_s62 seed 1109: assets/gen/stills/repaint_library_s62/repaint_library_s62_s1109.png (97.2 s)
+repaint_library_close_clean seed 1108: assets/gen/stills/repaint_library_close_clean/repaint_library_close_clean_s1108.png (82.2 s)
+repaint_library_close_clean seed 1109: assets/gen/stills/repaint_library_close_clean/repaint_library_close_clean_s1109.png (78.1 s)
+Memory: lowest available 28.9 GB, peak swap 2.5 GB, peak VRAM 31.3 GB
+After stop: 34857 MB available

@@ -428,3 +428,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   repainting when the difference is great to reduce this"
 - **Done:** see production log 72 on.
 - **Why:** M4's gate.
+
+## 36. 2026-12-10 — Start beside Sugar Push
+
+- **What the human said:** "Sugar Push is still running, but it should be idle enough (primarily CPU-only work that
+  doesn't parallelize particularly well with very infrequent renders) for you to get started".
+- **What it changed:** the wait for an idle machine (production log 77) ends: the stills batch and the heavy renders
+  run beside Sugar Push's jobs, still one of this project's heavy jobs at a time, each under its memory cap, with
+  the batch script's RAM and VRAM checks in force.

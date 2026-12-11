@@ -1976,3 +1976,29 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
 - **Still waiting for the machine:** another project's jobs have run all evening; the stills batch `m4_notes2` starts
   by itself when `scripts/wait_idle.sh` has seen ten quiet minutes, and the heavy renders (stair, book, Overture,
   library) follow it. Only jobs under the 8 GB cap have been run beside them.
+
+## 78. 2026-12-10 — M4 notes: the close key paintings and the stair's treads (GPU: 19 min of FLUX.2)
+
+- The human said to start beside Sugar Push's jobs (human interventions 36). No render was running when the batch
+  script checked, so it started with its checks in force and no override.
+- `scripts/comfy_batch.sh m4_notes2 '.venv/bin/python -I scripts/stills.py --stage notes2' > log/render_logs/m4_notes2.out`
+  (21:40–22:00; lowest available RAM 28.9 GB, peak swap 2.5 GB, peak VRAM 31.3 GB; 34.9 GB available after the
+  stop): two takes each of `repaint_stair_s7_treads`, `repaint_library_close`, `repaint_library_row`,
+  `repaint_library_s30`, `repaint_library_s62`, `repaint_library_close_clean` → `assets/gen/stills/<item>/`; prompts
+  verbatim in `log/prompts/stills/`.
+- Looked at, each take beside its reference (`review/m4/notes2/repaint_<item>.jpg`: reference, 1108, 1109). No take
+  has a face, a logo, a hand or any writing.
+  - **Close key** (shots 10, 12, 14, 16, 23, 25, 27, 36, 39): **1109** picked. Window, bookcase and lectern stand
+    where the reference has them and the stone keeps the wide painting's gold; 1108 is sharper but its wall is
+    cooler and more contrasted than the wide painting it cuts against, and its book is wider than the built one.
+  - **Row** (shot 29's close pan): **1109** picked, the same stone as the close key; layout kept in both.
+  - **Shot 62**: **1109** picked, for the same reason; layout kept in both.
+  - **Shot 30**: both rejected (`archive/m4/notes2_rejected/`): the prompt said "three tall bookcases side by
+    side" and the model painted three whole bookcases against a wall, not the close view of shelves. Retaken as
+    `repaint_library_s30b` (stage `notes3`), the view described as it is.
+  - **The close key's clean plate** was made from take 1108 before the pick; both are set aside
+    (`archive/m4/notes2_unused/`) and it is made again from 1109 (stage `notes3`).
+  - **The stair's treads**: **1108** picked: worn, chipped treads where the first painting has smooth washes, the
+    treads' edges on the first painting's own lines (`review/m4/notes2/repaint_treads_fit.jpg`); 1109 has a white
+    paper rim along two edges. To be tried on the set (its `_fit.png`, one stroked frame) before shot 7 is rendered.
+- Picks in `config/picks.json`.
