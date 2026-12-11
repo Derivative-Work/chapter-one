@@ -8,14 +8,29 @@ paint fit repaint_stair_room_plate: background paint on the object 2.49 % of it,
 room_seen faces 6845 area 30.5 flow 1322
 /home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:198: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   cm.use_nodes = True
-00:35.379  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+01:20.913  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
 Warning: Tool cannot be set with an empty space
+SEEN founder frame 1: from 0 degrees off its back, 1.80 m away, at 144 degrees round
+SEEN founder frame 47: from -71 degrees off its back, 2.77 m away, at 244 degrees round
+SEEN founder frame 95: from -133 degrees off its back, 2.50 m away, at 344 degrees round
+SEEN engineer_0 frame 1: from 52 degrees off its back, 1.61 m away, at 107 degrees round
+SEEN engineer_0 frame 47: from -43 degrees off its back, 2.42 m away, at 202 degrees round
+SEEN engineer_0 frame 95: from -105 degrees off its back, 2.80 m away, at 302 degrees round
+SEEN engineer_1 frame 1: from 139 degrees off its back, 1.95 m away, at 67 degrees round
+SEEN engineer_1 frame 47: from -13 degrees off its back, 1.95 m away, at 162 degrees round
+SEEN engineer_1 frame 95: from -80 degrees off its back, 2.83 m away, at 262 degrees round
+SEEN engineer_2 frame 1: from -172 degrees off its back, 2.62 m away, at 27 degrees round
+SEEN engineer_2 frame 47: from 32 degrees off its back, 1.62 m away, at 122 degrees round
+SEEN engineer_2 frame 95: from -54 degrees off its back, 2.58 m away, at 222 degrees round
+SEEN engineer_3 frame 1: from -140 degrees off its back, 3.31 m away, at -13 degrees round
+SEEN engineer_3 frame 47: from 117 degrees off its back, 1.80 m away, at 82 degrees round
+SEEN engineer_3 frame 95: from -26 degrees off its back, 2.14 m away, at 182 degrees round
 Info: Saved as "stair_paint.blend"
-built: 87 objects, 2 brushstroke layers
+built: 257 objects, 2 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:41.718  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k22_f0045.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k22_f0045.png
+01:31.394  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k22_f0030.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k22_f0030.png
 
 Blender quit
-capped.sh: peak RSS 11135 MB
+capped.sh: peak RSS 12290 MB

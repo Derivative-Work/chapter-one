@@ -304,7 +304,15 @@ def compose(fig, tag):
         Image.fromarray((whole[..., :3] * 255).round().astype(np.uint8)).save(tmp)
         subprocess.run([sys.executable, "-I", "scripts/cutouts.py", str(tmp), f"{item}_cut", "46", "soft=1", "crop=0"], check=True, capture_output=True)
         c = np.asarray(Image.open(CUT / f"{item}_cut.png").convert("RGBA")).copy()
-        c[..., 3] = np.where(yy < num["hem_low"] - 8, np.minimum(c[..., 3], a[..., 3]), c[..., 3])  # above the hem the take's own outline, rim off
+        # above the hem the take's own outline, rim off, and a thigh that comes up beside it
+        own = np.maximum(a[..., 3], (ndimage.binary_dilation(drawn, iterations=8) * 255).astype(np.uint8))
+        c[..., 3] = np.where(yy < num["hem_low"] - 8, np.minimum(c[..., 3], own), c[..., 3])
+        # the pale ground shut in between the legs
+        like = (np.abs(whole[..., :3] * 255 - flat).max(-1) < 26) & (c[..., 3] > 127) & (yy > num["hem_low"] - 8)
+        lab, m = ndimage.label(ndimage.binary_opening(like, iterations=2))
+        for j in range(1, m + 1):
+            if (lab == j).sum() > 120:
+                c[..., 3] = np.where(ndimage.binary_dilation(lab == j, iterations=4), 0, c[..., 3])
         cards.append(c)
         ground_y.append(num["hip_y"] + g["ground"](2 * k / N) * s)
     write_cards(fig, view, tag, cards, num, ground_y, g, name)

@@ -94,7 +94,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   the standing foot stays planted (`world_common.walker`, `step`; decisions 32, 33): each pose is the picked take's
   own body, its own arms turned about the shoulder, over legs repainted from a collage drawn in that pose
   (`scripts/walk_collage.py`, `scripts/m4_walk.sh`; gaits `stride` and, for the stair, `climb` and the sixteen-pose `climbx`, `WALK_N=16`); asked in words or
-  with a pose guide, the image model repaints the take's own pose. A cut-out's paper rim comes off with
+  with a pose guide, the image model repaints the take's own pose. A figure the camera sees from more than one side has a set of cards for each
+  (decisions 45: the stair's `angles=1`; `scripts/climb_views.py`: from behind the take's own legs moved by code, from
+  three-quarters behind collages repainted), the same poses in each, and the set shows the side the camera is on. A cut-out's paper rim comes off with
   `scripts/derim.py`; a card seen from close keeps its picture's own soft edge (`wc.CARD_COVER`). **Level of
   detail** (decisions 41; human interventions 35): where a close shot enlarges a wide painting behind sharp cards,
   render the painting bare from the close camera, have it repainted at that size (stage `notes2`) and project it
@@ -105,17 +107,21 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   set's shots all look into the middle of its wide key and move, the close painting is set into the enlarged wide
   one (`scripts/crop_key.py`, `key_inset.py`: the tower top, decisions 44), so no move looks past it; a prop that
   stands still there is painted again in the room's hand and brushed finer than the room (`fig_strokes=0.3`). Cuts inside
-  one key frame are `views=` (stair) and a zoom and pan `path=` (library). The slide's picture is made by `scripts/slide.py`; the shouting
+  one key frame are `views=` (stair) and a zoom and pan `path=` (library). The slide's picture is made by `scripts/slide.py` (`seq=` draws the strike on over frames: `slide_seq=`); the shouting
   Engineer's pumping fist by `scripts/pump.py`.
   **Close-ups** (decisions 35; `blender/set_book.py`): the camera stands on the key camera's own line of sight to
   what it looks at (`along()`), never to one side of it or lower; words from code lie on a bare sheet, never on or
-  under a stroked surface (strokes stand over anything laid on their surface, however high); the page's heading is
+  under a stroked surface (strokes stand over anything laid on their surface, however high, and up to 18 mm proud of
+  it: a card that lies level with a stroked surface is crossed by them, so the turned page starts a little open, `lift0=`; decisions 45); the page's heading is
   `scripts/page.py`, the page-turning hand lies palm up with its thumb a card of its own over the page (decisions 43), the crystal apart from its plinth `scripts/orb.py`.
   **Code-made pieces** (decisions 36): what must be exact, in step with the music or lettered is made by a script
   with a check sheet in `review/m4/`, never asked of the image model: `scripts/orb_windows.py`, `coins.py`, `gold_strip.py`,
   `scales.py`, `covers.py`, `box_parts.py`, `hand_parts.py`, `underdrawing.py`, `constellations.py`, `counter.py`, `box_tag.py`, `unbell.py`, `pullback.py`; a card can show piece by piece from
   a grey `_order.png` beside it (`fill=`); a thing that is built comes in along itself from its foot (`grow_order.py`). A sheet of light or tint meant for the whole picture hangs at the lens,
-  not in the scene. Things that move (cards, pours, tumbling books) are bare paint: strokes stay on surfaces at rest.
+  not in the scene. A shadow or a line of type on a painted surface is a sheet that darkens the paint behind it, seen by the
+  camera only (`world_common.tint_sheet`: the queue's shadows, the heading on the lectern book with `page=`); shadows run
+  away from where the picture shows the sun, and the set prints that spot to hold against the picture (human interventions 41).
+  A built prop checks its own clearance from the walls and refuses to render inside one (the tower top's box). Things that move (cards, pours, tumbling books) are bare paint: strokes stay on surfaces at rest.
   A pamphlet is built as the few sheets it is (`world_common.booklet`, `two_faced`) and held with its fore-edge to the camera.
   **Outside objects** (decisions 37; `blender/set_objects.py`): the LP bin, the turntable and the gatefold are
   rendered plainly in Eevee, without paint or strokes; their printed faces are code-made (`scripts/sleeve_art.py`,

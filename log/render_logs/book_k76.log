@@ -1,0 +1,25 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 1.67 %; the object covers 22.0 % of the picture
+floor_seen faces 38 area 31.0 flow 1601
+Warning: Tool cannot be set with an empty space
+stand_seen faces 380 area 3.6 flow 510
+Warning: Tool cannot be set with an empty space
+book_seen faces 120 area 0.4 flow 206
+Warning: Tool cannot be set with an empty space
+book_left_seen faces 108 area 0.3 flow 252
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:244: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+01:39.451  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "book_paint.blend"
+built: 25 objects, 4 brushstroke layers
+strokes frozen into meshes
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+01:57.878  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k76_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k76_f0001.png
+
+Blender quit
+capped.sh: peak RSS 18285 MB

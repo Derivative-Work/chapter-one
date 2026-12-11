@@ -2410,3 +2410,44 @@ accepted. How each was read is decisions 45.
     away from the low sun on the left, with a soft patch at the feet. Three tries: the first shadows began half a
     height from the feet (the legs, a few pixels wide, were lost in the softening) and the "dark" number worked
     backwards; now `1.4,40,0.6,0.35`, darker and 1.4 times the figure's width.
+
+## 91. 2026-12-11 — M4, third notes: the three-quarter-back climb; shot 50's shadows laid from the sun; one brushed frame of each changed shot (GPU: ComfyUI 48 min, Blender 16 min)
+
+- **Stills, the climb from three-quarters behind** (`config/stills.json` stage `notes7`: `fig_engineer_back34_climbx0`
+  … `15`, `fig_founder_back34_climbx0` … `15`, one take each, 1024×1536, style `figure`, the one reference each
+  pose's collage of production log 90; and `fig_engineer_back_legs`, two takes, reference the picked back view):
+  `scripts/comfy_batch.sh m4_notes7 '.venv/bin/python -I scripts/stills.py --stage notes7' >
+  log/render_logs/m4_notes7.out` (14:18–15:06, 34 takes at 77 to 100 s; lowest available RAM 27.6 GB, peak swap
+  2.7 GB, peak VRAM 31.3 GB; 34.9 GB available after the stop; memory in `log/render_logs/m4_notes7_mem.log`).
+  Prompts in `log/prompts/stills/`. Looked at, all 34 (`scratch/n4/fig_engineer_b34.jpg`, `fig_founder_b34.jpg`,
+  `eng_legs.jpg`): every pose keeps its collage's layout, legs and feet where they were drawn; no face, no text;
+  the hands are the takes' own. All 32 poses picked as they came (seed 1108). `fig_engineer_back_legs_s1108`
+  picked: the boots end at mid-calf, as in the three-quarter poses (1109 kept the knee boots).
+- **The cards:** `WALK_N=16 .venv/bin/python -I scripts/climb_views.py compose fig_engineer` (and `fig_founder`)
+  → `assets/gen/cutouts/<fig>_back34_climbx0.png` … `15.png`, `<fig>_back34_climbx.json`,
+  `review/m4/<fig>_back34_climbx.jpg`: each pose's repaint below the hem and where its legs were drawn, the take's
+  own body laid over it, cut out by `scripts/cutouts.py`, the pale ground shut in between the legs taken out
+  (first try: white patches between the legs in four poses, and a thigh cut off straight where it rose beside
+  the tabard). `… climb_views.py back fig_engineer` again, from the repainted legs →
+  `review/m4/fig_engineer_back_climbx.jpg`.
+- **Shot 22 bare** (`F=1,12,24,36,47,60,72,84,95 bash scratch/n4/tests.sh t22`, 62 s, `scratch/n4/u22.jpg`): each
+  climber shows its back while it walks away from the camera, turns through the three-quarter view and ends in
+  profile as the stair takes it round to the left; feet stand on the treads in all three views.
+- **Shot 50, the shadows and the sun** (human interventions 41: "make sure the shadows are consistent with where
+  the sun is shown to be"): the first shadows lay to the camera's right, by eye. The cover shows no sun, only
+  where it has set: its sky is palest at the horizon just left of the tower, 0.47 of the way across
+  (`scratch/n4` measurement of `concept_cover_v3_s1110.png`: the horizon band's brightness by column), which from
+  the cover's camera (`config/exterior_fit.json`: lens 35 on 36, looking along +Y) is 2 degrees left of straight
+  ahead. `blender/set_exterior.py shadow=<length in heights>,<the sun's bearing, degrees right of +Y>,<dark>,<lift>`,
+  now `3.0,-2,0.6,0.35`: each shadow runs straight away from that bearing, three heights long and fading out, as
+  the sun is at the horizon. The set prints where the horizon under the sun falls in the shot: 0.464 of the
+  picture's width, 0.432 of its height, in the pale of the sky beside the tower's left edge, in frames 1 and 153
+  alike (the camera moves without turning). `F=1,153 bash scratch/n4/tests.sh t50` → `scratch/n4/u50_crop1.jpg`:
+  the shadows fall toward the camera and a little to the right, and fan out from that spot.
+- **One brushed frame of each changed shot** (`STILL=<frames> bash scratch/n4/renders.sh <job>`, tags `k<shot>`,
+  15:13–15:28; peak memory in GB): 35 frames 1 and 9 (19.3) and 76 frame 1 (18.3): the fore-edge's strokes no
+  longer come through the hand, which goes in under the page (`scratch/n4/k_book_crop.jpg`); 50 frame 1 (14.5):
+  the shadows lie before the lawn's strokes; 26 frames 1 and 60 (17.0): the heading on the bare page, the room
+  brushed round it; 52 frame 77 (12.9): the box clear of the wall and whole in the picture with `push=0.07`
+  (0.12 put its foot on the picture's edge at the end of the move); 47 frame 113 (12.4): one pass of the strike;
+  29 frames 20 and 40 (17.0, 18.0); 22 frame 30 (12.3).

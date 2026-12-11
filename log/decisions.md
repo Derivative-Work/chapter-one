@@ -964,3 +964,19 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   world's renders and the trial showed the layout.
 - Nothing was said of shot 72's three looks or of the synth: the paperback and the brushed synth stay in the
   cut, and both stay **open for the human**.
+
+## 46. 2026-12-11 — Shot 50's shadows follow the sun the cover shows (agent; human interventions 41)
+
+- Decisions 45 laid the queue's shadows to the camera's right by eye, after the shade the cover paints at the
+  tower's foot. The human asked that they be "consistent with where the sun is shown to be". The cover shows no
+  sun, only its glow: the sky is palest at the horizon just left of the tower. The sun is taken to have set
+  there, and every shadow runs straight away from that bearing: toward the camera and a little to the right,
+  three figure-heights long and fading, as a sun at the horizon throws them.
+- The same bearing serves every exterior shot, as the world has one sun; only shot 50 has figures on the lawn so
+  far.
+- **What the painting itself does not follow, left as it is and open for the human:** the cover lights the tower
+  from the front and paints a short shade at its foot on the right, as painted towers are; with the sun behind
+  it the tower would be dark toward the camera and throw a long shadow down the lawn. The figures' shadows
+  follow the sun; the cover is the approved picture and is not repainted.
+- Shot 52's camera goes in less (`push=0.07` from 0.12): with the belt nearer the middle the box's foot stood on
+  the picture's lower edge at the end of the move.

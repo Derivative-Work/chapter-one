@@ -488,3 +488,10 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **What:** the human added, verbatim: "oh one more: 47: animate crossing out the "don't" here"
 - **Done:** see production log 90 on.
 - **Why:** M4's gate. M4 is not approved.
+
+## 41. 2026-12-11 — Shot 50's shadows and the sun (human, in chat, while the notes of 39 were being worked on)
+
+- **What:** the human added, verbatim: "for 50: make sure the shadows are consistent with where the sun is shown to
+  be..."
+- **Done:** see production log 91 on.
+- **Why:** M4's gate. M4 is not approved.
