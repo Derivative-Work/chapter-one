@@ -313,8 +313,10 @@ if SHOT == "6":
             thr.default_value = v
             thr.keyframe_insert("default_value", frame=f)
     if EXTRA == "books":
-        # Shot 72: copies of the book rain on the valley: thin boxes with the book's own cover (scripts/covers.py),
-        # tumbling as they fall, before the tower and behind it, none through it.
+        # Shot 72: copies of the book rain on the valley, each a pamphlet ("just chapter one"; human interventions 35:
+        # as boxes they read as full-length books): a paper cover folded once round two leaves, fallen open, the book's
+        # own cover on its front (scripts/covers.py), bare paper inside. They flutter down, before the tower and behind
+        # it, none through it.
         cover, plain, edge = wc.load(ROOT / "assets/gen/code/book_album.png"), wc.flat_mat("book_back", (0.089, 0.006, 0.005)), wc.flat_mat("book_edge", (0.80, 0.72, 0.50))
         for fm_ in (plain, edge):
             b_ = fm_.node_tree.nodes.get("Principled BSDF")
@@ -322,8 +324,8 @@ if SHOT == "6":
                 b_.inputs["Emission Color"].default_value, b_.inputs["Emission Strength"].default_value = b_.inputs["Base Color"].default_value, 1.0
                 b_.inputs["Base Color"].default_value = (0, 0, 0, 1)
         front_m, _, _ = lit_card("book_front", cover)
-        BW, BH, BT = 0.6, 0.84, 0.11
-        n_books, fall = int(KV.get("books", 90)), float(KV.get("fall", 7.5))
+        BW, BH = 0.6, 0.84
+        n_books, fall = int(KV.get("books", 90)), float(KV.get("fall", 4.2))
         for i in range(n_books):
             for _try in range(40):
                 d = rng.uniform(7.0, 46.0)
@@ -332,22 +334,29 @@ if SHOT == "6":
                 if math.hypot(p0.x - RF["cx"], p0.y) > 10.5 and math.hypot(p0.x - 0.6, p0.y) > 10.5:
                     break
             size = rng.uniform(0.75, 1.15)
-            w, h, t = BW * size / 2, BH * size / 2, BT * size / 2
-            vs = [(-w, -h, t), (w, -h, t), (w, h, t), (-w, h, t), (-w, -h, -t), (w, -h, -t), (w, h, -t), (-w, h, -t)]
-            fs = [(0, 1, 2, 3), (5, 4, 7, 6), (1, 5, 6, 2), (4, 0, 3, 7), (3, 2, 6, 7), (4, 5, 1, 0)]
-            uv = [(0, 0), (1, 0), (1, 1), (0, 1)] * 6
+            w, h = BW * size, BH * size / 2
+            gape = math.radians(rng.uniform(14, 95))  # how far it has fallen open
+            vs, fs, uv, mats = [], [], [], []
+            for a_, m_i, flip in ((gape / 2, 0, False), (gape / 2 - 0.035, 2, False), (gape / 6, 2, False), (-gape / 6, 2, False), (-gape / 2 + 0.035, 2, False), (-gape / 2, 1, True)):
+                # a leaf from the spine (the y axis) out to its fore edge: the front cover, its inside, two leaves, the back's inside, the back
+                c_, s_ = math.cos(a_) * w, math.sin(a_) * w
+                n_ = len(vs)
+                vs += [(0, -h, 0), (c_, -h, s_), (c_, h, s_), (0, h, 0)]
+                fs.append((n_, n_ + 1, n_ + 2, n_ + 3))
+                uv += [(0, 0), (1, 0), (1, 1), (0, 1)]
+                mats.append(m_i)
             ob = wc.mesh_object(f"rain_book_{i}", vs, fs, uv, front_m)
             ob.data.materials.append(plain)
             ob.data.materials.append(edge)
-            for pi, mi in enumerate((0, 1, 2, 1, 2, 2)):  # the cover, the back, the fore edge, the spine, the head and the tail
+            for pi, mi in enumerate(mats):
                 ob.data.polygons[pi].material_index = mi
             ob.visible_shadow = False
-            drift = Vector((rng.uniform(-0.6, 0.6), rng.uniform(-0.3, 0.3), 0))
+            drift = Vector((rng.uniform(-1.1, 1.1), rng.uniform(-0.5, 0.5), 0))
             speed = fall * rng.uniform(0.8, 1.2)
             phase = rng.uniform(0, 1)  # where in its fall it is as the shot opens: the rain is already falling
             span = 34.0 * d / 22 + 8
             r0 = [rng.uniform(0, 6.28) for _ in range(3)]
-            rv = [rng.uniform(-2.6, 2.6) for _ in range(3)]
+            rv = [rng.uniform(-2.0, 2.0) for _ in range(3)]
             for f in (1, N6):
                 tt = (f - 1) / 24
                 z = (phase * span - speed * tt) % span - span * 0.35
@@ -702,9 +711,13 @@ if KV.get("under"):
     under = wc.grid_plane("under", 4000, 4000, 2, 2, wc.flat_mat("under", tuple(float(v) for v in KV["under"].split(",")), emit=1.0))
     under.location = (0, -2000, VALLEY - 40)
     under.visible_shadow = under.visible_diffuse = under.visible_glossy = under.visible_transmission = under.visible_volume_scatter = False
+# the arcade is openwork: nothing painted in its band is taken off the tower (wc.layers sure=; sure=0 for the old split)
+band = wc.lathe("arcade_band", [(3.95, 14.9), (3.95, 17.4)], n=48) if KV.get("sure", "1") == "1" else None
 front, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [tower] + ([fg] if fg else []), PMK, K,
                          ROOT / f"assets/gen/cutouts/ext_key{KEYF}_land_plate.png", seamless=True, hiders=[lands[k_] for k_ in ("0", "1") if k_ in lands],
-                         wide=[fg] if fg and "grow_fg" in KV else (), wide_grow=int(KV.get("grow_fg", 16)))
+                         wide=[fg] if fg and "grow_fg" in KV else (), wide_grow=int(KV.get("grow_fg", 16)), sure=[band] if band else ())
+if band:
+    bpy.data.objects.remove(band)
 
 
 def stroke(dist, wpx, lpx):

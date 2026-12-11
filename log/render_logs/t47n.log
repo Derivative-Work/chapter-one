@@ -1,0 +1,19 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_towertop_room_plate: background paint on the object 23.74 % of it, object paint on the background 4.16 %; the object covers 3.0 % of the picture
+paint fit repaint_towertop_sky_plate: background paint on the object 0.36 % of it, object paint on the background 0.03 %; the object covers 87.4 % of the picture
+/home/antiai-aiclub/Projects/chapter-one/blender/set_towertop.py:230: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  sm.use_nodes = True
+00:15.551  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "towertop_paint.blend"
+built: 6 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:18.928  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/towertop/t47n_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/towertop/t47n_f0001.png
+00:20.489  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/towertop/t47n_f0128.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/towertop/t47n_f0128.png
+
+Blender quit
+capped.sh: peak RSS 1680 MB

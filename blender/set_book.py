@@ -164,6 +164,7 @@ for f in sorted(set(range(1, N + 1, 4)) | {N}):  # an eased move, as wc.push_mov
     cam.keyframe_insert("rotation_euler", frame=f)
 cams = [PM] + wc.cam_matrices(cam, (1, N // 2, N))
 wc.STROKES = KV.get("strokes", "1") == "1"
+wc.CARD_COVER = KV.get("cover", "1") == "1"  # every card here is seen close: its picture's own soft edge (wc.cutout_card)
 Q = float(KV.get("q", 1.0))
 CUT = ROOT / "assets/gen/cutouts"
 # what the key camera saw of the floor, of the lectern's top and of its lip, and what of them the book hid (before
@@ -260,14 +261,15 @@ def tint_sheet(name, img, corners, uvs=((0, 0), (1, 0), (1, 1), (0, 1)), fade=Fa
     return ob
 
 
-def lying(name, cutout, width, anchor=(0.5, 0.0)):
+def lying(name, cutout, width, anchor=(0.5, 0.0), flip=False):
     """A cut-out as a flat card lying on the page, `width` across. put() lays its anchor (a point of the picture, as
-    fractions from its left and its foot: a fingertip, a palm) where it is told."""
+    fractions from its left and its foot: a fingertip, a palm) where it is told. flip: the picture mirrored about its
+    length, which makes a left hand a right one."""
     ob = wc.figure(name, CUT / f"{cutout}.png", 1.0, (0, 0, 0), (0, -1, 0), trim=2)
     img = ob.data.materials[0].node_tree.nodes["Image Texture"].image
     asp = img.size[0] / img.size[1]  # the card was made 1 m tall
     ob.rotation_euler = (0, 0, 0)
-    SCALE[name] = Matrix.Diagonal((width / asp, width / asp, width / asp, 1)) @ Matrix.Translation((-(anchor[0] - 0.5) * asp, -anchor[1], 0))
+    SCALE[name] = Matrix.Diagonal((width / asp, (-1 if flip else 1) * width / asp, width / asp, 1)) @ Matrix.Translation((-(anchor[0] - 0.5) * asp, -anchor[1], 0))
     return ob
 
 
@@ -322,11 +324,14 @@ if KV.get("page"):
     words = tint_sheet("page_words", wc.load(ROOT / KV["page"]), [P(0.006, FOOT[1], H_R + LIFTED + 0.0004), P(0.006 + PW, FOOT[1], H_R + LIFTED + 0.0004), P(0.006 + PW, HEAD[1], H_R + LIFTED + 0.0004), P(0.006, HEAD[1], H_R + LIFTED + 0.0004)])
 RIDE = [top] + ([words] if words else [])
 if SHOT in ("35", "64", "76", "77", "77a"):
-    # the Author's hand on the page: it comes in from the page's outer edge, flat, its fingers toward the gutter, and
-    # rides the page as the page lifts (the Author stands at the page's head, so the thumb is on that side)
-    hand = lying("hand", "fig_author_hand_bare", float(KV.get("hand_w", 0.56)), anchor=(0.97, 0.36))
-    hx, hy, ht = (float(v) for v in KV.get("hand", "0.2,-0.03,-162").split(","))
-    put(hand, None, hx, hy, H_R + LIFTED + 0.005, ht)
+    # The Author's hand: a right hand (the picked left hand, mirrored), reaching in from the reader's side of the
+    # page's outer edge, its thumb toward the reader. Where the page lifts, the hand is under it: its fingers go in
+    # under the outer edge, the page hides them, and page and hand rise together (human interventions 35: "use a right
+    # hand from underneath the page"). In shot 76, where nothing lifts yet, it lies on the page.
+    UNDER = KV.get("hand_at", "over" if SHOT == "76" else "under") == "under"
+    hand = lying("hand", "fig_author_hand_bare", float(KV.get("hand_w", 0.56)), anchor=(0.97, 0.36), flip=True)
+    hx, hy, ht = (float(v) for v in KV.get("hand", "0.3,0.0,166" if UNDER else "0.2,0.0,166").split(","))
+    put(hand, None, hx, hy, H_R + LIFTED + (-0.0008 if UNDER else 0.005), ht)
     if SHOT != "77a":
         RIDE.append(hand)
 top_h, top_q = hinge("hinge_top", RIDE, H_R + LIFTED)
@@ -355,6 +360,11 @@ if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge,
         turn(top_h, top_q, f, a, (H_R + LIFTED) * (1 - over) + (H_L + LIFTED + 0.0012) * over)
         fade.default_value = min(a / 8.0, 1.0) * (1 - min(max((a - 45) / 50, 0.0), 1.0))  # an upright page shades nothing under it
         fade.keyframe_insert("default_value", frame=f)
+    if UNDER and SHOT in ("35", "64"):  # the hand comes in under the edge before the page lifts
+        rest = hand.location.copy()
+        for f in range(1, N + 1):
+            hand.location = rest + EX * (float(KV.get("hand_in", 0.12)) * (1 - ease((f - 1) / max(LIFT[0] + 2, 4))))
+            hand.keyframe_insert("location", frame=f)
 if SHOT == "77a":
     # the drawing, pencil on the next page's bare ground: no colour, no brushstrokes
     tint_sheet("page_drawing", wc.load(ROOT / KV["page2"]), [P(0.006, FOOT[1], H_R + 0.0006), P(0.006 + PW, FOOT[1], H_R + 0.0006), P(0.006 + PW, HEAD[1], H_R + 0.0006), P(0.006, HEAD[1], H_R + 0.0006)])
@@ -398,12 +408,33 @@ if SHOT == "40":  # the Founder's hand slams the book shut: the read side swings
     for f in range(1, N + 1):
         t = min(max((f - 1) / (SLAM - 1), 0.0), 1.0) ** 2  # it falls faster and faster
         turn(e, q0, f, -180 * t, (H_R + H_L + 0.0015) * t)
-    # the hand comes down flat on the cover with it: its palm on the middle of the shut book, its arm off to the right
-    hand = lying("hand", "fig_founder_hand_bare", float(KV.get("hand_w", 0.62)), anchor=(0.33, 0.52))
-    hx, hy, ht = (float(v) for v in KV.get("hand", "0.2,0.02,18").split(","))
-    for f in range(1, N + 1):
-        t = min(max((f - 1) / (SLAM - 1), 0.0), 1.0) ** 2
-        put(hand, f, hx + 0.3 * (1 - t), hy + 0.1 * (1 - t), H_R + H_L + 0.016 + 0.45 * (1 - t), ht)
+    if KV.get("arm"):
+        # The hand is what shuts the book (human interventions 35: it came down beside the cover, and the cover
+        # seemed to close by itself). arm=<cut-out of the hand with its whole arm>: as the shot opens the arm lies
+        # across the open book, the heel of the hand on the far edge of the read side, the fingers past it; the hand
+        # goes over with that edge, up toward the lens and down, and lands flat on the shut book with the slam.
+        # grip: how far from the gutter the heel of the hand rides (the board's edge); the anchor is that heel.
+        ax, ay = (float(v) for v in KV.get("arm_anchor", "0.2,0.5").split(","))
+        hand = lying("hand", KV["arm"], float(KV.get("hand_w", 1.3)), anchor=(ax, ay))
+        _hx, hy, ht = (float(v) for v in KV.get("hand", "0,0.02,-6").split(","))
+        GRIP = float(KV.get("grip", BOARD[0]))
+        LAND = float(KV.get("land", 0.27))
+        for f in range(1, N + 1):
+            t = min(max((f - 1) / (SLAM - 1), 0.0), 1.0) ** 2
+            a = math.pi * t
+            press = 0.004 * math.sin(min(max((f - SLAM) / 6, 0.0), 1.0) * math.pi)  # it gives a little as it lands
+            # the hand stays on the board it turns: at the board's own angle, sliding from its edge (grip=) toward the
+            # spine as it goes over, to land on the shut book's middle (land=). Lower than the board's edge it passed
+            # through the board.
+            rr = GRIP + (LAND - GRIP) * t
+            put(hand, f, -rr * math.cos(a), hy, rr * math.sin(a) + H_L + H_R * t + 0.016 - press, ht)
+    else:
+        # the hand comes down flat on the cover with it: its palm on the middle of the shut book, its arm off to the right
+        hand = lying("hand", "fig_founder_hand_bare", float(KV.get("hand_w", 0.62)), anchor=(0.33, 0.52))
+        hx, hy, ht = (float(v) for v in KV.get("hand", "0.2,0.02,18").split(","))
+        for f in range(1, N + 1):
+            t = min(max((f - 1) / (SLAM - 1), 0.0), 1.0) ** 2
+            put(hand, f, hx + 0.3 * (1 - t), hy + 0.1 * (1 - t), H_R + H_L + 0.016 + 0.45 * (1 - t), ht)
 
 wc.paint_light()
 wc.render_setup(KV)

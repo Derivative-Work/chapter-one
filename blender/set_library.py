@@ -185,6 +185,12 @@ if MODE == "orbit" or ("frames" in KV and not PAINT):  # a full turn just inside
         cam.keyframe_insert("location", frame=f)
 else:
     cam.location = tuple(polar(float(KV.get("cam_a", -90)), float(KV.get("cam_r", 2.6)), 1.75))
+if KV.get("key_view") and not PAINT:
+    # key_view=x,y,z,ax,ay,az,lens: the plain build from another key camera, to be repainted as a close shot's own key
+    # frame (human interventions 35: a close shot on the wide key frame blew its paint up past any detail)
+    kvw = [float(v) for v in KV["key_view"].split(",")]
+    cam.animation_data_clear()
+    cam.location, aim.location, cam.data.lens = kvw[:3], kvw[3:6], kvw[6]
 S.camera = cam
 TM = json.loads((ROOT / "timing/map.json").read_text())
 
@@ -197,6 +203,9 @@ if PAINT:
     END = (Vector((0.4, -1.7, 1.75)), Vector((0, 0.2, 1.9)))  # a push toward the lectern, inside what the key frame saw
     S.frame_end = int(KV.get("n", 96))
     cam.animation_data_clear()
+    if KV.get("key_view"):  # the paint is another key frame's: thrown from its camera (see above)
+        kvw = [float(v) for v in KV["key_view"].split(",")]
+        KEY, cam.data.lens = (Vector(kvw[:3]), Vector(kvw[3:6])), kvw[6]
     cam.location, aim.location = KEY
     pm, k = wc.cam_matrices(cam, (1,))[0], cam.data.lens / cam.data.sensor_width  # the paint is thrown from the key camera
     START = KEY
@@ -211,13 +220,39 @@ if PAINT:
         cam.data.lens = float(KV.get("lens", 18))
     if KV.get("rev"):  # the move backwards: a pull back
         START, END = END, START
-    for f in sorted({*range(1, S.frame_end + 1, 4), S.frame_end}):
-        t = (f - 1) / (S.frame_end - 1)
-        e = t * t * (3 - 2 * t)
-        cam.location, aim.location = START[0].lerp(END[0], e), START[1].lerp(END[1], e)
-        cam.keyframe_insert("location", frame=f)
-        aim.keyframe_insert("location", frame=f)
-    cams = wc.cam_matrices(cam, (1, S.frame_end // 2, S.frame_end))
+    PATH = None
+    if KV.get("path"):
+        # path=<frame>:x,y,z,ax,ay,az,lens/...: a move through several framings, eased from each to the next (shot 29:
+        # wide while the books fly, then in on the row and along it, so each title and author can be read; human
+        # interventions 35). Each framing lies inside what the key frame saw.
+        PATH = sorted((int(t.split(":")[0]), [float(v) for v in t.split(":")[1].split(",")]) for t in KV["path"].split("/"))
+        START = (Vector(PATH[0][1][:3]), Vector(PATH[0][1][3:6]))
+
+        def path_at(f):
+            for (fa, va), (fb, vb) in zip(PATH, PATH[1:]):
+                if f <= fb:
+                    t = min(max((f - fa) / max(fb - fa, 1), 0.0), 1.0)
+                    e = t * t * (3 - 2 * t)
+                    # the lens changes evenly in its logarithm: a zoom that looks even
+                    return [a_ + (b_ - a_) * e for a_, b_ in zip(va[:6], vb[:6])] + [math.exp(math.log(va[6]) + (math.log(vb[6]) - math.log(va[6])) * e)]
+            return PATH[-1][1]
+
+        for f in range(1, S.frame_end + 1):
+            v = path_at(f)
+            cam.location, aim.location, cam.data.lens = v[:3], v[3:6], v[6]
+            cam.keyframe_insert("location", frame=f)
+            aim.keyframe_insert("location", frame=f)
+            cam.data.keyframe_insert("lens", frame=f)
+        marks = sorted({1, S.frame_end} | {f_ for f_, _v in PATH if 1 <= f_ <= S.frame_end} | {(a_[0] + b_[0]) // 2 for a_, b_ in zip(PATH, PATH[1:])})
+        cams = wc.cam_matrices(cam, marks)
+    else:
+        for f in sorted({*range(1, S.frame_end + 1, 4), S.frame_end}):
+            t = (f - 1) / (S.frame_end - 1)
+            e = t * t * (3 - 2 * t)
+            cam.location, aim.location = START[0].lerp(END[0], e), START[1].lerp(END[1], e)
+            cam.keyframe_insert("location", frame=f)
+            aim.keyframe_insert("location", frame=f)
+        cams = wc.cam_matrices(cam, (1, S.frame_end // 2, S.frame_end))
     wc.activate(lamp_card)
     bpy.ops.object.visual_transform_apply()
     lamp_card.constraints.clear()
@@ -228,10 +263,15 @@ if PAINT:
     ROOM = sorted([o for o in meshes if o not in FRONT and o not in SHELVES and o is not lamp_card], key=lambda o: o.name != "wall")
     front, shelves, room, lamp_ob = wc.joined("front", FRONT), wc.joined("shelves", SHELVES), wc.joined("room", ROOM), wc.joined("lamp", [lamp_card])
     paint = wc.load(ROOT / PAINT)
-    front_paint, plate = wc.layers(ROOT / PAINT, ROOT / CLEAN, [front, lamp_ob], pm, k, ROOT / "assets/gen/cutouts/repaint_library_room_plate.png", inside=False)  # both fit their painting and are of several colours
-    wc.project_paint(room, plate, pm, k, cams, float(KV.get("dens", 46)), 0.105, 0.023, 90)
-    wc.project_paint(shelves, plate, pm, k, cams, float(KV.get("dens_shelves", 100)), 0.055, 0.012, 92)
-    wc.project_paint(front, front_paint, pm, k, cams, float(KV.get("dens_front", 120)), 0.06, 0.014, 91)
+    front_paint, plate = wc.layers(ROOT / PAINT, ROOT / CLEAN, [front, lamp_ob], pm, k, ROOT / f"assets/gen/cutouts/{KV.get('plate_name', 'repaint_library_room_plate')}.png", inside=False)  # both fit their painting and are of several colours
+    # sl=, sw=: the strokes' length and width, as parts of the usual: a close shot's own key frame is painted at a
+    # finer scale than the wide one, and its strokes are as much smaller (human interventions 35: "the level of
+    # detail between set/characters and foreground/background is a little jarring").
+    SL_, SW_ = float(KV.get("sl", 1.0)), float(KV.get("sw", 1.0))
+    # shorter strokes are laid closer, so they cover as before (the count along a metre times the length stays the same)
+    wc.project_paint(room, plate, pm, k, cams, float(KV.get("dens", 46)) / SL_, 0.105 * SL_, 0.023 * SW_, 90)
+    wc.project_paint(shelves, plate, pm, k, cams, float(KV.get("dens_shelves", 100)) / SL_, 0.055 * SL_, 0.012 * SW_, 92)
+    wc.project_paint(front, front_paint, pm, k, cams, float(KV.get("dens_front", 120)) / SL_, 0.06 * SL_, 0.014 * SW_, 91)
     wc.project_paint(lamp_ob, front_paint, pm, k, cams, 0)  # the lamp is small and sharp-edged: the bare paint, no strokes
 
     def sway(ob, deg):
@@ -265,6 +305,7 @@ if PAINT:
             ob.keyframe_insert("location", frame=f)
 
     CARDS = []
+    wc.CARD_COVER = KV.get("cover", "0") == "1"  # cover=1: a card seen close keeps its picture's own soft edge (wc.cutout_card)
     for i, spec in enumerate(t for t in KV.get("cards", "").split("/") if t):  # more cards: <cut-out>,x,y,z,height[,sway degrees[,rise metres,from frame,to frame]]
         nm, *v = spec.split(",")
         ob = wc.figure(f"card_{i}", ROOT / f"assets/gen/cutouts/{nm}.png", float(v[3]), tuple(float(t) for t in v[:3]), START[0], n=int(KV.get("card_n", 180)))  # card_n: a finer outline for a close-up

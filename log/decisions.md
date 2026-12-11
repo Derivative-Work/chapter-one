@@ -804,3 +804,26 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **The Overture's first 180 frames are replaced** though the human had seen and liked the move: the stain and the
   dashed line were faults the human had not been shown close up, and the rest of the picture is stroked as it was
   (same seeds). The frames as the human saw them are kept in `archive/m4/ext_s34a_stain/`. Open for the human.
+
+## 41. 2026-12-10 — How the notes on the labelled stringout were read (agent; human interventions 35)
+
+- **Note "36" is taken as shot 40.** Shot 36 is the crystal with its windows and has no hand or book; the book is
+  shut in shot 40, where the hand only landed on the cover after it had closed. Open for the human: say if another
+  shot was meant.
+- **The right hand from underneath** (note 35) is given to every shot where the Author's hand turns or holds the
+  page (35, 64, 77, 77a). In 76 the hand rests on the page, as the brief has it, and is the same right hand.
+- **The bells are in the world from the first frame** (note 4). The first frame of shot 3 therefore differs from
+  the printed sleeve by two small bells in the belfry (about 20 px tall at 960×540). The other way round, no bells
+  until shot 73, would have left them appearing there and gone again in the pull-back. Open for the human.
+- **More angles on the march** (note 22) are cuts inside the one key frame, on the pulse, not new paintings: wide,
+  low on the boots, from above.
+- **Pamphlets** (note 72): a thin cover with a few leaves, seen open as they fall; the cover is still the album's
+  book's (`book_album.png`).
+- **The level of detail** is taken to be worst where a close shot enlarges a wide painting behind sharp cards, and
+  is answered there with a second key painting from the close camera, as the note suggests, not by softening the
+  cards. The sets' wide shots are left as they are.
+- **A split must not take openwork for background** (`wc.layers(sure=)`), nor a pale top for a pale floor
+  (`inside=False`): two more cases of decisions 27 and 30. Check the `_front.png` of every object with holes in it.
+- **A card seen from a metre away keeps its picture's own soft edge** (`wc.CARD_COVER`).
+- **Another project's jobs were running** when the second batch of stills was due. The batch script's check was
+  left in force and the batch waits for the machine (`scripts/wait_idle.sh`).

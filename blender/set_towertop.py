@@ -74,7 +74,9 @@ for k in range(n_steps):
 parts.append(wc.solid("steps", verts, faces, stone))
 Z_PIT = -(n_steps + 1) * RISE
 well = [wc.lathe("well_wall", [(R_STAIR, Z_PIT), (R_STAIR, 0.0)], n=120, mat=stone_d),
-        wc.lathe("newel", [(R_COL, Z_PIT), (R_COL, 0.36), (R_COL + 0.06, 0.38), (R_COL + 0.06, 0.45), (0.05, 0.5)], n=32, mat=stone),
+        # fitted to the painted newel (human interventions 35; decisions 28): a drum 0.42 m in radius under a flat top
+        # of 0.48 m at 0.45 m, measured by laying the key camera's rings over the repaint; it had a wider cap and a cone
+        wc.lathe("newel", [(R_COL, Z_PIT), (R_COL, 0.0), (0.42, 0.0), (0.42, 0.40), (0.48, 0.42), (0.48, 0.45), (0.0, 0.45)], n=32, mat=stone),
         wc.lathe("pit", [(0.01, Z_PIT), (R_STAIR, Z_PIT)], n=48, mat=wood_d)]
 verts, faces = [], []
 NK = 40
@@ -160,7 +162,7 @@ for j in range(NY):
         faces.append((b, b + 1, b + NX + 2, b + NX + 1))
 slide = wc.solid("slide", verts, faces, cloth)
 parts.append(slide)
-SLIDE_GRID = [Vector(v) - S_OUT * 0.025 for v in verts], list(faces), [((b % (NX + 1)) / NX, (b // (NX + 1)) / NY) for f_ in faces for b in f_]
+SLIDE_GRID = [Vector(v) - S_OUT * 0.06 for v in verts], list(faces), [((b % (NX + 1)) / NX, (b // (NX + 1)) / NY) for f_ in faces for b in f_]
 parts.append(wc.obox("slide_pole", S_OUT * SLIDE_Y + Vector((0, 0, SLIDE_Z + SLIDE_H + 0.03)), S_ALONG, S_OUT, (0, 0, 1), (SLIDE_W + 0.3, 0.05, 0.05), wood, cuts=1))
 parts.append(wc.lathe("sky", [(30.0, -25.0), (30.0, 30.0)], n=48, mat=wc.flat_mat("night", (0.02, 0.03, 0.22), emit=1.0)))  # the night beyond the arches: it takes the repaint's sky
 POOL = Vector((1.2, 1.2, 0.0))  # where the spotlight falls: in front of the slide, clear of the stairwell
@@ -198,14 +200,17 @@ cam.data.lens = SHOT_LENS
 cams = [PM] + wc.push_move(cam, KEY_POS, KEY_AIM, END_POS, END_AIM, S.frame_end)
 wc.STROKES = KV.get("strokes", "1") == "1"
 paint = wc.load(ROOT / PAINT)
-FRONT = [o for o in parts if o.name in ("newel", "kerb", "kerb_end")]
+# In front: the newel alone. The kerb stands on the well's wall and its paint runs on into it: split off, the hole
+# behind it spread a blur over the wall under its foot (human interventions 35).
+FRONT = [o for o in parts if o.name in (("newel",) if KV.get("front", "newel") == "newel" else ("newel", "kerb", "kerb_end"))]
 sky = [o for o in parts if o.name == "sky"][0]
 REST = [o for o in parts if o not in FRONT and o is not sky]  # sorted before joining: joining removes the objects joined
 front = wc.joined("front", FRONT, cuts=1)
 room = wc.joined("room", REST, cuts=0)
 # three layers, each with its own colours (decisions 27): the newel and kerb, the room, the night beyond the arches
 CUT = ROOT / "assets/gen/cutouts"
-front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, CUT / "repaint_towertop_room_plate.png", seamless=True)
+# inside=False: the newel's pale top is the colour of the lit floor beside it, and taken for floor it was blurred away
+front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, CUT / "repaint_towertop_room_plate.png", seamless=True, inside=KV.get("front", "newel") != "newel")
 room_paint, sky_plate = wc.layers(CUT / "repaint_towertop_room_plate.png", None, [room], PM, K, CUT / "repaint_towertop_sky_plate.png")
 # The night beyond the arches: where the wall hid it, each opening's own sky carries on sideways (wc.rows_fill).
 sp = wc.pixels(plate)  # read from the room's picture: in the sky plate the filled gaps are as blue as the sky
@@ -220,9 +225,10 @@ wc.project_paint(sky, sky_plate, PM, K, cams, 0)
 wc.project_paint(room, room_paint, PM, K, cams, *wc.px_stroke(4.5, K, 1536, q=Q), 90)
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, 1536, 4.0, 18.0, q=Q), 91, facing=True)
 if KV.get("slide") or KV.get("slide_seq"):
-    # The slide's picture (scripts/slide.py: every word from code): a sheet just in front of the painted cloth that
-    # lets the cloth through, tinted by the picture, as a lantern's light falls on cloth: the cloth's own folds and
-    # brushwork stay, the book and the words darken it. flip=1 if the picture comes out mirrored.
+    # The slide's picture (scripts/slide.py: every word from code): a sheet just in front of the painted cloth. The
+    # picture is ink on a clear ground: where it is clear the cloth shows as it is, so the slide has no edge of its own
+    # and cannot stand out of line with the painted cloth (human interventions 35); where there is ink the sheet shows
+    # the ink (ink= of it; the rest is the cloth tinted by it, so a fold still tells). flip=1 if it comes out mirrored.
     sm = bpy.data.materials.new("slide_picture")
     sm.use_nodes = True
     nt_ = sm.node_tree
@@ -236,8 +242,16 @@ if KV.get("slide") or KV.get("slide_seq"):
         ti.image_user.use_auto_refresh = True
     else:
         ti.image, ti.extension = wc.load(ROOT / KV["slide"]), "EXTEND"
+    ti.image.alpha_mode = "CHANNEL_PACKED"  # the colours as they are in the file, the cover beside them
+    te, tm_, tk = nt_.nodes.new("ShaderNodeEmission"), nt_.nodes.new("ShaderNodeMixShader"), nt_.nodes.new("ShaderNodeMath")
+    tk.operation, tk.inputs[1].default_value = "MULTIPLY", float(KV.get("ink", 0.85))
     nt_.links.new(ti.outputs["Color"], tb.inputs["Color"])
-    nt_.links.new(tb.outputs["BSDF"], nt_.nodes["Material Output"].inputs["Surface"])
+    nt_.links.new(ti.outputs["Color"], te.inputs["Color"])
+    nt_.links.new(ti.outputs["Alpha"], tk.inputs[0])
+    nt_.links.new(tk.outputs[0], tm_.inputs[0])
+    nt_.links.new(tb.outputs["BSDF"], tm_.inputs[1])
+    nt_.links.new(te.outputs["Emission"], tm_.inputs[2])
+    nt_.links.new(tm_.outputs[0], nt_.nodes["Material Output"].inputs["Surface"])
     sv, sf, suv = SLIDE_GRID
     if KV.get("flip", "0") == "1":
         suv = [(1 - u_, v_) for u_, v_ in suv]
@@ -273,9 +287,15 @@ if KV.get("belt"):
 
     P1 = place(1)
     count = int(place(S.frame_end) - P1) + PLACES + 2
+    BOX_DX = float(KV.get("box_dx", 0.32))
     if KV.get("box"):
-        xb = foot + right * ((X1 - 0.5) * BWID + float(KV.get("box_dx", 0.32))) + d * 0.12
-        wc.figure("belt_box", ROOT / f"assets/gen/cutouts/{KV['box']}.png", float(KV.get("box_h", 0.62)), tuple(xb), KEY_POS, n=60)
+        # The box stands open under the belt's end (human interventions 35: it was shut). With box_front=<cut-out of
+        # its front wall alone> the whole box hangs behind the falling crystals and the front wall before them: they
+        # are seen going in through the open top and are gone behind the wall.
+        xb = foot + right * ((X1 - 0.5) * BWID + BOX_DX)
+        wc.figure("belt_box", ROOT / f"assets/gen/cutouts/{KV['box']}.png", float(KV.get("box_h", 0.62)), tuple(xb + d * (-0.04 if KV.get("box_front") else 0.12)), KEY_POS, n=60)
+        if KV.get("box_front"):
+            wc.figure("belt_box_front", ROOT / f"assets/gen/cutouts/{KV['box_front']}.png", float(KV.get("box_h", 0.62)), tuple(xb + d * 0.12), KEY_POS, n=60)
     for i in range(count):
         orb = wc.figure(f"belt_orb_{i}", ROOT / f"assets/gen/cutouts/{KV['belt']}.png", OH, (0, 0, 0), KEY_POS, n=60)
         orb.location = foot
@@ -290,7 +310,10 @@ if KV.get("belt"):
                 grow = min(max(q / 0.5, 0.0), 1.0)
             else:
                 t = (f - off) / 24
-                at = foot + right * ((X1 - 0.5) * BWID + 0.5 * t) + Vector((0, 0, T1 - 4.9 * t * t)) + d * 0.04
+                if KV.get("box_front"):  # it drops to the middle of the box and lies there, behind the front wall
+                    at = foot + right * ((X1 - 0.5) * BWID + BOX_DX * min(t / 0.3, 1.0)) + Vector((0, 0, max(T1 - 4.9 * t * t, 0.03))) + d * 0.04
+                else:
+                    at = foot + right * ((X1 - 0.5) * BWID + 0.5 * t) + Vector((0, 0, T1 - 4.9 * t * t)) + d * 0.04
                 grow = 1.0
             orb.location = at
             orb.scale = (grow,) * 3

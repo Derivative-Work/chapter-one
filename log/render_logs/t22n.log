@@ -1,0 +1,24 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:99: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_stair_room_plate: background paint on the object 2.16 % of it, object paint on the background 0.81 %; the object covers 22.8 % of the picture
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:198: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm.use_nodes = True
+00:14.500  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "stair_paint.blend"
+built: 49 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:16.386  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0048.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0048.png
+00:18.298  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0065.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0065.png
+00:20.180  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0080.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0080.png
+00:22.092  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0095.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0095.png
+
+Blender quit
+capped.sh: peak RSS 2040 MB

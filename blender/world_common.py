@@ -225,9 +225,17 @@ def mesh_object(name, verts, faces, uvs, mat):
     return ob
 
 
+CARD_COVER = False  # set by a set whose camera comes close to its cards (see cutout_card)
+
+
 def cutout_card(name, img, width, mat, n=56, z=0.0):
-    """A flat mesh cut to img's alpha outline: x across (centred), y up from 0, UVs over the whole image."""
+    """A flat mesh cut to img's alpha outline: x across (centred), y up from 0, UVs over the whole image.
+    With CARD_COVER the mesh covers every cell the picture reaches into, and the picture's own soft alpha is the edge:
+    cut cell by cell at the outline, a card seen from a metre away had an edge in steps (human interventions 35,
+    shot 22's low angle)."""
     al = pixels(img)[::-1, :, 3]  # row 0 at the bottom
+    if CARD_COVER:
+        al = np.minimum(_dilate((al > 0.02).astype(np.float32), int(np.ceil(img.size[0] / n / 2)) + 1), 1.0)
     height = width * img.size[1] / img.size[0]
     ny = int(n * height / width)
     bm = bmesh.new()
@@ -646,7 +654,7 @@ def _save(arr, path):
     return im
 
 
-def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, band=28, hiders=(), inside=True, wide=(), wide_grow=16):
+def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, band=28, hiders=(), inside=True, wide=(), wide_grow=16, sure=()):
     """Split a key frame's paint between the objects in front (occluders) and what stands behind them, so each gets
     its own colours (human interventions 28). Returns (front, plate).
 
@@ -666,7 +674,11 @@ def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, ban
     from its middle do not describe its other parts, which were being taken off it and blurred.
     wide: occluders behind which the plate takes the clean plate `wide_grow` pixels past the built outline, not
     `grow`. For an object the camera leaves behind or that is hidden: what its painting has past the build (a
-    corner's tip, a book's pale edge) is then seen lying on the land behind it."""
+    corner's tip, a book's pale edge) is then seen lying on the land behind it.
+    sure: objects in whose outline nothing is taken for the background's, as with inside=False but for that part of
+    the picture only. For openwork (an arcade's posts with the sky between them): its painting shows the background
+    through it, and taken for misplaced background the whole arcade's end was carried off and blurred (human
+    interventions 35)."""
     A = pixels(load(paint)).copy()
     hh, ww = A.shape[:2]
     has_clean = clean is not None and Path(clean).resolve() != Path(paint).resolve()
@@ -733,6 +745,8 @@ def layers(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False, ban
         wrong_in = np.maximum(wrong_in, mask * zone * (deep_in <= _dilate(deep_in * wrong_in, 12)) * (_dilate(wrong_in, 12) > 0) * (d_ob > 0.18))
     if not inside:
         wrong_in = np.zeros_like(mask)
+    if sure:
+        wrong_in = wrong_in * (1 - _dilate(key_mask(list(sure), pm, k, mw, mh), 3))
     # the object's paint: its own pixels, carried over the rest
     own = full((1 - _dilate(1 - mask, 1)) * (1 - _dilate(wrong_in, 2)))  # not the dark line a painter leaves at an edge
     front = A.copy()

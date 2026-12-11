@@ -147,19 +147,68 @@ if PAINT:
     if "climb" in KV:  # another shot on the same key frame: its own climb, inside what the key frame saw
         CLIMB = tuple(float(v) for v in KV["climb"].split(","))
     climb_at = lambda f: CLIMB[0] + (CLIMB[1] - CLIMB[0]) * (f - 1) / (S.frame_end - 1)
-    for f in list(range(1, S.frame_end, 4)) + [S.frame_end]:
+    # views=<first frame>:<da>,<r>,<h>,<aim da>,<aim r>,<aim h>,<lens>/...: the shot cut into several framings (human
+    # interventions 35: "more angles on these as they walk"), each a camera place on the same climb: da degrees ahead of
+    # it, r from the axis, h above the tread there, looking at the point aim da ahead, aim r out, aim h up. Every one
+    # stays inside what the key frame saw. Without views: the one framing of pose().
+    VIEWS = [(1, (0.0, 1.8, 1.6, 62.0, 1.55, 0.75, cam.data.lens))]
+    if KV.get("views"):
+        VIEWS = sorted((int(t.split(":")[0]), tuple(float(v) for v in t.split(":")[1].split(","))) for t in KV["views"].split("/"))
+
+    def view_at(f):
+        v = [v_ for f_, v_ in VIEWS if f_ <= f][-1]
         a = climb_at(f)
-        cam.location, aim.location = pose(a)
+        return polar(a + v[0], v[1], helix_z(a + v[0]) + v[2]), polar(a + v[3], v[4], helix_z(a + v[3]) + v[5]), v[6]
+
+    for f in range(1, S.frame_end + 1):  # a key on every frame: a cut is not eased across
+        cam.location, aim.location, cam.data.lens = view_at(f)
         cam.keyframe_insert("location", frame=f)
         aim.keyframe_insert("location", frame=f)
-    cams = wc.cam_matrices(cam, (1, S.frame_end // 2, S.frame_end))
+        cam.data.keyframe_insert("lens", frame=f)
+    ends = [f_ for f_, _v in VIEWS] + [S.frame_end + 1]
+    cams = wc.cam_matrices(cam, sorted({f for a_, b_ in zip(ends, ends[1:]) for f in (a_, (a_ + b_ - 1) // 2, b_ - 1)}))
     wc.STROKES = KV.get("strokes", "1") == "1"
     paint = wc.load(ROOT / PAINT)
     col = wc.joined("column_front", [column], cuts=0)
     room = wc.joined("room", [wall, steps])
     front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [col], pm, k, ROOT / "assets/gen/cutouts/repaint_stair_room_plate.png")
     wc.project_paint(room, plate, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 90, margin=0.75)
-    wc.project_paint(col, front_paint, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 91, margin=0.75)
+    if KV.get("col", "own") == "own":
+        # The column carries its own flat-on stone painting, in the colours the repaint gives it (decisions 23). The
+        # key camera sees one narrow strip of its side; projected, that strip was smeared round the column as the
+        # camera climbed past it (human interventions 35: "missing some texture on the center").
+        A = wc.pixels(paint)[..., :3]
+        hh, ww = A.shape[:2]
+        m = wc.key_mask([col], pm, k, ww // 2, hh // 2)
+        m = np.repeat(np.repeat(1 - wc._dilate(1 - m, 3), 2, 0), 2, 1) > 0.5
+        C = wc.pixels(col_img).copy()
+        for c in range(3):
+            C[..., c] = np.clip((C[..., c] - C[..., c].mean()) / (C[..., c].std() + 1e-6) * A[..., c][m].std() + A[..., c][m].mean(), 0, 1)
+        own = wc._save(C, ROOT / "assets/gen/cutouts/repaint_stair_column_own.png")
+        zc = helix_z(KEY_A)
+        j0, j1 = max(0, int((zc - 1.0 - Z0) / (Z1 - Z0) * NZ)), min(NZ, int((zc + 5.0 - Z0) / (Z1 - Z0) * NZ) + 1)
+        verts = [tuple(polar(360 * i / NC, R_COL, Z0 + (Z1 - Z0) * j / NZ)) for j in range(j0, j1 + 1) for i in range(NC)]
+        faces, uvs = [], []
+        for j in range(j1 - j0):
+            for i in range(NC):
+                a, b = j * NC + i, j * NC + (i + 1) % NC
+                faces.append((a, b, b + NC, a + NC))
+                uvs += [(i / NC, (j0 + j) / NZ), ((i + 1) / NC, (j0 + j) / NZ), ((i + 1) / NC, (j0 + j + 1) / NZ), (i / NC, (j0 + j + 1) / NZ)]
+        cm = bpy.data.materials.new("column_own")
+        cm.use_nodes = True
+        nt = cm.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        t_, e_ = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeEmission")
+        t_.image, t_.extension = own, "EXTEND"
+        nt.links.new(t_.outputs["Color"], e_.inputs["Color"])
+        nt.links.new(e_.outputs["Emission"], nt.nodes["Material Output"].inputs["Surface"])
+        bpy.data.objects.remove(col)
+        col = wc.mesh_object("column_own", verts, faces, uvs, cm)
+        col.visible_shadow = col.visible_diffuse = False
+        wc.strokes(col, image=own, density=float(KV.get("dens_col", 70)), length=0.07, width=0.016, seed=91,
+                   flow=wc.image_flow(own, lambda u, v: polar(360 * u, R_COL + 0.004, Z0 + (Z1 - Z0) * v), spacing=14))
+    else:
+        wc.project_paint(col, front_paint, pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 91, margin=0.75)
     if KV.get("march"):
         # Shot 22: the Founder and the Engineers climb in file past the camera, flat cards turned to it (brief: theatre
         # flats, no rigs), one step of the stair to each pulse of the music (timing/map.json). The paintings walk to the
@@ -180,6 +229,7 @@ if PAINT:
         for n_, (nm, pic, tall) in enumerate(cards):
             walk, start, up = None, KEY_A + A0 - n_ * GAP_A, 0.0
             if KV.get("poses", "8") != "1":
+                wc.CARD_COVER = KV.get("cover", "1") == "1"
                 walk = wc.walker(nm, pic, tall, (0, 0, 0), (0, -1, 0), gait="climb", trim=int(KV.get("trim", 4)))
                 ob, up = walk.root, RISE / 2  # the empty is on the line through the middles of the treads
                 if abs(walk.rise - RISE) > 0.004 or abs(walk.advance - math.radians(DA) * R_FIG) > 0.01:
@@ -195,7 +245,7 @@ if PAINT:
                 steps = wc.step(walk, f, climbed(f)) if walk else climbed(f)
                 a = start + DA * (steps - first)
                 q = polar(a, R_FIG, helix_z(a) + up)
-                d = pose(climb_at(f))[0] - q
+                d = view_at(f)[0] - q
                 ob.location, ob.rotation_euler = q, (math.radians(90), 0, math.atan2(d.x, -d.y))
                 ob.keyframe_insert("location", frame=f)
                 ob.keyframe_insert("rotation_euler", frame=f)

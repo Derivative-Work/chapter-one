@@ -1,0 +1,19 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'1': 42116, '2': 14121, '3': 73084, 'skirt': 557} hit 50 %
+paint fit ext_key150_land_plate: background paint on the object 4.20 % of it, object paint on the background 3.62 %; the object covers 11.4 % of the picture
+00:12.718  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "exterior_paint.blend"
+built: 11 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:14.527  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/tov_b_f0150.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/tov_b_f0150.png
+00:16.404  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/tov_b_f0300.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/tov_b_f0300.png
+00:18.242  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/tov_b_f0400.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/tov_b_f0400.png
+
+Blender quit
+capped.sh: peak RSS 1717 MB
