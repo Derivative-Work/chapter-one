@@ -2061,3 +2061,34 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
     23,116 MB): strokes half as long are laid four times as thick, on 39 m² of room in view. To be tried again at
     `sl=0.7` after the Overture's queue (`scratch/notes_tests2.sh`).
 - Picks in `config/picks.json`. The Overture's queue started 22:53 (`scratch/notes_batch.sh ova ovb ovc ovjoin s73 s50 s74`).
+
+## 81. 2026-12-10 — M4 notes: the Overture, shots 73, 50 and 74 rendered again; the close key tried stroked (GPU: 45 min of Cycles renders)
+
+- `scratch/notes_batch.sh ova ovb ovc ovjoin s73 s50 s74` (22:53–23:31; base
+  `scripts/capped.sh 22 blender -b --python blender/set_exterior.py --`):
+  - phase a: `anim paint=assets/gen/stills/concept_cover/concept_cover_v3_s1110.png clean=assets/gen/stills/ext_cover_clean/ext_cover_clean_s1108.png q=0.85 seen=1,180 range=1,180 res=960x540 spp=16 grow_fg=16 mirror=0.006 under=0.05,0.05,0.02 bell=prop_bell bell_swing=0 tag=s34a` (peak RSS 19,515 MB)
+  - phase b: `anim key=150 paint=assets/gen/cutouts/repaint_ext_b_matched.png clean=renders/m4/exterior/srcB_tower_f0150.png q=0.85 seen=150,400 range=150,400 res=960x540 spp=16 bell=prop_bell bell_swing=0 tag=s34b` (15,508 MB)
+  - phase c: `anim key=370 paint=assets/gen/cutouts/repaint_ext_c_nobell.png clean=renders/m4/exterior/srcC_tower_f0370.png q=0.85 seen=370,588 range=370,588 res=960x540 spp=16 bell=prop_bell bell_swing=0 tag=s34c` (17,652 MB)
+  - joined: `.venv/bin/python -I scripts/join_phases.py renders/m4/exterior/frames s34 s34a:1-180 s34b:150-400 s34c:370-588`
+    → `renders/m4/exterior/frames/s34_0001…0588.png`, `review/m4/ext_s34_move.mp4`, `.jpg`
+  - 73: `anim key=370 paint=…repaint_ext_c_nobell.png clean=…srcC_tower_f0370.png q=0.85 res=960x540 spp=16 sub=560,588,115 lens=60 bell=prop_bell tag=s73` (17,832 MB) → `review/m4/ext_s73_move.mp4`, `.jpg`
+  - 50: `anim paint=…concept_cover_v3_s1110.png clean=…ext_cover_clean_s1108.png q=0.85 sub=100,170,153 res=960x540 spp=16 queue=60 swing=4.5 bends=4 heading=24 run=40 hide=fg grow_fg=16 mirror=0.006 under=0.05,0.05,0.02 bell=prop_bell bell_swing=0 tag=s50` (18,733 MB) → `review/m4/ext_s50_move.mp4`, `.jpg`
+  - 74: `.venv/bin/python -I scripts/pullback.py` then `scripts/review_move.sh gatefold 74 s74` → `renders/m4/gatefold/s74_0001…0492.png`, `review/m4/gatefold_s74_move.mp4`, `.jpg` (the pull-back out of the Overture's new frames).
+  The frames and moves they replace are in `archive/m4/notes1_before/`.
+- Looked at: the Overture's sheet and its belfry beside the old one (`review/m4/notes2/s34a_belfry_before_after.jpg`):
+  the arcade's left bays are arches and columns where the blurred patch was, and the two bells hang in it from the
+  first frame through all three phases (they no longer come with the second dissolve). The leftmost bay is still
+  softer than the rest at this size (the cover paints it small and foreshortened). 73: the bells swing in the sharp
+  arcade. 50: the queue to the tower as before, bells at rest above it.
+- **The close key, stroked** (`scratch/notes_tests2.sh`; `… set_library.py -- still res=960x540 spp=24 dens=40 bake=1 … key_view=0.05,-1.85,1.66,0.12,0.1,1.56,32 sl=0.7 sw=0.7 plate_name=repaint_library_close_plate cover=1 paint=…repaint_library_close_s1109.png clean=…repaint_library_close_clean_s1108.png`):
+  shot 36 frames 1, 172 (peak 15,485 MB), shot 10 frames 60, 127 (17,036 MB) → `review/m4/notes2/stroked_close_key.jpg`;
+  beside the frames they replace: `review/m4/notes2/lod_s10_before_after.jpg`. Each stone and each row of spines
+  now reads behind the crystal where there was a wash of gold and violet. `sl=0.7` is the finest that fits the cap
+  here (decisions 42).
+- **The close keys take the wide painting's colours** (the repaint came out warmer and its page yellow, which would
+  jump at every cut from the wide shot): `scripts/match_plate.py <repaint> <its reference render> <out> [40 <clean> <clean out>]`
+  (now also gives the same shift to the key's clean plate) → `assets/gen/cutouts/repaint_library_close_matched.png`,
+  `repaint_library_close_clean_matched.png`, `repaint_library_row_matched.png`, `repaint_library_s30_matched.png`,
+  `repaint_library_s62_matched.png`; sheet `review/m4/notes2/close_keys_matched.jpg`. The moves are rendered from these.
+- Bare, on their keys: shot 62 as a zoom (nothing uncovered at the foot of the frame) and shot 30
+  (`review/m4/notes2/bare_s62_zoom_s30.jpg`; fit of the s30 key: no foreground object in view).

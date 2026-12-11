@@ -827,3 +827,22 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **A card seen from a metre away keeps its picture's own soft edge** (`wc.CARD_COVER`).
 - **Another project's jobs were running** when the second batch of stills was due. The batch script's check was
   left in force and the batch waits for the machine (`scripts/wait_idle.sh`).
+
+## 42. 2026-12-10 — The close key paintings: what was chosen (agent; human interventions 35)
+
+- **Which shots get one:** the library's close shots on the lectern (10, 12, 14, 16, 23, 25, 27, 36, 39: one key
+  from 1.85 m at 32 mm), the close pan of shot 29 (its own key along the row), shot 30 (the shelves) and shot 62
+  (the Author's bust). The wide shots keep the wide painting. Other sets were looked at and left: their close shots
+  enlarge the painting less than twice.
+- **Takes are picked for the wide painting's stone, not for sharpness**, and then given its broad colour
+  (`scripts/match_plate.py`): a sharper take with a cooler wall would trade a jump in detail for a jump in colour
+  at every cut.
+- **Stroke size follows the painting's scale as far as memory allows:** half-size strokes on the close key need
+  four times as many and passed the 22 GB cap; `sl=0.7` is used there. The other keys take the finest of a short
+  ladder that renders under the cap (`scratch/notes_tests3.sh`).
+- **Shot 62 is a zoom, not a push** (production log 80): the image model would not paint the book out of that key,
+  and a camera that stays where the key camera stood uncovers nothing.
+- **The stair's treads** take a repaint with worn stone (note 7 said "texture on the center": read as the column,
+  which has its own painting now, and the treads in the middle of the frame, in case those were meant). Shots 7
+  and 22 share it.
+- **Shot 40's shut book** shows the album's book's back board, code-made, in place of a flat slab.
