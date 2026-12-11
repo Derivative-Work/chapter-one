@@ -244,6 +244,9 @@ if PAINT:
             aim.keyframe_insert("location", frame=f)
             cam.data.keyframe_insert("lens", frame=f)
         marks = sorted({1, S.frame_end} | {f_ for f_, _v in PATH if 1 <= f_ <= S.frame_end} | {(a_[0] + b_[0]) // 2 for a_, b_ in zip(PATH, PATH[1:])})
+        if "range" in KV:  # a phase of the move: stroke what its own frames see, not the whole move's (shot 29's close phase is a 95 mm view)
+            ra, rb = (int(v) for v in KV["range"].split(","))
+            marks = sorted({ra, rb, (ra + rb) // 2} | {m for m in marks if ra <= m <= rb})
         cams = wc.cam_matrices(cam, marks)
     else:
         for f in sorted({*range(1, S.frame_end + 1, 4), S.frame_end}):

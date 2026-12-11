@@ -1,0 +1,11 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_library.py:145: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_library_s30_plate: background paint on the object 0.00 % of it, object paint on the background 0.00 %; the object covers 0.0 % of the picture (too thin to check)
+room_seen faces 2461 area 20.6 flow 2608
+Warning: Tool cannot be set with an empty space
+shelves_seen faces 18131 area 9.6 flow 2327
+capped.sh: RSS 27733 MB, available 8082 MB: killing

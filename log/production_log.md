@@ -2092,3 +2092,27 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
   `repaint_library_s62_matched.png`; sheet `review/m4/notes2/close_keys_matched.jpg`. The moves are rendered from these.
 - Bare, on their keys: shot 62 as a zoom (nothing uncovered at the foot of the frame) and shot 30
   (`review/m4/notes2/bare_s62_zoom_s30.jpg`; fit of the s30 key: no foreground object in view).
+
+## 82. 2026-12-10 — M4 notes: the stair's shots rendered again (7, 22); stroke sizes for the other close keys (GPU: 25 min of Cycles renders)
+
+- `STAIR_PAINT=assets/gen/stills/repaint_stair_s7_treads/repaint_stair_s7_treads_s1108.png bash scratch/notes_batch.sh s7 s22`
+  (23:33–23:39; base `scripts/capped.sh 22 blender -b --python blender/set_stair.py -- anim res=960x540 spp=24 paint=…repaint_stair_s7_treads_s1108.png clean=assets/gen/stills/repaint_stair_s7_clean/repaint_stair_s7_clean_s1108.png`):
+  - 7: `tag=rpmove` (peak RSS 15,550 MB) → `renders/m4/stair/rpmove_0001…0076.png`, `review/m4/stair_repaint_move.mp4`, `.jpg`
+  - 22: `tag=s22 march=22 n=95 climb=90,98 lens=15 r_fig=1.05 views=1:0,1.8,1.6,62,1.55,0.75,15/33:15,1.9,0.55,62,1.3,0.45,20/65:-5,1.9,2.5,55,1.3,1.15,24`
+    (18,835 MB) → `renders/m4/stair/s22_0001…0095.png`, `review/m4/stair_s22_move.mp4`, `.jpg`
+  The frames and moves they replace are in `archive/m4/notes1_before/`.
+- Looked at: 7, the column at the left is stone blocks with joints (it was a flat yellow strip) and the treads are
+  worn and chipped, both holding through the climb; 22, three angles cut on the pulse: wide from behind the
+  marchers (frames 1–32), low beside their boots (33–64), from above (65–95); the cards' edges are smooth at this
+  range.
+- **Stroke sizes for shots 62, 30 and 29's close phase** (`scratch/notes_tests3.sh`: one stroked frame pair each,
+  the finest of a ladder that stays under the 22 GB cap; logs `log/render_logs/tk62s_sl*.log`, `tk30s_sl*.log`,
+  `tk29s_sl*.log`): shot 62 `sl=0.5` (16,433 MB; 0.35 killed at 22,968 MB); shot 30 `sl=0.45` (21,014 MB; 0.2
+  and 0.3 killed, the first at 27,733 MB before the cap's sampler caught it); shot 29's close phase `sl=0.7`
+  (17,507 MB; 0.33 and 0.5 killed) → `review/m4/notes2/stroked_s62_s30_s29b.jpg`. 62 and 30 read well. **29's
+  close phase does not:** at 95 mm the wall is broad swirls behind sharp covers. Cause: the strokes were laid on
+  everything the whole move sees, wide frames included, which is what filled the memory. `blender/set_library.py`
+  now strokes, for a `range=`, only what that range's frames see; the phase is rendered again with finer strokes
+  after the queue.
+- The library's queue started 23:52 (`scratch/notes_batch2.sh s36 s10 s27 s12 s14 s16 s23 s25 s39 s29a s29b s29join s30 s62`
+  with the colour-matched keys, `SLC=0.7 SL62=0.5 SL30=0.45`).
