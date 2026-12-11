@@ -77,7 +77,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   picked picture, never to the words of its prompt (the cover's roof has six sides, its prompt said eight: human
   interventions 29): overlay the build on the picture's own lines (hips, edges, courses) and count before repainting,
   and refit the build to the picked repaint before projecting it (decisions 28: `scripts/fit_roof.py`,
-  `scripts/fit_arcade.py`, `scripts/fit_heap.py`; a clean plate that paints the background differently is left out).
+  `scripts/fit_arcade.py` with `fit_capitals.py`, `scripts/fit_heap.py`; a fit that reads a colour takes its dark
+  end too, as the night is near black at an arch's head (production log 87); a clean plate that paints the background differently is left out).
   Behind an object, each surface carries on with its own paint (`world_common.own_plate`, `rows_fill`), never one
   fill for all; what a mirror or a glass floor shows is built behind it (decisions 29; human interventions 30). An object the camera leaves behind or a shot hides gets a wider hole in
   the paint behind it (`layers(wide=)`, `grow_fg=`), and anything added to a projected set hangs nearer than the
@@ -92,7 +93,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   one worked-out walk, shown one at a time, a footfall on the pulse; the card moves on with each change of pose so
   the standing foot stays planted (`world_common.walker`, `step`; decisions 32, 33): each pose is the picked take's
   own body, its own arms turned about the shoulder, over legs repainted from a collage drawn in that pose
-  (`scripts/walk_collage.py`, `scripts/m4_walk.sh`; gaits `stride` and, for the stair, `climb`); asked in words or
+  (`scripts/walk_collage.py`, `scripts/m4_walk.sh`; gaits `stride` and, for the stair, `climb` and the sixteen-pose `climbx`, `WALK_N=16`); asked in words or
   with a pose guide, the image model repaints the take's own pose. A cut-out's paper rim comes off with
   `scripts/derim.py`; a card seen from close keeps its picture's own soft edge (`wc.CARD_COVER`). **Level of
   detail** (decisions 41; human interventions 35): where a close shot enlarges a wide painting behind sharp cards,
@@ -100,18 +101,22 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   from there (`set_library.py key_view= paint= plate_name= sl= sw=`), after giving it the wide painting's broad
   colour (`scripts/match_plate.py`, the clean plate with it); strokes as fine as the cap allows (decisions 42:
   `sl=0.7` on the lectern's key; try one stroked frame per key); a `range=` strokes only what its own frames see;
-  a camera that stays where its key camera stood (a zoom) uncovers nothing and needs no clean plate. Cuts inside
+  a camera that stays where its key camera stood (a zoom) uncovers nothing and needs no clean plate. Where a
+  set's shots all look into the middle of its wide key and move, the close painting is set into the enlarged wide
+  one (`scripts/crop_key.py`, `key_inset.py`: the tower top, decisions 44), so no move looks past it; a prop that
+  stands still there is painted again in the room's hand and brushed finer than the room (`fig_strokes=0.3`). Cuts inside
   one key frame are `views=` (stair) and a zoom and pan `path=` (library). The slide's picture is made by `scripts/slide.py`; the shouting
   Engineer's pumping fist by `scripts/pump.py`.
   **Close-ups** (decisions 35; `blender/set_book.py`): the camera stands on the key camera's own line of sight to
   what it looks at (`along()`), never to one side of it or lower; words from code lie on a bare sheet, never on or
   under a stroked surface (strokes stand over anything laid on their surface, however high); the page's heading is
-  `scripts/page.py`, the crystal apart from its plinth `scripts/orb.py`.
+  `scripts/page.py`, the page-turning hand lies palm up with its thumb a card of its own over the page (decisions 43), the crystal apart from its plinth `scripts/orb.py`.
   **Code-made pieces** (decisions 36): what must be exact, in step with the music or lettered is made by a script
-  with a check sheet in `review/m4/`, never asked of the image model: `scripts/orb_windows.py`, `coins.py`,
-  `scales.py`, `covers.py`, `underdrawing.py`, `constellations.py`, `counter.py`, `box_tag.py`, `unbell.py`, `pullback.py`; a card can show piece by piece from
+  with a check sheet in `review/m4/`, never asked of the image model: `scripts/orb_windows.py`, `coins.py`, `gold_strip.py`,
+  `scales.py`, `covers.py`, `box_parts.py`, `hand_parts.py`, `underdrawing.py`, `constellations.py`, `counter.py`, `box_tag.py`, `unbell.py`, `pullback.py`; a card can show piece by piece from
   a grey `_order.png` beside it (`fill=`); a thing that is built comes in along itself from its foot (`grow_order.py`). A sheet of light or tint meant for the whole picture hangs at the lens,
   not in the scene. Things that move (cards, pours, tumbling books) are bare paint: strokes stay on surfaces at rest.
+  A pamphlet is built as the few sheets it is (`world_common.booklet`, `two_faced`) and held with its fore-edge to the camera.
   **Outside objects** (decisions 37; `blender/set_objects.py`): the LP bin, the turntable and the gatefold are
   rendered plainly in Eevee, without paint or strokes; their printed faces are code-made (`scripts/sleeve_art.py`,
   `record_art.py`, `gatefold_art.py`).

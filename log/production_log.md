@@ -2285,3 +2285,20 @@ with its check sheet; the sets that use them are tried and rendered in the entri
   at 40; shot 47 at 1 and 128. The room's stone and boards now hold their detail beside the cards. The synth
   brushed at the room's stroke size was unreadable; at `fig_strokes=0.3` it keeps its panel and cables and takes
   the wall's broken edge (its keys smudge a little); bare, it is cleaner. Chosen: 0.3.
+
+## 88. 2026-12-11 — M4, second notes: one stroked frame of each changed stroked set; shot 8's window (GPU: Blender, 8 min)
+
+- `bash scratch/n3/stills_run.sh > log/render_logs/m4_notes3_stills.out` (11:23–11:29; `scratch/n3/renders.sh`
+  with `STILL=<frames>`: the moves' own commands as stills under the tag `k<shot>`; memory every 2 s in
+  `log/render_logs/m4_notes3_stills_mem.log`: lowest available RAM 17.7 GB, peak swap 2.7 GB, peak VRAM 9.4 GB):
+  - shot 73, frames 1 and 115 (`renders/m4/exterior/k73_f0001.png`, `_f0115.png`; peak 14.1 GB): the arcade's own
+    posts, brushed, stand before the bells; nothing shades them.
+  - shot 9, frames 1 and 95 (`renders/m4/library/k9_f*.png`; 14.9 GB); shot 22, frame 45
+    (`renders/m4/stair/k22_f0045.png`; 11.1 GB); shot 28, frame 44 (`renders/m4/vault/k28_f0044.png`; 9.0 GB);
+    shot 29's close phase, frame 74 (`renders/m4/library/k29b_f0074.png`; 17.8 GB). All sound.
+- **Shot 8 → 9.** Shot 9's first frame now stands where shot 8's last does, but beside it the open book was grey
+  and speckled in shot 8 and pale in shot 9. The cause is shot 8's own: its dark window frame, 0.6 m before the
+  key camera, stood between the strokes and the white world and shaded the pages (the fault of production log 69,
+  in a set made before it). The frame is now seen by the camera only (`blender/set_library.py`); shot 8's last
+  frame rendered stroked again (`renders/m4/library/k8_f0077.png`, `log/render_logs/library_k8.log`, peak
+  16.4 GB) matches shot 9's first. Shot 8 is rendered again with the noted shots.

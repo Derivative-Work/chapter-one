@@ -890,3 +890,30 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **A slip of mine:** the first sixteen-pose collages hid a knee lifted above the tunic's hem (the code tested for
   the gait's name, `climb`, exactly). Found before any take was used; the collages were made again and the eight
   takes made from the faulty ones are in `archive/m4/notes4_climbx_v1/` (production log 86).
+
+## 44. 2026-12-11 — The second notes in Blender: what the tests decided (agent; human interventions 37, 38)
+
+- **The tower top's close key is set into the wide one.** Decisions 43 planned to throw the close painting from an
+  18 mm key camera. Tried bare, a moving shot looks past its edge and the paint smears there. The close painting is
+  therefore laid over the middle of the wide painting enlarged to its scale (`scripts/key_inset.py`) and thrown
+  from the wide key camera as before: the detail is where the shots look, and a move finds the wide painting's own
+  paint in the margin. All six tower-top shots are rendered on it.
+- **The arcade is fitted again, and its capitals for the first time** (production log 87). The faults were there in
+  the renders the human saw; finer strokes would have shown them. Changing the fit changes every tower-top shot,
+  and all six are being rendered again anyway.
+- **The synthesizer** is the repainted one, brushed at 0.3 of the room's stroke size. Bare it is cleaner and keeps
+  its keys; brushed it has the room's edge. Open for the human: say if the bare one is wanted
+  (`renders/m4/towertop/k49b_f0154.png` beside `k49a_f0154.png`).
+- **The Engineers and the Founder keep their cards.** On the finer room they no longer stand out as the synth did;
+  where shot 47 pushes in to twice the size, the room's strokes are still broader than the Founder's own paint.
+  Not repainted: every pose would be a new painting, and the note named the synth.
+- **The pour (28, 71)** stays a code-made surface with the heaps' own stipple, now at their size, lumpy and shaded
+  as a heap is. A painted pour would be one picture per frame; the image model does not hold a shape from one
+  frame to the next.
+- **Pamphlets in hand (29)** are turned with their fore-edge toward the camera, 28 degrees, so the leaves show
+  behind the cover; the title is still read. In shot 30 the one pamphlet is seen nearly face on, as its cover must
+  open toward the camera.
+- **Shot 52** is framed wider and further right, so the built box is whole in the picture: the note asked to watch
+  the box, and half of it was out of frame.
+- **Shot 76's hand** waits under the page's edge, palm up, where the earlier hand lay on the page: it is the same
+  hand as in 77, which lifts from there.

@@ -1,0 +1,11 @@
+ext_k73 exit 0 capped.sh: peak RSS 14052 MB 11:24:50
+renders done 11:24:50
+library_k9 exit 0 capped.sh: peak RSS 14923 MB 11:26:18
+renders done 11:26:18
+stair_k22 exit 0 capped.sh: peak RSS 11135 MB 11:27:00
+renders done 11:27:00
+vault_k28 exit 0 capped.sh: peak RSS 8973 MB 11:27:27
+renders done 11:27:27
+library_k29b exit 0 capped.sh: peak RSS 17806 MB 11:28:57
+renders done 11:28:57
+lowest available RAM 17744 MB; peak swap 2722 MB; peak VRAM 9379 MB
