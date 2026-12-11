@@ -353,6 +353,13 @@ if KV.get("belt"):
         wall("box_flap_back", bx0 + right * BXW + UPV * BXH, -right * BXW, lean(-d, 22), two("flap_b", "side", "flap_back"))
         wall("box_flap_right", bx0 + right * BXW + d * BXD + UPV * BXH, -d * BXD, lean(right, 48), two("flap_r", "side", "flap_right"))
         wall("box_flap_left", bx0 + UPV * BXH, d * BXD, lean(-right, 48), two("flap_l", "card", "flap_left"))
+        # The box and its open flaps stand clear of the parapet (human interventions 39: "the box is clipping into the
+        # tower": with the belt where it was, the box's far corner and two flaps were inside the wall).
+        tips = [bx0, bx0 + right * BXW, bx0 + right * BXW + d * BXD, bx0 + d * BXD, bx0 + right * BXW - d * FL,
+                bx0 + right * (BXW + FL), bx0 + right * (BXW + FL) + d * BXD, bx0 - right * FL, bx0 - right * FL + d * BXD]
+        reach = max(math.hypot(p_.x, p_.y) for p_ in tips)
+        print(f"the box reaches {reach:.2f} m from the tower's middle; the parapet's inner face is at {R_IN - 0.06:.2f}")
+        assert reach < R_IN - 0.06 - 0.12, "the box stands in the wall: move the belt (fig_x=, fig_y=) or make it smaller (fig_h=)"
         # where each crystal comes to rest, in order: along the box from its left wall (a part of its width), toward
         # the camera from the crystals' plane (metres), and how high its foot lies (crystals' heights): three on the
         # bottom, three on those, two on top

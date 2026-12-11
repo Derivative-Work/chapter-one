@@ -1935,6 +1935,528 @@
    ],
    "_note": "human interventions 38 (\"The synth looks particularly out-of-place\"): the picked synthesizer painted again in the tower top's own hand and at its level of detail, for shot 49",
    "subject": "The synthesizer of the first reference picture painted again by the painter of the second reference picture, as a thing that stands in that room: the same tall wooden cabinet of panels above the same short piano keyboard on its wooden stand, the same shape, the same size and place in the picture, seen from the front. Painted loosely in that picture's watercolour and gouache hand, at its level of detail and no finer: broad wet washes with soft edges and mottled, granulating colour, the wood in broken honey, ochre and umber like that picture's stone, with violet in its shadows; the knobs fewer and larger, each a plain pale round dab with a darker dab under it; the lamps a few small warm dots; the patch cables a dozen loose curling brush lines in dull red, indigo and ochre; the keys plain pale and dark strokes. Lit warmly from above: the top of the cabinet bright, the stand and the space under the keyboard falling into violet shadow. No fine pen drawing, no hard outlines, no sharp highlights, no photographic detail. No maker's name, no labels, no people"
+  },
+  "fig_engineer_back": {
+   "stage": "notes6",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover",
+    "assets/gen/stills/fig_engineer/fig_engineer_s1109.png"
+   ],
+   "subject": "An Engineer seen from directly behind: the same figure as in the second reference picture, in the same clothes (the same pale grey-blue hooded tabard reaching to the middle of the thighs with a dark leather belt, the same dark sleeves, dark blue trousers and short black ankle boots, the hood up), ordinary adult proportions, standing full length with the back squarely towards the viewer, only the back of the hood seen and no face, the arms hanging straight down at the sides, the legs straight and a little apart, both feet flat on the ground and pointing away from the viewer. Painted in the same gouache style, brushwork and colours as the first reference picture, but a different picture: do not copy its composition",
+   "_note": "shot 22 (human interventions 39: 'more angles of the people themselves so that it makes sense visually when they're walking up the stairs away from the camera'): the climber seen from behind and from three-quarters behind; its legs are then drawn and repainted pose by pose (scripts/climb_views.py)"
+  },
+  "fig_engineer_back34": {
+   "stage": "notes6",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover",
+    "assets/gen/stills/fig_engineer/fig_engineer_s1109.png"
+   ],
+   "subject": "An Engineer seen from behind and a little from one side, a three-quarter back view: the same figure as in the second reference picture, in the same clothes (the same pale grey-blue hooded tabard reaching to the middle of the thighs with a dark leather belt, the same dark sleeves, dark blue trousers and short black ankle boots, the hood up), ordinary adult proportions, standing full length, turned away from the viewer and towards the right, so that the back and the right shoulder are towards the viewer and the figure looks away into the picture to the right, the back of the hood and a little of its side seen and no face, the arms hanging straight down at the sides, the legs straight and a little apart, both feet flat on the ground and pointing away to the right. Painted in the same gouache style, brushwork and colours as the first reference picture, but a different picture: do not copy its composition",
+   "_note": "shot 22 (human interventions 39: 'more angles of the people themselves so that it makes sense visually when they're walking up the stairs away from the camera'): the climber seen from behind and from three-quarters behind; its legs are then drawn and repainted pose by pose (scripts/climb_views.py)"
+  },
+  "fig_founder_back": {
+   "stage": "notes6",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover",
+    "assets/gen/stills/fig_founder/fig_founder_s1109.png"
+   ],
+   "subject": "The Founder seen from directly behind: the same figure as in the second reference picture, in the same clothes (the same short amber-gold cape over a plain dark tunic, the same dark blue trousers and tall dark boots, the plain close-fitting hood up), ordinary adult proportions, standing full length with the back squarely towards the viewer, only the back of the hood seen and no face, the arms hanging straight down at the sides, the legs straight and a little apart, both feet flat on the ground and pointing away from the viewer. Painted in the same gouache style, brushwork and colours as the first reference picture, but a different picture: do not copy its composition",
+   "_note": "shot 22 (human interventions 39: 'more angles of the people themselves so that it makes sense visually when they're walking up the stairs away from the camera'): the climber seen from behind and from three-quarters behind; its legs are then drawn and repainted pose by pose (scripts/climb_views.py)"
+  },
+  "fig_founder_back34": {
+   "stage": "notes6",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 4,
+   "style": "figure",
+   "refs": [
+    "concept_cover",
+    "assets/gen/stills/fig_founder/fig_founder_s1109.png"
+   ],
+   "subject": "The Founder seen from behind and a little from one side, a three-quarter back view: the same figure as in the second reference picture, in the same clothes (the same short amber-gold cape over a plain dark tunic, the same dark blue trousers and tall dark boots, the plain close-fitting hood up), ordinary adult proportions, standing full length, turned away from the viewer and towards the right, so that the back and the right shoulder are towards the viewer and the figure looks away into the picture to the right, the back of the hood and a little of its side seen and no face, the arms hanging straight down at the sides, the legs straight and a little apart, both feet flat on the ground and pointing away to the right. Painted in the same gouache style, brushwork and colours as the first reference picture, but a different picture: do not copy its composition",
+   "_note": "shot 22 (human interventions 39: 'more angles of the people themselves so that it makes sense visually when they're walking up the stairs away from the camera'): the climber seen from behind and from three-quarters behind; its legs are then drawn and repainted pose by pose (scripts/climb_views.py)"
+  },
+  "fig_engineer_back34_climbx0": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx0.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx1": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx1.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx2": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx2.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx3": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx3.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx4": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx4.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx5": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx5.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx6": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx6.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx7": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx7.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx8": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx8.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx9": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx9.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx10": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx10.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx11": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx11.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx12": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx12.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx13": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx13.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx14": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx14.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back34_climbx15": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_engineer_back34_climbx15.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the pale tabard stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and short black leather ankle boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx0": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx0.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx1": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx1.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx2": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx2.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx3": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx3.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx4": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx4.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx5": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx5.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx6": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx6.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx7": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx7.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx8": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx8.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx9": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx9.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx10": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx10.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx11": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx11.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx12": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx12.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx13": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx13.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx14": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx14.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_founder_back34_climbx15": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 1,
+   "style": "figure",
+   "refs": [
+    "assets/gen/poses/fig_founder_back34_climbx15.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from behind and a little from its right side, walking away from the viewer towards the right, in the same place, at the same size and in exactly the same pose, the arms and the legs where they are in the reference. Everything above the hem of the gold cape and the dark tunic stays exactly as it is. Below it, the plain flat untextured leg shapes of the reference are painted properly without moving them, each leg at the same angle and each foot in the same spot, the feet pointing away to the right: dark blue trousers with painted folds and tall black leather boots with soft highlights, in the same brushwork as the rest of the figure; the figure is climbing a stair that is not shown, one foot flat on a higher step and the other on a lower step behind. Two legs and two feet only, no shadow on the ground, no stair, no step and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the climb seen from three-quarters behind, pose by pose (scripts/climb_views.py collage, compose)"
+  },
+  "fig_engineer_back_legs": {
+   "stage": "notes7",
+   "size": [
+    1024,
+    1536
+   ],
+   "takes": 2,
+   "style": "figure",
+   "refs": [
+    "assets/gen/stills/fig_engineer_back/fig_engineer_back_s1111.png"
+   ],
+   "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from directly behind, in the same place, at the same size and in exactly the same pose. Everything above the hem of the pale tabard stays exactly as it is. Below it the two legs are painted again where they are, straight and a little apart: dark blue trousers with painted folds all the way down to the ankles, and short black leather ankle boots that end just above the ankle, with soft highlights, seen from behind; no tall boots. Two legs and two feet only, no shadow on the ground and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
+   "_note": "shot 22 (human interventions 39): the picked back view has tall boots; in profile the Engineer wears ankle boots (scripts/climb_views.py back uses these legs under the take's own body)"
   }
  }
 }

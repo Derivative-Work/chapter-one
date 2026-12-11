@@ -467,3 +467,24 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Done:** see production log 87 on: the tower top gets a key painting of its own at the shots' size, as the
   library's close shots did (decisions 41, 42), and the synth is painted again in the set's own hand.
 - **Why:** M4's gate. M4 is not approved.
+
+## 39. 2026-12-11 — Notes on the third labelled stringout: six more; the split trial chosen
+
+- **What:** Sent the stringout made after the second notes, the split trials, shot 72's three looks and the synth
+  comparison (production log 89), and asked to approve M4, the human wrote:
+  "* 22: I meant more angles of the people themselves so that it makes sense visually when they're walking up the stairs away from the camera
+  * 26: put the "chapter one" page on the book
+  * 29: split this into two cuts: less time needed to zoom, more time at the zoomed in level to make the titles legible
+  * 35: the page is cutting into the hand
+  * 50: this needs shadows
+  * 52: the box is clipping into the tower
+  * split trial is good, go with that"
+- **Done:** see production log 90 on.
+- **Why:** M4's gate. M4 is not approved. Nothing was said of shot 72's look or of the synth: the paperback and
+  the brushed synth stay in the cut, and both stay open.
+
+## 40. 2026-12-11 — One more note: shot 47 (human, in chat, while the notes of 39 were being worked on)
+
+- **What:** the human added, verbatim: "oh one more: 47: animate crossing out the "don't" here"
+- **Done:** see production log 90 on.
+- **Why:** M4's gate. M4 is not approved.

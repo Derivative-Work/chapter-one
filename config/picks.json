@@ -106,6 +106,10 @@
   "fig_engineer_climbx15": "fig_engineer_climbx15_s1108",
   "fig_author_hand_up": "fig_author_hand_up_s1110",
   "repaint_towertop_close": "repaint_towertop_close_s1109",
-  "prop_synth_paint": "prop_synth_paint_s1111"
+  "prop_synth_paint": "prop_synth_paint_s1111",
+  "fig_engineer_back": "fig_engineer_back_s1111",
+  "fig_engineer_back34": "fig_engineer_back34_s1108",
+  "fig_founder_back": "fig_founder_back_s1110",
+  "fig_founder_back34": "fig_founder_back34_s1108"
  }
 }

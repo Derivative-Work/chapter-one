@@ -7,34 +7,31 @@
 paint fit repaint_stair_room_plate: background paint on the object 2.49 % of it, object paint on the background 0.35 %; the object covers 22.8 % of the picture
 /home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:198: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   cm.use_nodes = True
-00:19.882  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:15.184  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+SEEN founder frame 1: from 0 degrees off its back, 1.80 m away, at 144 degrees round
+SEEN founder frame 47: from -71 degrees off its back, 2.77 m away, at 244 degrees round
+SEEN founder frame 95: from -133 degrees off its back, 2.50 m away, at 344 degrees round
+SEEN engineer_0 frame 1: from 52 degrees off its back, 1.61 m away, at 107 degrees round
+SEEN engineer_0 frame 47: from -43 degrees off its back, 2.42 m away, at 202 degrees round
+SEEN engineer_0 frame 95: from -105 degrees off its back, 2.80 m away, at 302 degrees round
+SEEN engineer_1 frame 1: from 139 degrees off its back, 1.95 m away, at 67 degrees round
+SEEN engineer_1 frame 47: from -13 degrees off its back, 1.95 m away, at 162 degrees round
+SEEN engineer_1 frame 95: from -80 degrees off its back, 2.83 m away, at 262 degrees round
+SEEN engineer_2 frame 1: from -172 degrees off its back, 2.62 m away, at 27 degrees round
+SEEN engineer_2 frame 47: from 32 degrees off its back, 1.62 m away, at 122 degrees round
+SEEN engineer_2 frame 95: from -54 degrees off its back, 2.58 m away, at 222 degrees round
+SEEN engineer_3 frame 1: from -140 degrees off its back, 3.31 m away, at -13 degrees round
+SEEN engineer_3 frame 47: from 117 degrees off its back, 1.80 m away, at 82 degrees round
+SEEN engineer_3 frame 95: from -26 degrees off its back, 2.14 m away, at 182 degrees round
 Info: Saved as "stair_paint.blend"
 built: 81 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:21.952  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0040.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0040.png
-00:23.824  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0041.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0041.png
-00:25.543  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0042.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0042.png
-00:27.391  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0043.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0043.png
-00:29.202  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0044.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0044.png
-00:30.991  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0045.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0045.png
-00:32.869  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0046.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0046.png
-00:34.585  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0047.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0047.png
-00:36.351  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0048.png'
+00:16.371  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0001.png
+00:17.405  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0048.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0048.png
-00:38.125  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0049.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0049.png
-00:39.885  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0050.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0050.png
-00:41.550  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0051.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0051.png
+00:18.425  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0095.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0095.png
 
 Blender quit
-capped.sh: peak RSS 2467 MB
+capped.sh: peak RSS 2037 MB

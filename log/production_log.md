@@ -2345,3 +2345,68 @@ with its check sheet; the sets that use them are tried and rendered in the entri
   run it afterwards.
 - **Sent to the human** for M4's gate: `review/m4/stringout_ids_small.mp4`, `split_trial_a.mp4`, `split_trial_b.mp4`,
   `s72_looks.jpg`, `ext_s72stapled_move.mp4`, `ext_s72spiral_move.mp4`, `synth_compare.jpg`.
+
+## 90. 2026-12-11 — M4, third notes: what each note changed; the climbers' back views; every change tried bare (GPU: ComfyUI 28 min, Blender 6 min)
+
+The human's third notes (human interventions 39, 40): shots 22, 26, 29, 35, 47, 50, 52, and the split trial
+accepted. How each was read is decisions 45.
+
+- **Shot 47, the strike drawn on** (code-made, no GPU): `scripts/slide.py` draws each pass of the strike up to a
+  given share of its length; `.venv/bin/python -I scripts/slide.py seq=108,113,117,122 n=128` →
+  `assets/gen/code/slide_47seq/slide_0001.png` … `slide_0128.png` and the check sheet `review/m4/slide_47seq.jpg`:
+  the first pass over frames 108 to 113, the second over 117 to 122, on the two pulses after "Inspired by a
+  classic." (its last word is at frame 106). Checked: `slide_47.png` and `slide_48.png` come out byte for byte as
+  before; the sequence's frame 1 is `slide_47.png` and its frame 128 is `slide_48.png`. The tower top reads it
+  with `slide_seq=<folder>`.
+- **Shot 22, how the climbers are seen:** `blender/set_stair.py angles=1` prints, per figure, the angle between
+  the camera's line of sight and the figure's heading (0 straight behind, 90 in profile, 180 from the front;
+  negative when it heads off to the left). Over the shot's 95 frames the Founder goes 0, −71, −133 (frames 1, 47,
+  95) and the four Engineers +52, −43, −105; +139, −13, −80; −172, +32, −54; −140, +117, −26: every one of them
+  is seen from behind at some point, and so far each was a profile card throughout.
+- **Stills, the two views** (`config/stills.json` stage `notes6`: `fig_engineer_back`, `fig_engineer_back34`,
+  `fig_founder_back`, `fig_founder_back34`; 1024×1536, four takes each, style `figure`, references the cover and
+  the figure's picked profile take): `scripts/comfy_batch.sh m4_notes6 '.venv/bin/python -I scripts/stills.py
+  --stage notes6' > log/render_logs/m4_notes6.out` (13:44–14:13, 16 takes at about 104 s; lowest available RAM
+  31.4 GB, peak swap 2.7 GB, peak VRAM 31.3 GB; 36.6 GB available after the stop; memory in
+  `log/render_logs/m4_notes6_mem.log`). Prompts in `log/prompts/stills/`. Looked at, all sixteen: no face, no
+  text, no hand malformed. Seed 1109 of all four came out on a mottled ground, and of the two three-quarter views
+  as a walking profile: not used. **Picked** (`config/picks.json`): `fig_engineer_back_s1111` (straight from
+  behind, arms hanging evenly; all four takes gave it knee boots where the profile take has ankle boots, so its
+  legs are painted again: production log 91), `fig_engineer_back34_s1108` (the only one with ankle boots),
+  `fig_founder_back_s1110` (the cape hangs to the knee as in profile; 1108's is shorter),
+  `fig_founder_back34_s1108` (the hood closed; 1110 and 1111 are turned nearly to profile and show the edge of a
+  cheek).
+- **`scripts/climb_views.py`** (new) makes the same sixteen-pose climb as `walk_collage.py`'s, seen from these
+  sides. `measure <fig> <view>` → `review/m4/climb_view_fit_<fig>_<view>.jpg` (the take with its legs, hem, hip
+  and soles marked). `back <fig>`: from straight behind, each of the take's own legs is slid up under the hem by
+  what its foot is nearer the hip than in a straight stand (the knee comes forward, away from the viewer); no
+  model, so the paint is the same in every pose. `WALK_N=16 .venv/bin/python -I scripts/climb_views.py back
+  fig_founder` → `assets/gen/cutouts/fig_founder_back_climbx0.png` … `15.png`, `fig_founder_back_climbx.json`
+  (the numbers `world_common.walker` reads) and `review/m4/fig_founder_back_climbx.jpg`; the Engineer's likewise
+  (made again in production log 91 from its repainted legs). `collage <fig>`: for the three-quarter view the
+  legs are drawn as flat shapes from the same joints turned 45 degrees (Founder 60) from straight behind, under
+  the take's own body → `assets/gen/poses/<fig>_back34_climbx<k>.png`, `_legs.png`,
+  `review/m4/climb_collages_<fig>_back34.jpg`; these go to the image model (production log 91).
+- **Set changes, each tried bare** (`scratch/n4/tests.sh`, tags `u<shot>`, 9 to 24 s each under
+  `scripts/capped.sh`, peak 3.9 GB; logs `log/render_logs/u<shot>.log`):
+  - **52** (`blender/set_towertop.py`): the box's far corner and its flaps stood up to 3.9 m from the tower's
+    middle, and the parapet's inner face is at 3.54. The belt is smaller and nearer the middle (`fig_h=1.1
+    fig_x=-0.7 fig_y=-0.2`, from 1.3 and −0.3): the box reaches 3.36 m. The set now measures this and stops with
+    a message if the box comes within 0.18 m of the wall.
+  - **26** (`blender/set_library.py page=<png>`): the lectern book's two page tops are bare sheets in place of
+    brushed boxes' tops, and the heading of `scripts/page.py` lies on the right-hand page as a tint
+    (`world_common.tint_sheet`, new: a sheet that darkens what is behind it by a picture, seen by the camera
+    only). Frames 1 and 60 looked at: the heading reads the right way up.
+  - **29**: one path with a cut in it (`path=1:…,24/25:…,25/26:…,95/89:…,95`): the wide view for frames 1 to 25,
+    in which the pamphlets fall into the hands (they land between frames 10 and 24, from 14 to 36 before), and
+    from frame 26, a pulse, the close view passing along the four titles for 64 frames (it had 31 after a
+    58-frame zoom).
+  - **35, 64, 76, 77** (`blender/set_book.py lift0=3`): the page that is turned stands 3 degrees off the stack
+    from the shot's start. The cause of the fault is in decisions 45; the stroked frame is production log 91.
+  - **47**: frames 100, 110, 113, 119, 128 show no strike, the first pass half drawn, one pass, the second
+    begun, both.
+  - **50** (`blender/set_exterior.py shadow=<length in heights>,<degrees toward the camera>,<dark>,<lift>`,
+    `shadows=0` for none): each figure of the queue has a shadow sheet on the grass, the cut-out's own shape laid
+    away from the low sun on the left, with a soft patch at the feet. Three tries: the first shadows began half a
+    height from the feet (the legs, a few pixels wide, were lost in the softening) and the "dark" number worked
+    backwards; now `1.4,40,0.6,0.35`, darker and 1.4 times the figure's width.

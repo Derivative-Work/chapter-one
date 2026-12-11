@@ -873,6 +873,31 @@ if KV.get("queue"):
     TINTS = [(1, 1, 1), (0.9, 0.94, 1.06), (1.06, 0.97, 0.86), (0.88, 0.88, 0.9), (1.02, 0.9, 0.9), (0.95, 1.02, 0.9)]
     base, lag = 0.0, 0.0
     moves = [n_ for n_ in range(len(beats)) if rq.random() < 0.62]  # the pulses on which the head of the queue moves up
+    # Each figure's shadow on the grass (human interventions 39: "this needs shadows"): the cut-out's own shape, soft,
+    # laid along the ground away from the low sun, which stands at the horizon to the left of the tower (the tower's
+    # own shade lies at its foot on the right). A sheet that darkens what is behind it, seen by the camera only, and
+    # hung a little toward the camera from the ground so that it stands before the lawn's brushstrokes.
+    # shadows=0: none. shadow=<length in figure heights>,<degrees toward the camera from the camera's right>,<how dark>,<metres toward the camera>
+    SH_LEN, SH_AZ, SH_DARK, SH_LIFT = (float(v) for v in KV.get("shadow", "1.4,40,0.6,0.35").split(","))
+    sh_img = None
+    if KV.get("shadows", "1") == "1":
+        qa = wc.pixels(wc.load(ROOT / f"assets/gen/cutouts/{KV.get('queue_fig', 'fig_hire_bare')}.png"))[..., 3]
+        st = max(qa.shape[0] // 160, 1)
+        qa = np.pad(qa[::st, ::st], ((6, 6), (12, 12)))
+        qa = wc._soft((qa > 0.5).astype(np.float32), 1, 2)
+        fall = np.linspace(0.6, 1.0, qa.shape[0])[:, None]  # top row first: the head's end of the shadow is the paler
+        # the legs are a few pixels wide and seen from far off: a soft patch where the feet stand holds the shadow to them
+        yy_, xx_ = np.mgrid[0:qa.shape[0], 0:qa.shape[1]]
+        feet = np.clip(1.25 - np.hypot((xx_ - qa.shape[1] / 2) / (0.2 * qa.shape[0]), (yy_ - (qa.shape[0] - 7)) / (0.2 * qa.shape[0])), 0, 1)
+        qa = np.maximum(qa * fall, feet)
+        tint = 1 - qa[..., None] * SH_DARK * np.array([1.0, 0.94, 0.8], np.float32)  # the grass's shade is a little blue
+        sh_px = np.concatenate([tint, np.ones_like(qa[..., None])], -1).astype(np.float32)
+        sh_img = bpy.data.images.new("queue_shadow", qa.shape[1], qa.shape[0], alpha=True)
+        sh_img.pixels.foreach_set(sh_px[::-1].ravel())
+        cam_m = wc.cam_matrices(cam, [(SF0 + SF1) // 2])[0]
+        cr = cam_m.to_3x3() @ Vector((1, 0, 0))
+        cr = Vector((cr.x, cr.y, 0)).normalized()
+        SH_W = qa.shape[1] / qa.shape[0]  # the sheet's width over the figure's height
     for i in range(count):
         base += GAPQ * (rq.choice((0.62, 0.7, 0.8)) if rq.random() < 0.3 else rq.uniform(0.85, 1.5))
         tall = rq.uniform(1.5, 1.9)
@@ -906,6 +931,10 @@ if KV.get("queue"):
                 owed = 1.0
             return tot
 
+        sh = None
+        if sh_img:
+            sw_, sl_ = tall * SH_W * 1.4, tall * SH_LEN
+            sh = wc.tint_sheet(f"queue_shadow_{i}", sh_img, [(-sw_ / 2, 0, 0), (sw_ / 2, 0, 0), (sw_ / 2, sl_, 0), (-sw_ / 2, sl_, 0)])
         g0 = gone(SF0)
         for f in range(SF0, SF1 + 1):
             d_ = base - STEP * (gone(f) - g0)  # the queue's head is out of sight behind the tower
@@ -917,6 +946,23 @@ if KV.get("queue"):
             ob.rotation_euler = (math.radians(90), sway_a * math.sin(2 * math.pi * f / sway_t + sway_p), yaw0)
             ob.keyframe_insert("location", frame=f)
             ob.keyframe_insert("rotation_euler", frame=f)
+            if sh:
+                p_ = Vector(ob.location)
+                if p_.z < -100:
+                    sh.location = p_
+                else:
+                    tc = Vector((toward_q.x - p_.x, toward_q.y - p_.y, 0)).normalized()
+                    sd = (cr * math.cos(math.radians(SH_AZ)) + tc * math.sin(math.radians(SH_AZ))).normalized()
+                    tip = p_ + sd * sl_
+                    tip.z = float(ground(np.array(tip.x), np.array(tip.y)))
+                    yv = (tip - p_).normalized()
+                    zv = Vector((sd.y, -sd.x, 0)).cross(yv).normalized()
+                    xv = yv.cross(zv)
+                    m_ = wc.Matrix((xv, yv, zv)).transposed().to_4x4()
+                    m_.translation = p_ + (toward_q - p_).normalized() * SH_LIFT
+                    sh.matrix_world = m_
+                sh.keyframe_insert("location", frame=f)
+                sh.keyframe_insert("rotation_euler", frame=f)
             if f == SF0:
                 right_q = wc.cam_matrices(cam, [SF0])[0].to_3x3() @ Vector((1, 0, 0))
                 if ((ahead - q).dot(right_q) > 0) != back:  # the cut-out faces left: turned over where the queue runs to the right (and for the few who have turned round)

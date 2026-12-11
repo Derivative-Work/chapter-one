@@ -917,3 +917,50 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   the box, and half of it was out of frame.
 - **Shot 76's hand** waits under the page's edge, palm up, where the earlier hand lay on the page: it is the same
   hand as in 77, which lifts from there.
+
+## 45. 2026-12-11 — How the third set of notes was read (agent; human interventions 39, 40)
+
+- **22, "more angles of the people themselves":** the camera stays one view (human interventions 38), and the
+  figures are what turns. On the winding stair the camera sees each climber from every side in turn, and each
+  was one profile card. Each climber now has three sets of cards, all in the same sixteen poses of the one climb:
+  from behind, from three-quarters behind, and the profile there was. The set works out, frame by frame, from
+  which side the camera sees each figure and shows the nearest of the three (behind up to 22.5 degrees off,
+  three-quarters up to 67.5, the profile beyond), mirrored when the figure heads off to the left. A figure coming
+  toward the camera still shows its profile: no front view is made, as the note is about figures walking away,
+  and a front view would need a face inside the hood. **Open for the human.**
+  - *From behind* the poses are made by code from one take: a climb seen from straight behind is the two lower
+    legs going up and down under the hem, so each of the take's own legs is slid up by what the climb's own
+    numbers say. Sixteen paintings by the image model would each differ a little and flicker.
+  - *From three-quarters behind* the legs also cross the picture, and code cannot paint that: the legs are drawn
+    as flat shapes and repainted with the layout kept, pose by pose, as the profile climb was (decisions 33).
+  - The arms hang still in the two new views; in profile they swing. Seen from behind a swing is small.
+- **26, "put the 'chapter one' page on the book":** the heading that shots 8 and 9 show in close-up lies on the
+  lectern book's right-hand page in shot 26, where the Engineers shout it. It reads the right way up to the
+  camera, which looks at the book from its foot: the lectern slopes toward the camera in this set. The book's
+  two page tops are bare sheets in this shot, as words from code never lie on a stroked surface. The library's
+  other shots keep their blank book: the note named 26, and in each of them something else lies or stands on the
+  book (pop-ups, the hand). **Open for the human** whether the heading should be on the book throughout.
+- **29, "split this into two cuts":** the shot keeps its ID and its 89 frames and has a hard cut inside it, on
+  the pulse at frame 26: 25 frames wide while the pamphlets fall into the hands, then 64 frames close on the
+  titles, passing slowly along the row of four. Before, the zoom took 58 frames and the titles had 31.
+- **35, "the page is cutting into the hand":** it was the brushstrokes of the page stack's fore-edge, which stand
+  5 to 18 mm proud of their surface and came up through the hand lying level with the stack's top; the page
+  itself was clear. The page now stands 3 degrees off the stack from the shot's start, and the hand, which rides
+  on the page's hinge, goes in above those strokes. The same in 64, 76 and 77, which show the same page and
+  hand; 77a starts at 34 degrees and is unchanged.
+- **47, "animate crossing out the 'don't'":** the two passes of the strike are drawn on one after the other, six
+  frames each, on the two pulses after the sung line ends ("Inspired by a classic."): the line is the excuse, and
+  the hand that strikes the word comes after it. 48 opens on the slide already struck, as before.
+- **50, "this needs shadows":** read as the queue of figures on the lawn, which stood on the grass without any.
+  Each has a shadow of its own shape lying away from the low sun, with a soft patch at the feet. The shadows are
+  sheets that darken the paint behind them, seen by the camera only: the set has no lamp, as the paint carries
+  the light (decisions 24).
+- **52, "the box is clipping into the tower":** the built box's far corner and flaps stood inside the parapet.
+  Belt and box are smaller (1.1 m from 1.3) and stand nearer the middle of the floor; the set refuses to render
+  if the box comes within 0.18 m of the wall.
+- **"split trial is good, go with that":** the stamp shots (10 to 17 and 31) take the split layout: the picture
+  in the left half, the due-date card in the right, each stamp landing in its turn (`remotion/src/SplitTrial.tsx`
+  is the trial; M5's animatic builds it in). The M4 stringout keeps its slates for these shots, as it shows the
+  world's renders and the trial showed the layout.
+- Nothing was said of shot 72's three looks or of the synth: the paperback and the brushed synth stay in the
+  cut, and both stay **open for the human**.

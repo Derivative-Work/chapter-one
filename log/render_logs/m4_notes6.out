@@ -1,0 +1,19 @@
+=== 13:44:46 .venv/bin/python -I scripts/stills.py --stage notes6
+fig_engineer_back seed 1108: assets/gen/stills/fig_engineer_back/fig_engineer_back_s1108.png (111.2 s)
+fig_engineer_back seed 1109: assets/gen/stills/fig_engineer_back/fig_engineer_back_s1109.png (103.2 s)
+fig_engineer_back seed 1110: assets/gen/stills/fig_engineer_back/fig_engineer_back_s1110.png (103.2 s)
+fig_engineer_back seed 1111: assets/gen/stills/fig_engineer_back/fig_engineer_back_s1111.png (103.2 s)
+fig_engineer_back34 seed 1108: assets/gen/stills/fig_engineer_back34/fig_engineer_back34_s1108.png (107.2 s)
+fig_engineer_back34 seed 1109: assets/gen/stills/fig_engineer_back34/fig_engineer_back34_s1109.png (104.2 s)
+fig_engineer_back34 seed 1110: assets/gen/stills/fig_engineer_back34/fig_engineer_back34_s1110.png (103.2 s)
+fig_engineer_back34 seed 1111: assets/gen/stills/fig_engineer_back34/fig_engineer_back34_s1111.png (104.1 s)
+fig_founder_back seed 1108: assets/gen/stills/fig_founder_back/fig_founder_back_s1108.png (107.2 s)
+fig_founder_back seed 1109: assets/gen/stills/fig_founder_back/fig_founder_back_s1109.png (103.4 s)
+fig_founder_back seed 1110: assets/gen/stills/fig_founder_back/fig_founder_back_s1110.png (103.4 s)
+fig_founder_back seed 1111: assets/gen/stills/fig_founder_back/fig_founder_back_s1111.png (104.1 s)
+fig_founder_back34 seed 1108: assets/gen/stills/fig_founder_back34/fig_founder_back34_s1108.png (105.1 s)
+fig_founder_back34 seed 1109: assets/gen/stills/fig_founder_back34/fig_founder_back34_s1109.png (104.1 s)
+fig_founder_back34 seed 1110: assets/gen/stills/fig_founder_back34/fig_founder_back34_s1110.png (103.4 s)
+fig_founder_back34 seed 1111: assets/gen/stills/fig_founder_back34/fig_founder_back34_s1111.png (104.2 s)
+Memory: lowest available 31.4 GB, peak swap 2.7 GB, peak VRAM 31.3 GB
+After stop: 36587 MB available

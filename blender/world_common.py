@@ -13,7 +13,7 @@ from pathlib import Path
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brush_flow  # noqa: E402
@@ -419,6 +419,23 @@ def step(walk, frame, steps):
         c.hide_render = c.hide_viewport = j != k % walk.n
         c.keyframe_insert("hide_render", frame=frame)
     return k / (walk.n / 2)
+
+
+def tint_sheet(name, img, verts, faces=((0, 1, 2, 3),), uvs=((0, 0), (1, 0), (1, 1), (0, 1))):
+    """A sheet that lets what is behind it through, darkened by a picture (ink on a page, a shadow on the grass): white
+    where it leaves the paint as it is. Seen by the camera only (anything else between the strokes and the white world
+    shades them: production log 69)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    ti, tb = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeBsdfTransparent")
+    ti.image, ti.extension = img, "EXTEND"
+    nt.links.new(ti.outputs["Color"], tb.inputs["Color"])
+    nt.links.new(tb.outputs["BSDF"], nt.nodes["Material Output"].inputs["Surface"])
+    ob = mesh_object(name, [tuple(v) for v in verts], [tuple(f) for f in faces], list(uvs), m)
+    ob.visible_shadow = ob.visible_diffuse = ob.visible_glossy = ob.visible_transmission = ob.visible_volume_scatter = False
+    return ob
 
 
 def grid_plane(name, w, h, nx, ny, mat):

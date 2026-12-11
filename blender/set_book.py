@@ -359,6 +359,12 @@ if SHOT == "5":  # the book opens to the page: three leaves turn from the unread
 if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge, the hand with it
     LIFT = {"77a": (1, 72, 34, 180),  # from where 77 leaves it, the page goes over
             "35": (8, 38, 0, 18), "64": (20, 52, 0, 12), "76": (1, 65, 0, 0), "77": (6, 103, 0, 34)}[SHOT]  # frames from, to; degrees from, to
+    # lift0=<degrees>: the page already stands that far off the stack at its outer edge, and the hand goes in under it
+    # there (human interventions 39: "the page is cutting into the hand": lying level with the stack's top, the hand
+    # was crossed by the brushstrokes of the stack's fore-edge, which stand some millimetres proud of it).
+    if SHOT != "77a":
+        L0 = float(KV.get("lift0", 3.0))
+        LIFT = (LIFT[0], LIFT[1], max(LIFT[2], L0), max(LIFT[3], L0))
     # under the lifting page the next one falls into its shade: a soft dark sheet on the stack, deepening as the page rises
     sh_px = np.ones((64, 64, 4), np.float32)
     edge = np.clip(np.minimum(np.arange(64), 63 - np.arange(64)) / 6.0, 0, 1)

@@ -132,12 +132,24 @@ lect = [("lectern_base", (0.62, 0.5, 0.08), (0, 0, 0.04), wood_dark, (0, 0, 0), 
         ("lectern_top", (0.92, 0.62, 0.05), (0, -0.02, 1.12), (0.22, 0.10, 0.045), (TILT, 0, 0), "x"), ("lectern_lip", (0.92, 0.04, 0.06), (0, -0.30, 1.01), wood, (TILT, 0, 0), "x")]
 up = Vector((0, -math.sin(TILT), math.cos(TILT)))  # the slanted top's normal
 o = Vector((0, -0.03, 1.155))
+BOOK_O, BOOK_UP = o.copy(), up.copy()  # the open book's middle on the slant, and the slant's normal
 lect += [("book_cover", (0.80, 0.52, 0.02), tuple(o), (0.30, 0.06, 0.05), (TILT, 0, 0), "x"),
          ("book_pages_l", (0.37, 0.48, 0.045), tuple(o + Vector((-0.19, 0, 0)) + up * 0.032), (0.86, 0.77, 0.56), (TILT, 0, 0), "x"),
          ("book_pages_r", (0.37, 0.48, 0.045), tuple(o + Vector((0.19, 0, 0)) + up * 0.032), (0.86, 0.77, 0.56), (TILT, 0, 0), "x")]
 for k, (name, size, loc, col, rot, ax) in enumerate(lect):
     t = wc.tex(f"paint_{name}", col, vary=0.12 if "pages" in name else 0.3, grain=0.0 if "pages" in name else 0.25, seed=60 + k)
     ob = wc.box(name, size, loc, wc.image_mat(name, t), rot=rot)
+    if KV.get("page") and "pages" in name:
+        # page=<picture>: the open book shows its page (human interventions 39: 'put the "chapter one" page on the
+        # book'). Words from code lie on a bare sheet, never on a stroked surface (decisions 35): each stack loses its
+        # top face, and with it the strokes there; a bare sheet of the stack's own paint lies in its place, and the
+        # heading over the sheet on the reader's right (below, after the paint is thrown).
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.delete(bm, geom=[f_ for f_ in bm.faces if f_.normal.z > 0.9], context="FACES")
+        bm.to_mesh(ob.data)
+        bm.free()
     wc.strokes(ob, image=t, density=(110 if "pages" in name else 80) * Q, length=0.08 if "pages" in name else 0.11, width=0.024, seed=60 + k, flow=wc.grain(ob, ax), smooth=4)
 
 # ---- light: a warm lamp over the middle, dusk from the window, a low even fill ----
@@ -276,6 +288,18 @@ if PAINT:
     wc.project_paint(shelves, plate, pm, k, cams, float(KV.get("dens_shelves", 100)) / SL_, 0.055 * SL_, 0.012 * SW_, 92)
     wc.project_paint(front, front_paint, pm, k, cams, float(KV.get("dens_front", 120)) / SL_, 0.06 * SL_, 0.014 * SW_, 91)
     wc.project_paint(lamp_ob, front_paint, pm, k, cams, 0)  # the lamp is small and sharp-edged: the bare paint, no strokes
+    if KV.get("page"):
+        ey = Vector((0, math.cos(TILT), math.sin(TILT)))  # up the slant, from the page's foot to its head
+        for side in (-1, 1):
+            c0 = BOOK_O + Vector((side * 0.19, 0, 0)) + BOOK_UP * (0.032 + 0.0225 + 0.0008)  # just over where the stack's top was
+            nx_, ny_ = 12, 16
+            verts = [tuple(c0 + Vector((1, 0, 0)) * (0.37 * (ix / nx_ - 0.5)) + ey * (0.48 * (iy / ny_ - 0.5))) for iy in range(ny_ + 1) for ix in range(nx_ + 1)]
+            faces = [(iy * (nx_ + 1) + ix, iy * (nx_ + 1) + ix + 1, (iy + 1) * (nx_ + 1) + ix + 1, (iy + 1) * (nx_ + 1) + ix) for iy in range(ny_) for ix in range(nx_)]
+            sheet_ = wc.mesh_object(f"page_sheet_{'r' if side > 0 else 'l'}", verts, faces, [(0, 0)] * (4 * len(faces)), bpy.data.materials.new("page_sheet"))
+            wc.project_paint(sheet_, front_paint, pm, k, cams, 0)
+        # the heading reads from the camera's side, where the lectern's low edge and the book's foot are
+        c1 = BOOK_O + Vector((0.19, 0, 0)) + BOOK_UP * (0.032 + 0.0225 + 0.0014)
+        wc.tint_sheet("page_words", wc.load(ROOT / KV["page"]), [c1 + Vector((sx * 0.185, 0, 0)) + ey * (sy * 0.24) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
 
     def sway(ob, deg):
         """Rock a card about its foot, once to two pulses of the music (a figure that sings or breathes)."""

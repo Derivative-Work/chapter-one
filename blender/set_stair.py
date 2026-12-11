@@ -240,6 +240,18 @@ if PAINT:
                 start -= (off + DA / 2) % DA - DA / 2
             else:
                 ob, first = wc.figure(nm, ROOT / f"assets/gen/cutouts/{pic}.png", tall, (0, 0, 0), (0, -1, 0)), climbed(1)
+            # angles=1: the climber is a different painting from each side it is seen from (human interventions 39:
+            # "more angles of the people themselves so that it makes sense visually when they're walking up the stairs
+            # away from the camera"): from behind, from three-quarters behind, and in profile, each the same climb in
+            # the same poses (scripts/climb_views.py), on one empty each, all moved as one; at each frame the one is
+            # shown that is nearest to how the camera sees the climber, turned over for the other side.
+            others = {}
+            if walk and KV.get("angles") == "1":
+                for v_ in ("back", "back34"):
+                    if (ROOT / f"assets/gen/cutouts/{pic}_{v_}_{KV.get('gait', 'climb')}.json").exists():
+                        others[v_] = wc.walker(f"{nm}_{v_}", f"{pic}_{v_}", tall, (0, 0, 0), (0, -1, 0), gait=KV.get("gait", "climb"), trim=int(KV.get("trim", 4)))
+                    else:
+                        print(f"NOTE: no {v_} view of {pic}")
             ob.scale.x = -1
             for f in range(1, S.frame_end + 1):
                 steps = wc.step(walk, f, climbed(f)) if walk else climbed(f)
@@ -247,6 +259,27 @@ if PAINT:
                 q = polar(a, R_FIG, helix_z(a) + up)
                 d = view_at(f)[0] - q
                 ob.location, ob.rotation_euler = q, (math.radians(90), 0, math.atan2(d.x, -d.y))
+                # how the climber is seen: 0 degrees from straight behind, 90 in profile, 180 from the front; the
+                # heading is the helix's tangent. Below zero it goes off to the camera's left.
+                hd = Vector((-math.sin(math.radians(a)), math.cos(math.radians(a))))
+                seen = math.degrees(Vector((-d.x, -d.y)).angle_signed(hd))
+                if f in (1, S.frame_end // 2, S.frame_end):
+                    print(f"SEEN {nm} frame {f}: from {seen:.0f} degrees off its back, {d.length:.2f} m away, at {a:.0f} degrees round")
+                if others:
+                    show = "back" if abs(seen) <= 22.5 and "back" in others else "back34" if abs(seen) <= 67.5 and "back34" in others else ""
+                    left = seen < 0 if abs(seen) < 150 else ob.scale.x < 0
+                    ob.scale.x = -1 if left else 1
+                    ob.keyframe_insert("scale", frame=f)
+                    for v_, w_ in others.items():
+                        wc.step(w_, f, climbed(f))
+                        w_.root.location, w_.root.rotation_euler, w_.root.scale.x = ob.location, ob.rotation_euler, ob.scale.x
+                        for k_ in ("location", "rotation_euler", "scale"):
+                            w_.root.keyframe_insert(k_, frame=f)
+                    for v_, w_ in [("", walk)] + list(others.items()):
+                        if v_ != show:
+                            for c_ in w_.cards:
+                                c_.hide_render = c_.hide_viewport = True
+                                c_.keyframe_insert("hide_render", frame=f)
                 ob.keyframe_insert("location", frame=f)
                 ob.keyframe_insert("rotation_euler", frame=f)
     wc.paint_light()
