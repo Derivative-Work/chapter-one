@@ -6,7 +6,7 @@ flattens into the printed gatefold, and the camera lands on the due-date card.
                frames mixed where the eased place falls between two
   join         a dissolve onto the printed panel seen square on (blender/set_objects.py shot=74, whose first frames
                hold the same picture as print), then that render's move over the open sleeve to the card
-Usage: .venv/bin/python -I scripts/pullback.py [world=330] [mix=16] [objects=renders/m4/objects/s74_%04d.png]
+Usage: .venv/bin/python -I scripts/pullback.py [world=330] [mix=16] [objects=renders/m4/objects/s74_%04d.png] [from=<shot 73's last frame>|none] [lead=10]
   -> renders/m4/gatefold/s74_0001...0492.png (492 frames: timing/map.json shot 74)
 """
 import json
@@ -21,6 +21,10 @@ SHOT = next(s for s in json.load(open("timing/map.json"))["shots"] if str(s["id"
 N = int(SHOT["frames"])
 WORLD, MIX = int(KV.get("world", 330)), int(KV.get("mix", 16))
 OBJ = KV.get("objects", "renders/m4/objects/s74_%04d.png")
+# from=<picture> lead=<frames>: the shot opens on that picture (shot 73's last frame, which ends on this move's last
+# camera) and dissolves into the pull-back over its first frames (human interventions 37: "73-74: smooth this transition")
+FROM, LEAD = KV.get("from", "renders/m4/exterior/s73_0115.png"), int(KV.get("lead", 10))
+FROM = FROM if FROM != "none" and Path(FROM).exists() else None
 SRC, LAST = "renders/m4/exterior/frames/s34_%04d.png", 588
 OUT = Path("renders/m4/gatefold")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -35,6 +39,9 @@ for f in range(1, N + 1):
         at = LAST - (LAST - 1) * u * u * (3 - 2 * u)
         i, w = int(np.floor(at)), at - np.floor(at)
         im = load(SRC % i) if w < 1e-3 else load(SRC % i) * (1 - w) + load(SRC % min(i + 1, LAST)) * w
+        if FROM and f <= LEAD:  # out of shot 73's last frame: the same camera and picture, its own strokes
+            m0 = f / (LEAD + 1)
+            im = load(FROM) * (1 - m0) + im * m0
         k = f - (WORLD - MIX)  # 1..MIX over the join
         if k >= 1 and not missing:
             m = k / (MIX + 1)

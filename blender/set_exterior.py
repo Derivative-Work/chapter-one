@@ -317,13 +317,23 @@ if SHOT == "6":
         # as boxes they read as full-length books): a paper cover folded once round two leaves, fallen open, the book's
         # own cover on its front (scripts/covers.py), bare paper inside. They flutter down, before the tower and behind
         # it, none through it.
-        cover, plain, edge = wc.load(ROOT / "assets/gen/code/book_album.png"), wc.flat_mat("book_back", (0.089, 0.006, 0.005)), wc.flat_mat("book_edge", (0.80, 0.72, 0.50))
-        for fm_ in (plain, edge):
-            b_ = fm_.node_tree.nodes.get("Principled BSDF")
-            if b_:
-                b_.inputs["Emission Color"].default_value, b_.inputs["Emission Strength"].default_value = b_.inputs["Base Color"].default_value, 1.0
-                b_.inputs["Base Color"].default_value = (0, 0, 0, 1)
-        front_m, _, _ = lit_card("book_front", cover)
+        # look=paperback|stapled|spiral (human interventions 37: "it's the hardcover look that's making these look like
+        # full-length books"): each copy is a few sheets of paper (wc.booklet, scripts/covers.py): a very thin
+        # paperback (a cream paper cover stapled in the fold round three leaves), stapled sheets (four sheets of
+        # office paper held by one staple in the corner, fanning as they fall) or a spiral-bound handout (a card
+        # cover and leaves on a wire coil). No boards, no dark leather.
+        LOOK = KV.get("look", "paperback")
+        code = lambda n_: wc.load(ROOT / f"assets/gen/code/{n_}.png")
+        if LOOK == "stapled":
+            first, rest_m = wc.two_faced("handout_first", code("handout_album"), code("handout_leaf")), wc.two_faced("handout_leaf", code("handout_leaf"), code("handout_leaf"))
+        elif LOOK == "spiral":
+            first, rest_m = wc.two_faced("spiral_cover", code("spiral_album"), code("spiral_album")), wc.two_faced("spiral_leaf", code("pamphlet_leaf"), code("pamphlet_leaf_back"))
+            back_m, wire = wc.two_faced("spiral_back", code("pamphlet_leaf_back"), code("spiral_album")), wc.flat_mat("coil", (0.03, 0.03, 0.04))
+            b_ = wire.node_tree.nodes.get("Principled BSDF")
+            b_.inputs["Emission Color"].default_value, b_.inputs["Emission Strength"].default_value = (0.05, 0.05, 0.07, 1), 1.0
+        else:
+            first, rest_m = wc.two_faced("pamphlet_cover", code("pamphlet_album"), code("pamphlet_album_in")), wc.two_faced("pamphlet_leaf", code("pamphlet_leaf"), code("pamphlet_leaf_back"))
+            back_m = wc.two_faced("pamphlet_back", code("pamphlet_album_in"), code("pamphlet_album_in"))
         BW, BH = 0.6, 0.84
         n_books, fall = int(KV.get("books", 90)), float(KV.get("fall", 4.2))
         for i in range(n_books):
@@ -334,23 +344,19 @@ if SHOT == "6":
                 if math.hypot(p0.x - RF["cx"], p0.y) > 10.5 and math.hypot(p0.x - 0.6, p0.y) > 10.5:
                     break
             size = rng.uniform(0.75, 1.15)
-            w, h = BW * size, BH * size / 2
-            gape = math.radians(rng.uniform(14, 95))  # how far it has fallen open
-            vs, fs, uv, mats = [], [], [], []
-            for a_, m_i, flip in ((gape / 2, 0, False), (gape / 2 - 0.035, 2, False), (gape / 6, 2, False), (-gape / 6, 2, False), (-gape / 2 + 0.035, 2, False), (-gape / 2, 1, True)):
-                # a leaf from the spine (the y axis) out to its fore edge: the front cover, its inside, two leaves, the back's inside, the back
-                c_, s_ = math.cos(a_) * w, math.sin(a_) * w
-                n_ = len(vs)
-                vs += [(0, -h, 0), (c_, -h, s_), (c_, h, s_), (0, h, 0)]
-                fs.append((n_, n_ + 1, n_ + 2, n_ + 3))
-                uv += [(0, 0), (1, 0), (1, 1), (0, 1)]
-                mats.append(m_i)
-            ob = wc.mesh_object(f"rain_book_{i}", vs, fs, uv, front_m)
-            ob.data.materials.append(plain)
-            ob.data.materials.append(edge)
-            for pi, mi in enumerate(mats):
-                ob.data.polygons[pi].material_index = mi
-            ob.visible_shadow = False
+            w, h = BW * size, BH * size
+            gape = math.radians(rng.uniform(25, 150))  # how far it has fallen open
+            curl = lambda: rng.uniform(-0.12, 0.2)  # limp paper: each leaf curls its own way
+            if LOOK == "stapled":
+                fan = math.radians(rng.uniform(8, 34))
+                leaves = [(first if k_ == 0 else rest_m, fan * k_ / 3, curl()) for k_ in range(4)]
+                ob, _l = wc.booklet(f"rain_book_{i}", leaves, w, h, corner=True, droop=rng.uniform(-0.1, 0.25))
+            elif LOOK == "spiral":
+                leaves = [(first, gape, curl())] + [(rest_m, gape * (0.6 - 0.2 * k_), curl()) for k_ in range(3)] + [(back_m, 0.0, curl() * 0.5)]
+                ob, _l = wc.booklet(f"rain_book_{i}", leaves, w, h, rings=22, ring_mat=wire)
+            else:
+                leaves = [(first, gape, curl())] + [(rest_m, gape * (0.7 - 0.22 * k_), curl()) for k_ in range(3)] + [(back_m, 0.0, curl() * 0.5)]
+                ob, _l = wc.booklet(f"rain_book_{i}", leaves, w, h)
             drift = Vector((rng.uniform(-1.1, 1.1), rng.uniform(-0.5, 0.5), 0))
             speed = fall * rng.uniform(0.8, 1.2)
             phase = rng.uniform(0, 1)  # where in its fall it is as the shot opens: the rain is already falling
@@ -677,6 +683,15 @@ if SUB:
         cam.animation_data_clear()
     S.frame_end = N = int(SUB[2])
 key_move(N, SUB)
+if KV.get("lens_to"):
+    # lens_to=<mm>,<from frame>,<to frame>: the lens opens out, eased (shot 73 ends as the pull-back of shot 74
+    # begins, at the move's last frame and its own lens: human interventions 37, "73-74: smooth this transition")
+    l1, fa, fb = (float(v) for v in KV["lens_to"].split(","))
+    l0 = cam.data.lens
+    for f in range(1, N + 1):
+        u = min(max((f - fa) / max(fb - fa, 1), 0.0), 1.0)
+        cam.data.lens = l0 + (l1 - l0) * u * u * (3 - 2 * u)
+        cam.data.keyframe_insert("lens", frame=f)
 if PLATE:  # plain and lit, from the cover's camera or (key=F) from the move's camera at frame F: what a repaint is laid over to check its lines
     KEYP = int(KV.get("key", 0))
     cam.data.lens = FIT["lens"]
@@ -760,20 +775,55 @@ if KV.get("bell"):
     pulses = [p * 24 - f0 + 1 for p in tm["grid"]["pulses_edit_s"]]
     BR, BH, BTOP = float(KV.get("bell_r", 3.05)), float(KV.get("bell_h", 1.4)), float(KV.get("bell_top", 16.66))
     SW = math.radians(float(KV.get("bell_swing", 24)))
+    wall_png = ROOT / "assets/gen/cutouts/repaint_ext_c_archwall.png"
+    if SW and KEYF == 370 and wall_png.exists() and KV.get("arch_wall", "1") == "1":
+        # The arcade in front of the bells, built (human interventions 37: "the bells are clipping through the
+        # tower"): the picture's pillars and arch heads are wider than the built posts and lay on the core, behind
+        # the cards, so a swinging bell crossed them. A wall on the posts' inner line, round the two arches the
+        # bells hang in, cut open where the picture has those two openings (scripts/unbell.py's mask), and painted
+        # and stroked as the tower is: the bells swing behind it and are seen through the openings alone.
+        wm = wc.pixels(wc.load(wall_png))[..., 0]
+        inv_k, asp_k = PMK.inverted(), wm.shape[1] / wm.shape[0]
+        RW, NA, NZ = 3.45, 300, 110
+        az0, az1, z0_, z1_ = math.radians(-150), math.radians(-52), 14.95, 16.95
+        wv, wf, idx = [], [], {}
+        for iz in range(NZ):
+            for ia in range(NA):
+                am, zm = az0 + (az1 - az0) * (ia + 0.5) / NA, z0_ + (z1_ - z0_) * (iz + 0.5) / NZ
+                c = inv_k @ Vector((RW * math.cos(am), RW * math.sin(am), zm))
+                u_, v_ = 0.5 + c.x / -c.z * K, 0.5 + c.y / -c.z * K * asp_k
+                if not (0 < u_ < 1 and 0 < v_ < 1) or wm[int((1 - v_) * wm.shape[0]), int(u_ * wm.shape[1])] < 0.5:
+                    continue
+                quad = []
+                for da, dz in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                    key_ = (ia + da, iz + dz)
+                    if key_ not in idx:
+                        aa, zz = az0 + (az1 - az0) * key_[0] / NA, z0_ + (z1_ - z0_) * key_[1] / NZ
+                        idx[key_] = len(wv)
+                        wv.append((RW * math.cos(aa), RW * math.sin(aa), zz))
+                    quad.append(idx[key_])
+                wf.append(tuple(quad))
+        print("arch wall: faces", len(wf), flush=True)
+        if wf:
+            arch_wall = wc.mesh_object("arch_wall", wv, wf, [(0, 0)] * (4 * len(wf)), STONE)
+            wc.project_paint(arch_wall, front, PMK, K, cams, *stroke((PMK.translation - Vector((0, 0, 14))).length, 2.2, 10.5), 87)
     eye = Vector((cam.matrix_world.translation.x, cam.matrix_world.translation.y, BTOP - BH))
     for j, az in enumerate(math.radians(float(v)) for v in KV.get("bell_az", "-90,-112.5").split(",")):
         at = Vector((BR * math.cos(az), BR * math.sin(az), BTOP - BH))
         bell = wc.figure(f"bell_{j}", ROOT / f"assets/gen/cutouts/{KV['bell']}.png", BH, tuple(at), eye, n=120)
+        bell_yaw = bell.rotation_euler.z
         hang = bpy.data.objects.new(f"bell_hang_{j}", None)
         bpy.context.scene.collection.objects.link(hang)
-        hang.location = (at.x, at.y, BTOP - 0.12 * BH)  # the headstock's axle
+        hang.location, hang.rotation_euler = (at.x, at.y, BTOP - 0.12 * BH), (0, 0, bell.rotation_euler.z)  # the headstock's axle, square to the card: the bell swings in its own plane
         bpy.context.view_layer.update()
         bell.parent = hang
         bell.matrix_parent_inverse = hang.matrix_world.inverted()
         for f in range(1, N + 1):
             i = min(max(k_ for k_, p in enumerate(pulses) if p <= f or k_ == 0), len(pulses) - 2)
             ph = i + (f - pulses[i]) / (pulses[i + 1] - pulses[i])
-            hang.rotation_euler = (0, (-1) ** j * SW * math.cos(math.pi * ph / float(KV.get("bell_per", 2))), 0)
+            still_ = float(KV.get("bell_rest", 0))  # bell_rest=<frames>: the swing dies away over the shot's last frames, and the bells hang still at its end
+            env = min(max((N - 1 - f) / still_, 0.0), 1.0) ** 1.5 if still_ else 1.0
+            hang.rotation_euler = (0, (-1) ** j * SW * env * math.cos(math.pi * ph / float(KV.get("bell_per", 2))), bell_yaw)
             hang.keyframe_insert("rotation_euler", frame=f)
 if KV.get("queue"):
     # Shot 50: a queue of tiny figures winding down the lawn (brief: "queues of tiny figures winding down the valley").
@@ -786,7 +836,7 @@ if KV.get("queue"):
     R0 = 1 if SUB else int(KV.get("range", "1,1").split(",")[0])
     f0 = next(s_ for s_ in tm["shots"] if str(s_["id"]) == KV.get("queue_shot", "50"))["start_frame"]
     beats = [p_ * tm["fps"] - f0 + R0 for p_ in tm["grid"]["pulses_edit_s"]]  # in this move's frames
-    rq = random.Random(wc.SEED + 50)
+    rq = random.Random(wc.SEEDS["m4_queue"] + 50)
     GAPQ, RQ = float(KV.get("gap", 1.05)), R_FOOT + 1.3
     A0, A1 = math.radians(float(KV.get("arc0", 100))), math.radians(float(KV.get("arc1", -35)))
     pts = [Vector((RQ * math.cos(a_), RQ * math.sin(a_), 0)) for a_ in np.linspace(A0, A1, 40)]  # round the foot, from behind the tower to its front
@@ -812,21 +862,65 @@ if KV.get("queue"):
     SF0, SF1 = (1, N) if SUB else (int(v) for v in KV.get("range", f"{F0},{F1}").split(","))
     toward_q = wc.cam_matrices(cam, [(SF0 + SF1) // 2])[0].translation
     count = int(KV["queue"])
-    STEP = float(KV.get("step_m", 0.5))
+    STEP = float(KV.get("step_m", 0.75))  # a place, in metres: longer than at first, now that the head moves on six pulses in ten
+    # A queue of people, not a belt (human interventions 37: "the queue looks robotic": every figure was the same
+    # height at the same gap, and all took the same step in the same frames). Now each keeps its own distance from
+    # the one ahead (close behind a friend, or hanging back), stands a little off the line, is its own height and
+    # build and its shirt its own shade; the head moves up on some pulses of the music and not on others, and the
+    # step runs back down the line, each one moving up a moment after the one ahead, each in its own time and at
+    # its own pace, and now and then someone misses a turn and takes two at the next; standing, each shifts its
+    # weight in its own time; a few have turned to the one behind.
+    TINTS = [(1, 1, 1), (0.9, 0.94, 1.06), (1.06, 0.97, 0.86), (0.88, 0.88, 0.9), (1.02, 0.9, 0.9), (0.95, 1.02, 0.9)]
+    base, lag = 0.0, 0.0
+    moves = [n_ for n_ in range(len(beats)) if rq.random() < 0.62]  # the pulses on which the head of the queue moves up
     for i in range(count):
-        tall = rq.uniform(1.6, 1.85)
+        base += GAPQ * (rq.choice((0.62, 0.7, 0.8)) if rq.random() < 0.3 else rq.uniform(0.85, 1.5))
+        tall = rq.uniform(1.5, 1.9)
         ob = wc.figure(f"queue_{i}", ROOT / f"assets/gen/cutouts/{KV.get('queue_fig', 'fig_hire_bare')}.png", tall, (0, 0, 0), toward_q, n=60)
-        jit = rq.uniform(-0.12, 0.12)
+        ob.scale.x = rq.uniform(0.9, 1.14)
+        nt_ = ob.data.materials[0].node_tree
+        tex_, em_ = nt_.nodes["Image Texture"], next(n_ for n_ in nt_.nodes if n_.type == "EMISSION")
+        mul_ = nt_.nodes.new("ShaderNodeMixRGB")
+        mul_.blend_type, mul_.inputs[0].default_value, mul_.inputs[2].default_value = "MULTIPLY", 1.0, (*rq.choice(TINTS), 1)
+        nt_.links.new(tex_.outputs["Color"], mul_.inputs[1])
+        nt_.links.new(mul_.outputs[0], em_.inputs["Color"])
+        off_line = rq.uniform(-0.28, 0.28)
+        lag += rq.uniform(0.8, 4.2)  # frames behind the one ahead
+        pace = rq.uniform(1.4, 2.6)  # how quickly the step is taken
+        skips = {n_ for n_ in moves if rq.random() < 0.14}
+        sway_t, sway_p, sway_a = rq.uniform(38, 70), rq.uniform(0, 6.28), math.radians(rq.uniform(0.8, 2.6))
+        back = rq.random() < 0.1
+        yaw0 = ob.rotation_euler.z
+
+        def gone(f):  # places this one has moved up by frame f
+            tot, owed = 0.0, 1.0
+            for n_ in moves:
+                b_ = beats[n_]
+                if b_ + lag > f:
+                    break
+                if n_ in skips:
+                    owed += 1.0
+                    continue
+                u_ = min(max((f - b_ - lag) / (beats[min(n_ + 1, len(beats) - 1)] - b_ + 1e-6) * pace / owed ** 0.5, 0.0), 1.0)
+                tot += owed * u_ * u_ * (3 - 2 * u_)
+                owed = 1.0
+            return tot
+
+        g0 = gone(SF0)
         for f in range(SF0, SF1 + 1):
-            d_ = i * GAPQ + jit - STEP * (shuffled(f) - shuffled(SF0))  # the queue's head is out of sight behind the tower
+            d_ = base - STEP * (gone(f) - g0)  # the queue's head is out of sight behind the tower
             q = at_q(d_)
             ahead = at_q(d_ - 0.5)
-            ob.location = (q.x, q.y, q.z) if 0 < d_ < float(seg[-1]) - 0.1 else (q.x, q.y, -200.0)
+            side_q = Vector((-(ahead - q).y, (ahead - q).x, 0)).normalized() * off_line
+            gz = float(ground(np.array(q.x + side_q.x), np.array(q.y + side_q.y)))
+            ob.location = (q.x + side_q.x, q.y + side_q.y, gz) if 0 < d_ < float(seg[-1]) - 0.1 else (q.x, q.y, -200.0)
+            ob.rotation_euler = (math.radians(90), sway_a * math.sin(2 * math.pi * f / sway_t + sway_p), yaw0)
             ob.keyframe_insert("location", frame=f)
+            ob.keyframe_insert("rotation_euler", frame=f)
             if f == SF0:
                 right_q = wc.cam_matrices(cam, [SF0])[0].to_3x3() @ Vector((1, 0, 0))
-                if (ahead - q).dot(right_q) > 0:  # the cut-out faces left: turned over where the queue runs to the right
-                    ob.scale.x = -1
+                if ((ahead - q).dot(right_q) > 0) != back:  # the cut-out faces left: turned over where the queue runs to the right (and for the few who have turned round)
+                    ob.scale.x *= -1
 wc.paint_light()
 if KV.get("debug"):  # each layer in its own flat colour, to see which geometry a fault sits on
     for o, c in [(tower, (1, 1, 0))] + ([(fg, (1, 0, 1))] if fg else []) + [(lands[k_], c_) for k_, c_ in {"0": (0, 1, 0), "1": (0, 0.6, 0.2), "2": (0, 0.6, 1), "3": (0.1, 0.1, 0.5), "skirt": (1, 0, 0)}.items() if k_ in lands]:

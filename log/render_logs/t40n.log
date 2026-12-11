@@ -3,28 +3,20 @@
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
 paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 1.67 %; the object covers 22.0 % of the picture
-/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:243: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:244: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
-00:20.132  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:20.487  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Info: Saved as "book_paint.blend"
 built: 12 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:21.575  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0001.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0001.png
-00:23.151  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0003.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0003.png
-00:24.785  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0005.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0005.png
-00:26.423  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0006.png'
+00:21.880  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0004.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0004.png
+00:23.340  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0006.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0006.png
-00:28.065  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0007.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0007.png
-00:29.850  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0008.png'
+00:24.672  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0008.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0008.png
-00:31.636  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0009.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0009.png
-00:33.438  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0011.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0011.png
+00:26.201  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0010.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t40n_f0010.png
 
 Blender quit
-capped.sh: peak RSS 1391 MB
+capped.sh: peak RSS 1381 MB

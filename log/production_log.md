@@ -2225,3 +2225,63 @@ with its check sheet; the sets that use them are tried and rendered in the entri
   `.venv/bin/python -I scripts/hand_parts.py` → `assets/gen/cutouts/fig_author_thumb_up.png` (the thumb and its
   ball on the hand's own canvas), `review/m4/hand_parts.jpg`: with a page laid between the two cards the fingers
   are under it and the thumb over it.
+
+## 87. 2026-12-11 — M4, second notes: the tower top's close key and the synth, stills; every change tried bare (GPU: FLUX.2 for six takes, then Blender tests)
+
+- **Stills batch** `scripts/comfy_batch.sh m4_notes5 '.venv/bin/python -I scripts/stills.py --stage notes5' > log/render_logs/m4_notes5.out`
+  (6 takes; lowest available RAM 22.6 GB, peak swap 5.2 GB, peak VRAM 30.6 GB; 35.0 GB available after the stop).
+  Stage `notes5` in `config/stills.json`: `repaint_towertop_close` (two takes, 2048×1152, from
+  `assets/gen/cutouts/repaint_towertop_k18_src.png`: `.venv/bin/python -I scripts/crop_key.py assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png 14 18 2048 1152 …`,
+  the middle 1195×672 of the picked painting, as the shots' 18 mm lens sees it from where the 14 mm key camera
+  stood) and `prop_synth_paint` (four takes, 1280×1280: the picked synthesizer painted again in the room's hand).
+  Prompts verbatim in `log/prompts/stills/`, every take in `log/prompts/stills.md`.
+- **Picks** (`config/picks.json`): the close key seed 1109; the synth seed 1111 (1110 stands on a textured ground:
+  rejected). Neither picked take has a face, a logo or writing. The synth cut out:
+  `assets/gen/cutouts/prop_synth_paint.png` (619×1057).
+- **The close key brought to the wide one's colour:** `.venv/bin/python -I scripts/match_plate.py assets/gen/stills/repaint_towertop_close/repaint_towertop_close_s1109.png assets/gen/cutouts/repaint_towertop_k18_src.png assets/gen/cutouts/repaint_towertop_close_matched.png 40`
+  (mean shift −24.3, −3.3, −11.2 of 255). Laid over its reference it follows it to a pixel or two.
+- **It does not cover a move** (bare test of shot 48: at its last frame the right edge smears, the camera looks
+  past what an 18 mm key saw). So it is set into the wide painting: `.venv/bin/python -I scripts/key_inset.py assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png assets/gen/cutouts/repaint_towertop_close_matched.png 14 18 assets/gen/cutouts/repaint_towertop_inset.png`
+  (2634×1482: the wide painting enlarged to the close one's scale, the close one over its middle, feathered over
+  64 px), and the clean plate the same way (`repaint_towertop_inset_clean.png`). Projected from the wide key
+  camera as before (`plate_name=repaint_towertop_inset`); fit: background paint on the room 0.50 % of it, room
+  paint on the sky 0.07 %.
+- **The arcade fitted again.** At the close key's size the arches' heads showed a stepped dark edge and each
+  capital a pale smear beside it. Both were in the earlier renders, under coarser strokes. (1) The fit took the
+  night for blue only, and the night is near black at the arches' heads: `scripts/fit_arcade.py` now takes the dark
+  joined to the blue with it (`config/towertop_fit.json`: the springings rise by 0.1 to 0.14 m; 1870 of 21068
+  sampled pixels disagree). (2) The capital blocks stood just under the springing; the painted arches are stilted.
+  `scripts/fit_capitals.py` (new) reads each seen column's capital off the painting, the slab that stands out past
+  the shaft (four columns read, 0.23 m under their springing; one misread dropped, the rest take the middle
+  values; `review/m4/towertop_capitals_fit.jpg`). (3) The wall's mesh is twice as fine each way (`wall_res=2`).
+  Looked at close up on a bare frame: the heads follow the painted stone, the slabs lie on the painted capitals.
+- **Bare tests of every change** (`scratch/n3/tests1.sh`: `strokes=0`, cap 8, one Blender at a time, the frames
+  looked at on sheets):
+  - **28, 71, the pour** (`blender/set_vault.py`): the heaps' stipple (`scripts/gold_strip.py`) was too fine and
+    too even on a smooth cone. Now the strip is 2.4 times larger (`pour_scale=`), the surface is lumpy and its edge
+    wanders (`lump=0.14`), and it is shaded by its slope and in broad patches with the heaps' red-brown
+    (`pour_shade=0.7`). It sits among the painted heaps; it is still plainer than they are.
+  - **52, the box** (`box3d=1`): the picked painting's faces squared up (`scripts/box_parts.py`: front with its tag,
+    each flap's inside, the far inner wall, the sides darker) on a built box, 0.9 × 0.7 × 0.52 m, three flaps
+    leaning out; the crystals fall into it and come to rest inside. The shot is framed a little wider and to the
+    right (`push=0.12 fig_x=-0.3`) so the box is whole.
+  - **40:** the hand passes over the closing book without cutting through it (frames 4, 6, 8, 10).
+  - **50, the queue:** uneven gaps, pairs, heights and paces; no two step together.
+  - **73, the bells:** they hang behind the arcade's own posts (`arch_wall`), come to rest (`bell_rest=34`) and
+    the lens widens to the gatefold's (`lens_to=37,58,115`).
+  - **72:** three looks (paperback, stapled, spiral) at frame 45: each reads as a few sheets.
+  - **9:** starts where shot 8 ends (its first frame beside shot 8's last: the same view).
+  - **30:** the cover swings open on its fold and stays on the pamphlet.
+  - **29:** the pamphlets were face on and read as cards; turned the other way (`book_turn=-28`, the fore-edge to
+    the camera) with their leaves further apart (`book_gape=1.5 book_droop=0.14`), the leaves show behind each
+    cover.
+  - **22:** one view, sixteen poses (`gait=climbx`), frames 40 to 51 in a row: the pose changes a little each frame.
+  - **48, the slide:** "Don't" struck through in red.
+  - **35, 64, 76, 77, 77a, the hand:** palm up from the right, the web of the thumb on the page's edge
+    (`hand=0.345,-0.02,0 hand_w=0.5 hand_anchor=0.359,0.68`, now the defaults in `blender/set_book.py`): the
+    fingers go under the edge, the thumb lies over it, the heel of the palm stays beside the book. In shot 76 it
+    waits under the edge it will lift.
+- **Stroked frames on the inset key** (cap 20; peak 13.4 GB, 14 s a frame): shot 49 at frames 1 and 154; shot 48
+  at 40; shot 47 at 1 and 128. The room's stone and boards now hold their detail beside the cards. The synth
+  brushed at the room's stroke size was unreadable; at `fig_strokes=0.3` it keeps its panel and cables and takes
+  the wall's broken edge (its keys smudge a little); bare, it is cleaner. Chosen: 0.3.

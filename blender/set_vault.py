@@ -272,12 +272,16 @@ if OPEN:
     F0, F1 = (-0.3, -5.4) if SHOT == "71" else (YD - 0.3, -0.6)  # where its nose is at the shot's start and end
     nose = lambda f: F0 + (F1 - F0) * min(max((f - 2) / (N - 2), 0.0), 1.0) ** 0.85
 
+    LUMP = float(KV.get("lump", 0.14))
+
     def pour(x, y, F):
         """The poured gold's height at (x, y) when its nose has reached y = F, and its half-width there."""
         s, out = y - F, sm((YD - y) / 2.2)  # how far behind the nose; how far out of the door
-        w = (1.2 + (0.9 + 0.7 * BIG) * out) * np.sqrt(np.clip(s / 1.0, 0, 1))
+        # a heap, not a moulded tongue: its edge wanders and its back is lumpy, and the lumps go with the flow
+        w = (1.2 + (0.9 + 0.7 * BIG) * out) * np.sqrt(np.clip(s / 1.0, 0, 1)) * (1 + LUMP * 0.6 * np.sin(2.9 * s + 0.4) * out)
         h0 = (1.05 - (0.6 - 0.3 * BIG) * out) * np.sqrt(np.clip(s / 1.4, 0, 1))
-        return h0 * (1 - np.clip(np.abs(x) / np.maximum(w, 1e-3), 0, 1) ** 2) ** 0.8, w
+        lump = 0.55 * np.sin(3.1 * x + 1.3) * np.sin(2.3 * s + 0.7) + 0.45 * np.sin(5.3 * x - 2.0 * s + 2.1)
+        return h0 * (1 - np.clip(np.abs(x) / np.maximum(w, 1e-3), 0, 1) ** 2) ** 0.8 * (1 + LUMP * lump), w
 
     NU, NV = 29, 72
     gu, gv = np.meshgrid(np.linspace(-1, 1, NU), np.linspace(0, 1, NV) ** 1.5)  # finer toward the nose
@@ -292,21 +296,79 @@ if OPEN:
     for pl in tongue.data.polygons:
         pl.use_smooth = True
     # its picture lies on it from above and runs with it: a metre of the strip is a metre of floor, whatever the nose does
-    pm_, pt, pe = lit("pour", wc.load(ROOT / "assets/gen/code/coin_strip.png"), repeat=True)
+    # Painted as the heaps are (human interventions 37: "the gold coming out of the vault looks CG": it carried a
+    # strip of crisp outlined coins, scripts/coins.py): the strip is the heaps' own stipple (scripts/gold_strip.py),
+    # the pour is lit as the painting lights a heap, bright gold along its crest and a deep orange where it meets the
+    # floor, and its rim is ragged, dabs of gold thinning out over the flags, not a clean line.
+    pm_, pt, pe = lit("pour", wc.load(ROOT / KV.get("pour_strip", "assets/gen/code/gold_strip.png")), repeat=True)
     nt = pm_.node_tree
-    geo, mp, sep, mul = (nt.nodes.new(k) for k in ("ShaderNodeNewGeometry", "ShaderNodeMapping", "ShaderNodeSeparateXYZ", "ShaderNodeMath"))
-    mp.inputs["Scale"].default_value = (1 / 1.1, 1 / 2.2, 1)
+    geo, mp, sep, mul = (nt.nodes.new(k) for k in ("ShaderNodeNewGeometry", "ShaderNodeMapping", "ShaderNodeSeparateXYZ", "ShaderNodeMapRange"))
+    PSC = float(KV.get("pour_scale", 2.4))  # the strip's dabs as large as the coins the painting has at the pour's distance
+    mp.inputs["Scale"].default_value = (1 / (1.1 * PSC), 1 / (2.2 * PSC), 1)
     nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
     nt.links.new(mp.outputs["Vector"], pt.inputs["Vector"])
-    nt.links.new(geo.outputs["Normal"], sep.inputs[0])
-    mul.operation, mul.use_clamp = "MULTIPLY_ADD", False  # its sides a little darker than its top
-    nt.links.new(sep.outputs["Z"], mul.inputs[0])
-    mul.inputs[1].default_value, mul.inputs[2].default_value = 0.4, 0.8
-    nt.links.new(mul.outputs[0], pe.inputs["Strength"])
+    nt.links.new(geo.outputs["Position"], sep.inputs[0])
+    mul.interpolation_type = "SMOOTHSTEP"  # by its height: 0 on the floor, 1 from half a metre up
+    mul.inputs["From Min"].default_value, mul.inputs["From Max"].default_value = 0.0, 0.5
+    nt.links.new(sep.outputs["Z"], mul.inputs["Value"])
+    tint, shade = nt.nodes.new("ShaderNodeMix"), nt.nodes.new("ShaderNodeMix")
+    tint.data_type = shade.data_type = "RGBA"
+    tint.blend_type, shade.blend_type = "MULTIPLY", "MIX"
+    rgba = lambda node, name: [i_ for i_ in node.inputs if i_.name == name and i_.type == "RGBA"][0]
+    tint.inputs["Factor"].default_value = 1.0
+    nt.links.new(pt.outputs["Color"], rgba(tint, "A"))
+    rgba(tint, "B").default_value = (0.78, 0.36, 0.13, 1)  # the heaps' shadow: a deep orange, not grey
+    nt.links.new(mul.outputs[0], shade.inputs["Factor"])
+    nt.links.new([o for o in tint.outputs if o.type == "RGBA"][0], rgba(shade, "A"))
+    nt.links.new(pt.outputs["Color"], rgba(shade, "B"))
+    # and by its slope, as the painting shades a heap: its flanks and the hollows between its lumps go to the heaps'
+    # red-brown, in broad patches, so that it is not one even stipple from crest to rim
+    slope, slm, patch, pm2, add, dark = (nt.nodes.new(k) for k in ("ShaderNodeSeparateXYZ", "ShaderNodeMapRange", "ShaderNodeTexNoise", "ShaderNodeMapRange", "ShaderNodeMath", "ShaderNodeMix"))
+    nt.links.new(geo.outputs["Normal"], slope.inputs[0])
+    slm.inputs["From Min"].default_value, slm.inputs["From Max"].default_value = 0.985, 0.8
+    slm.inputs["To Min"].default_value, slm.inputs["To Max"].default_value = 0.0, float(KV.get("pour_shade", 0.7))
+    nt.links.new(slope.outputs["Z"], slm.inputs["Value"])
+    patch.inputs["Scale"].default_value, patch.inputs["Detail"].default_value = 2.2, 2.0
+    nt.links.new(mp.outputs["Vector"], patch.inputs["Vector"])  # the patches go with the flow, as the stipple does
+    pm2.inputs["From Min"].default_value, pm2.inputs["From Max"].default_value = 0.52, 0.7
+    pm2.inputs["To Min"].default_value, pm2.inputs["To Max"].default_value = 0.0, 0.35
+    nt.links.new(patch.outputs[0], pm2.inputs["Value"])
+    add.operation, add.use_clamp = "ADD", True
+    nt.links.new(slm.outputs[0], add.inputs[0])
+    nt.links.new(pm2.outputs[0], add.inputs[1])
+    dark.data_type, dark.blend_type = "RGBA", "MULTIPLY"
+    nt.links.new(add.outputs[0], dark.inputs["Factor"])
+    nt.links.new([o for o in shade.outputs if o.type == "RGBA"][0], rgba(dark, "A"))
+    rgba(dark, "B").default_value = (0.6, 0.22, 0.09, 1)
+    nt.links.new([o for o in dark.outputs if o.type == "RGBA"][0], pe.inputs["Color"])
+    lift = nt.nodes.new("ShaderNodeMath")
+    lift.operation = "MULTIPLY_ADD"
+    nt.links.new(mul.outputs[0], lift.inputs[0])
+    lift.inputs[1].default_value, lift.inputs[2].default_value = 0.22, 0.95
+    nt.links.new(lift.outputs[0], pe.inputs["Strength"])
+    # the ragged rim: `rim` is 0 along the pour's middle and 1 at its edge; gold shows where a coin-sized noise is over it
+    rim_uv = tongue.data.uv_layers.new(name="rim")
+    for lp in tongue.data.loops:
+        rim_uv.data[lp.index].uv = (abs(float(gu.ravel()[lp.vertex_index])), float(gv.ravel()[lp.vertex_index]))
+    ru, rs, noise, edge, mixs = (nt.nodes.new(k) for k in ("ShaderNodeUVMap", "ShaderNodeSeparateXYZ", "ShaderNodeTexNoise", "ShaderNodeMapRange", "ShaderNodeMath"))
+    ru.uv_map = "rim"
+    noise.inputs["Scale"].default_value, noise.inputs["Detail"].default_value = 26.0, 1.0
+    nt.links.new(geo.outputs["Position"], noise.inputs["Vector"])
+    nt.links.new(ru.outputs["UV"], rs.inputs[0])
+    edge.inputs["From Min"].default_value, edge.inputs["From Max"].default_value = 0.78, 1.0  # the rim's last fifth
+    edge.inputs["To Min"].default_value, edge.inputs["To Max"].default_value = 0.25, 0.72
+    nt.links.new(rs.outputs["X"], edge.inputs["Value"])
+    mixs.operation = "GREATER_THAN"
+    nt.links.new(noise.outputs[0], mixs.inputs[0])
+    nt.links.new(edge.outputs[0], mixs.inputs[1])
+    shader_mix = next(n_ for n_ in nt.nodes if n_.type == "MIX_SHADER")
+    for l_ in list(shader_mix.inputs[0].links):
+        nt.links.remove(l_)
+    nt.links.new(mixs.outputs[0], shader_mix.inputs[0])
     tongue.data.materials.append(pm_)
     tongue.visible_shadow = False
     for f in range(1, N + 1):
-        mp.inputs["Location"].default_value[1] = (nose(1) - nose(f)) / 2.2
+        mp.inputs["Location"].default_value[1] = (nose(1) - nose(f)) / (2.2 * PSC)
         mp.inputs["Location"].keyframe_insert("default_value", frame=f)
 
     def on_frame(scene, *_):
@@ -315,7 +377,8 @@ if OPEN:
 
     bpy.app.handlers.frame_change_pre.append(on_frame)
     # loose coins thrown out ahead of it: each flies from the doorway, lands on the pour or the flags and is carried on
-    for ob in loose_coins(280 if SHOT == "71" else 160):
+    # fewer and smaller than at first, and gone into the gold once they land: lying on it as crisp discs they read as CG too
+    for ob in loose_coins(int(KV.get("loose", 110 if SHOT == "71" else 60)), size=0.075):
         f0 = int(rng.uniform(-30 if SHOT == "71" else 2, N - 6))
         p = np.array([rng.uniform(-0.9, 0.9), YD - 0.3, rng.uniform(0.7, 1.6)])
         v = np.array([rng.normal(0, 1.2), -rng.uniform(3.0, 7.5) * (1.3 if SHOT == "71" else 1.0), rng.uniform(0.5, 3.8)])
@@ -334,6 +397,9 @@ if OPEN:
             if f == max(f0, 1) and f > 1:
                 place(ob, f - 1, (p[0], YD + 1.5, 0.3), (0, 0, yaw))
             place(ob, f, tuple(q), rot)
+            if down:  # it has landed: it sinks into the gold
+                place(ob, f + 1, (q[0], q[1], q[2] - 0.2), rot)
+                break
 
 if SHOT == "37":
     sc_m, _t, sc_e = lit("scales", wc.load(ROOT / "assets/gen/code/scales.png"), repeat=True)

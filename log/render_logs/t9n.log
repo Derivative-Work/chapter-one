@@ -1,0 +1,18 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_library.py:145: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_library_room_plate: background paint on the object 0.00 % of it, object paint on the background 18.98 %; the object covers 5.4 % of the picture
+00:10.772  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "library_repaint.blend"
+built: 7 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:12.749  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t9n_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t9n_f0001.png
+00:14.488  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t9n_f0095.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t9n_f0095.png
+
+Blender quit
+capped.sh: peak RSS 1751 MB

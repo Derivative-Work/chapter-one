@@ -1,0 +1,26 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_library.py:145: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_library_s30_plate: background paint on the object 0.00 % of it, object paint on the background 0.00 %; the object covers 0.0 % of the picture (too thin to check)
+00:10.623  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "library_repaint.blend"
+built: 11 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:12.834  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0001.png
+00:14.950  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0012.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0012.png
+00:16.992  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0020.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0020.png
+00:19.027  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0028.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0028.png
+00:20.940  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0042.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0042.png
+00:22.988  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0057.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/library/t30n_f0057.png
+
+Blender quit
+capped.sh: peak RSS 2125 MB

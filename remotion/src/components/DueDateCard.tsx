@@ -50,22 +50,29 @@ const Stamp: React.FC<{i: number; age: number}> = ({i, age}) => {
   );
 };
 
-/** frame: the edit's frame. focus: the shot whose stamp the camera is on ('full' = the whole card). */
-export const DueDateCard: React.FC<{frame: number; focus: string; local: number; frames: number}> = ({frame, focus, local, frames}) => {
+/** The card's place when it lies beside the picture (SplitTrial; human interventions 37): its scale, and the frame's x where its sleeve ground begins. */
+export const SIDE = {scale: 0.84, left: W - Math.round(0.84 * CW) - 112};
+
+/** frame: the edit's frame. focus: the shot whose stamp the camera is on ('full' = the whole card). side: the card
+ * lies at the right of the frame on a strip of its sleeve, whole from its head down, and the camera does not go in on
+ * the stamp; the rest of the frame is left clear for the picture. */
+export const DueDateCard: React.FC<{frame: number; focus: string; local: number; frames: number; side?: boolean}> = ({frame, focus, local, frames, side = false}) => {
   const idx = ALL.findIndex((s) => s.shot === focus);
   const last = idx >= 0 && ALL[idx].tier === null; // RETURNED: every stamp in frame
   const full = idx < 0;
   const land = idx >= 0 ? stampFrame(focus) : -1;
   const age = frame - land;
   const t = interpolate(local, [0, Math.max(1, frames - 1)], [0, 1], clamp);
-  const scale = full ? 0.68 + 0.02 * t : last ? 1.0 + 0.05 * t : 1.42 + 0.1 * t;
-  const cy = full ? CH / 2 - 20 : last ? 640 : rowY(idx);
+  const scale = side ? SIDE.scale : full ? 0.68 + 0.02 * t : last ? 1.0 + 0.05 * t : 1.42 + 0.1 * t;
+  const cy = side ? (H / 2 - 30) / SIDE.scale : full ? CH / 2 - 20 : last ? 640 : rowY(idx);  // beside the picture: its head 30 px under the frame's top
+  const cx = side ? (SIDE.left + W) / 2 : W / 2;
   const jolt = idx >= 0 && age >= 0 ? 7 * Math.exp(-age / 2.2) * Math.cos(age * 1.9) : 0;
   // the rubber stamp's shadow coming down and lifting
   const press = idx >= 0 ? interpolate(age, [-5, -1, 1, 6], [0, 0.4, 0.3, 0], clamp) : 0;
   const pressScale = idx >= 0 ? interpolate(age, [-5, 0, 6], [1.5, 1, 1.5], clamp) : 1;
   return (
-    <AbsoluteFill style={{backgroundColor: '#6b5a45'}}>
+    <AbsoluteFill style={side ? {left: SIDE.left, width: W - SIDE.left, overflow: 'hidden', boxShadow: '-10px 0 28px rgba(0,0,0,0.55)'} : {backgroundColor: '#6b5a45'}}>
+     <AbsoluteFill style={side ? {left: -SIDE.left, width: W} : {}}>
       <svg width={0} height={0} style={{position: 'absolute'}}>
         <defs>
           <filter id="card-ink" x="-5%" y="-20%" width="110%" height="140%">
@@ -79,7 +86,7 @@ export const DueDateCard: React.FC<{frame: number; focus: string; local: number;
       </svg>
       {/* the inside of the sleeve */}
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, #8a7458 0%, #5d4c39 80%)`}} />
-      <div style={{position: 'absolute', left: W / 2, top: H / 2 + jolt, width: 0, height: 0,
+      <div style={{position: 'absolute', left: cx, top: H / 2 + jolt, width: 0, height: 0,
         transform: `scale(${scale}) translate(${-CW / 2}px, ${-cy}px)`, transformOrigin: '0 0'}}>
         {/* the pocket, glued to the sleeve */}
         <div style={{position: 'absolute', left: -60, top: 880, width: CW + 120, height: 760, background: '#c9a66b',
@@ -122,6 +129,7 @@ export const DueDateCard: React.FC<{frame: number; focus: string; local: number;
             opacity: press, filter: 'blur(14px)', transform: `scale(${pressScale})`, borderRadius: 16}} />
         ) : null}
       </div>
+     </AbsoluteFill>
     </AbsoluteFill>
   );
 };

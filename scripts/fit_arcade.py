@@ -74,6 +74,14 @@ def built(p):
 # the painted night: far bluer than red, and not dark. The wall's band only, clear of the slide and of the stairwell's corner.
 blue = (a[..., 2] > 1.7 * a[..., 0]) & (a[..., 2] > 1.15 * a[..., 1]) & (a[..., 2] > 0.15) & (a[..., 0] - a[..., 1] < 0.03)  # dark indigo at the arches' heads, pale blue at the sills; not the violet of shadowed stone (red above green)
 blue = ndimage.binary_closing(ndimage.binary_opening(blue, iterations=1), iterations=2)  # the stars are holes in it
+# The night is near black at the arches' heads, too dark to be "blue": taken with it where it joins the blue from above
+# (first fitted without it, the built arches came out lower than the painted ones, and the wall carried a smear where
+# the painting has sky: seen at the close key's size, production log 87). Shadowed stone is violet or brown, not this.
+dark = (a.max(-1) < 0.3) & (a[..., 2] >= a[..., 0]) & (a[..., 2] >= a[..., 1])
+grown = blue.copy()
+for _ in range(14):
+    grown |= ndimage.binary_dilation(grown, iterations=1) & dark
+blue = ndimage.binary_closing(grown, iterations=2)
 cloth = ndimage.binary_closing((a.min(-1) > 0.5) & (a.max(-1) - a.min(-1) < 0.25), iterations=3)
 box = (px > 560) & (px < 980) & (py > 250) & (py < 580)
 lab, n = ndimage.label(cloth & box)

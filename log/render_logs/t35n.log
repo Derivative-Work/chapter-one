@@ -3,18 +3,22 @@
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
 paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 1.67 %; the object covers 22.0 % of the picture
-/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:243: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:244: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
-00:17.925  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:16.235  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Info: Saved as "book_paint.blend"
-built: 11 objects, 0 brushstroke layers
+built: 12 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:19.374  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0001.png'
+00:17.118  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0001.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0001.png
-00:20.669  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0012.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0012.png
-00:21.983  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0038.png'
+00:17.949  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0008.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0008.png
+00:18.747  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0014.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0014.png
+00:19.544  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0026.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0026.png
+00:20.378  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0038.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/t35n_f0038.png
 
 Blender quit
-capped.sh: peak RSS 1380 MB
+capped.sh: peak RSS 1325 MB

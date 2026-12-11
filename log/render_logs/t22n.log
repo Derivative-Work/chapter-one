@@ -4,21 +4,37 @@
 [INFO ] mpfb.init ..............................: Build info 20261010
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
-paint fit repaint_stair_room_plate: background paint on the object 2.16 % of it, object paint on the background 0.81 %; the object covers 22.8 % of the picture
+paint fit repaint_stair_room_plate: background paint on the object 2.49 % of it, object paint on the background 0.35 %; the object covers 22.8 % of the picture
 /home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:198: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   cm.use_nodes = True
-00:14.500  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:19.882  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Info: Saved as "stair_paint.blend"
-built: 49 objects, 0 brushstroke layers
+built: 81 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:16.386  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0048.png'
+00:21.952  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0040.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0040.png
+00:23.824  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0041.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0041.png
+00:25.543  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0042.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0042.png
+00:27.391  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0043.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0043.png
+00:29.202  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0044.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0044.png
+00:30.991  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0045.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0045.png
+00:32.869  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0046.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0046.png
+00:34.585  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0047.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0047.png
+00:36.351  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0048.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0048.png
-00:18.298  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0065.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0065.png
-00:20.180  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0080.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0080.png
-00:22.092  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0095.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0095.png
+00:38.125  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0049.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0049.png
+00:39.885  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0050.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0050.png
+00:41.550  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0051.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/t22n_f0051.png
 
 Blender quit
-capped.sh: peak RSS 2040 MB
+capped.sh: peak RSS 2467 MB

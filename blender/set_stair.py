@@ -230,7 +230,7 @@ if PAINT:
             walk, start, up = None, KEY_A + A0 - n_ * GAP_A, 0.0
             if KV.get("poses", "8") != "1":
                 wc.CARD_COVER = KV.get("cover", "1") == "1"
-                walk = wc.walker(nm, pic, tall, (0, 0, 0), (0, -1, 0), gait="climb", trim=int(KV.get("trim", 4)))
+                walk = wc.walker(nm, pic, tall, (0, 0, 0), (0, -1, 0), gait=KV.get("gait", "climb"), trim=int(KV.get("trim", 4)))  # gait=climbx: the same climb in sixteen poses (human interventions 37)
                 ob, up = walk.root, RISE / 2  # the empty is on the line through the middles of the treads
                 if abs(walk.rise - RISE) > 0.004 or abs(walk.advance - math.radians(DA) * R_FIG) > 0.01:
                     print(f"NOTE: the climb was drawn for a rise of {walk.rise:.3f} m and a tread of {walk.advance:.3f} m; here {RISE:.3f} and {math.radians(DA) * R_FIG:.3f}")

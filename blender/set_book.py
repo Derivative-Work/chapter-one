@@ -328,12 +328,25 @@ if SHOT in ("35", "64", "76", "77", "77a"):
     # page's outer edge, its thumb toward the reader. Where the page lifts, the hand is under it: its fingers go in
     # under the outer edge, the page hides them, and page and hand rise together (human interventions 35: "use a right
     # hand from underneath the page"). In shot 76, where nothing lifts yet, it lies on the page.
-    UNDER = KV.get("hand_at", "over" if SHOT == "76" else "under") == "under"
-    hand = lying("hand", "fig_author_hand_bare", float(KV.get("hand_w", 0.56)), anchor=(0.97, 0.36), flip=True)
-    hx, hy, ht = (float(v) for v in KV.get("hand", "0.3,0.0,166" if UNDER else "0.2,0.0,166").split(","))
+    UNDER = KV.get("hand_at", "under") == "under"  # in shot 76 too: palm up, the fingers are already under the edge they will lift
+    # hand_cut=<cut-out> thumb=<cut-out> hand_anchor=<x>,<y> hand_flip=0|1: the hand palm up (human interventions 37:
+    # "face the hand the other way, as one would actually do while turning a page"): the fingers under the page's
+    # outer edge, the palm's heel beside the book, and the thumb, a card of its own cut from the same picture
+    # (scripts/hand_parts.py), lying over the page and going with it.
+    # The defaults are the palm-up hand as tried on shot 35 (production log 87): the web of the thumb on the page's edge.
+    # The earlier hand, its back up: hand_cut=fig_author_hand_bare thumb= hand_anchor=0.97,0.36 hand_flip=1 hand_w=0.56 hand=0.3,0,166.
+    h_anchor = tuple(float(v) for v in KV.get("hand_anchor", "0.359,0.68").split(","))
+    h_flip, h_w = KV.get("hand_flip", "0") == "1", float(KV.get("hand_w", 0.5))
+    hand = lying("hand", KV.get("hand_cut", "fig_author_hand_up_bare"), h_w, anchor=h_anchor, flip=h_flip)
+    hx, hy, ht = (float(v) for v in KV.get("hand", "0.345,-0.02,0").split(","))
     put(hand, None, hx, hy, H_R + LIFTED + (-0.0008 if UNDER else 0.005), ht)
+    HAND = [hand]
+    if KV.get("thumb", "fig_author_thumb_up"):
+        thumb = lying("thumb", KV.get("thumb", "fig_author_thumb_up"), h_w, anchor=h_anchor, flip=h_flip)
+        put(thumb, None, hx, hy, H_R + LIFTED + 0.004, ht)
+        HAND.append(thumb)
     if SHOT != "77a":
-        RIDE.append(hand)
+        RIDE += HAND
 top_h, top_q = hinge("hinge_top", RIDE, H_R + LIFTED)
 
 if SHOT == "5":  # the book opens to the page: three leaves turn from the unread side to the read side, one after another
@@ -361,21 +374,23 @@ if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge,
         fade.default_value = min(a / 8.0, 1.0) * (1 - min(max((a - 45) / 50, 0.0), 1.0))  # an upright page shades nothing under it
         fade.keyframe_insert("default_value", frame=f)
     if UNDER and SHOT in ("35", "64"):  # the hand comes in under the edge before the page lifts
-        rest = hand.location.copy()
-        for f in range(1, N + 1):
-            hand.location = rest + EX * (float(KV.get("hand_in", 0.12)) * (1 - ease((f - 1) / max(LIFT[0] + 2, 4))))
-            hand.keyframe_insert("location", frame=f)
+        for h_ in HAND:
+            rest = h_.location.copy()
+            for f in range(1, N + 1):
+                h_.location = rest + EX * (float(KV.get("hand_in", 0.12)) * (1 - ease((f - 1) / max(LIFT[0] + 2, 4))))
+                h_.keyframe_insert("location", frame=f)
 if SHOT == "77a":
     # the drawing, pencil on the next page's bare ground: no colour, no brushstrokes
     tint_sheet("page_drawing", wc.load(ROOT / KV["page2"]), [P(0.006, FOOT[1], H_R + 0.0006), P(0.006 + PW, FOOT[1], H_R + 0.0006), P(0.006 + PW, HEAD[1], H_R + 0.0006), P(0.006, HEAD[1], H_R + 0.0006)])
     # the hand lets the page go: it follows the page up a little and draws back off its outer edge
-    hand_h, hand_q = hinge("hinge_hand", [hand], H_R + LIFTED)
-    rest = hand.location.copy()
+    hand_h, hand_q = hinge("hinge_hand", HAND, H_R + LIFTED)
+    rests = [h_.location.copy() for h_ in HAND]
     for f in range(1, N + 1):
         a = LIFT[2] + (LIFT[3] - LIFT[2]) * ease((f - LIFT[0]) / max(LIFT[1] - LIFT[0], 1))
         turn(hand_h, hand_q, f, min(a, 40.0), H_R + LIFTED)
-        hand.location = rest + EX * (0.75 * ease((f - 2) / 22))
-        hand.keyframe_insert("location", frame=f)
+        for h_, rest in zip(HAND, rests):
+            h_.location = rest + EX * (0.75 * ease((f - 2) / 22))
+            h_.keyframe_insert("location", frame=f)
 if SHOT == "20":  # the Founder's shadow falls across the page: his cut-out's shape as a dark sheet over the book
     a = wc.pixels(wc.load(CUT / "fig_founder_bust_bare.png"))[..., 3]  # his hooded head in profile, the one shape of him that reads as a shadow
     a = np.concatenate([a, np.repeat(a[-1:], a.shape[0], 0)], 0)  # and his shoulders carried on down, off the lectern
@@ -434,7 +449,10 @@ if SHOT == "40":  # the Founder's hand slams the book shut: the read side swings
             # spine as it goes over, to land on the shut book's middle (land=). Lower than the board's edge it passed
             # through the board.
             rr = GRIP + (LAND - GRIP) * t
-            put(hand, f, -rr * math.cos(a), hy, rr * math.sin(a) + H_L + H_R * t + 0.016 - press, ht)
+            # Its height is the turning board's highest point, not the board's height under the heel (human
+            # interventions 37: "watch for the book clipping through the hand"): riding nearer the spine than the
+            # board's edge, at the board's height there, the flat card was cut by the part of the board beyond it.
+            put(hand, f, -rr * math.cos(a), hy, (BOARD[0] + 0.012) * math.sin(a) + H_L + H_R * t + 0.02 - press, ht)
     else:
         # the hand comes down flat on the cover with it: its palm on the middle of the shut book, its arm off to the right
         hand = lying("hand", "fig_founder_hand_bare", float(KV.get("hand_w", 0.62)), anchor=(0.33, 0.52))

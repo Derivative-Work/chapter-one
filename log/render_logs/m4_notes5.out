@@ -1,0 +1,9 @@
+=== 10:31:31 .venv/bin/python -I scripts/stills.py --stage notes5
+repaint_towertop_close seed 1108: assets/gen/stills/repaint_towertop_close/repaint_towertop_close_s1108.png (166.6 s)
+repaint_towertop_close seed 1109: assets/gen/stills/repaint_towertop_close/repaint_towertop_close_s1109.png (152.6 s)
+prop_synth_paint seed 1108: assets/gen/stills/prop_synth_paint/prop_synth_paint_s1108.png (122.3 s)
+prop_synth_paint seed 1109: assets/gen/stills/prop_synth_paint/prop_synth_paint_s1109.png (107.5 s)
+prop_synth_paint seed 1110: assets/gen/stills/prop_synth_paint/prop_synth_paint_s1110.png (113.4 s)
+prop_synth_paint seed 1111: assets/gen/stills/prop_synth_paint/prop_synth_paint_s1111.png (114.4 s)
+Memory: lowest available 22.6 GB, peak swap 5.2 GB, peak VRAM 30.6 GB
+After stop: 35035 MB available

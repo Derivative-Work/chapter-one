@@ -288,6 +288,78 @@ def figure(name, path, height, foot, toward, n=180, strength=1.0, trim=0):
     return ob
 
 
+def two_faced(name, front, back, strength=1.0):
+    """A sheet's paint, its own light: one picture on its front and another on its back, each cut by its own alpha."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    tf, tb, geo, col, alp, e, tr, mix = (nt.nodes.new(k) for k in ("ShaderNodeTexImage", "ShaderNodeTexImage", "ShaderNodeNewGeometry", "ShaderNodeMix", "ShaderNodeMix",
+                                                                   "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"))
+    tf.image, tb.image, tf.extension, tb.extension, col.data_type = front, back, "CLIP", "CLIP", "RGBA"
+    e.inputs["Strength"].default_value = strength
+    for node, key in ((col, "Color"), (alp, "Alpha")):
+        a_, b_ = [i_ for i_ in node.inputs if i_.name == "A" and i_.type == ("RGBA" if node is col else "VALUE")][0], [i_ for i_ in node.inputs if i_.name == "B" and i_.type == ("RGBA" if node is col else "VALUE")][0]
+        nt.links.new(geo.outputs["Backfacing"], node.inputs["Factor"])
+        nt.links.new(tf.outputs[key], a_)
+        nt.links.new(tb.outputs[key], b_)
+    nt.links.new([o for o in col.outputs if o.type == "RGBA"][0], e.inputs["Color"])
+    nt.links.new([o for o in alp.outputs if o.type == "VALUE"][0], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(e.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
+def booklet(name, leaves, w, h, corner=False, droop=0.0, rings=0, ring_mat=None, nx=6, ny=4):
+    """A pamphlet as the few sheets it is (human interventions 37: thin paper covers and leaves whose edges show, not
+    a board): an empty with one sheet a leaf, front cover first. The empty stands as a figure's card does: x across
+    (the spine at -w/2), y up from the foot, z toward whoever reads the cover. leaves: (material, angle, bend) each:
+    the leaf is turned by `angle` radians about the spine toward the reader and curls a further `bend` x w at its
+    fore-edge. corner=True: the sheets are held by one staple in the top corner at the spine instead, and `angle`
+    fans a sheet about that corner, in the sheet's plane and out of it. droop: how far the head falls toward the
+    reader (x h), as limp paper held by its foot does. rings: a wire coil of that many turns down the spine.
+    Returns (empty, [leaf objects]); a leaf turns about the spine with its rotation_euler.y (negative: toward the reader)."""
+    root = bpy.data.objects.new(name, None)
+    S.collection.objects.link(root)
+    obs = []
+    for li, (mat, angle, bend) in enumerate(leaves):
+        verts, faces, uvs = [], [], []
+        for iy in range(ny + 1):
+            for ix in range(nx + 1):
+                u, v = ix / nx, iy / ny
+                x, y, z = u * w, v * h, bend * u * u * w + droop * v * v * h * (0.35 + 0.65 * u)
+                if corner:  # fanned about the top corner at the spine: turned in the sheet's plane and lifted off it
+                    dx, dy = x, y - h
+                    c_, s_ = math.cos(angle * 0.5), math.sin(angle * 0.5)
+                    x, y, z = dx * c_ - dy * s_, h + dx * s_ + dy * c_, z + math.sin(angle) * 0.5 * math.hypot(dx, dy)
+                verts.append((x, y, z))
+        for iy in range(ny):
+            for ix in range(nx):
+                a_ = iy * (nx + 1) + ix
+                faces.append((a_, a_ + 1, a_ + nx + 2, a_ + nx + 1))
+                uvs += [(ix / nx, iy / ny), ((ix + 1) / nx, iy / ny), ((ix + 1) / nx, (iy + 1) / ny), (ix / nx, (iy + 1) / ny)]
+        ob = mesh_object(f"{name}_leaf{li}", verts, faces, uvs, mat)
+        ob.parent, ob.location, ob.visible_shadow = root, (-w / 2, 0, 0.0004 * (len(leaves) - li)), False
+        if not corner:
+            ob.rotation_euler = (0, -angle, 0)
+        obs.append(ob)
+    if rings:
+        r, verts, faces = 0.028 * w, [], []
+        for k in range(rings):
+            y0 = h * (k + 0.5) / rings
+            for j in range(12):
+                a0, a1 = 2 * math.pi * j / 12, 2 * math.pi * (j + 1) / 12
+                n_ = len(verts)
+                verts += [(r * 0.6 + r * math.cos(a0), y0 - 0.004 * h, r * math.sin(a0)), (r * 0.6 + r * math.cos(a1), y0 - 0.004 * h, r * math.sin(a1)),
+                          (r * 0.6 + r * math.cos(a1), y0 + 0.004 * h, r * math.sin(a1)), (r * 0.6 + r * math.cos(a0), y0 + 0.004 * h, r * math.sin(a0))]
+                faces.append((n_, n_ + 1, n_ + 2, n_ + 3))
+        coil = mesh_object(f"{name}_coil", verts, faces, [(0, 0)] * (4 * len(faces)), ring_mat)
+        coil.parent, coil.location, coil.visible_shadow = root, (-w / 2, 0, 0), False
+        obs.append(coil)
+    return root, obs
+
+
 def glow(name, at, radius, colour=(1.0, 0.72, 0.32), strength=0.5, toward=(0, -1, 0)):
     """A soft light with no edge, such as a candle's: a disc turned to the point `toward` that adds its colour to
     what is behind it, strongest at its centre and gone at `radius` (a cut-out's painted glow is a pale disk with a

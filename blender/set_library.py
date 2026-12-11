@@ -283,7 +283,9 @@ if PAINT:
         beats = [p_ * TM["fps"] - f0 + 1 for p_ in TM["grid"]["pulses_edit_s"]]
         for f in range(1, S.frame_end + 1):
             n_ = bisect.bisect_right(beats, f) - 1
-            ob.rotation_euler.y = math.radians(deg) * math.sin(math.pi * (n_ + (f - beats[n_]) / (beats[n_ + 1] - beats[n_])))
+            # sway_in=<frames>: the rocking starts from rest (shot 9 carries on from shot 8's last frame, where the card stands still)
+            ramp = min((f - 1) / float(KV["sway_in"]), 1.0) if KV.get("sway_in") else 1.0
+            ob.rotation_euler.y = ramp * ramp * (3 - 2 * ramp) * math.radians(deg) * math.sin(math.pi * (n_ + (f - beats[n_]) / (beats[n_ + 1] - beats[n_])))
             ob.keyframe_insert("rotation_euler", frame=f)
 
     if KV.get("fig"):  # a figure as a flat card behind the lectern, facing the key camera (shots 8, 9, 18, 34)
@@ -371,16 +373,35 @@ if PAINT:
                 ob.keyframe_insert("location", index=0, frame=f)
     # books=<n>,<card>,<from frame>,<to frame>/...: book n of scripts/covers.py flies to that card's hands (shots 29, 30);
     # hands=<across>,<up>: where a card's hands are, as parts of its picture's width and height.
-    # open=<book>,<from frame>,<to frame>: that book's cover swings open on its spine, on the one page inside.
+    # open=<book>,<from frame>,<to frame>: that book's cover swings open on its fold, on the one page inside.
+    # Each is a pamphlet built as the few sheets it is (wc.booklet; scripts/covers.py; human interventions 37: "these
+    # are not clearly pamphlets -- make it so we can see the depth too"): a paper cover stapled round two leaves, or
+    # for the first title one folded sheet; limp, its head falling forward, its leaves apart at the fore-edge, and
+    # held turned a little (book_turn= degrees) so that its edge is seen with its cover. It flaps as it flies.
     BOOKS, BH = [], float(KV.get("book_h", 0.27))
     HX, HY = (float(t) for t in KV.get("hands", "0.12,0.69").split(","))
+    TURN = math.radians(float(KV.get("book_turn", -28)))  # its fore-edge toward the camera: the leaves show behind the cover
+    code = lambda n_: wc.load(ROOT / f"assets/gen/code/{n_}.png")
+    forms = json.loads((ROOT / "config/sleeve.json").read_text())["books_29"]
     bpy.context.view_layer.update()
     for j, spec in enumerate(t for t in KV.get("books", "").split("/") if t):
         n, ci, f0, f1 = (int(t) for t in spec.split(","))
         holder, hw, hh = CARDS[ci]
-        rest = holder.matrix_world @ Vector(((HX - 0.5) * hw, HY * hh - BH * 0.3, 0.03 + 0.002 * j))  # held a third of the way up its height, just this side of the hands
-        book = wc.figure(f"book_{j}", ROOT / f"assets/gen/code/book_{n}.png", BH, tuple(rest), START[0], n=8)
-        yaw, src = book.rotation_euler.z, Vector((-3.7, 1.0 - 0.3 * (j % 3), 1.7 + 0.3 * (j % 2)))  # from behind the left bookcase's face: off the shelves, unseen until it flies
+        rest = holder.matrix_world @ Vector(((HX - 0.5) * hw, HY * hh - BH * 0.3, 0.035 + 0.002 * j))  # held a third of the way up its height, just this side of the hands
+        bw = BH * 600 / 840
+        if forms[n]["form"] == "sheet":  # one sheet folded once: its front half and its back half
+            mats = [wc.two_faced(f"book{j}_front", code(f"book_{n}"), code("book_blank")), wc.two_faced(f"book{j}_back", code("book_blank"), code("book_blank"))]
+            gapes, bends = [math.radians(16), 0.0], [0.05, 0.0]
+        else:
+            inner = [] if KV.get("open") and int(KV["open"].split(",")[0]) == j else [wc.two_faced(f"book{j}_leaf", code("pamphlet_leaf"), code("pamphlet_leaf_back"))]
+            mats = [wc.two_faced(f"book{j}_cover", code(f"pamphlet_{n}"), code(f"pamphlet_{n}_in"))] + inner \
+                + [wc.two_faced(f"book{j}_page", code("book_page"), code("pamphlet_leaf_back")), wc.two_faced(f"book{j}_backcover", code(f"pamphlet_{n}_in"), code(f"pamphlet_{n}_in"))]
+            gapes = [math.radians(g_) for g_ in ((9, 3, 0) if len(mats) == 3 else (10, 6, 3, 0))]
+            bends = [0.05, 0.03, 0.02, 0.0][:len(mats) - 1] + [0.0]
+        gapes = [g_ * float(KV.get("book_gape", 1.0)) for g_ in gapes]  # how far its leaves stand apart at the fore-edge
+        book, leaves = wc.booklet(f"book_{j}", [(m_, 0.0, b_) for m_, b_ in zip(mats, bends)], bw, BH, droop=float(KV.get("book_droop", 0.1)))
+        d_ = Vector(START[0]) - rest
+        yaw, src = math.atan2(d_.x, -d_.y) + TURN, Vector((-3.7, 1.0 - 0.3 * (j % 3), 1.7 + 0.3 * (j % 2)))  # from behind the left bookcase's face: off the shelves, unseen until it flies
         for f in range(1, S.frame_end + 1):
             t = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
             e = 1 - (1 - t) ** 2  # fast off the shelf, slowing into the hands
@@ -388,27 +409,27 @@ if PAINT:
             book.rotation_euler = (math.radians(90) + 0.7 * (1 - e), 1.6 * (1 - e), yaw + 9.42 * (1 - e))  # it tumbles and comes to rest upright, its cover to the camera
             book.keyframe_insert("location", frame=f)
             book.keyframe_insert("rotation_euler", frame=f)
-        BOOKS.append((book, rest, yaw))
+            flap = (1 - e) * abs(math.sin(math.pi * 3.5 * t)) + 0.5 * math.exp(-max(f - f1, 0) / 3.0) * math.cos(max(f - f1, 0) * 1.1) * (t >= 1)  # open and shut in the air; a last flutter as it is caught
+            for leaf, g_ in zip(leaves, gapes):
+                leaf.rotation_euler.y = -(g_ * (1 + 5.0 * flap) + math.radians(40) * flap * (g_ > 0))
+                leaf.keyframe_insert("rotation_euler", frame=f)
+        BOOKS.append((book, rest, yaw, leaves, gapes))
     if KV.get("open"):
+        # open=<book>,<from frame>,<to frame>: its cover swings open on its fold and stays on it (human interventions
+        # 37: "the cover is coming off the book as it opens": the old cover was a card whose inside was the page's
+        # own paper, so the open cover read as more page). The cover's inside is its own tinted stock; inside is the
+        # one page and the back cover behind it.
         j, f0, f1 = (int(t) for t in KV["open"].split(","))
-        book, rest, yaw = BOOKS[j]
-        bw = BH * 600 / 840
-        back = Vector((math.sin(yaw), math.cos(yaw), 0))  # away from the camera, along the floor
-        page = wc.figure("book_page", ROOT / "assets/gen/code/book_page.png", BH, tuple(rest + back * 0.004), START[0], n=8)
-        lining = wc.figure("book_lining", ROOT / "assets/gen/code/book_blank.png", BH, tuple(rest + back * 0.0015), START[0], n=8)
-        spine = bpy.data.objects.new("book_spine", None)
-        S.collection.objects.link(spine)
-        spine.location, spine.rotation_euler = rest - Vector((math.cos(yaw), -math.sin(yaw), 0)) * (bw / 2), (0, 0, 0)
-        bpy.context.view_layer.update()
-        for o in (book, lining):
-            o.animation_data_clear()
-            o.location, o.rotation_euler = (rest if o is book else rest + back * 0.0015), (math.radians(90), 0, yaw)
-            bpy.context.view_layer.update()
-            o.parent, o.matrix_parent_inverse = spine, spine.matrix_world.inverted()
+        book, rest, yaw, leaves, gapes = BOOKS[j]
+        wide = math.radians(float(KV.get("open_to", 142)))
         for f in range(1, S.frame_end + 1):
+            if f < f0:
+                continue
             t = min(max((f - f0) / max(f1 - f0, 1), 0.0), 1.0)
-            spine.rotation_euler.z = -math.radians(158) * t * t * (3 - 2 * t)  # its fore-edge comes toward the camera and round to the left
-            spine.keyframe_insert("rotation_euler", frame=f)
+            u = t - 1
+            e = 1 + 2.2 * u ** 3 + 1.2 * u ** 2  # it goes a little past and settles, as a paper cover does
+            leaves[0].rotation_euler.y = -(gapes[0] + (wide - gapes[0]) * e)
+            leaves[0].keyframe_insert("rotation_euler", frame=f)
     if KV.get("glow"):  # a soft light: glow=x,y,z,radius,strength glow_rgb=r,g,b [glow_rise=metres,from,to] [glow_to=strength,from,to]
         gv = [float(t) for t in KV["glow"].split(",")]
         g_ob = wc.glow("glow", tuple(gv[:3]), gv[3], colour=tuple(float(t) for t in KV.get("glow_rgb", "1.0,0.9,0.62").split(",")), strength=gv[4], toward=START[0])

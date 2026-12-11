@@ -859,9 +859,13 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   under the page, which no hand does.
 - **48, 49, 54, "cross out the 'don't'":** struck out on the slide in those three shots only; shot 47, where the
   Founder first shows the cover, keeps it whole (the note did not list it). Shots 51 and 52 show the counter and
-  the belt, not the cover. **"Check for painting depth"** is read as: see that the strike, the cover and the cloth
-  lie in one plane under the brushstrokes and that nothing stands in front of what it should be behind; checked on
-  a stroked frame of each. Open for the human if something else was meant.
+  the belt, not the cover. **"Check for painting depth"** was first read as a check that the strike, the cover and
+  the cloth lie in one plane; the human then said what was meant (human interventions 38): the things placed in the
+  scene are finer than the painting behind them, the synthesizer most of all. Answered as in the library
+  (decisions 41, 42): the tower top gets a key painting at the shots' own size (the shots are taken at 18 mm from
+  where the 14 mm key camera stood, so the middle of the picked painting is repainted at 2048×1152 and thrown from
+  there, with strokes as much finer), every tower-top shot is rendered on it so that no cut changes the paint,
+  and the synthesizer is painted again in the room's own hand and, standing still, is brushed as the room is.
 - **10–17 and 31, "pushed to the left, the card on top to the right":** made as a trial beside the cut as it is
   (`review/m4/split_trial_a.mp4`, `_b.mp4`), not put into the stringout: the due-date card stays at the right from
   the first stamp of a run to the shot after its last, the pictures cut beside it, and each picture is held on its
