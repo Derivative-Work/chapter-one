@@ -4,49 +4,49 @@
 [INFO ] mpfb.init ..............................: Build info 20261010
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
-paint fit repaint_library_room_plate: background paint on the object 0.00 % of it, object paint on the background 18.85 %; the object covers 5.4 % of the picture
-room_seen faces 24771 area 76.4 flow 2198
+paint fit repaint_library_close_plate: background paint on the object 0.00 % of it, object paint on the background 3.04 %; the object covers 14.8 % of the picture
+room_seen faces 16653 area 45.7 flow 2827
 Warning: Tool cannot be set with an empty space
-shelves_seen faces 38738 area 20.6 flow 124
+shelves_seen faces 20684 area 11.1 flow 286
 Warning: Tool cannot be set with an empty space
-front_seen faces 2278 area 4.4 flow 177
-00:51.272  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+front_seen faces 2126 area 4.0 flow 548
+00:47.524  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
 Info: Saved as "library_repaint.blend"
 built: 17 objects, 3 brushstroke layers
 strokes frozen into meshes
-01:04.844  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0001.png'
-01:08.182  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0002.png'
-01:11.494  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0003.png'
-01:14.790  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0004.png'
-01:18.089  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0005.png'
-01:21.475  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0006.png'
-01:24.893  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0007.png'
-01:28.334  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0008.png'
-01:31.742  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0009.png'
-01:36.023  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0010.png'
-01:40.203  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0011.png'
-01:43.709  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0012.png'
-01:47.200  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0013.png'
-01:50.636  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0014.png'
-01:54.602  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0015.png'
-01:58.413  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0016.png'
-02:01.813  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0017.png'
-02:05.149  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0018.png'
-02:08.407  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0019.png'
-02:11.830  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0020.png'
-02:15.244  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0021.png'
-02:18.583  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0022.png'
-02:22.014  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0023.png'
-02:25.235  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0024.png'
-02:28.660  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0025.png'
-02:32.285  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0026.png'
-02:35.592  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0027.png'
-02:38.987  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0028.png'
-02:42.339  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0029.png'
-02:45.802  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0030.png'
-02:49.123  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0031.png'
+01:01.595  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0001.png'
+01:04.694  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0002.png'
+01:07.781  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0003.png'
+01:10.844  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0004.png'
+01:14.022  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0005.png'
+01:17.092  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0006.png'
+01:20.215  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0007.png'
+01:23.344  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0008.png'
+01:26.552  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0009.png'
+01:29.723  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0010.png'
+01:32.903  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0011.png'
+01:35.999  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0012.png'
+01:39.126  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0013.png'
+01:42.229  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0014.png'
+01:45.426  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0015.png'
+01:48.572  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0016.png'
+01:51.775  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0017.png'
+01:54.928  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0018.png'
+01:58.096  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0019.png'
+02:01.304  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0020.png'
+02:04.495  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0021.png'
+02:07.647  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0022.png'
+02:10.835  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0023.png'
+02:13.948  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0024.png'
+02:17.116  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0025.png'
+02:20.319  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0026.png'
+02:23.027  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0027.png'
+02:25.191  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0028.png'
+02:27.130  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0029.png'
+02:29.090  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0030.png'
+02:31.029  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/library/s14_0031.png'
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
 
 Blender quit
-capped.sh: peak RSS 14441 MB
+capped.sh: peak RSS 17198 MB

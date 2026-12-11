@@ -2116,3 +2116,33 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
   after the queue.
 - The library's queue started 23:52 (`scratch/notes_batch2.sh s36 s10 s27 s12 s14 s16 s23 s25 s39 s29a s29b s29join s30 s62`
   with the colour-matched keys, `SLC=0.7 SL62=0.5 SL30=0.45`).
+
+## 83. 2026-12-11 — M4 notes: the library's close shots rendered on their own key paintings (10, 12, 14, 16, 23, 25, 27, 29, 30, 36, 39, 62) (GPU: 70 min of Cycles renders)
+
+- `scratch/notes_batch2.sh s36 s10 s27 s12 s14 s16 s23 s25 s39 s29a s29b s29join s30 s62` (23:52–00:44) with
+  `KC=assets/gen/cutouts/repaint_library_close_matched.png KCC=…repaint_library_close_clean_matched.png KR=…repaint_library_row_matched.png K30=…repaint_library_s30_matched.png K62=…repaint_library_s62_matched.png SLC=0.7 SL62=0.5 SL30=0.45`;
+  base `scripts/capped.sh 22 blender -b --python blender/set_library.py -- anim res=960x540 spp=24 dens=40 bake=1`.
+  - On the close key (`key_view=0.05,-1.85,1.66,0.12,0.1,1.56,32 sl=0.7 sw=0.7 plate_name=repaint_library_close_plate cover=1 paint=$KC clean=$KCC`),
+    each with the cards, pops, glows and views it had before (production log 62–68):
+    36 (peak RSS 15,932 MB), 10 (17,114), 12 (17,326), 14 (17,198), 16 (17,026), 23 (16,536), 25 (17,282), 39 (16,254);
+    27 with the Founder: `tag=s27 n=76 shot=27 card_n=480 cards=popup_plinth,0.073,0.0,1.225,0.136/fig_founder_reach,0.77,0.03,0.62,1.37,0,0.42,20,60/popup_orb,0.073,-0.01,1.3535,0.2025,0,0.42,20,60 glow=0.073,-0.06,1.455,0.4,0.32 glow_rise=0.42,20,60 glow_rgb=1.0,0.82,0.5 view=0.3,-1.6,1.6,0.45,0.1,1.42/0.3,-1.5,1.7,0.45,0.1,1.75 lens=40` (19,515 MB).
+  - 30: `tag=s30 n=57 shot=30 cards=fig_hire_tight2,1.5,0.6,0,1.45 card_n=480 cover=1 books=3,0,-30,-10 open=0,10,42 view=1.1,-1.0,1.25,1.26,0.6,1.08/1.15,-0.7,1.2,1.26,0.6,1.08 lens=50 key_view=1.08,-1.1,1.26,1.26,0.6,1.08,42 sl=0.45 sw=0.45 plate_name=repaint_library_s30_plate paint=$K30` (21,246 MB)
+  - 62: `tag=s62 n=107 shot=62 cards=fig_author_bust_bare,0.05,0.42,1.08,0.7,0.6 cover=1 glow=0.0,0.3,2.0,0.55,0.3 path=1:0.27,-1.6,1.62,0.05,0.42,1.6,52.6/107:0.27,-1.6,1.62,0.05,0.42,1.61,62.3 key_view=0.27,-1.6,1.62,0.05,0.42,1.6,42 sl=0.5 sw=0.5 plate_name=repaint_library_s62_plate paint=$K62` (15,981 MB)
+  - 29, wide phase: killed at the cap in the queue (22,610 MB with the eight hires' cards cut 480 cells across);
+    rendered again by `scratch/notes_tests5.sh` with `card_n=240`:
+    `tag=s29a n=89 shot=29 cards=<eight fig_hire_tight2 at x −2.2…2.2, y 1.3, h 1.45> books=3,0,-4,14/2,1,2,20/1,2,8,26/0,3,14,32/3,4,0,18/2,5,6,24/1,6,12,30/0,7,18,36 card_n=240 cover=1 path=1:0.1,-2.4,1.75,0,1.3,1.72,24/38:0.1,-2.4,1.75,0,1.3,1.72,25/58:0.1,-2.4,1.75,-1.95,1.3,1.06,95/89:0.1,-2.4,1.75,-1.2,1.3,1.06,95 range=1,57 paint=…repaint_library_test_s1108.png clean=…repaint_library_clean_s1109.png`
+    (22,102 MB: 100 MB over the cap's line and let through by its sampler; to be rendered with fewer strokes if it
+    is ever made again).
+  - 29, close phase: the same with `card_n=480 range=53,89 key_view=0.1,-2.4,1.75,-1.45,1.3,1.1,55 sl=0.55 sw=0.55 plate_name=repaint_library_row_plate paint=$KR`
+    (19,143 MB; `sl=0.3` and `0.4` killed at the cap; the queue's first pass at `sl=0.7`, 14,105 MB, is in
+    `archive/m4/notes2_s29b_coarse/`), stroked only where frames 53–89 look.
+  - joined: `.venv/bin/python -I scripts/join_phases.py renders/m4/library s29 s29a:1-57 s29b:53-89`.
+  → `renders/m4/library/s<shot>_NNNN.png`, `review/m4/library_s<shot>_move.mp4`, `.jpg`. The frames and moves they
+  replace are in `archive/m4/notes1_before/`.
+- Looked at, every shot (`review/m4/notes2/library_close_a.jpg`, `library_close_b.jpg`, `s29_zoom_pan.jpg` and the
+  moves' own sheets): behind each pop-up, crystal, box and figure the wall is separate stones and the shelves are
+  separate spines; the page is the wide painting's white and the wall its gold. 27: the Founder leans in from the
+  right, the arm ends in the hand that lifts the crystal off its plinth. 29: wide while the books come down, in
+  on the row by frame 58 and along it to frame 89; the four titles and their authors read. 30: the hire opens the
+  book to its one heading against sharp shelves. 62: a slow zoom on the Author, nothing uncovered at the foot of
+  the frame. Before and after: `review/m4/notes2/lod_s36_before_after.jpg`.
