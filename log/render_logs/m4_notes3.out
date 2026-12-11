@@ -1,0 +1,57 @@
+library_s8 exit 0 capped.sh: peak RSS 16483 MB 11:37:49
+library_s8: 77 frames at song 35.583 s
+library_s9 exit 0 capped.sh: peak RSS 15055 MB 11:41:27
+library_s9: 95 frames at song 38.792 s
+stair_s22 exit 0 capped.sh: peak RSS 15212 MB 11:44:19
+stair_s22: 95 frames at song 84.167 s
+vault_s28 exit 0 capped.sh: peak RSS 11725 MB 11:45:45
+vault_s28: 58 frames at song 106.333 s
+vault_s71 exit 0 capped.sh: peak RSS 11791 MB 11:47:10
+vault_s71: 58 frames at song 275.083 s
+library_s29a exit 0 capped.sh: peak RSS 21579 MB 11:50:36
+library_s29b exit 0 capped.sh: peak RSS 18701 MB 11:53:03
+joined 1 to 89 as renders/m4/library/s29_NNNN.png
+library_s29: 89 frames at song 108.75 s
+s29join 0
+library_s30 exit 0 capped.sh: peak RSS 21234 MB 11:56:04
+library_s30: 57 frames at song 112.458 s
+book_s35 exit 0 capped.sh: peak RSS 19366 MB 11:58:33
+book_s35: 38 frames at song 128.542 s
+book_s64 exit 0 capped.sh: peak RSS 19507 MB 12:01:28
+book_s64: 52 frames at song 259.25 s
+book_s76 exit 0 capped.sh: peak RSS 18430 MB 12:04:45
+book_s76: 65 frames at song 308.125 s
+book_s77 exit 0 capped.sh: peak RSS 19765 MB 12:09:16
+book_s77: 103 frames at song 310.833 s
+book_s40 exit 0 capped.sh: peak RSS 16075 MB 12:11:14
+book_s40: 39 frames at song 157.667 s
+book_s77a exit 0 capped.sh: peak RSS 19797 MB 12:23:39
+book_s77a: 356 frames at song 315.125 s
+towertop_s47 exit 0 capped.sh: peak RSS 16619 MB 12:25:34
+towertop_s47: 128 frames at song 179.083 s
+towertop_s48 exit 0 capped.sh: peak RSS 17357 MB 12:28:39
+towertop_s48: 67 frames at song 184.417 s
+towertop_s49 exit 0 capped.sh: peak RSS 17481 MB 12:31:03
+towertop_s49: 154 frames at song 187.208 s
+towertop_s51 exit 0 capped.sh: peak RSS 16799 MB 12:33:14
+towertop_s51: 77 frames at song 200.0 s
+towertop_s52 exit 0 capped.sh: peak RSS 17176 MB 12:36:27
+towertop_s52: 77 frames at song 203.208 s
+towertop_s54 exit 0 capped.sh: peak RSS 16659 MB 12:38:01
+towertop_s54: 81 frames at song 212.833 s
+ext_s50 exit 0 capped.sh: peak RSS 18313 MB 12:43:17
+ext_s50: 153 frames at song 193.625 s
+ext_s73 exit 0 capped.sh: peak RSS 17860 MB 12:47:14
+ext_s73: 115 frames at song 281.208 s
+shot 74: 492 frames -> renders/m4/gatefold/s74_0001...; world part 330 frames, join 16, objects render 178 frames
+gatefold_s74: 492 frames at song 286.0 s
+s74 0
+ext_s72 exit 0 capped.sh: peak RSS 7774 MB 12:50:22
+ext_s72: 89 frames at song 277.5 s
+ext_s72stapled exit 0 capped.sh: peak RSS 7562 MB 12:52:16
+ext_s72stapled: 89 frames at song 277.5 s
+ext_s72spiral exit 0 capped.sh: peak RSS 7598 MB 12:54:19
+ext_s72spiral: 89 frames at song 277.5 s
+renders done 12:54:20
+lowest available RAM 14849 MB; peak swap 2756 MB; peak VRAM 10539 MB
+/dev/vda2      1007G  929G   35G  97% /

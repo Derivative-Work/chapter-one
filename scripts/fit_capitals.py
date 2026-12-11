@@ -11,7 +11,8 @@ out past the shaft go into config/towertop_fit.json as `cap` on the opening befo
 [middle height, height, overhang] in metres (the height is one for all: the top slab). blender/set_towertop.py builds the block from it; a column that is not
 seen keeps the middle of the others, below its own springing.
 
-Usage: .venv/bin/python -I scripts/fit_capitals.py [repaint.png] [out.jpg]   (run by scripts/fit_arcade.py)
+Usage: .venv/bin/python -I scripts/fit_capitals.py [repaint.png] [out.jpg]   (run it after scripts/fit_arcade.py,
+which writes the file whole and so drops `cap`)
 """
 import json
 import math

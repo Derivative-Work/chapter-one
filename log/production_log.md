@@ -2302,3 +2302,44 @@ with its check sheet; the sets that use them are tried and rendered in the entri
   in a set made before it). The frame is now seen by the camera only (`blender/set_library.py`); shot 8's last
   frame rendered stroked again (`renders/m4/library/k8_f0077.png`, `log/render_logs/library_k8.log`, peak
   16.4 GB) matches shot 9's first. Shot 8 is rendered again with the noted shots.
+
+## 89. 2026-12-11 — M4, second notes: every noted shot rendered again; the split trial; the stringout (GPU: Blender, 81 min)
+
+- `bash scratch/n3/queue_run.sh s8 s9 s22 s28 s71 s29a s29b s29join s30 s35 s64 s76 s77 s40 s77a s47 s48 s49 s51 s52
+  s54 s50 s73 s74 s72 s72stapled s72spiral > log/render_logs/m4_notes3.out` (11:33–12:54; the jobs are in
+  `scratch/n3/renders.sh`, one Blender at a time under `scripts/capped.sh 20` or `22`; each shot's frames before
+  this run moved to `archive/m4/notes2_before/<set>/`, 2.8 GB; memory every 2 s in
+  `log/render_logs/m4_notes3_mem.log`: lowest available RAM 14.8 GB, peak swap 2.8 GB, peak VRAM 10.5 GB). Every
+  job ended with exit 0. Frames `renders/m4/<set>/s<shot>_NNNN.png`, logs `log/render_logs/<set>_s<shot>.log`,
+  sheets and moves `review/m4/<name>_move.jpg`, `.mp4` (`scripts/review_move.sh`). Peak memory of each:
+  - library: 8 (77 frames, 16.5 GB), 9 (95, 15.1), 29 in two phases joined by `scripts/join_phases.py` (89;
+    21.6 and 18.7), 30 (57, 21.2);
+  - stair: 22 (95, 15.2); vault: 28 and 71 (58 each, 11.7, 11.8);
+  - book: 35 (38, 19.4), 64 (52, 19.5), 76 (65, 18.4), 77 (103, 19.8), 40 (39, 16.1), 77a (356, 19.8);
+  - tower top on the inset key: 47 (128, 16.6), 48 (67, 17.4), 49 (154, 17.5), 51 (77, 16.8), 52 (77, 17.2),
+    54 (81, 16.7);
+  - exterior: 50 (153, 18.3), 73 (115, 17.9), 72 in three looks (89 each; paperback as `s72`, 7.8; `s72stapled`,
+    7.6; `s72spiral`, 7.6); gatefold: 74 by `scripts/pullback.py` (492 frames, opening on shot 73's last frame).
+- **Looked at**, every sheet: all sound. 8's last frame and 9's first are one picture, book included; 73's last and
+  74's first likewise (`scratch/n3/j7374.jpg`, `scratch/n3/joins.jpg`, which also shows 76 to 77 and 77 to 77a
+  from the stringout). Shot 29's second phase shows each pamphlet's leaves; 30's cover swings on its spine; the
+  hand lies palm up in 35, 64, 76, 77 and 77a; 40's hand stays above the cover; the strike is through "Don't" in
+  48, 49 and 54; 52's orbs drop into a built box; 50's queue is uneven; 73's bells swing behind the arcade's
+  posts; 77a's drawing stays inside the page. Left as they were: the pour (28, 71) is plainer than the painted
+  heaps beside it; a darker wedge of sky in the rightmost arch late in 49 and 52.
+- **The split trial** (human interventions 37, shots 10–17 and 31): `.venv/bin/python -I scripts/split_trial.py`
+  (80 s; `remotion/src/SplitTrial.tsx`) → `review/m4/split_trial_a.mp4` (shots 10 to 17 and the start of 18, 699
+  frames), `split_trial_b.mp4` (29 to 31 and the start of 32, 229 frames), with their sheets `.jpg`: the shot in
+  the left half, the due-date card in the right, each stamp landing in its turn, the shot's ID under the picture.
+  Remotion printed its notice about package versions (it names zod 4.5.4); both renders finished and were looked
+  at. The trial is a separate cut: the stringout still shows slates for the K shots.
+- **For choosing:** `review/m4/s72_looks.jpg` (`scripts/frames_sheet.py`: frames 17 and 53 of the three looks);
+  `.venv/bin/python -I scripts/synth_compare.py` → `review/m4/synth_compare.jpg` (shot 49's last frame with the
+  synth brushed, as in the cut, and unbrushed).
+- **The stringout:** the one before kept in `archive/m4/notes2_before/review/`; `.venv/bin/python -I
+  scripts/stringout.py ids` → `review/m4/stringout_ids.mp4` and `.venv/bin/python -I scripts/stringout.py` →
+  `review/m4/stringout.mp4`, `stringout.txt` (88 shots, 9,803 frames; 27 s each); for sending
+  `ffmpeg -i review/m4/stringout_ids.mp4 -c:v libx264 -preset slow -b:v 480k -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k review/m4/stringout_ids_small.mp4`
+  (26 MB).
+- `scripts/fit_capitals.py`: its usage line said `fit_arcade.py` runs it; it does not, and the line now says to
+  run it afterwards.
