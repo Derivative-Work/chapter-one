@@ -1926,3 +1926,25 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
   the reference for a repaint at that size (stage `notes2`: `repaint_library_close`, `_row`, `_s30`, `_s62`).
 - **Waiting.** The second batch of stills could not start: another project is running jobs on this machine
   (`scripts/comfy_batch.sh` refused; its `LIGHT_RENDER_OK=1` was not used). `scripts/wait_idle.sh` is watching.
+
+## 75. 2026-12-10 — M4 notes: the tower-top shots rendered again (47, 48, 49, 51, 52, 54) (GPU: 16 min of Cycles renders)
+
+- One stroked frame first (decisions 40): `scripts/capped.sh 8 blender -b --python blender/set_towertop.py -- still paint=assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png clean=assets/gen/stills/repaint_towertop_clean/repaint_towertop_clean_s1108.png q=0.85 res=960x540 spp=16 n=128 push=0.5 fig=fig_founder_stage fig_h=1.95 fig_x=0.6 slide=assets/gen/code/slide_47.png frames=1,128 tag=t47s`
+  (peak RSS 5,996 MB): the words stand clear of the cloth's strokes, the newel and the wall under the kerb are sharp.
+- The moves (`scratch/notes_batch.sh s47 s51 s52 s48 s49 s54`; base
+  `scripts/capped.sh 8 blender -b --python blender/set_towertop.py -- anim paint=…repaint_towertop_s1108.png clean=…repaint_towertop_clean_s1108.png q=0.85 res=960x540 spp=16`):
+  - 47: `n=128 push=0.5 fig=fig_founder_stage fig_h=1.95 fig_x=0.6 slide=assets/gen/code/slide_47.png tag=s47` (peak 7,173 MB)
+  - 48: `n=67 push=0.15 cast=48 slide=assets/gen/code/slide_47.png tag=s48` (7,708 MB)
+  - 49: `n=154 push=0.3 fig=prop_synth fig_h=1.75 slide=assets/gen/code/slide_47.png tag=s49` (7,245 MB)
+  - 51: `n=77 push=0.5 slide_seq=assets/gen/code/counter_51 tag=s51` (7,246 MB)
+  - 52: `n=77 push=0.24 fig=prop_conveyor fig_h=1.3 belt=popup_orb orb_h=0.42 box=prop_box_open box_front=prop_box_open_front box_h=1.3 box_dx=0.36 shot=52 tag=s52` (7,356 MB)
+  - 54: `n=81 fig=fig_founder_arms_bare slide=assets/gen/code/slide_47.png tag=s54` (7,135 MB)
+  → `renders/m4/towertop/s<shot>_NNNN.png`, `review/m4/towertop_s<shot>_move.mp4`, `.jpg` (new helper
+  `scripts/review_move.sh <set> <shot> <tag>`: the shot's frames set to the master at its song time from
+  `timing/map.json`, and a sheet of six frames). The frames and moves they replace are in `archive/m4/notes1_before/`.
+- Looked at, every sheet: 47, the title reads from the first frame and the slide lies on the cloth; 51, the count
+  and its curve on the cloth; 52, the box stands open and each crystal drops into it behind its front wall; 48, the
+  wall under the kerb and the newel (`review/m4/notes1/s48_stair_before_after.jpg`); 49 and 54 as before but for
+  the slide and the stair's head.
+- Run beside another project's CPU jobs (about 5 GB, no VRAM), as the light jobs they are (under the 8 GB cap);
+  everything heavier waits for the machine.
