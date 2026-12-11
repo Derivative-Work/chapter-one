@@ -85,6 +85,8 @@
   "repaint_library_close": "repaint_library_close_s1109",
   "repaint_library_row": "repaint_library_row_s1109",
   "repaint_library_s62": "repaint_library_s62_s1109",
-  "repaint_stair_s7_treads": "repaint_stair_s7_treads_s1108"
+  "repaint_stair_s7_treads": "repaint_stair_s7_treads_s1108",
+  "repaint_library_s30b": "repaint_library_s30b_s1108",
+  "repaint_library_close_clean": "repaint_library_close_clean_s1108"
  }
 }

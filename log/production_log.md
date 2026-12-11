@@ -2034,3 +2034,30 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
   - The stair on the treads repaint (`paint=…repaint_stair_s7_treads_s1108.png`, frames 1, 40, 76): fit 2.49 % /
     0.35 %; the worn treads stay on their steps through the climb (`review/m4/notes2/bare_s7_treads.jpg`).
     Shots 7 and 22 both take it.
+
+## 80. 2026-12-10 — M4 notes: the retakes; one stroked frame of each changed set (GPU: 9 min of FLUX.2, 8 min of Cycles)
+
+- `scripts/comfy_batch.sh m4_notes3 '.venv/bin/python -I scripts/stills.py --stage notes3' > log/render_logs/m4_notes3.out`
+  (22:33–22:43, after the book queue; lowest available RAM 28.4 GB, peak swap 2.6 GB, peak VRAM 31.1 GB; 32.4 GB
+  available after the stop): two takes each of `repaint_library_close_clean` (from the picked close key),
+  `repaint_library_s30b`, `repaint_library_s62_clean`. Sheets `review/m4/notes2/repaint_clean.jpg`,
+  `repaint_s30b.jpg`, `repaint_s62_clean.jpg` (reference, 1108, 1109). No face, logo, hand or writing in any.
+  - **Close key's clean plate**: **1108** picked: the lectern gone, floor, skirting and bookcase carried on, the
+    stones the picked key's own.
+  - **Shot 30** (`repaint_library_s30b`): **1108** picked: the shelves, uprights and rows where the reference has
+    them, in its dim palette; 1109 keeps the layout too but is browner.
+  - **Shot 62's clean plate**: both rejected (`archive/m4/notes2_rejected/`): the book was left in. A clean plate by
+    code was tried and dropped (`scratch/unused/`): the painted lectern is a little wider than the built one, so
+    part of it stays in the wall's paint whatever lies behind. Instead **shot 62 is a zoom from its key camera's own
+    place** (`path=1:0.27,-1.6,1.62,0.05,0.42,1.6,52.6/107:0.27,-1.6,1.62,0.05,0.42,1.61,62.3`, as large on the
+    Author as the push it replaces): with no change of place nothing behind the book is uncovered.
+- **One stroked frame of each changed stroked set** (decisions 40):
+  - Overture, third phase: `scripts/capped.sh 22 blender -b --python blender/set_exterior.py -- still key=370 paint=assets/gen/cutouts/repaint_ext_c_nobell.png clean=renders/m4/exterior/srcC_tower_f0370.png q=0.85 seen=370,588 res=960x540 spp=16 bell=prop_bell bell_swing=0 frames=370,588 tag=tovcs`
+    (peak RSS 13,605 MB) → `review/m4/notes2/stroked_overture_c.jpg`: the arcade's columns and arches sharp, the
+    two bells hanging in it.
+  - Stair on the treads repaint: `… set_stair.py -- still res=960x540 spp=24 paint=…repaint_stair_s7_treads_s1108.png clean=…repaint_stair_s7_clean_s1108.png frames=1,60 tag=t7ts`
+    (11,438 MB) → `review/m4/notes2/stroked_s7_treads.jpg`: worn treads, the column in its own stone.
+  - Library on the close key, shots 36 and 10 with `sl=0.5 sw=0.5`: **killed at the 22 GB cap** (23,961 and
+    23,116 MB): strokes half as long are laid four times as thick, on 39 m² of room in view. To be tried again at
+    `sl=0.7` after the Overture's queue (`scratch/notes_tests2.sh`).
+- Picks in `config/picks.json`. The Overture's queue started 22:53 (`scratch/notes_batch.sh ova ovb ovc ovjoin s73 s50 s74`).
