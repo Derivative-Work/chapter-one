@@ -8,7 +8,7 @@ in the trousers' and boots' colours. The model repaints that with the layout kep
 `compose` then lays the take's own upper body back over the picked repaint, so that nothing above the hem is the
 model's, and only the legs are.
 
-The walk is one cycle of N = 8 poses, two steps, worked out rather than drawn by eye: a foot on the ground stays where
+The walk is one cycle of N = 8 poses (WALK_N=16 for the finer climb, gait climbx), two steps, worked out rather than drawn by eye: a foot on the ground stays where
 it is while the hip goes forward at an even pace (and, on a stair, up); the other foot swings through; the knee comes
 from the two lengths of the leg. Pose 0 is a footfall, the near foot landing in front; pose 4 the other footfall.
 A card that goes forward by the same amount at each change of pose then keeps its standing foot planted
@@ -36,7 +36,9 @@ from scipy import ndimage
 
 PICKS = json.load(open("config/picks.json"))["stills"]
 OUT = Path("assets/gen/poses")
-N = 8
+import os
+
+N = int(os.environ.get("WALK_N", 8))  # WALK_N=16 with gait 'climbx': the climb in sixteen poses (human interventions 37)
 STRIDE_M = 0.48  # level ground: metres to a footfall, the same for every figure so that a file stays in step
 STAIR = dict(rise=0.172, tread=2 * math.pi * 1.05 / 18)  # blender/set_stair.py: RISE; one step's arc at shot 22's r_fig
 SWING = 16  # degrees either side of straight down
@@ -420,7 +422,7 @@ def collage(fig, name, k):
     draw_leg(d, big, near)
     layer = np.asarray(layer.resize(im.size, Image.LANCZOS)).astype(np.float32) / 255
     # no thigh showing above the hem beside the skirt; in front of it, a knee lifted to a stair may
-    show = below_hem(spec, im.size) | (np.arange(im.size[0])[None, :] > spec["hip"][0] + 40) & (name == "climb")
+    show = below_hem(spec, im.size) | (np.arange(im.size[0])[None, :] > spec["hip"][0] + 40) & name.startswith("climb")
     layer[..., 3] *= ndimage.gaussian_filter(show.astype(np.float32), 0.8)
     out = np.dstack([ground_of(fig) / 255, np.ones(im.size[::-1], np.float32)])
     out = over(out, layer)

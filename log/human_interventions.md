@@ -458,3 +458,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   * 77a: the drawing is leaking onto the next pages at the margins"
 - **Done:** see production log 85 on.
 - **Why:** M4's gate. M4 is not approved.
+
+## 38. 2026-12-11 — "Painting depth" explained (human, in chat)
+
+- **What:** asked by the agent's status note how "check for painting depth" (shots 48–49, 54; human interventions
+  37) was meant, the human answered, verbatim: "by "check for painting depth" I meant that the things placed
+  in-scene are a little jarring detail-wise against the background. The synth looks particularly out-of-place"
+- **Done:** see production log 87 on: the tower top gets a key painting of its own at the shots' size, as the
+  library's close shots did (decisions 41, 42), and the synth is painted again in the set's own hand.
+- **Why:** M4's gate. M4 is not approved.

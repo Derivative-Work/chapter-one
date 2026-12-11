@@ -2190,3 +2190,38 @@ with its check sheet; the sets that use them are tried and rendered in the entri
   `assets/gen/cutouts/repaint_ext_c_archwall.png`: the stone round the two arches the bells hang in, for a wall
   built in front of them (`repaint_ext_c_nobell.png` is the same bytes as before).
 - Seeds added to `config/seeds.json`: `slide_strike`, `m4_queue` (both 1108).
+
+## 86. 2026-12-11 — M4, second notes: stills for the sixteen-pose climb and the palm-up hand (GPU: 70 min of FLUX.2)
+
+- **Collages** (no GPU): `WALK_N=16 .venv/bin/python -I scripts/walk_collage.py collage climbx` →
+  `assets/gen/poses/fig_{founder,engineer}_climbx{0..15}.png`, `_legs.png`, `review/m4/walk_collages_climbx.jpg`:
+  the stair's climb worked out in sixteen poses; the even ones are the eight-pose climb's own (checked: the same
+  pictures), the odd ones the in-betweens to be painted.
+- **A slip, found before use:** the first collages hid a knee lifted above the tunic's hem (`walk_collage.py`
+  tested the gait's name for `climb` exactly; now `startswith`). The batch was stopped by ending its stage process
+  (the wrapper freed the models and stopped ComfyUI: `log/render_logs/m4_notes4_run1.out`, `_mem.log`,
+  `_comfy.log`; 11 takes, lowest available RAM 26.5 GB, peak VRAM 30.8 GB), the collages were made again (the
+  faulty ones are in `archive/m4/climbx_collage_v1/`) and the eight takes of the Founder's poses 1, 5, 7 and 9 went
+  to `archive/m4/notes4_climbx_v1/` (their rows in `log/prompts/stills.md` name their first paths). The Founder's
+  poses 3 and 11 keep the takes made in the first run: their collages differ from the corrected ones by under
+  50 pixels.
+- **Batch:** `scripts/comfy_batch.sh m4_notes4 '.venv/bin/python -I scripts/stills.py --stage notes4' > log/render_logs/m4_notes4.out`
+  (09:37–10:31; 33 takes; lowest available RAM 22.8 GB, peak swap 2.6 GB, peak VRAM 31.2 GB; 29.6 GB available
+  after the stop; Sugar Push's CPU jobs ran beside it, human interventions 36). Stage `notes4` in
+  `config/stills.json`: `fig_founder_climbx{1,3,…,15}`, `fig_engineer_climbx{1,3,…,15}` (two takes each, 1024×1536,
+  each from its collage) and `fig_author_hand_up` (four takes, 1280×1280). Prompts verbatim in
+  `log/prompts/stills/`, every take in `log/prompts/stills.md`.
+- **Picks** (`config/picks.json`): seed 1108 for every in-between, as for the eight poses, except the Engineer's
+  poses 1 and 9, seed 1109 (1108 painted a pale outline round the legs and taller boots than the poses beside them).
+  The hand: seed 1110 (a right hand palm up from the right, the fingers together, the thumb apart; 1109 is the back
+  of a hand: rejected; 1108 and 1111 are sound, their fingers more spread). No take has a face, a logo or writing;
+  every hand has four fingers and a thumb.
+- **The climb's cards** (no GPU): `scripts/m4_walk.sh climbx > log/render_logs/m4_walk_climbx.log` →
+  `assets/gen/cutouts/fig_{founder,engineer}_climbx{0..15}.png`, `fig_*_climbx.json`,
+  `review/m4/fig_founder_climbx.jpg`, `fig_engineer_climbx.jpg` (looked at: the poses in a row and as climbed; no
+  foot slides; the patch of ground between the knees is cut out with `hole=60`).
+- **The hand's cards** (no GPU): `.venv/bin/python -I scripts/cutouts.py assets/gen/stills/fig_author_hand_up/fig_author_hand_up_s1110.png fig_author_hand_up 28 soft=1`,
+  `.venv/bin/python -I scripts/derim.py assets/gen/cutouts/fig_author_hand_up.png fig_author_hand_up_bare reach=40 grey=34 floor=115`,
+  `.venv/bin/python -I scripts/hand_parts.py` → `assets/gen/cutouts/fig_author_thumb_up.png` (the thumb and its
+  ball on the hand's own canvas), `review/m4/hand_parts.jpg`: with a page laid between the two cards the fingers
+  are under it and the thumb over it.

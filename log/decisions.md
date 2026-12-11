@@ -846,3 +846,43 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   which has its own painting now, and the treads in the middle of the frame, in case those were meant). Shots 7
   and 22 share it.
 - **Shot 40's shut book** shows the album's book's back board, code-made, in place of a flat slab.
+
+## 43. 2026-12-11 — How the second set of notes was read (agent; human interventions 37)
+
+- **22, "more angles of the people":** the cuts between three camera angles are taken out again (one view, as before
+  the first notes) and the climb is drawn in sixteen poses instead of eight (gait `climbx`: the eight picked poses and
+  an in-between after each), so a pose holds for about one frame in place of two or three. Read from the first
+  notes' "add walking frames … so it's not as jarring". Open for the human: say if views of the figures from other
+  sides were meant (front, back), which would be new paintings of each.
+- **35, 64, 76, 77, 77a, "face the hand the other way":** the right hand palm up: its fingers under the page's outer
+  edge, its thumb over it, as a page is lifted to be turned. Before, the back of the hand was up with the fingers
+  under the page, which no hand does.
+- **48, 49, 54, "cross out the 'don't'":** struck out on the slide in those three shots only; shot 47, where the
+  Founder first shows the cover, keeps it whole (the note did not list it). Shots 51 and 52 show the counter and
+  the belt, not the cover. **"Check for painting depth"** is read as: see that the strike, the cover and the cloth
+  lie in one plane under the brushstrokes and that nothing stands in front of what it should be behind; checked on
+  a stroked frame of each. Open for the human if something else was meant.
+- **10–17 and 31, "pushed to the left, the card on top to the right":** made as a trial beside the cut as it is
+  (`review/m4/split_trial_a.mp4`, `_b.mp4`), not put into the stringout: the due-date card stays at the right from
+  the first stamp of a run to the shot after its last, the pictures cut beside it, and each picture is held on its
+  last frame, drifting slowly, while its stamp falls (the stamp shots had no picture of their own). "And similar" is
+  read as every stamp cut inside the world (11, 13, 15, 17, 31); the later stamp runs are to follow the same way
+  if the trial is liked.
+- **29, 30, 72, pamphlets:** built as the few sheets they are (`wc.booklet`), not as cards or boards: a tinted paper
+  cover stapled round two leaves, limp, held turned so its edge shows. "CHAPTER ONE" is printed under each title:
+  it is what the hires were handed, and it tells a pamphlet from the book at a glance. Shot 72 is rendered in three
+  looks for the human to choose from (thin paperback, stapled sheets, spiral-bound); the stringout carries the
+  paperback until one is chosen.
+- **28, 71, "the gold … looks CG":** the pour is painted with soft dabs in the painted heap's own colours, darker
+  toward the floor, with a ragged rim, and fewer, smaller loose coins that sink into it; no outlined coin anywhere
+  on its surface.
+- **50, "the queue looks robotic":** nothing in the queue is even any more: gaps, heights, builds, shades, the
+  moment each one steps, who misses a turn, how each sways. The figures are still one cut-out.
+- **52:** the box is built (four walls, a bottom, flaps) from the picked box painting's own faces, and the crystals
+  fall into it and pile up; before, it was one card with a second card for its front wall.
+- **73:** the arcade round the two bell arches is built as a wall in front of the bells, cut open where the
+  painting has its openings; **73–74:** shot 73 opens its lens out to the Overture's own last framing and its bells
+  come to rest, and shot 74 starts from that frame; **8–9:** shot 9 starts where shot 8 ends and carries the move on.
+- **A slip of mine:** the first sixteen-pose collages hid a knee lifted above the tunic's hem (the code tested for
+  the gait's name, `climb`, exactly). Found before any take was used; the collages were made again and the eight
+  takes made from the faulty ones are in `archive/m4/notes4_climbx_v1/` (production log 86).
