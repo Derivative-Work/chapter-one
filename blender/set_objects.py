@@ -185,10 +185,29 @@ if SHOT in ("1", "2"):
         flicks = sorted(s["frame"] - f0 + 1 for s in TM["sounds"] if s["id"].startswith("sleeve_flick"))
         print("flicks on frames", flicks, flush=True)
         y_wall = WALL_T + 0.002
+        prev = None  # (hinge y, hinge z, angle) of the sleeve tipped before
         for k, f in enumerate(flicks[:ALBUM_AT]):
             ob = sleeves[("bin_2", k)]
-            rest = math.atan2(ob.location.y - y_wall - k * (TH + 0.001), FRONT_H - WALL_T)  # it comes to rest on the front wall, on the sleeves tipped before it
-            for ff, a in ((f - 1, ob.rotation_euler.x), (f + 4, rest + math.radians(2.5)), (f + 6, rest - math.radians(0.8)), (f + 8, rest)):
+            hy, hz = ob.location.y, ob.location.z
+            if prev is None:  # the first comes to rest on the front wall
+                rest = math.atan2(hy - y_wall, TOP + FRONT_H - hz)
+            else:
+                # each next one comes to rest on the one before: its face lies on that one's top back edge, a hair
+                # clear. (Aimed at the wall's top instead, the sleeves crossed above it: human interventions 35.)
+                py, pz, pa = prev
+                ey, ez = py + TH * math.cos(pa) - SL * math.sin(pa), pz + TH * math.sin(pa) + SL * math.cos(pa)
+                lo, hi = 0.0, math.radians(89)
+                for _ in range(40):
+                    mid = (lo + hi) / 2
+                    if (ey - hy) * math.cos(mid) + (ez - hz) * math.sin(mid) < -0.0008:
+                        lo = mid
+                    else:
+                        hi = mid
+                rest = lo
+            prev = (hy, hz, rest)
+            print(f"sleeve {k} rests at {math.degrees(rest):.1f} deg", flush=True)
+            # it falls, lands, lifts a little and settles: never past its rest, where the one before lies
+            for ff, a in ((f - 1, ob.rotation_euler.x), (f + 4, rest), (f + 6, rest - math.radians(1.6)), (f + 8, rest)):
                 ob.rotation_euler.x = a
                 ob.keyframe_insert("rotation_euler", frame=ff)
         album = sleeves[("bin_2", ALBUM_AT)]

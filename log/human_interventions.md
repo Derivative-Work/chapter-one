@@ -405,3 +405,26 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   frame within the shot, the edit time and the render it comes from (production log 71). Review cuts carry it from
   now on.
 - **Why:** M4's gate: notes that name a shot and a frame.
+
+## 35. 2026-12-10 — Notes on the labelled stringout: fourteen shots and the level of detail
+
+- **What:** Sent the stringout with each shot named, the human wrote:
+  "* 2: the records are clipping into each other while browsing
+  * 3: the tower has a blurry spot on the left
+  * 4: are the bells supposed to effectively phase in?
+  * 7: we're missing some texture on the center
+  * 22: let's have some more angles on these as they walk
+  * 27: the hand needs to be attached to something...
+  * 29: zoom and pan on the books so that the titles and authors are visible
+  * 35: use a right hand from underneath the page
+  * 36: the hand is not clearly the thing closing the book
+  * 47: the book title is not legible -- try combinations of increasing contrast, zooming in
+  * 48: the stairs are missing some texture
+  * 51: (and also 47) the projection is not aligned to the screen
+  * 52: the box is not open to receive the orbs
+  * 72: the books look like full length books -- they should look like pamphlets ("just chapter one")
+
+  throughout, the level of detail between set/characters and foreground/background is a little jarring -- see about
+  repainting when the difference is great to reduce this"
+- **Done:** see production log 72 on.
+- **Why:** M4's gate.

@@ -1820,3 +1820,16 @@ Three faults the human named after production log 50's moves; the reasons and th
 - For sending: `ffmpeg -i review/m4/stringout_ids.mp4 -c:v libx264 -preset slow -b:v 480k -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k review/m4/stringout_ids_small.mp4`
   (24.9 MiB). Looked at: frames at 30 s, 96 s, 300 s and 350 s (shots 4, 22, 74 and 78b), each with its strip, legible
   in the small copy.
+
+## 72. 2026-12-10 — M4 notes: shot 2, the sleeves no longer pass through each other (Eevee, no paint)
+
+- Human interventions 35, note 2 ("the records are clipping into each other while browsing"). Each tipped sleeve was
+  aimed at the top of the bin's wall and crossed the sleeve tipped before it above the wall. `blender/set_objects.py`
+  now rests each sleeve on the one before: the angle is found by bisection as the one at which the earlier sleeve's
+  top back edge lies 0.8 mm before this sleeve's face (the first rests on the wall); the script prints each angle
+  (30.4° to 33.4°). The keys are as before: tip, a 1.6° give, rest.
+- `scripts/capped.sh 6 blender -b --python blender/set_objects.py -- anim shot=2 res=960x540` → `renders/m4/objects/s2_0001…0096.png`
+  (peak RSS 998 MB; log `log/render_logs/objects_s2.log`); review move with the edit's sound
+  (`-ss 4.0 -t 4.0 -i remotion/public/gen/edit.wav`) → `review/m4/objects_s2_move.mp4`, sheet `review/m4/objects_s2_move.jpg`.
+  The earlier frames and move are in `archive/m4/objects_s2_v2/`.
+- Looked at: the sheet and frames close up where the sleeves meet: each lies on the one before, none passes through.
