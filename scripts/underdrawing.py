@@ -52,7 +52,11 @@ tooth = np.clip((tooth - tooth.mean()) / tooth.std() * 0.22 + 0.82, 0.35, 1.0)
 press = cv2.resize(rng.random((H // 90 + 2, W // 90 + 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
 press = np.clip(0.62 + 0.55 * press, 0.5, 1.0)
 yy, xx = np.mgrid[:H, :W].astype(np.float32)
-edge = np.clip(np.minimum(np.minimum(xx, W - 1 - xx) / (W * 0.07), np.minimum(yy / (H * 0.05), (H * 0.9 - yy) / (H * 0.16))), 0, 1)  # margins, and the foot left undrawn
+# margins, and the foot left undrawn. The margins are bare, not a fade from the sheet's edge (human interventions 37: "the
+# drawing is leaking onto the next pages at the margins"): the sheet this picture lies on reaches the gutter and the
+# outermost leaf's edge, and the painted top page ends short of both, so nothing is drawn in the first 8 % from the
+# gutter nor in the last 21 % toward the fore-edge, and the lines trail off over the next 5 %.
+edge = np.clip(np.minimum(np.minimum((xx - W * 0.08) / (W * 0.05), (W * 0.79 - xx) / (W * 0.05)), np.minimum((yy - H * 0.035) / (H * 0.04), (H * 0.9 - yy) / (H * 0.16))), 0, 1)
 wob = cv2.resize(rng.random((H // 140 + 2, W // 140 + 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
 edge = np.clip(edge * (0.75 + 0.6 * wob), 0, 1)
 a = np.clip(line * tooth * press * edge, 0, 1)[..., None]

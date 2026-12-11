@@ -2,7 +2,8 @@
 that swing (blender/set_exterior.py bell=) do not hang beside painted ones. Each of the two arches that hold them is
 refilled, between its pillars, with the lit wall of the empty arch beside them: that arch's own colours row by row,
 so the light still falls off down the wall. The pillars and mouldings (pale stone) are left as they are.
-Usage: .venv/bin/python -I scripts/unbell.py  -> assets/gen/cutouts/repaint_ext_c_nobell.png, review/m4/unbell.jpg
+Also writes the stone round those two arches as a mask (repaint_ext_c_archwall.png), for the wall built before the bells.
+Usage: .venv/bin/python -I scripts/unbell.py  -> assets/gen/cutouts/repaint_ext_c_nobell.png, repaint_ext_c_archwall.png, review/m4/unbell.jpg
 """
 import cv2
 import numpy as np
@@ -33,5 +34,15 @@ out = (f * (1 - soft) + fill * soft).clip(0, 255).astype(np.uint8)
 cv2.imwrite(OUT, out)
 bx0, by0, bx1, by1 = 656, 486, 866, 664
 sheet = np.concatenate([a[by0:by1, bx0:bx1], cv2.cvtColor((mask[by0:by1, bx0:bx1] * 255).astype(np.uint8), cv2.COLOR_GRAY2BGR), out[by0:by1, bx0:bx1]], 1)
+# The arcade in front of the bells (human interventions 37: "the bells are clipping through the tower": the cards
+# swung across the painted pillars, which lie on the core behind them): white where the picture has stone round the
+# two arches, as far to either side as a swinging bell reaches, black in the two openings and everywhere else.
+# blender/set_exterior.py builds a wall with these two openings between the bells and the camera and paints it.
+x_lo, x_hi = min(a_[0] for a_ in ARCHES) - 48, max(a_[2] for a_ in ARCHES) + 48
+y_lo, y_hi = min(a_[1] for a_ in ARCHES) - 10, max(a_[3] for a_ in ARCHES) + 8
+wall = np.zeros(a.shape[:2], np.uint8)
+wall[y_lo:y_hi, x_lo:x_hi] = 255
+wall[mask > 0] = 0
+cv2.imwrite("assets/gen/cutouts/repaint_ext_c_archwall.png", wall)
 cv2.imwrite("review/m4/unbell.jpg", cv2.resize(sheet, None, fx=3, fy=3, interpolation=cv2.INTER_LANCZOS4), [cv2.IMWRITE_JPEG_QUALITY, 90])
 print(OUT, "refilled", int(mask.sum()), "px")

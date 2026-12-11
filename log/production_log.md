@@ -2158,3 +2158,35 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
 - Looked at: six frames across it (`review/m4/notes2/stringout_ids_samples.jpg`): shots 3, 7, 29, 40, 48 and 72 show
   their new renders under the right labels.
 - `CLAUDE.md` and `docs/plan.md` carry the close keys' method and M4's state (waiting at its gate with the notes answered).
+
+## 85. 2026-12-11 — M4, second notes: the code-made pieces (no GPU)
+
+The second set of notes on the labelled stringout (human interventions 37). First the pieces a script makes, each
+with its check sheet; the sets that use them are tried and rendered in the entries after this one.
+
+- **48, 49, 54 ("visibly cross out the 'don't'"):** `.venv/bin/python -I scripts/slide.py strike` →
+  `assets/gen/code/slide_48.png`, `review/m4/slide_48.jpg`: the slide's cover with two vermilion brush passes
+  through the title's first line (seed `slide_strike`); the word stays legible under them. Without `strike` the
+  script writes `slide_47.png` as before (checked: the same bytes), which shot 47 keeps.
+- **77a ("the drawing is leaking onto the next pages at the margins"):** `.venv/bin/python -I scripts/underdrawing.py`
+  → `assets/gen/code/page_chapter_two.png`, `review/m4/page_chapter_two.jpg`: the pencil fades out before the
+  gutter's shade and before the fanned leaves at the fore-edge and foot (the sheet lies over the whole page; the
+  drawing had run to its edges). The earlier page is in `archive/m4/notes2_before/`.
+- **29, 30, 72 (pamphlets, not hardbacks):** `.venv/bin/python -I scripts/covers.py` → besides the `book_*` covers
+  (unchanged, checked), `assets/gen/code/pamphlet_{1,2,3}.png` and `_in.png` (pale paper covers, the title in ink,
+  "CHAPTER ONE" under it from the page's own heading, the author, two staples), `pamphlet_leaf.png`,
+  `pamphlet_leaf_back.png` (grey bars for text: no words), `pamphlet_album.png`, `pamphlet_album_in.png` (the suite's
+  book as a cream paperback), `handout_album.png`, `handout_leaf.png` (stapled office sheets), `spiral_album.png`
+  (a card cover with punched holes); sheet `review/m4/pamphlets.jpg`. Every word from `config/sleeve.json` and
+  `config/liner.json`.
+- **28, 71 ("the gold coming out of the vault looks CG"):** `.venv/bin/python -I scripts/gold_strip.py` →
+  `assets/gen/code/gold_strip.png`, `review/m4/gold_strip.jpg`: the pour's paint as soft dabs in the colours of the
+  painted heap (taken from the vault's repaint), seamless, in place of the outlined coins tiled along it (seed
+  `m4_coins` + 5). Third version; the first two (a mirrored patch of the painting; dabs too pale) were not kept.
+- **52 ("the box's geometry"):** `.venv/bin/python -I scripts/box_parts.py` → `assets/gen/cutouts/box52_front.png`
+  (the picked box's front wall with its blank tag), `box52_card.png` (plain cardboard), `box52_inside.png` (its dark
+  inside), `review/m4/box52_parts.jpg`: the faces of a box that is built.
+- **73 ("the bells are clipping through the tower"):** `.venv/bin/python -I scripts/unbell.py` now also writes
+  `assets/gen/cutouts/repaint_ext_c_archwall.png`: the stone round the two arches the bells hang in, for a wall
+  built in front of them (`repaint_ext_c_nobell.png` is the same bytes as before).
+- Seeds added to `config/seeds.json`: `slide_strike`, `m4_queue` (both 1108).

@@ -436,3 +436,25 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **What it changed:** the wait for an idle machine (production log 77) ends: the stills batch and the heavy renders
   run beside Sugar Push's jobs, still one of this project's heavy jobs at a time, each under its memory cap, with
   the batch script's RAM and VRAM checks in force.
+
+## 37. 2026-12-11 — Notes on the second labelled stringout: sixteen more
+
+- **What:** Sent the stringout made after the first notes (production log 84), the human wrote:
+  "* 8-9: smooth this transition
+  * 10-17 and similar: let's try a version where the shot is pushed to the left and the card goes on top to the right so that both are visible
+  * 22: I meant I want more angles of the people so the climbing is less jarring, not the shot -- adding more shot angles actually made it worse
+  * 28, 71: the gold coming out of the vault looks CG
+  * 29: these are not clearly pamphlets -- make it so we can see the depth too
+  * 30: the cover is coming off the book as it opens
+  * 31: same as 10-17
+  * 35, 64, 76-77: face the hand the other way, as one would actually do while turning a page
+  * 40: watch for the book clipping through the hand
+  * 48-49, 54: visibly cross out the "don't", and also check for painting depth
+  * 50: the queue looks robotic
+  * 52: watch for orbs clipping the box, and also the box's geometry
+  * 72: I think it's the hardcover look that's making these look like full-length books, try some other looks: very thin paperback, stapled sheets, spiral-bound handout, and similar
+  * 73: the bells are clipping through the tower
+  * 73-74: smooth this transition
+  * 77a: the drawing is leaking onto the next pages at the margins"
+- **Done:** see production log 85 on.
+- **Why:** M4's gate. M4 is not approved.

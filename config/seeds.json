@@ -1,32 +1,34 @@
 {
- "_doc": "Every random process, in Blender and in Remotion, reads its seed from here by name (brief, look layer). Main video seed 1108, for the date of the tweet (8 November). Named seeds are offsets from main so they stay distinct. m3_stills: the seeds of the generated paintings' takes, in order; an item with n takes uses the first n. m2_lectern: the brushstroke fill of the M2 look-test set (blender/m2_lectern.py). m4_<set>: the stroke fills of each M4 set (blender/set_<set>.py). m4_windows: the crystal's lit windows (scripts/orb_windows.py). m4_coins: the vault's loose coins and their strip (scripts/coins.py, blender/set_vault.py).",
- "main": 1108,
- "sfx": 1109,
- "m3_stills": [
-  1108,
-  1109,
-  1110,
-  1111
- ],
- "remotion": {
-  "_doc": "Offsets from main for the Remotion effects (remotion/src/config.ts).",
-  "paper": 1,
-  "wear": 2,
-  "glare": 3,
-  "stamp_jitter": 4,
-  "ink": 5,
-  "marginalia": 6,
-  "lettering": 7
- },
- "m2_lectern": 1112,
- "m4_library": 1113,
- "m4_stair": 1114,
- "m4_exterior": 1115,
- "m4_towertop": 1116,
- "m4_vault": 1117,
- "m4_mirror": 1118,
- "m4_book": 1119,
- "m4_windows": 1120,
- "m4_coins": 1121,
- "m4_objects": 1122
+  "_doc": "Every random process, in Blender and in Remotion, reads its seed from here by name (brief, look layer). Main video seed 1108, for the date of the tweet (8 November). Named seeds are offsets from main so they stay distinct. m3_stills: the seeds of the generated paintings' takes, in order; an item with n takes uses the first n. m2_lectern: the brushstroke fill of the M2 look-test set (blender/m2_lectern.py). m4_<set>: the stroke fills of each M4 set (blender/set_<set>.py). m4_windows: the crystal's lit windows (scripts/orb_windows.py). m4_coins: the vault's loose coins and their strip (scripts/coins.py, blender/set_vault.py).",
+  "main": 1108,
+  "sfx": 1109,
+  "m3_stills": [
+    1108,
+    1109,
+    1110,
+    1111
+  ],
+  "remotion": {
+    "_doc": "Offsets from main for the Remotion effects (remotion/src/config.ts).",
+    "paper": 1,
+    "wear": 2,
+    "glare": 3,
+    "stamp_jitter": 4,
+    "ink": 5,
+    "marginalia": 6,
+    "lettering": 7
+  },
+  "m2_lectern": 1112,
+  "m4_library": 1113,
+  "m4_stair": 1114,
+  "m4_exterior": 1115,
+  "m4_towertop": 1116,
+  "m4_vault": 1117,
+  "m4_mirror": 1118,
+  "m4_book": 1119,
+  "m4_windows": 1120,
+  "m4_coins": 1121,
+  "m4_objects": 1122,
+  "slide_strike": 1108,
+  "m4_queue": 1108
 }

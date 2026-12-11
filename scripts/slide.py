@@ -9,6 +9,8 @@ a rectangle out of line with the cloth). The title is large and pale on the dark
 room. Fonts: the edit's own (remotion/public/fonts). The set lays the ink over the painted cloth
 (blender/set_towertop.py slide=).
 Usage: .venv/bin/python -I scripts/slide.py   -> assets/gen/code/slide_47.png, review/m4/slide_47.jpg
+       .venv/bin/python -I scripts/slide.py strike   -> assets/gen/code/slide_48.png, review/m4/slide_48.jpg: the same with the
+       title's first word struck out in vermilion paint (human interventions 37), for shots 48, 49 and 54
 """
 import json
 from pathlib import Path
@@ -24,6 +26,10 @@ FONTS = Path("remotion/public/fonts")
 uncial = lambda px: ImageFont.truetype(str(FONTS / "UncialAntiqua-Regular.ttf"), px)
 serif = lambda px: ImageFont.truetype(str(FONTS / "OldStandard-Bold.ttf"), px)
 INDIGO, GILT, RED, PALE = (30, 26, 70), (214, 176, 92), (84, 18, 16), (250, 236, 196)
+import sys
+
+STRIKE = "strike" in sys.argv[1:]  # the title's first word struck out: assets/gen/code/slide_48.png (shots 48, 49, 54)
+NAME = "slide_48" if STRIKE else "slide_47"
 SAFE = 0.07  # the cloth's edges are not straight: nothing is drawn nearer the picture's edge than this part of its width
 
 
@@ -64,10 +70,46 @@ while True:  # the title as large as its longest word allows, a word or two to a
     size -= 2
 cx = bx + inset + (bw - inset - round(inset * 0.6)) / 2
 ty = by + (bh - len(lines) * size * 1.16) / 2 - size * 0.1
+first_box = None
 for l_ in lines:
     d.text((cx - d.textlength(l_, font=f) / 2, ty), l_, font=f, fill=PALE + (255,), stroke_width=2, stroke_fill=PALE + (255,))
+    if first_box is None:
+        first_box = d.textbbox((cx - d.textlength(l_, font=f) / 2, ty), l_, font=f)
     ty += size * 1.16
 title_px = size
+
+if STRIKE:
+    # The title's first word struck out by hand (human interventions 37: "visibly cross out the 'don't'"): two passes
+    # of a loaded brush in vermilion, wider than the word, thin enough that the word still reads under them. The
+    # passes' wobble comes from config/seeds.json slide_strike.
+    rng = np.random.default_rng(json.load(open("config/seeds.json"))["slide_strike"])
+    assert lines[0].lower().startswith("don"), lines
+    x0_, y0_, x1_, y1_ = first_box
+    SS = 3
+    ink = Image.new("L", (W * SS, H * SS), 0)
+    di = ImageDraw.Draw(ink)
+    hgt = y1_ - y0_
+    for tilt, thick, dy in ((-0.07, 0.2, 0.17), (0.06, 0.13, 0.13)):  # through the middle of the small letters: the box's top is the capital's flourish
+        xa, xb = x0_ - 0.13 * (x1_ - x0_), x1_ + 0.13 * (x1_ - x0_)
+        ym = (y0_ + y1_) / 2 + dy * hgt
+        n = 60
+        xs = np.linspace(xa, xb, n)
+        wob = np.cumsum(rng.normal(0, 1, n)); wob = (wob - np.linspace(wob[0], wob[-1], n)) * hgt * 0.006
+        mid = ym + tilt * (xs - (xa + xb) / 2) + wob
+        u = np.linspace(0, 1, n)
+        half = hgt * thick / 2 * (0.55 + 0.45 * np.sin(np.pi * u) ** 0.5) * (1 + 0.12 * rng.normal(0, 1, n).cumsum() / np.sqrt(n))
+        pts = [(x * SS, (m - h_) * SS) for x, m, h_ in zip(xs, mid, half)] + [(x * SS, (m + h_) * SS) for x, m, h_ in zip(xs[::-1], mid[::-1], half[::-1])]
+        di.polygon(pts, fill=255)
+        for _ in range(4):  # the bristles' dry streaks at the stroke's tail
+            sy = rng.uniform(-0.8, 0.8)
+            xs0 = xa + (xb - xa) * rng.uniform(0.62, 0.8)
+            di.line([(xs0 * SS, (ym + tilt * (xs0 - (xa + xb) / 2) + sy * hgt * thick / 2) * SS), ((xb + 6) * SS, (ym + tilt * (xb - (xa + xb) / 2) + sy * hgt * thick / 2) * SS)], fill=0, width=max(2, int(hgt * 0.012 * SS)))
+    ink = ink.filter(ImageFilter.GaussianBlur(SS * 0.8)).resize((W, H), Image.LANCZOS)
+    dark = Image.new("L", (W, H), 0)
+    dark.paste(ink, (4, 5))
+    im.paste((40, 6, 6, 255), (0, 0), Image.eval(dark.filter(ImageFilter.GaussianBlur(3)), lambda v: int(v * 0.55)))  # its shadow edge on the cover
+    im.paste((232, 78, 30, 255), (0, 0), ink)
+    d = ImageDraw.Draw(im)
 
 # the words
 x0 = bx + bw + round(W * 0.06)
@@ -84,7 +126,7 @@ for l_ in lines:
     d.text((x0, ty), l_, font=f, fill=INDIGO + (255,))
     ty += size * 1.08
 
-dest = Path("assets/gen/code/slide_47.png")
+dest = Path(f"assets/gen/code/{NAME}.png")
 dest.parent.mkdir(parents=True, exist_ok=True)
 a_ = np.asarray(im, np.float32)
 a_[..., :3] = 255 + (a_[..., :3] - 255) * a_[..., 3:] / 255  # each colour laid over white by its own cover: a half-covered pixel tints the cloth half as much
@@ -92,5 +134,5 @@ Image.fromarray(a_.astype(np.uint8), "RGBA").save(dest)
 Path("review/m4").mkdir(parents=True, exist_ok=True)
 check = Image.new("RGB", (W, H), (236, 226, 204))  # on a cloth-coloured ground, as the set shows it
 check.paste(im, (0, 0), im)
-check.save("review/m4/slide_47.jpg", quality=92)
+check.save(f"review/m4/{NAME}.jpg", quality=92)
 print(dest, im.size, "words:", lines, "| title:", SLEEVE["album"], f"at {title_px} px")
