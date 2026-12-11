@@ -2482,3 +2482,6 @@ accepted. How each was read is decisions 45.
   `review/m4/stringout.mp4`, `stringout.txt` (88 shots, 9,803 frames); for sending
   `ffmpeg -i review/m4/stringout_ids.mp4 -c:v libx264 -preset slow -b:v 480k -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k review/m4/stringout_ids_small.mp4`
   (26 MB). Four frames pulled from it show the new renders under their labels (`scratch/n4/so.jpg`).
+- **Sent to the human** (16:20): `review/m4/stringout_ids_small.mp4`, and the single moves
+  `review/m4/stair_s22_move.mp4`, `ext_s50_move.mp4`, `towertop_s47_move.mp4`, `library_s29_move.mp4`, with the
+  question of M4's approval asked again. M4 is not approved.
