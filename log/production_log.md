@@ -2146,3 +2146,15 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
   on the row by frame 58 and along it to frame 89; the four titles and their authors read. 30: the hire opens the
   book to its one heading against sharp shelves. 62: a slow zoom on the Author, nothing uncovered at the foot of
   the frame. Before and after: `review/m4/notes2/lod_s36_before_after.jpg`.
+
+## 84. 2026-12-11 — M4 notes: the stringout made again, plain and labelled (no GPU)
+
+- `.venv/bin/python -I scripts/stringout.py` → `review/m4/stringout.mp4`, `review/m4/stringout.txt`;
+  `.venv/bin/python -I scripts/stringout.py ids` → `review/m4/stringout_ids.mp4` (88 shots, 9,803 frames, 960×576:
+  shot, frame of the shot, edit time and source under the picture; human interventions 34). For sending:
+  `ffmpeg -i review/m4/stringout_ids.mp4 -c:v libx264 -preset slow -b:v 480k -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k review/m4/stringout_ids_small.mp4`
+  (26.1 MB). Logs `log/render_logs/stringout_v2.log`, `stringout_ids_v2.log`. The cuts they replace are in
+  `archive/m4/notes1_before/stringout/`.
+- Looked at: six frames across it (`review/m4/notes2/stringout_ids_samples.jpg`): shots 3, 7, 29, 40, 48 and 72 show
+  their new renders under the right labels.
+- `CLAUDE.md` and `docs/plan.md` carry the close keys' method and M4's state (waiting at its gate with the notes answered).

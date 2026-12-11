@@ -97,8 +97,11 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   `scripts/derim.py`; a card seen from close keeps its picture's own soft edge (`wc.CARD_COVER`). **Level of
   detail** (decisions 41; human interventions 35): where a close shot enlarges a wide painting behind sharp cards,
   render the painting bare from the close camera, have it repainted at that size (stage `notes2`) and project it
-  from there (`set_library.py key_view= paint= plate_name= sl= sw=`); cuts inside one key frame are `views=`
-  (stair) and a zoom and pan `path=` (library). The slide's picture is made by `scripts/slide.py`; the shouting
+  from there (`set_library.py key_view= paint= plate_name= sl= sw=`), after giving it the wide painting's broad
+  colour (`scripts/match_plate.py`, the clean plate with it); strokes as fine as the cap allows (decisions 42:
+  `sl=0.7` on the lectern's key; try one stroked frame per key); a `range=` strokes only what its own frames see;
+  a camera that stays where its key camera stood (a zoom) uncovers nothing and needs no clean plate. Cuts inside
+  one key frame are `views=` (stair) and a zoom and pan `path=` (library). The slide's picture is made by `scripts/slide.py`; the shouting
   Engineer's pumping fist by `scripts/pump.py`.
   **Close-ups** (decisions 35; `blender/set_book.py`): the camera stands on the key camera's own line of sight to
   what it looks at (`along()`), never to one side of it or lower; words from code lie on a bare sheet, never on or
