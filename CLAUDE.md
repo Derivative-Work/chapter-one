@@ -54,7 +54,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   One git commit per logged step. A contact sheet for every render goes to `review/<shot>.jpg`; for every set, its
   repainted key frames and one move per key frame go to `review/m4/` (decisions 25: a projected set can't be orbited).
   A cut sent to the human for notes names each shot under the picture: shot ID, frame within the shot, edit time
-  (`scripts/stringout.py ids`; human interventions 34).
+  (`scripts/stringout.py ids`; human interventions 34). One shot's move for review: `scripts/review_move.sh <set> <shot> <tag>`.
 - **Seeds:** every random process, in Blender and in Remotion, reads its seed from `config/seeds.json`; main 1108.
 - **Shot IDs** (1–84, 78a–78c, and the insert 77a for the take's coda) never change: inserts take a letter suffix,
   removals retire their ID. Types: W the painted world (58), O outside objects rendered plainly (6), K code in
@@ -72,7 +72,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   Check every repaint against its render for drift before use, and split its paint by object with
   `world_common.layers` (decisions 27; human interventions 28): look at each key frame's `_fit.png` and its printed
   shares before rendering a move, so no object carries its neighbour's colours (sky on a roof); look at its `_front.png` close up too (decisions 30:
-  the split blurs the edges of a many-coloured object unless called with `inside=False`). Fit geometry to the
+  the split blurs the edges of a many-coloured object unless called with `inside=False`; openwork, such as an
+  arcade, is named in `sure=` so its solid parts are not taken for the background: decisions 41). Fit geometry to the
   picked picture, never to the words of its prompt (the cover's roof has six sides, its prompt said eight: human
   interventions 29): overlay the build on the picture's own lines (hips, edges, courses) and count before repainting,
   and refit the build to the picked repaint before projecting it (decisions 28: `scripts/fit_roof.py`,
@@ -93,7 +94,11 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   own body, its own arms turned about the shoulder, over legs repainted from a collage drawn in that pose
   (`scripts/walk_collage.py`, `scripts/m4_walk.sh`; gaits `stride` and, for the stair, `climb`); asked in words or
   with a pose guide, the image model repaints the take's own pose. A cut-out's paper rim comes off with
-  `scripts/derim.py`. The slide's picture is made by `scripts/slide.py`; the shouting
+  `scripts/derim.py`; a card seen from close keeps its picture's own soft edge (`wc.CARD_COVER`). **Level of
+  detail** (decisions 41; human interventions 35): where a close shot enlarges a wide painting behind sharp cards,
+  render the painting bare from the close camera, have it repainted at that size (stage `notes2`) and project it
+  from there (`set_library.py key_view= paint= plate_name= sl= sw=`); cuts inside one key frame are `views=`
+  (stair) and a zoom and pan `path=` (library). The slide's picture is made by `scripts/slide.py`; the shouting
   Engineer's pumping fist by `scripts/pump.py`.
   **Close-ups** (decisions 35; `blender/set_book.py`): the camera stands on the key camera's own line of sight to
   what it looks at (`along()`), never to one side of it or lower; words from code lie on a bare sheet, never on or
