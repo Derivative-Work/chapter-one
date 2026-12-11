@@ -2451,3 +2451,34 @@ accepted. How each was read is decisions 45.
   brushed round it; 52 frame 77 (12.9): the box clear of the wall and whole in the picture with `push=0.07`
   (0.12 put its foot on the picture's edge at the end of the move); 47 frame 113 (12.4): one pass of the strike;
   29 frames 20 and 40 (17.0, 18.0); 22 frame 30 (12.3).
+
+## 92. 2026-12-11 — M4, third notes: every noted shot rendered again; the stringout (GPU: Blender, 49 min)
+
+- `bash scratch/n4/queue_run.sh s22 s47 s52 s50 s26 s29a s29b s29join s35 s64 s76 s77 >
+  log/render_logs/m4_notes4r.out` (15:28–16:17; the jobs are in `scratch/n4/renders.sh`, one Blender at a time
+  under `scripts/capped.sh 20` or `22`; each shot's frames before this run moved to
+  `archive/m4/notes3_before/<set>/`; memory every 2 s in `log/render_logs/m4_notes4r_mem.log`: lowest available
+  RAM 15.4 GB, peak swap 3.3 GB, peak VRAM 10.0 GB; another project's four CPU jobs ran beside it, no GPU). Every
+  job ended with exit 0 and its full count of frames. Frames `renders/m4/<set>/s<shot>_NNNN.png`, logs
+  `log/render_logs/<set>_s<shot>.log`, sheets and moves `review/m4/<name>_move.jpg`, `.mp4`. Peak memory of each:
+  - stair: 22 (95 frames, 17.1 GB; `gait=climbx angles=1`);
+  - tower top: 47 (128, 17.0; `slide_seq=assets/gen/code/slide_47seq`), 52 (77, 17.4; `fig_h=1.1 fig_x=-0.7
+    fig_y=-0.2 push=0.07`);
+  - exterior: 50 (153, 18.8; the shadows of production log 91);
+  - library: 26 (72, 17.7; `page=assets/gen/code/page_chapter_one.png`), 29 in two parts (frames 1 to 25, 17.3;
+    26 to 89 on the row's own key painting, 18.6), put together by `scripts/join_phases.py renders/m4/library s29
+    s29a:1-25 s29b:26-89` (no overlap: a cut);
+  - book: 35 (38, 19.5), 64 (52, 19.3), 76 (65, 18.5), 77 (103, 20.1), all with the page 3 degrees open from
+    the start.
+- **Looked at**, every sheet: all sound. 22: each climber comes in at three-quarters, shows its back while it
+  walks away and ends in profile as the stair takes it round; the view changes about three times per climber
+  (`scratch/n4/s22_run.jpg`, every second frame of 20 to 54). 47: the slide is unstruck to frame 107 and struck
+  twice by 122. 52: the box stands on the floor clear of the parapet from first frame to last. 50: every figure
+  has its shadow from first frame to last. 26: the heading on the right-hand page. 29: the cut falls at
+  frame 26; the four titles pass in the close view. 35, 64, 76, 77: nothing comes through the hand; 76's last
+  frame and 77's first are one picture, and 77's last and 77a's first (`scratch/n4/joins.jpg`).
+- **The stringout:** the one before kept in `archive/m4/notes3_before/review/`; `.venv/bin/python -I
+  scripts/stringout.py ids` → `review/m4/stringout_ids.mp4` and `.venv/bin/python -I scripts/stringout.py` →
+  `review/m4/stringout.mp4`, `stringout.txt` (88 shots, 9,803 frames); for sending
+  `ffmpeg -i review/m4/stringout_ids.mp4 -c:v libx264 -preset slow -b:v 480k -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k review/m4/stringout_ids_small.mp4`
+  (26 MB). Four frames pulled from it show the new renders under their labels (`scratch/n4/so.jpg`).

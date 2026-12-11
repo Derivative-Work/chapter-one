@@ -1,0 +1,26 @@
+stair_s22 exit 0 capped.sh: peak RSS 17133 MB 15:32:23
+stair_s22: 95 frames at song 84.167 s
+towertop_s47 exit 0 capped.sh: peak RSS 16980 MB 15:36:14
+towertop_s47: 128 frames at song 179.083 s
+towertop_s52 exit 0 capped.sh: peak RSS 17448 MB 15:40:21
+towertop_s52: 77 frames at song 203.208 s
+ext_s50 exit 0 capped.sh: peak RSS 18828 MB 15:49:48
+ext_s50: 153 frames at song 193.625 s
+library_s26 exit 0 capped.sh: peak RSS 17663 MB 15:54:08
+library_s26: 72 frames at song 100.167 s
+library_s29a exit 0 capped.sh: peak RSS 17311 MB 15:56:25
+library_s29b exit 0 capped.sh: peak RSS 18568 MB 16:00:56
+joined 1 to 89 as renders/m4/library/s29_NNNN.png
+library_s29: 89 frames at song 108.75 s
+s29join 0
+book_s35 exit 0 capped.sh: peak RSS 19530 MB 16:03:56
+book_s35: 38 frames at song 128.542 s
+book_s64 exit 0 capped.sh: peak RSS 19333 MB 16:08:19
+book_s64: 52 frames at song 259.25 s
+book_s76 exit 0 capped.sh: peak RSS 18539 MB 16:12:07
+book_s76: 65 frames at song 308.125 s
+book_s77 exit 0 capped.sh: peak RSS 20079 MB 16:17:16
+book_s77: 103 frames at song 310.833 s
+renders done 16:17:16
+lowest available RAM 15387 MB; peak swap 3309 MB; peak VRAM 9961 MB
+/dev/vda2      1007G  934G   30G  97% /
