@@ -2002,3 +2002,35 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
     treads' edges on the first painting's own lines (`review/m4/notes2/repaint_treads_fit.jpg`); 1109 has a white
     paper rim along two edges. To be tried on the set (its `_fit.png`, one stroked frame) before shot 7 is rendered.
 - Picks in `config/picks.json`.
+
+## 79. 2026-12-10 — M4 notes: the book shots rendered again (35, 40, 64, 76, 77, 77a); the new key paintings tried bare (GPU: 35 min of Cycles renders)
+
+- `scratch/notes_batch.sh s40 s35 s64 s76 s77 s77a` (21:58–22:33, beside Sugar Push's CPU jobs: human
+  interventions 36); base
+  `scripts/capped.sh 22 blender -b --python blender/set_book.py -- anim res=960x540 spp=24 bake=1 paint=assets/gen/stills/repaint_book/repaint_book_s1109.png page=assets/gen/code/page_chapter_one.png`:
+  - 40: `tag=s40 shot=40 n=39 arm=fig_founder_arm_long hand_w=1.6 arm_anchor=0.175,0.5 grip=0.36 back=assets/gen/code/book_album_back.png` (peak RSS 15,561 MB)
+  - 35: `tag=s35 shot=35 n=38` (19,246 MB) · 64: `tag=s64 shot=64 n=52` (19,434 MB) · 76: `tag=s76 shot=76 n=65`
+    (18,464 MB) · 77: `tag=s77 shot=77 n=103` (19,730 MB)
+  - 77a: `tag=s77a shot=77a n=356 page2=assets/gen/code/page_chapter_two.png` (19,819 MB)
+  → `renders/m4/book/s<shot>_NNNN.png`, `review/m4/book_s<shot>_move.mp4`, `.jpg` (`scripts/review_move.sh`). The
+  frames and moves they replace are in `archive/m4/notes1_before/`.
+- Looked at, every sheet: 40, the Founder's arm reaches across, the hand takes the board's edge and carries it
+  over, and lies on the shut book's back board (leather, gilt rules) from the slam on; 35, 64, 77 and 77a, the
+  Author's right hand comes from the right and lifts the leaf from under its edge; 76, the same right hand rests on
+  the page; 77a, the page turns and the tower's underdrawing comes as before.
+- **The new key paintings tried bare** (`strokes=0`, cap 8, each about a minute; logs `log/render_logs/tk36.log`,
+  `tk62.log`, `tk29b.log`, `t7t.log`):
+  - Close key on shot 36: `… set_library.py -- still res=960x540 spp=24 strokes=0 tag=tk36 n=172 shot=36 … key_view=0.05,-1.85,1.66,0.12,0.1,1.56,32 plate_name=repaint_library_close_plate cover=1 paint=…repaint_library_close_s1109.png frames=1,172`:
+    paint fit 0.00 % of the background's paint on the lectern, 0.55 % of the lectern's on the background
+    (`assets/gen/cutouts/repaint_library_close_plate_fit.png`, `_front.png`); wall and bookcase sharp behind the
+    crystal (`review/m4/notes2/bare_close_key_s36.jpg`). Without a clean plate the wall behind the lectern is a
+    soft patch: the clean plate is made from the picked take (stage `notes3`).
+  - Shot 62 on its key: fit 0.00 % / 6.17 %; sharp behind the Author, but the wall's foot behind the book shows
+    as a soft band along the foot of the last frames: a clean plate is made for it too
+    (`repaint_library_s62_clean`, stage `notes3`).
+  - Shot 29's close phase on the row key: fit 0.00 % / 1.22 %; titles and authors read; the key covers the view
+    from frame 53 (before it the frame's edges pass the painting's), so the phases now join over frames 53–57
+    (`review/m4/notes2/bare_s62_s29b.jpg`).
+  - The stair on the treads repaint (`paint=…repaint_stair_s7_treads_s1108.png`, frames 1, 40, 76): fit 2.49 % /
+    0.35 %; the worn treads stay on their steps through the climb (`review/m4/notes2/bare_s7_treads.jpg`).
+    Shots 7 and 22 both take it.
