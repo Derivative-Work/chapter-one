@@ -1948,3 +1948,11 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
   the slide and the stair's head.
 - Run beside another project's CPU jobs (about 5 GB, no VRAM), as the light jobs they are (under the 8 GB cap);
   everything heavier waits for the machine.
+
+## 76. 2026-12-10 — M4 notes: shot 72, the rain of pamphlets (GPU: 4 min of Cycles renders)
+
+- `scripts/capped.sh 8 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16 tag=s72 n=89 extra=books`
+  (peak RSS 7,770 MB) → `renders/m4/exterior/s72_0001…0089.png`; `scripts/review_move.sh exterior 72 s72 ext_s72` →
+  `review/m4/ext_s72_move.mp4`, `.jpg`. The frames and move it replaces are in `archive/m4/notes1_before/`.
+- Looked at (the sheet): what falls are thin open leaflets, a cover with a few bare leaves, turning as they drift;
+  none reads as a bound book. The set is as it was.
