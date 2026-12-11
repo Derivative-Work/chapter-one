@@ -395,3 +395,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   noticed. Keep going as far as you can for now; I'll let you know if I identify issues as I find them".
 - **Done:** see production log 60 on.
 - **Why:** M4.
+
+## 34. 2026-12-10 — "make a version that includes some form of identifier"
+
+- **What:** Sent the stringout (every shot in order with the edit's sound), the human wrote: "it's hard for me to
+  communicate where changes need to be made -- make a version that includes some form of identifier so I can tell
+  you exactly which shots need what work".
+- **Done:** `scripts/stringout.py ids` → `review/m4/stringout_ids.mp4`: a strip under the picture with the shot, the
+  frame within the shot, the edit time and the render it comes from (production log 71). Review cuts carry it from
+  now on.
+- **Why:** M4's gate: notes that name a shot and a frame.

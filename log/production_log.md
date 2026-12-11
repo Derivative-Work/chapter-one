@@ -1808,3 +1808,15 @@ Three faults the human named after production log 50's moves; the reasons and th
   renders are whole.
 - For sending (the upload limit is 30 MiB): `ffmpeg -i review/m4/stringout.mp4 -c:v libx264 -preset slow -b:v 480k -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k review/m4/stringout_small.mp4`
   (24.7 MiB).
+
+## 71. 2026-12-10 — M4: the stringout with each shot named under the picture (no GPU)
+
+- Asked for by the human (human interventions 34). `.venv/bin/python -I scripts/stringout.py ids` →
+  `review/m4/stringout_ids.mp4` (9,803 frames, 960×576: the picture untouched at 960×540 and a 36 px strip under it,
+  96 MiB). The strip reads `SHOT <id>   frame <n> of <frames>   <m>m<ss>s   <source>`: the shot's ID from
+  `timing/map.json`, the frame within the shot counted from 1, the edit time, and the review move the picture comes
+  from (`ext_s34 from frame 398` for shot 4; `slate` for the K shots and the capture). Words from code
+  (`drawtext`, Courier Prime), on the strip only.
+- For sending: `ffmpeg -i review/m4/stringout_ids.mp4 -c:v libx264 -preset slow -b:v 480k -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k review/m4/stringout_ids_small.mp4`
+  (24.9 MiB). Looked at: frames at 30 s, 96 s, 300 s and 350 s (shots 4, 22, 74 and 78b), each with its strip, legible
+  in the small copy.

@@ -53,6 +53,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   verbatim in `log/prompts/`; auditor outputs verbatim in `log/audits/`. Nothing is deleted: rejects go to `archive/`.
   One git commit per logged step. A contact sheet for every render goes to `review/<shot>.jpg`; for every set, its
   repainted key frames and one move per key frame go to `review/m4/` (decisions 25: a projected set can't be orbited).
+  A cut sent to the human for notes names each shot under the picture: shot ID, frame within the shot, edit time
+  (`scripts/stringout.py ids`; human interventions 34).
 - **Seeds:** every random process, in Blender and in Remotion, reads its seed from `config/seeds.json`; main 1108.
 - **Shot IDs** (1–84, 78a–78c, and the insert 77a for the take's coda) never change: inserts take a letter suffix,
   removals retire their ID. Types: W the painted world (58), O outside objects rendered plainly (6), K code in
