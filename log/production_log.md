@@ -2343,3 +2343,5 @@ with its check sheet; the sets that use them are tried and rendered in the entri
   (26 MB).
 - `scripts/fit_capitals.py`: its usage line said `fit_arcade.py` runs it; it does not, and the line now says to
   run it afterwards.
+- **Sent to the human** for M4's gate: `review/m4/stringout_ids_small.mp4`, `split_trial_a.mp4`, `split_trial_b.mp4`,
+  `s72_looks.jpg`, `ext_s72stapled_move.mp4`, `ext_s72spiral_move.mp4`, `synth_compare.jpg`.
