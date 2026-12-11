@@ -99,8 +99,22 @@ for ln in lines(d, SLEEVE["album"], f, W - 120):
 d.polygon([(W / 2, y + 30), (W / 2 + 14, y + 44), (W / 2, y + 58), (W / 2 - 14, y + 44)], fill=GILT)
 own = mottle(own, 0.12).convert("RGBA")
 own.save("assets/gen/code/book_album.png")
-sheet_ = Image.new("RGB", ((W + 20) * 6 + 20, H + 40), (40, 30, 90))
-for i, im in enumerate(made + [page, own]):
+# its back board (shot 40: the book slammed shut lies face down): the same leather and rules without a word, at the
+# lectern book's own proportions (blender/set_book.py BOARD: 0.41 across, 0.471 up); the same seen mirrored
+BW, BH = 600, 690
+bk = Image.new("RGB", (BW, BH), (84, 18, 16))
+d = ImageDraw.Draw(bk)
+d.rectangle((22, 22, BW - 22, BH - 22), outline=GILT, width=4)
+d.rectangle((34, 34, BW - 34, BH - 34), outline=GILT, width=2)
+d.rectangle((92, 92, BW - 92, BH - 92), outline=GILT, width=2)
+for cx, cy in ((63, 63), (BW - 63, 63), (63, BH - 63), (BW - 63, BH - 63)):  # a small lozenge in each corner, a larger one in the middle
+    d.polygon([(cx, cy - 12), (cx + 12, cy), (cx, cy + 12), (cx - 12, cy)], fill=GILT)
+d.polygon([(BW / 2, BH / 2 - 44), (BW / 2 + 30, BH / 2), (BW / 2, BH / 2 + 44), (BW / 2 - 30, BH / 2)], outline=GILT, width=3)
+d.polygon([(BW / 2, BH / 2 - 20), (BW / 2 + 14, BH / 2), (BW / 2, BH / 2 + 20), (BW / 2 - 14, BH / 2)], fill=GILT)
+bk = mottle(bk, 0.12).convert("RGBA")
+bk.save("assets/gen/code/book_album_back.png")
+sheet_ = Image.new("RGB", ((W + 20) * 7 + 20, H + 40), (40, 30, 90))
+for i, im in enumerate(made + [page, own, bk.resize((W, H), Image.LANCZOS)]):
     sheet_.paste(im, (20 + i * (W + 20), 20))
 sheet_.resize((sheet_.size[0] // 2, sheet_.size[1] // 2), Image.LANCZOS).save("review/m4/books.jpg", quality=90)
 print(len(made), "covers and the page")

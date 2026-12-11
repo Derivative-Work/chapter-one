@@ -403,6 +403,13 @@ if SHOT == "40":  # the Founder's hand slams the book shut: the read side swings
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project()
     bpy.ops.object.mode_set(mode="OBJECT")
+    if KV.get("back"):  # the book's own back board, code-made (scripts/covers.py): leather and gilt rules, no words; it reads the same mirrored
+        back.data.materials.clear()
+        back.data.materials.append(wc.image_mat("board_back", wc.load(ROOT / KV["back"]), emit=1.0))
+        c0, uvl = P(-BOARD[0] / 2, BY, 0), back.data.uv_layers.active.data
+        for lp in back.data.loops:  # the picture across the board, edge to edge (the mesh is built in world axes)
+            d_ = back.data.vertices[lp.vertex_index].co - c0
+            uvl[lp.index].uv = (0.5 + d_.dot(EX) / BOARD[0], 0.5 + d_.dot(EY) / BL)
     e, q0 = hinge("hinge_left", [left, back, top_l], 0.0)
     SLAM = int(KV.get("slam", 11))  # the frame the cover lands on: the shout's second word ("spoilers!", timing/map.json)
     for f in range(1, N + 1):

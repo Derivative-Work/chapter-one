@@ -1956,3 +1956,23 @@ human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The st
   `review/m4/ext_s72_move.mp4`, `.jpg`. The frames and move it replaces are in `archive/m4/notes1_before/`.
 - Looked at (the sheet): what falls are thin open leaflets, a cover with a few bare leaves, turning as they drift;
   none reads as a bound book. The set is as it was.
+
+## 77. 2026-12-10 — M4 notes: shot 40, the shut book's back board; the queue for the library's close shots (no GPU work but one bare test)
+
+- **The back board** (the level of detail, human interventions 35): shut, the lectern's book lay face down as a flat
+  dark-red slab under a sharply painted hand. `scripts/covers.py` now also makes
+  `assets/gen/code/book_album_back.png` (600×690, the board's own proportions): the album's book's leather and gilt
+  rules, lozenges in the corners and the middle, no words (it is seen mirrored and reads the same); check sheet
+  `review/m4/books.jpg` (the sheet before: `archive/m4/covers_v2/`). `blender/set_book.py` `back=<picture>` lays it
+  on the board's outside, edge to edge.
+- Bare test: `scripts/capped.sh 8 blender -b --python blender/set_book.py -- still res=960x540 spp=24 strokes=0 paint=assets/gen/stills/repaint_book/repaint_book_s1109.png page=assets/gen/code/page_chapter_one.png shot=40 n=39 arm=fig_founder_arm_long hand_w=1.6 arm_anchor=0.175,0.5 grip=0.36 back=assets/gen/code/book_album_back.png frames=8,11,39 tag=t40b`
+  (peak RSS 1,374 MB) → `renders/m4/book/t40b_f00NN.png`, `review/m4/notes1/bare_s40_back.jpg`: the board comes over
+  with the hand on it and lies shut with its rules square to the lectern.
+- **Queues written** (git-ignored, `scratch/`): `notes_batch.sh` now has shots 73, 50 and 74 (the pull-back is made
+  again from the Overture's new frames); `notes_batch2.sh` the library: the close shots 10, 12, 14, 16, 23, 25, 27,
+  36, 39 on the close key painting, 30 and 62 on their own, 29's zoom and pan in two phases joined by
+  `scripts/join_phases.py`. `config/stills.json` stage `notes2` gains `repaint_library_close_clean` (the close key's
+  clean plate).
+- **Still waiting for the machine:** another project's jobs have run all evening; the stills batch `m4_notes2` starts
+  by itself when `scripts/wait_idle.sh` has seen ten quiet minutes, and the heavy renders (stair, book, Overture,
+  library) follow it. Only jobs under the 8 GB cap have been run beside them.
