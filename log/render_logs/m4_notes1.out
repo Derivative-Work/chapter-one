@@ -1,0 +1,17 @@
+=== 20:02:52 .venv/bin/python -I scripts/stills.py --stage notes1
+repaint_towertop_clean seed 1108: assets/gen/stills/repaint_towertop_clean/repaint_towertop_clean_s1108.png (76.1 s)
+repaint_towertop_clean seed 1109: assets/gen/stills/repaint_towertop_clean/repaint_towertop_clean_s1109.png (67.2 s)
+prop_box_open seed 1108: assets/gen/stills/prop_box_open/prop_box_open_s1108.png (90.4 s)
+prop_box_open seed 1109: assets/gen/stills/prop_box_open/prop_box_open_s1109.png (87.2 s)
+prop_box_open seed 1110: assets/gen/stills/prop_box_open/prop_box_open_s1110.png (87.2 s)
+prop_box_open seed 1111: assets/gen/stills/prop_box_open/prop_box_open_s1111.png (87.3 s)
+fig_founder_reach seed 1108: assets/gen/stills/fig_founder_reach/fig_founder_reach_s1108.png (106.2 s)
+fig_founder_reach seed 1109: assets/gen/stills/fig_founder_reach/fig_founder_reach_s1109.png (106.4 s)
+fig_founder_reach seed 1110: assets/gen/stills/fig_founder_reach/fig_founder_reach_s1110.png (105.3 s)
+fig_founder_reach seed 1111: assets/gen/stills/fig_founder_reach/fig_founder_reach_s1111.png (104.1 s)
+fig_founder_arm seed 1108: assets/gen/stills/fig_founder_arm/fig_founder_arm_s1108.png (96.1 s)
+fig_founder_arm seed 1109: assets/gen/stills/fig_founder_arm/fig_founder_arm_s1109.png (93.1 s)
+fig_founder_arm seed 1110: assets/gen/stills/fig_founder_arm/fig_founder_arm_s1110.png (107.6 s)
+fig_founder_arm seed 1111: assets/gen/stills/fig_founder_arm/fig_founder_arm_s1111.png (109.9 s)
+Memory: lowest available 25.5 GB, peak swap 2.5 GB, peak VRAM 30.8 GB
+After stop: 32433 MB available

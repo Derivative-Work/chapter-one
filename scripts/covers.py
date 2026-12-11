@@ -60,17 +60,17 @@ for n, b in enumerate(SLEEVE["books_29"]):
     if sheet:  # one sheet folded once, seen from its front: bare paper, its fold at the left, the other half showing a finger's width behind
         d.rectangle((0, 0, 10, H), fill=(196, 180, 144))
         d.rectangle((W - 14, 6, W, H), fill=(214, 200, 164))
-        x0, x1, f1, f2 = 60, W - 60, bold(78), plain(40)
+        x0, x1, f1, f2 = 60, W - 60, bold(78), plain(54)  # the author larger than at first: read in a close pan (human interventions 35)
     else:
         d.rectangle((26, 26, W - 26, H - 26), outline=col, width=5)
         d.rectangle((40, 40, W - 40, H - 40), outline=col, width=2)
-        x0, x1, f1, f2 = 60, W - 60, bold(78), plain(40)
+        x0, x1, f1, f2 = 60, W - 60, bold(78), plain(54)  # the author larger than at first: read in a close pan (human interventions 35)
     y = H * 0.2
     for ln in lines(d, b["title"], f1, x1 - x0):
         centred(d, ln, f1, y, col, x0, x1)
         y += f1.size * 1.15
     d.line(((x0 + x1) / 2 - 50, y + 22, (x0 + x1) / 2 + 50, y + 22), fill=col, width=3)
-    centred(d, b["author"], f2, H * 0.78, col, x0, x1)
+    centred(d, b["author"], f2, H * 0.76, col, x0, x1)
     im = mottle(im, 0.06 if sheet else 0.12).convert("RGBA")
     im.save(f"assets/gen/code/book_{n}.png")
     made.append(im)

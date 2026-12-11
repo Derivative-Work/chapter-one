@@ -1833,3 +1833,96 @@ Three faults the human named after production log 50's moves; the reasons and th
   (`-ss 4.0 -t 4.0 -i remotion/public/gen/edit.wav`) → `review/m4/objects_s2_move.mp4`, sheet `review/m4/objects_s2_move.jpg`.
   The earlier frames and move are in `archive/m4/objects_s2_v2/`.
 - Looked at: the sheet and frames close up where the sleeves meet: each lies on the one before, none passes through.
+
+## 73. 2026-12-10 — M4 notes: the pictures the fixes need (GPU: 24 min of stills; the rest by code)
+
+- **Stills** (stage `notes1`; human interventions 35): `scripts/comfy_batch.sh m4_notes1 '.venv/bin/python -I scripts/stills.py --stage notes1' > log/render_logs/m4_notes1.out`
+  (20:02–20:25; lowest available RAM 25.5 GB, peak swap 2.5 GB, peak VRAM 30.8 GB; 32.4 GB available after the stop).
+  Fourteen takes, prompts in `log/prompts/stills/`, picks in `config/picks.json`:
+  - `repaint_towertop_clean` (2 takes; the tower top with the newel painted out, for the floor behind it): **1108**
+    picked; 1109 repaints the kerb's end and the steps as well.
+  - `prop_box_open` (4; shot 52's box, open): **1111** picked (four flaps, a dark inside, a blank tag); 1110 is as
+    good; 1109 has six sides; 1108 came out shut and is set aside in `archive/m4/notes1_rejected/`.
+  - `fig_founder_reach` (4; the Founder from the hips up reaching to the left, for shot 27): **1108** picked (the
+    open hand large and whole, five fingers; the face a black shadow in the hood, as on every Founder card); the
+    others are sound too.
+  - `fig_founder_arm` (4; a hand flat with its whole arm, for shot 40): **1108** picked; 1109 has six fingers and is
+    set aside in `archive/m4/notes1_rejected/`; 1110 and 1111 are sound.
+  No take has a face, a logo or any writing.
+- **Cut-outs**: `scripts/cutouts.py … prop_box_open 28 soft=1`, `… fig_founder_reach 28 soft=1`; the arm from a copy
+  of its take with 48 px of the ground added at the right (`scratch/notes/arm_padded.png`): its sleeve runs off the
+  picture's edge, and the cut-out took the sleeve's colour at the edge for the ground.
+- **Code-made pieces** (decisions 36), each with a check sheet:
+  - `scripts/box_open.py` → `assets/gen/cutouts/prop_box_open_front.png`, the open box's front wall alone (below its
+    own rim, row 430 of 788), to hang before the falling crystals; `review/m4/box_open.jpg`.
+  - `scripts/arm_long.py` → `assets/gen/cutouts/fig_founder_arm_long.png`, the arm with its plain sleeve drawn out to
+    2.5 times its length so it leaves the frame wherever the hand is; `review/m4/arm_long.jpg`. (Laid on again
+    mirrored, the brushwork met itself in a line: not used.)
+  - `scripts/slide.py`, `scripts/counter.py`: the slide's picture and the counter are ink on a clear ground (no
+    warm field of their own), the cover on the slide is larger and its title pale, 108 px, in the uncial →
+    `assets/gen/code/slide_47.png`, `counter_51/` (77 frames), `review/m4/slide_47.jpg`, `counter_51.jpg`; the
+    earlier ones in `archive/m4/slide_v1/`.
+  - `scripts/covers.py`: the authors' names larger (54 px, were 40) for shot 29's close pan →
+    `assets/gen/code/book_0…3.png`, `review/m4/books.jpg`; the earlier ones in `archive/m4/covers_v1/`.
+
+## 74. 2026-12-10 — M4 notes: what was wrong in each noted shot, the changes, and their bare tests (GPU: about 15 min of bare stills)
+
+Human interventions 35. Each change was tried as bare stills (`strokes=0`, `scripts/capped.sh 8`, one Blender at a
+time; `scratch/t1.sh`, `scratch/t2.sh`; peaks 1.4–4.0 GB); the sheets are in `review/m4/notes1/`, with the cut as the
+human saw it (`before_sheet0…3.jpg`, the middle frame of every W shot). The stroked renders follow (production log 75 on).
+
+- **3, the blurry spot left of the tower.** Not in the paintings: in how they were split (`wc.layers`). The
+  arcade is openwork, the sky shows between its posts, and the split took the painted arches at its left end for
+  misplaced sky and blurred them away, in the cover and in the second key painting. `wc.layers(sure=)`: nothing
+  painted inside the given outline is taken off the object; `set_exterior.py` gives it the arcade's band
+  (`sure=0` for the old split). `belfry_before_after.jpg`: frame 180 as it was and bare with the fix.
+- **4, the bells.** Not meant: only the third key painting had bells, so they came in with the dissolve at frames
+  370–400. Now two bell cards hang in the belfry from the first frame in all three phases
+  (`bell=prop_bell bell_swing=0`, as shot 73's but at rest) and the third phase is painted without its own
+  (`repaint_ext_c_nobell.png`). `bare_overture_a.jpg`, `bare_overture_bc.jpg`.
+- **7, the texture at the centre.** The column carried one smeared strip of projected paint: it now has its own
+  stone painting, laid round it and matched to the repaint's column colours (`set_stair.py`, `col=own`;
+  `assets/gen/cutouts/repaint_stair_column_own.png`). The treads are plain in the repaint: a retouch is queued
+  (`repaint_stair_s7_treads`, stage `notes2`). `bare_s7.jpg`.
+- **22, more angles.** `set_stair.py views=<first frame>:<camera and aim round the stair>,<lens>/…`: cuts on the
+  same key frame. Three: as before (frames 1–32), low on the boots (33–64), from above on the hoods (65–95):
+  `views=1:0,1.8,1.6,62,1.55,0.75,15/33:15,1.9,0.55,62,1.3,0.45,20/65:-5,1.9,2.5,55,1.3,1.15,24`. Two earlier tries
+  looked past what the key frame saw (a streaked corner, a blue slab) and were pulled in. Seen from a metre away the
+  cards' edges were in steps (the card's mesh was cut cell by cell at the outline): `wc.CARD_COVER`, the mesh covers
+  the picture and the picture's own soft alpha is the edge; on in `set_stair.py` and `set_book.py`, `cover=1` in
+  `set_library.py`. `bare_s22.jpg`.
+- **27, the hand attached to something.** The Founder from the hips up (`fig_founder_reach`), reaching in from the
+  right, the open hand behind the crystal; card and crystal rise together; the camera stands 0.25 m further right so
+  the hood is in the frame. `bare_s27.jpg`.
+- **29, the titles and authors.** `set_library.py path=<frame>:<camera>,<aim>,<lens>/…`: an eased move through
+  several framings with the lens changing evenly in its logarithm. The books land by frame 36; from frame 38 the
+  lens goes from 24 mm to 95–150 mm onto the left four hires' books and pans along them. `bare_s29.jpg` (at 150 mm
+  every title and author reads; the pan is being set to show three books at a time).
+- **35 (and 64, 77, 77a), a right hand from under the page.** `lying(flip=True)` mirrors the Author's hand into a
+  right hand; it slides in under the page's edge and the page rises over its fingers. In 76 it lies on the page.
+  `bare_s35.jpg`.
+- **"36", the hand closing the book.** Shot 36 is the crystal's windows; the book is shut in shot 40, and there the
+  hand came down beside the cover after it had closed. Taken as shot 40 (decisions 41). `set_book.py arm=`: the arm
+  lies across the open book, the hand on the read side's far edge; it goes over with the board, at the board's own
+  angle, sliding toward the spine, and lands flat on the shut book on the slam (frame 11). `bare_s40.jpg`.
+- **47, the title; 47 and 51, the projection out of line with the screen.** The slide was a sheet with a warm
+  field of its own, and the field's rectangle did not sit on the painted cloth's. The sheet now shows ink only
+  (transparent where the picture is clear), so there is no rectangle; the title is pale on the dark cover and twice
+  the size; shot 47 pushes in further (`push=0.5`). `bare_s47.jpg`.
+- **48, the stairs' texture.** Two faults at the stair's head. The kerb was split off as a foreground object and
+  its hole spread a blur over the wall under it: it stays with the room. And the newel was built wider and taller
+  than it is painted, and its pale top was taken for the lit floor and blurred: the newel is refitted to the
+  painting (`newel_fit.jpg`: the key camera's rings over the repaint; a drum 0.42 m in radius under a flat top of
+  0.48 m at 0.45 m) and split with `inside=False`; the floor behind it comes from the clean plate. All six
+  tower-top shots (47, 48, 49, 51, 52, 54) share this and are to be rendered again.
+- **52, the box.** The open box in two cards: the whole box behind the crystals, its front wall before them; each
+  crystal leaves the belt's end, drops into the box and is gone behind the wall. `bare_s52.jpg`.
+- **72, pamphlets.** `set_exterior.py extra=books`: each falling book is now a few bare leaves fanned from a
+  spine inside a thin cover, open to 14–95°, falling slower and drifting more. `bare_s72.jpg`.
+- **The level of detail.** Greatest where a close shot blows up the library's wide painting behind sharp cards:
+  shots 10, 12, 14, 16, 23, 25, 27, 30, 36, 39, 62 and shot 29's new close pan. For these the set gets a second key
+  painting from a close camera (`set_library.py key_view=`, strokes scaled with `sl=`, `sw=`): the wide painting on
+  the set, rendered bare from the close camera (`renders/m4/library/kclose_f0001.png`, `krow_`, `k30_`, `k62_`), is
+  the reference for a repaint at that size (stage `notes2`: `repaint_library_close`, `_row`, `_s30`, `_s62`).
+- **Waiting.** The second batch of stills could not start: another project is running jobs on this machine
+  (`scripts/comfy_batch.sh` refused; its `LIGHT_RENDER_OK=1` was not used). `scripts/wait_idle.sh` is watching.

@@ -318,3 +318,17 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | bin_sleeve_6 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_6/bin_sleeve_6_s1108.png` | 31.1 | 2026-12-10T15:04:17-05:00 |
 | bin_sleeve_7 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_7/bin_sleeve_7_s1108.png` | 32.1 | 2026-12-10T15:04:49-05:00 |
 | bin_sleeve_8 | 1108 | 1024×1024 | `assets/gen/stills/bin_sleeve_8/bin_sleeve_8_s1108.png` | 35.2 | 2026-12-10T15:05:24-05:00 |
+| repaint_towertop_clean (refs: assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png) | 1108 | 1536×864 | `assets/gen/stills/repaint_towertop_clean/repaint_towertop_clean_s1108.png` | 76.1 | 2026-12-10T20:04:09-05:00 |
+| repaint_towertop_clean (refs: assets/gen/stills/repaint_towertop/repaint_towertop_s1108.png) | 1109 | 1536×864 | `assets/gen/stills/repaint_towertop_clean/repaint_towertop_clean_s1109.png` | 67.2 | 2026-12-10T20:05:16-05:00 |
+| prop_box_open (refs: concept_cover, assets/gen/stills/prop_box/prop_box_s1108.png) | 1108 | 1024×1024 | `assets/gen/stills/prop_box_open/prop_box_open_s1108.png` | 90.4 | 2026-12-10T20:06:46-05:00 |
+| prop_box_open (refs: concept_cover, assets/gen/stills/prop_box/prop_box_s1108.png) | 1109 | 1024×1024 | `assets/gen/stills/prop_box_open/prop_box_open_s1109.png` | 87.2 | 2026-12-10T20:08:13-05:00 |
+| prop_box_open (refs: concept_cover, assets/gen/stills/prop_box/prop_box_s1108.png) | 1110 | 1024×1024 | `assets/gen/stills/prop_box_open/prop_box_open_s1110.png` | 87.2 | 2026-12-10T20:09:41-05:00 |
+| prop_box_open (refs: concept_cover, assets/gen/stills/prop_box/prop_box_s1108.png) | 1111 | 1024×1024 | `assets/gen/stills/prop_box_open/prop_box_open_s1111.png` | 87.3 | 2026-12-10T20:11:08-05:00 |
+| fig_founder_reach (refs: concept_cover, assets/gen/stills/fig_founder/fig_founder_s1109.png) | 1108 | 1536×1024 | `assets/gen/stills/fig_founder_reach/fig_founder_reach_s1108.png` | 106.2 | 2026-12-10T20:12:54-05:00 |
+| fig_founder_reach (refs: concept_cover, assets/gen/stills/fig_founder/fig_founder_s1109.png) | 1109 | 1536×1024 | `assets/gen/stills/fig_founder_reach/fig_founder_reach_s1109.png` | 106.4 | 2026-12-10T20:14:40-05:00 |
+| fig_founder_reach (refs: concept_cover, assets/gen/stills/fig_founder/fig_founder_s1109.png) | 1110 | 1536×1024 | `assets/gen/stills/fig_founder_reach/fig_founder_reach_s1110.png` | 105.3 | 2026-12-10T20:16:26-05:00 |
+| fig_founder_reach (refs: concept_cover, assets/gen/stills/fig_founder/fig_founder_s1109.png) | 1111 | 1536×1024 | `assets/gen/stills/fig_founder_reach/fig_founder_reach_s1111.png` | 104.1 | 2026-12-10T20:18:10-05:00 |
+| fig_founder_arm (refs: concept_cover, assets/gen/stills/fig_founder_hand/fig_founder_hand_v2_s1110.png) | 1108 | 1536×768 | `assets/gen/stills/fig_founder_arm/fig_founder_arm_s1108.png` | 96.1 | 2026-12-10T20:19:46-05:00 |
+| fig_founder_arm (refs: concept_cover, assets/gen/stills/fig_founder_hand/fig_founder_hand_v2_s1110.png) | 1109 | 1536×768 | `assets/gen/stills/fig_founder_arm/fig_founder_arm_s1109.png` | 93.1 | 2026-12-10T20:21:19-05:00 |
+| fig_founder_arm (refs: concept_cover, assets/gen/stills/fig_founder_hand/fig_founder_hand_v2_s1110.png) | 1110 | 1536×768 | `assets/gen/stills/fig_founder_arm/fig_founder_arm_s1110.png` | 107.6 | 2026-12-10T20:23:07-05:00 |
+| fig_founder_arm (refs: concept_cover, assets/gen/stills/fig_founder_hand/fig_founder_hand_v2_s1110.png) | 1111 | 1536×768 | `assets/gen/stills/fig_founder_arm/fig_founder_arm_s1111.png` | 109.9 | 2026-12-10T20:24:57-05:00 |

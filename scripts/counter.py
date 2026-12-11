@@ -2,7 +2,8 @@
 brushed line that climbs with it: one picture for each frame of the shot, made by code (no painted text). The number
 runs from config/sleeve.json's `counter_51.from` to its `to`, multiplying evenly, and holds at the top for the last
 frames; it has no label: the brief names none, and no word is invented for it.
-The set lays these over the painted cloth as it does the slide (blender/set_towertop.py slide_seq=).
+The set lays these over the painted cloth as it does the slide (blender/set_towertop.py slide_seq=): ink alone on a
+clear ground, the cloth is the field (scripts/slide.py; human interventions 35).
 Usage: .venv/bin/python -I scripts/counter.py [frames=77]
   -> assets/gen/code/counter_51/counter_0001.png ..., review/m4/counter_51.jpg
 """
@@ -22,18 +23,15 @@ FIT = json.load(open("config/towertop_fit.json"))["slide"]
 W = 1600
 H = round(W * FIT["h"] / FIT["w"])
 serif = lambda px: ImageFont.truetype("remotion/public/fonts/OldStandard-Bold.ttf", px)
-INDIGO, RED = (38, 34, 84), (132, 30, 22)
+INDIGO, RED = (30, 26, 70, 255), (132, 30, 22, 255)
 HOLD = 10  # frames the number stands at the top
 
-yy, xx = np.mgrid[:H, :W]
-r = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2))
-fall = np.clip(1 - 0.34 * r ** 2.2, 0, 1)[..., None]
-FIELD = Image.fromarray((np.array([252, 238, 204]) * fall + np.array([150, 104, 52]) * (1 - fall)).astype(np.uint8))
-X0, X1, Y0, Y1 = W * 0.1, W * 0.9, H * 0.86, H * 0.5  # the line's box: it starts low at the left and ends high at the right
+FIELD = Image.new("RGBA", (W, H), (255, 255, 255, 0))
+X0, X1, Y0, Y1 = W * 0.12, W * 0.88, H * 0.84, H * 0.5  # the line's box: it starts low at the left and ends high at the right
 curve = lambda u: (math.exp(3.4 * u) - 1) / (math.exp(3.4) - 1)
 size = 250
 d0 = ImageDraw.Draw(FIELD)
-while d0.textlength(f"{C['to']:,}", font=serif(size)) > W * 0.84:
+while d0.textlength(f"{C['to']:,}", font=serif(size)) > W * 0.78:
     size -= 6
 FONT = serif(size)
 out = Path("assets/gen/code/counter_51")
@@ -52,10 +50,14 @@ for f in range(1, N + 1):
         rad = 9 - 3.5 * u + 1.5 * math.sin(u * 40)
         d.ellipse((x - rad, y - rad, x + rad, y + rad), fill=RED)
     text = f"{value:,}"
-    d.text(((W - d.textlength(text, font=FONT)) / 2, H * 0.1), text, font=FONT, fill=INDIGO)
-    im.save(out / f"counter_{f:04d}.png")
+    d.text(((W - d.textlength(text, font=FONT)) / 2, H * 0.12), text, font=FONT, fill=INDIGO)
+    a_ = np.asarray(im, np.float32)
+    a_[..., :3] = 255 + (a_[..., :3] - 255) * a_[..., 3:] / 255  # each colour laid over white by its own cover: a half-covered pixel tints the cloth half as much
+    Image.fromarray(a_.astype(np.uint8), "RGBA").save(out / f"counter_{f:04d}.png")
     if f in (1, N // 3, 2 * N // 3, N):
-        picked.append(im.resize((W // 2, H // 2), Image.LANCZOS))
+        on_cloth = Image.new("RGB", (W, H), (236, 226, 204))
+        on_cloth.paste(im, (0, 0), im)
+        picked.append(on_cloth.resize((W // 2, H // 2), Image.LANCZOS))
 sheet = Image.new("RGB", (W * 2, H // 2))
 for i, im in enumerate(picked):
     sheet.paste(im, (i * W // 2, 0))

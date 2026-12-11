@@ -77,6 +77,10 @@
   "prop_scaffold": "prop_scaffold_s1109",
   "prop_crane": "prop_crane_s1110",
   "prop_conveyor": "prop_conveyor_s1108",
-  "prop_box": "prop_box_s1108"
+  "prop_box": "prop_box_s1108",
+  "repaint_towertop_clean": "repaint_towertop_clean_s1108",
+  "prop_box_open": "prop_box_open_s1111",
+  "fig_founder_reach": "fig_founder_reach_s1108",
+  "fig_founder_arm": "fig_founder_arm_s1108"
  }
 }
