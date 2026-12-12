@@ -625,3 +625,25 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   large files (audio, generated assets, renders, the edit, the human's recording of the Suno page) are not in git.
   Nothing else was changed on GitHub. Later commits are pushed only when the human asks.
 - **Why:** the human's instruction.
+
+## 52. 2026-12-12 — Notes on the third animatic (human, in chat)
+
+- **What:** the human looked at `review/m5/animatic_ids_small.mp4` (production log 102) and wrote, verbatim:
+  "* 2, 3, 74, 75: put "AI-generated satire directed by Derivative Work" in the sticker at the top right wherever
+  it appears (it may need to be slightly larger to accommodate the text)
+  * 37: the dragon needs repainting so it doesn't look CG either
+  * 40: same for the book's cover
+  * 44 and similar: see about smoothing/3D painting the edges of the tower's roof
+  * 49: artifacts from missing sky texture being stretched in the bottom right
+  * 57: pixel jumping on text is pronounced here; likely need subpixel layout throughout (as previously fixed in
+  other projects using text layers like this)
+  * 60: add more takes of the drawing here (including different angles of the probe) so they're not all the same
+  * 63: hold this for a bit longer, it can eat into 64 a bit
+  * 71 and similar: the flowing gold still looks CG -- something about the texture lacking detail and harshness of
+  the edge between the flow and the rest of the scene
+  * page turn audio: see about turning the bells into a sampler instrument, then play notes that make sense in the
+  chords surrounding it
+  * List the other audio you still need from me so I can record it -- off the top of my head it's: book slam, LP
+  browse, stamping, paper rustle"
+- **Done:** see production log 103 on, and decisions 50.
+- **Why:** M5's gate. M5 is not approved.
