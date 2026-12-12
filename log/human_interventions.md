@@ -584,3 +584,20 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   browser's own bars (another tab's title, the profile's initial) and the player's bar (the line under the title,
   where an account's name stands) are cropped off, as the brief asks for the account's name.
 - **Why:** the one thing in the video the agent cannot make (brief: "a real capture, never a recreated interface").
+
+## 48. 2026-12-12 — Notes on the second animatic (human, in chat)
+
+- **What:** the human looked at `review/m5/animatic_ids_small.mp4` (production log 98) and wrote, verbatim:
+  "* 46: put the "SCALA" on the wall instead so it actually reads left to right -- try to see if there's a way to
+  show it on the inner wall so it's also going up. It might help to make it so that the outer wall is only visible
+  from the inside or remove it entirely for this shot only
+  * 49, 54: still seeing part of the staircase drawn onto the floor
+  * 50: the tower needs the shadow too
+  * 56-57: smooth the transition
+  * 61: see about animating the gears (might need to use the video model?)
+  * 73: the bells' mounting bars should not be moving with the bells
+  * 79: the tone arm is still clipping into the record
+  * cut 84 entirely; that's more for the video description
+  * add the "Derivative Work" screen at the end with socials like the others in the series"
+- **Done:** see production log 99 on, and decisions 49.
+- **Why:** M5's gate. M5 is not approved.
