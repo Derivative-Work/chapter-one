@@ -37,8 +37,10 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   without his walk-back.
 - **Audio:** the take is `audio/song/chapter-one-suno.wav` (329.96 s; the brief planned 420 s), with its 12 Suno
   Studio stems. **The master** is `audio/mix/chapter-one-premix-m6f10k-nofallback.wav`: the take with its own
-  tubular bells (three notes of the run before "Chapter One.": A, G and the ringing D, from the percussion stem) added as the chime
-  at two spots, each note on a pulse (`scripts/premix.py`), then
+  tubular bells added as the chime at two spots, each note on a pulse: three bells of the percussion stem are a
+  sampler (`config/edl.json bell_sampler`), and each spot plays notes that sit in the chords round it (C, A, G at
+  shot 34; D, B, G at 64; `scripts/premix.py` prints how each note fits; decisions 50; to hear old and new:
+  `scripts/chime_audition.py`), then
   post-filtered with music-deslop M6f 10k without the fallback (`scripts/postfilter.sh`; run music-deslop in place,
   never modify it). Any change to the music is made before the post-filter. `timing/failure_map.json` lists the seven
   passages where the fallback would step in. The music is the whole take, uncut and never stretched: **edit time =
@@ -81,7 +83,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   `scripts/fit_arcade.py` with `fit_capitals.py`, `scripts/fit_heap.py`; a fit that reads a colour takes its dark
   end too, as the night is near black at an arch's head (production log 87); a clean plate that paints the background differently is left out).
   Behind an object, each surface carries on with its own paint (`world_common.own_plate`, `rows_fill`), never one
-  fill for all; what a mirror or a glass floor shows is built behind it (decisions 29; human interventions 30). An object the camera leaves behind or a shot hides gets a wider hole in
+  fill for all (below an opening the key camera never looked down through, its sky goes on with its own grain into one
+  haze: `rows_fill(haze=True)`, production log 104); what a mirror or a glass floor shows is built behind it (decisions 29; human interventions 30). An object the camera leaves behind or a shot hides gets a wider hole in
   the paint behind it (`layers(wide=)`, `grow_fg=`), and anything added to a projected set hangs nearer than the
   set's unseen backs, which carry the wrong paint without showing it (decisions 39). Whatever is added to a stroked
   set and is not paint (a backing plane, a catch-all under the land) is seen by the camera only: anything that stands
@@ -129,7 +132,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   **Outside objects** (decisions 37; `blender/set_objects.py`): the LP bin, the turntable and the gatefold are
   rendered plainly in Eevee, without paint or strokes; their printed faces are code-made (`scripts/sleeve_art.py`,
   `record_art.py`, `gatefold_art.py`); the record's grooves are the master itself, wound at 33⅓ rpm
-  (`scripts/record_grooves.py`: the relief and the sheen; human interventions 44).
+  (`scripts/record_grooves.py`; human interventions 44) as a stereo cut: a V whose spindle-side wall is moved by the
+  left channel and whose edge-side wall by the right, a relief map and a map of the two walls, each lit by the side
+  it faces (decisions 51; human interventions 53).
   **A fault in a picked repaint** is mended in the picture by code where the mend is exact, not by asking the image
   model again (decisions 48): a round room's surface takes its own paint from the point that mirrors it
   (`scripts/room_even.py`, the tower top; `set_towertop.py floor_mask=` gives it the masks and the camera), and its
@@ -140,7 +145,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   (`set_stair.py out=1`, a key frame of its own): the chant's word goes up the column, a letter over each step, read
   left to right (`letters=46`, `scripts/chant_letters.py`; decisions 49). A cut-out with a part that moves and a part
   that stays is split by code (`scripts/bell_parts.py`: the bell under its beam). The tower throws its own shadow
-  by the same sun (`set_exterior.py tower_shadow=`). The deck's arm turns in `XYZ` order (pitch about its own axis).
+  by the same sun (`set_exterior.py tower_shadow=`). The deck's arm turns in `XYZ` order (pitch about its own axis); its cradle has a low lip on the record's side, and the set prints the lifted arm's clearance over it and refuses to render without it.
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **The edit** (M5 on; decisions 47): `remotion/src/Edit.tsx` puts every shot at its frames from `timing/map.json`. W and O
   shots are their rendered moves, staged by `scripts/m5_stage.py` (`timing/m5_sources.json` says what each shows); a
@@ -149,7 +154,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   `… frames <composition> <frame,…> [name]` → `scratch/m5/`), then
   `scripts/m5_animatic.sh` renders `review/m5/animatic_ids.mp4` (each shot named under the picture, for notes) and
   `animatic.mp4`. Remotion's bundles are copies of `remotion/public`: the scripts clear theirs, and none may be left
-  in `/tmp`, which is memory here (production log 102). Two looks can be on screen at once, so each `Look` carries its own filter ids.
+  in `/tmp`, which is memory here (production log 102). A layer that is moved or scaled slowly goes through
+  `config.ts smooth()` (a hair of perspective), or Chrome snaps its type to whole pixels and it jumps (production log 103).
+  The sticker's words are `config/sleeve.json sticker.lines`, on the sleeve and in the look. Two looks can be on screen at once, so each `Look` carries its own filter ids.
   The sung line lies on a pad of paper at the foot of the frame, its page turning and bending for the next line
   (`components/Captions.tsx`, `config/look.json captions`; off in the shots that carry their own words). The margins
   (55–61, 63) set the lines as the book's text beside ink drawings from the image model, drawn on in pen order
