@@ -12,7 +12,11 @@ if pgrep -f 'ComfyUI/[m]ain.py' > /dev/null || pgrep -f 'python blender/[s]et_' 
 mkdir -p review/m5
 .venv/bin/python -I scripts/m5_stage.py
 T0=$(date +%s)
-npx remotion render EditIds review/m5/animatic_ids.mp4 --scale=0.5 --crf=17 --concurrency="$C" --log=error
+# Remotion's bundle (a copy of remotion/public) and its frames go to the disk, not to /tmp, which is memory here, and are
+# cleared afterwards (production log 99: 14 GB of old bundles had filled /tmp)
+mkdir -p scratch/tmp
+TMPDIR="$PWD/scratch/tmp" npx remotion render EditIds review/m5/animatic_ids.mp4 --scale=0.5 --crf=17 --concurrency="$C" --log=error
+rm -rf scratch/tmp/remotion-* scratch/tmp/react-motion-* 2>/dev/null || true
 echo "rendered in $(( $(date +%s) - T0 )) s at concurrency $C"
 N=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 review/m5/animatic_ids.mp4 | tr -d ,)
 WANT=$(.venv/bin/python -I -c "import json; print(json.load(open('timing/map.json'))['frames'])")

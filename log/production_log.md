@@ -2851,3 +2851,37 @@ One Blender at a time under `scripts/capped.sh`, never beside ComfyUI; each chan
   271 MiB on the GPU), so the override was not used. Two starts before it were refused by the batch script
   ("A render is running"): its check for a Remotion render matched the words of the shell command that started
   it, not a render; started from a script file it ran.
+
+## 102. 2026-12-12 — M5, the second animatic's notes: the animatic rendered a third time (CPU: Remotion, 32 min)
+
+- **/tmp was full.** A check-still run failed with "Disk quota exceeded": `/tmp` is a 20 GB memory disk here and
+  held 28 `remotion-webpack-bundle-*` folders, 14 GB, every one a copy of this project's `remotion/public` left
+  behind by this project's own still and animatic runs since 2026-12-09 (each holds this project's
+  `gen/look_plate.png`; no Remotion job was running). They were temporary build copies, not project files, and
+  were removed (`scratch/n6/disk2.txt`: 28 removed, none kept); swap in use fell from 14.5 GB to 2.7 GB. So it does
+  not happen again: `scripts/m5_stills.mjs` and `m2_stills.mjs` remove their bundle when done, and
+  `scripts/m5_animatic.sh` gives Remotion a temporary folder on the disk (`scratch/tmp`) and clears it after.
+- **Staged:** `.venv/bin/python -I scripts/m5_stage.py` → 65 W and O shots (the eleven rendered again among them).
+- **Check stills:** `node scripts/m5_stills.mjs` → `review/m5/stills/` (107 stills; the stale still of shot 84 to
+  `archive/m5/notes2_before/stills/`, with the second animatic's stills), sheets `review/m5/shots_a.jpg`,
+  `shots_b.jpg`, `checks.jpg` (`scripts/frames_sheet.py`); and twelve frames inside the changed shots
+  (`node scripts/m5_stills.mjs frames EditIds 4462,4785,4929,5340,6174,6344,6971,8119,8171,8529,9371,9430 n6b` →
+  `scratch/m5/n6b.jpg`): 46 with the word up the column, 49 and 54 without the stair on the floor, 50 with the
+  tower's shadow, the mill grinding in 61 and leaving in 63, 73's bells under still bars, the arm over the record
+  in 78 and 79, the series' card, black at the last frame.
+- **The render:** `scripts/m5_animatic.sh 6 > log/render_logs/m5_animatic3.log` (07:28 to 08:00; 1,900 s for 9,431
+  frames at concurrency 6; lowest available RAM 23.6 GB, peak swap 8.1 GB, in
+  `log/render_logs/m5_animatic3_mem.log`; no GPU; nothing else ran on the machine) →
+  - `review/m5/animatic_ids.mp4` (960×576, 6:33.0, 143 MB): each shot named under the picture;
+  - `review/m5/animatic.mp4` (960×540, 116 MB);
+  - `review/m5/animatic_ids_small.mp4` (19.2 MB): the copy that can be sent;
+  - `review/m5/animatic.jpg`: 48 frames across the edit.
+  The second animatic and its sheets are in `archive/m5/notes2_before/` (`animatic/`, `stills/`).
+- **Looked at:** twelve frames pulled from the file (`scratch/m5/an3.jpg`: shots 46, 49, 50, 54, 57's first
+  frame, 61, 63, 73, 78, 79, 83's last frames, 85): each is the frame the edit should show, and the strip names it.
+  Video 392.96 s (9,431 frames), sound 392.96 s. `/tmp` holds no bundle afterwards.
+- **Pushed (human interventions 51):** `main` to `Derivative-Work/chapter-one` on GitHub through production log
+  101, at the human's word; this entry's commit is local.
+- **Not in it:** the human's better non-musical sounds (the placeholders of decisions 6 stand).
+- **Sent to the human (08:1x):** `review/m5/animatic_ids_small.mp4`, with what each note became, the correction
+  about the arm, and the question of M5's gate.

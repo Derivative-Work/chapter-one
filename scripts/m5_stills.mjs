@@ -53,4 +53,6 @@ for (const j of jobs) {
   console.log(`${j.name}.png  ${j.comp} frame ${j.frame}`);
 }
 console.log(`${n} stills in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+// the bundle is a copy of remotion/public in /tmp (in memory): 28 of them, 14 GB, were left there before this line (production log 99)
+if (path.basename(serveUrl).startsWith('remotion-webpack-bundle-')) fs.rmSync(serveUrl, {recursive: true, force: true});
 if (process.argv[2] !== 'frames') fs.writeFileSync(path.join(out, 'stills.json'), JSON.stringify(jobs, null, 1));

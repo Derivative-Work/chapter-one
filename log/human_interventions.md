@@ -614,3 +614,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   to visibly grind the world too, not just turn the gears"
 - **Done:** see production log 99 on.
 - **Why:** M5's gate. M5 is not approved.
+
+## 51. 2026-12-12 — The repository on GitHub (human, in chat, while the notes of 48 were being worked on)
+
+- **What:** the human made the repository `Derivative-Work/chapter-one` on GitHub, gave the agent access, and wrote,
+  verbatim: "I also made https://github.com/Derivative-Work/chapter-one and gave you access -- for now, just push
+  what you have"
+- **Done:** the remote `origin` added and `main` pushed (through commit `aa6da0c`, production log 101). The
+  repository was empty and is private. Checked first: no secrets file and no key or token in the tracked files; the
+  large files (audio, generated assets, renders, the edit, the human's recording of the Suno page) are not in git.
+  Nothing else was changed on GitHub. Later commits are pushed only when the human asks.
+- **Why:** the human's instruction.
