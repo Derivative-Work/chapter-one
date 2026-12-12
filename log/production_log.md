@@ -3116,3 +3116,20 @@ ruled gilt lines). Now the image model paints each flat-on in its set's hand (pr
   single coins at its foot. 37: the coil is the room's blue-violet with rust-rimmed scales, no head, coils only.
   40: the board reads as the same hand as the open book. **Not judged by the agent:** whether they still read as
   CG in motion is the human's call at the gate.
+
+## 109. 2026-12-12 — M5 notes 3: the animatic rendered a fourth time (CPU: Remotion 27 min)
+
+- **Check stills of the edit first:** `SCALE=1 node scripts/m5_stills.mjs frames EditIds
+  150,2770,3570,4000,4240,4760,6820,8300,8400 n8` → `scratch/m5/n8_….png`, sheet `scratch/n7/edit_check.jpg`:
+  2, 28, 37, 40, 44, 49, 71, 78a and 78b show what production logs 103 to 108 made.
+- **The animatic as it was** moved to `archive/m5/notes3_before/animatic/` (`animatic.mp4`, `animatic_ids.mp4`,
+  `animatic_ids_small.mp4`, `animatic.jpg`).
+- **Rendered:** `scripts/m5_animatic.sh 6` (11:07 to 11:35; rendered in 1,642 s at concurrency 6; Sugar Push's
+  Blender ran beside it, no Blender or ComfyUI of this project; log `log/render_logs/m5_animatic.log`) →
+  `review/m5/animatic_ids.mp4` (143.6 MB, each shot named under the picture), `animatic.mp4` (116.0 MB),
+  `animatic_ids_small.mp4` (19.3 MB, the copy that can be sent), `animatic.jpg`; 392.96 s, the edit's frame count
+  checked by the script. No bundle left in `/tmp` or `scratch/tmp`.
+- **Looked at, from the file:** twelve frames (6, 115.5, 148.8, 166.7, 176.6, 198.3, 230, 247, 266.5, 284.3, 345.9
+  and 350 s; `scratch/n7/animatic_check.jpg`): each carries its shot's strip and the changed picture.
+- **Sent to the human:** `review/m5/animatic_ids_small.mp4` and `review/m5/chimes.mp3` (the chime at 34 and 64,
+  old and new: production log 103). The agent cannot hear either.

@@ -1,8 +1,5 @@
-s64.mp4  52 frames of book_s64_move.mp4, held to 64
-s76.mp4  65 frames of book_s76_move.mp4, held to 77
-s77.mp4  103 frames of book_s77_move.mp4, held to 115
-s77a.mp4  356 frames of book_s77a_move.mp4, held to 368
-64 shots staged in remotion/public/gen/shots
+plates/s42_last.png  frame 50 of ext_s42_move.mp4
+65 shots staged in remotion/public/gen/shots
 -------------
 Version mismatch:
 Extra packages with wrong versions:
@@ -21,8 +18,9 @@ To resolve:
 - Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
 -------------
 
-rendered in 1992 s at concurrency 6
--rw-rw-r-- 1 antiai-aiclub antiai-aiclub    591913 Dec 11 23:00 review/m5/animatic.jpg
--rw-rw-r-- 1 antiai-aiclub antiai-aiclub 111865503 Dec 11 23:00 review/m5/animatic.mp4
--rw-rw-r-- 1 antiai-aiclub antiai-aiclub 137591284 Dec 11 22:59 review/m5/animatic_ids.mp4
--rw-rw-r-- 1 antiai-aiclub antiai-aiclub  18996839 Dec 11 23:00 review/m5/animatic_ids_small.mp4
+rendered in 1642 s at concurrency 6
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub    635808 Dec 12 11:35 review/m5/animatic.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 116023397 Dec 12 11:35 review/m5/animatic.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 143636767 Dec 12 11:34 review/m5/animatic_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  19341781 Dec 12 11:35 review/m5/animatic_ids_small.mp4
+exit 0
