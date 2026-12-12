@@ -9,15 +9,15 @@ the arm lifts on frame 37
   S.world.use_nodes = True
 Info: Saved as "objects_shot79.blend"
 built: 67 objects, 0 brushstroke layers
-00:02.531  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0001.png'
+00:02.596  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0001.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0001.png
-00:02.675  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0030.png'
+00:02.744  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0030.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0030.png
-00:02.819  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0045.png'
+00:02.889  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0045.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0045.png
-00:02.961  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0072.png'
+00:03.041  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0072.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0072.png
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
 
 Blender quit
-capped.sh: peak RSS 1323 MB
+capped.sh: peak RSS 1371 MB

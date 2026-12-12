@@ -4,18 +4,28 @@
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
 relief land {'0': 9472, '1': 33190, '2': 13641, '3': 72613, 'skirt': 1366} hit 51 %
 paint fit ext_key0_land_plate: background paint on the object 5.89 % of it, object paint on the background 4.80 %; the object covers 31.1 % of the picture
-00:16.442  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fg_seen faces 2775 area 3.1 flow 691
+Warning: Tool cannot be set with an empty space
+tower_seen faces 10906 area 456.5 flow 386
+Warning: Tool cannot be set with an empty space
+land_0_seen faces 9472 area 2.7 flow 149
+Warning: Tool cannot be set with an empty space
+land_1_seen faces 33190 area 899.2 flow 378
+Warning: Tool cannot be set with an empty space
+land_2_seen faces 13641 area 3696.2 flow 351
+Warning: Tool cannot be set with an empty space
+land_3_seen faces 72613 area 69469.5 flow 1231
+01:01.413  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
 SUN frame 1: the horizon under the sun is at -0.726 of the picture's width, 0.432 of its height from the top
 SUN frame 153: the horizon under the sun is at -0.726 of the picture's width, 0.432 of its height from the top
+TOWER SHADOW: 40.7 m long from the foot, toward (0.77, -0.64)
 Info: Saved as "exterior_paint.blend"
-built: 134 objects, 0 brushstroke layers
+built: 156 objects, 6 brushstroke layers
+strokes frozen into meshes
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:19.050  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/u50_f0001.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/u50_f0001.png
-00:20.106  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/u50_f0080.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/u50_f0080.png
-00:21.161  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/u50_f0153.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/u50_f0153.png
+01:13.149  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/k50_f0090.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/exterior/k50_f0090.png
 
 Blender quit
-capped.sh: peak RSS 1792 MB
+capped.sh: peak RSS 14304 MB

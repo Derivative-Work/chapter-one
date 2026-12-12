@@ -2751,3 +2751,46 @@ Human interventions 48 to 50; how each note was read is decisions 49.
 - **Shot 46's letters for the column:** `scripts/chant_letters.py` also writes `letter_<i>_wall.png`: the same
   gilt letters with a soft shade under each (gold on honey-coloured stone read weakly without it); sheet
   `review/m5/chant_letters.jpg` (both sets; the earlier files in `archive/m5/notes2_before/chant/`).
+
+## 100. 2026-12-12 — M5, the second animatic's notes: the sets mended and seven shots rendered again (GPU: Blender, 45 min)
+
+One Blender at a time under `scripts/capped.sh`, never beside ComfyUI; each change tried on bare frames
+(`scratch/n5/tests.sh`, `scratch/n6/run.sh`, `tests1.sh`), then on one stroked frame, then the move
+(`ARCH=archive/m5/notes2_before bash scratch/n5/renders.sh <jobs>`: the frames replaced go to
+`archive/m5/notes2_before/<set>/` first, with the old review moves).
+
+- **49, 54 (and 47, 48, 51, 52), "still seeing part of the staircase drawn onto the floor … also behind the
+  stairwell (by the projection screen)":** the leftovers were the kerb's and the newel's own paint, projected
+  through them onto the floor and the parapet they hide from the key camera, and the clean plate's widened wedge at
+  the kerb's end. `blender/set_towertop.py` (`ground=1`, the default): the floor and the parapet are now one object
+  of their own, apart from the rest of the room, with a plate of their own (`ground_paint`): wherever the key
+  camera did not see the floor or the parapet itself, the point takes the paint of the point that mirrors it
+  across the room's middle line, read through the key camera, and where that one is hidden too it is filled from
+  the same surface around it. Printed: `GROUND floor/parapet: … % hidden; … % filled from around it`; check
+  pictures `<plate>_ground.png`, `_ground_from.png`. Two earlier tries (mirroring across the well's own plane;
+  mirroring within a band of the low wall) left pale blocks and were dropped; `scripts/room_even.py` is unchanged.
+  Bare frames 1, 60, 110, 154 of shot 49 and stroked frame 120 (peak RSS 14,953 MB): boards behind the kerb, beside
+  its end and behind the well by the screen, nothing of the stair on them.
+  Renders `s47 s48 s49 s51 s52 s54` (06:28 to 06:49; peak RSS 18,416, 18,235, 19,003, 18,119, 18,628, 17,902 MB;
+  echo `log/render_logs/m5_notes2_tt.out`) → `renders/m4/towertop/s<shot>_####.png`,
+  `review/m4/towertop_s<shot>_move.mp4`, `.jpg`. Looked at 49 and 54: clean.
+- **50, "the tower needs the shadow too":** `blender/set_exterior.py` (`tower_shadow=1`): the tower's outline
+  (foot, shaft, loft, eaves, roof, from the fitted `RF`) laid along the ground away from the one sun by the same
+  rule as the figures' shadows (a height's shadow is `SH_LEN` times as long), softer and paler toward its far
+  end, draped over the land as a sheet that darkens the paint behind it and is seen by the camera only
+  (`wc.tint_sheet`). Printed: `TOWER SHADOW: 40.7 m long from the foot, toward (0.77, -0.64)`. Bare frames 1, 90,
+  153 and a difference picture against the old render (`scratch/n6/z_50cmp.jpg`: only the band right of the foot
+  changed); stroked frame 90 (peak 14,304 MB). Render `s50` (peak 18,687 MB) → `review/m4/ext_s50_move.mp4`.
+- **73, the bells:** `set_exterior.py`: where `<bell>_parts.json` exists the swinging card is the bell alone,
+  turning about the pivot under the beam, and the beam with its straps is a card of its own that stays (0.03 m
+  nearer the eye). Bare frames 1, 20, 40, 60 (`scratch/n6/z_73.jpg`: the bars do not move, the bells swing under
+  them); stroked frame 20 (peak 13,988 MB). Render `s73` (peak 17,769 MB) → `review/m4/ext_s73_move.mp4`.
+- **79 (and 78), "the tone arm is still clipping into the record":** the arm was sinking into the record where the
+  earlier fix was meant to lift it: its rotation order (`ZYX`) pitched it about the world's axis after the yaw, so
+  off the rest position a lift became a roll and a dip. `blender/set_objects.py`: `arm.rotation_mode = "XYZ"` (the
+  pitch about the arm's own axis, then the yaw). Bare frames of 78 (1, 9, 60, 120) and 79 (1, 30, 45, 72), looked at
+  enlarged (`scratch/n6/z_arm.jpg`, `z_79end.jpg`): the cartridge rides above the record with its needle on it,
+  lifts clear, swings out and lies in its cradle outside the platter. Renders `s78 s79` (peak 1,375 and 1,379 MB)
+  → `review/m4/objects_s78_move.mp4`, `objects_s79_move.mp4`.
+- Echoes: `log/render_logs/m5_notes2_tt.out`, `m5_notes2_tests1.out`, `m5_notes2_tests2.out`, `m5_notes2_r2.out`;
+  per-job logs `log/render_logs/<set>_s<shot>.log`.

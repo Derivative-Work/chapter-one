@@ -9,9 +9,15 @@ the needle is down on frame 9, 60.0 mm from the spindle, and in the closed ring 
   S.world.use_nodes = True
 Info: Saved as "objects_shot78.blend"
 built: 67 objects, 0 brushstroke layers
-00:02.526  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0060.png'
+00:02.495  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0001.png
+00:02.644  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0009.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0009.png
+00:02.798  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0060.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0060.png
+00:02.948  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0120.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u78_f0120.png
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
 
 Blender quit
-capped.sh: peak RSS 1321 MB
+capped.sh: peak RSS 1346 MB

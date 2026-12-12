@@ -1,0 +1,9 @@
+objects_s78 exit 0 capped.sh: peak RSS 1375 MB 06:58:21
+objects_s78: 120 frames at song 329.958 s
+objects_s79 exit 0 capped.sh: peak RSS 1379 MB 06:58:33
+objects_s79: 72 frames at song None s
+ext_s50 exit 0 capped.sh: peak RSS 18687 MB 07:03:58
+ext_s50: 153 frames at song 193.625 s
+ext_s73 exit 0 capped.sh: peak RSS 17769 MB 07:08:09
+ext_s73: 115 frames at song 281.208 s
+renders done 07:08:09

@@ -202,7 +202,14 @@ if KV.get("floor_mask"):
     para_ = [o for o in parts if o.name == "parapet"][0]
     fm = wc.key_mask([floor_], PM, K, 1317, 741, hiders=[o for o in parts if o.name not in ("floor", "sky")])
     pm_ = wc.key_mask([para_], PM, K, 1317, 741, hiders=[o for o in parts if o.name not in ("parapet", "sky")])
-    wc._save(np.stack([fm, pm_, fm * 0], -1), ROOT / KV["floor_mask"])  # red the floor, green the parapet
+    # blue: the floor as it would be seen with the newel away (human interventions 48: what the newel hides is
+    # uncovered when the camera goes in over it)
+    fb = wc.key_mask([floor_], PM, K, 1317, 741, hiders=[o for o in parts if o.name not in ("floor", "sky", "newel")])
+    wc._save(np.stack([fm, pm_, fb], -1), ROOT / KV["floor_mask"])  # red the floor, green the parapet
+    if KV.get("parts_mask"):  # a check picture: each part of the well as the key camera would see it with the newel away
+        for nm_ in KV["parts_mask"].split(","):
+            o_ = [o for o in parts if o.name == nm_]
+            wc._save(np.stack([wc.key_mask(o_, PM, K, 1317, 741, hiders=[o for o in parts if o.name not in (nm_, "sky", "newel")])] * 3, -1), ROOT / f"scratch/n6/part_{nm_}.png")
     json.dump(dict(pm=[list(r) for r in PM], k=K, well=WELL, r_kerb=R_STAIR + KERB_W, r_in=R_IN, r_out=R_OUT, z_sill=Z_SILL, pool=list(POOL)), open(str(ROOT / KV["floor_mask"]) + ".json", "w"))
     sys.exit(0)
 
@@ -232,20 +239,74 @@ paint = wc.load(ROOT / PAINT)
 # behind it spread a blur over the wall under its foot (human interventions 35).
 FRONT = [o for o in parts if o.name in (("newel",) if KV.get("front", "newel") == "newel" else ("newel", "kerb", "kerb_end"))]
 sky = [o for o in parts if o.name == "sky"][0]
-REST = [o for o in parts if o not in FRONT and o is not sky]  # sorted before joining: joining removes the objects joined
+# The floor and the parapet take a picture of their own (human interventions 48, 49: "still seeing part of the
+# staircase drawn onto the floor", "it's also behind the stairwell (by the projection screen)"). From the key camera
+# the kerb hides the boards behind the well and the parapet's foot there, and the newel the boards behind it; projected
+# straight through, the kerb's and the newel's paint lay on them, and shots 49 and 54 go in far enough to uncover it.
+# Each surface carries on with its own paint behind what hides it (decisions 29): what the key camera sees of the
+# floor and of the parapet is kept; a hidden point takes the paint of the point that mirrors it across the round
+# room's middle (x = 0) where that one is in plain sight, and otherwise a fill from the same surface around it.
+floor_, para_ = [o for o in parts if o.name == "floor"][0], [o for o in parts if o.name == "parapet"][0]
+GROUND = KV.get("ground", "1") == "1"
+if GROUND:
+    gh, gw = paint.size[1] // 2, paint.size[0] // 2
+    others = [o for o in parts if o not in (floor_, para_) and o is not sky]
+    g_first = {"floor": wc.key_mask([floor_], PM, K, gw, gh, hiders=[para_]), "parapet": wc.key_mask([para_], PM, K, gw, gh, hiders=[floor_])}
+    g_open = wc.key_mask([floor_, para_], PM, K, gw, gh, hiders=others)  # where nothing stands in front of them
+REST = [o for o in parts if o not in FRONT and o is not sky and not (GROUND and o in (floor_, para_))]  # sorted before joining: joining removes the objects joined
 front = wc.joined("front", FRONT, cuts=1)
 room = wc.joined("room", REST, cuts=0)
+ground = wc.joined("ground", [floor_, para_], cuts=0) if GROUND else None
+
+
+def ground_paint(img, path):
+    A = wc.pixels(img)[..., :3].copy()
+    hh, ww = A.shape[:2]
+    full = lambda a: np.pad(np.repeat(np.repeat(a, 2, 0), 2, 1), [(0, hh - gh * 2), (0, ww - gw * 2)], mode="edge") > 0.5
+    R3, C = np.array(PM.to_3x3()), np.array(PM.translation)
+    asp = ww / hh
+    u, v = (np.arange(ww) + 0.5) / ww, 1 - (np.arange(hh) + 0.5) / hh
+    d = np.stack(np.broadcast_arrays(((u - 0.5) / K)[None, :], ((v - 0.5) / (K * asp))[:, None], -1.0), -1) @ R3.T  # each pixel's ray
+    with np.errstate(divide="ignore", invalid="ignore"):
+        tf = -C[2] / d[..., 2]
+        a_, b_, c_ = d[..., 0] ** 2 + d[..., 1] ** 2, 2 * (C[0] * d[..., 0] + C[1] * d[..., 1]), C[0] ** 2 + C[1] ** 2 - R_IN ** 2
+        tw = (-b_ + np.sqrt(np.maximum(b_ * b_ - 4 * a_ * c_, 0))) / (2 * a_)  # the parapet's inner face, from inside it
+        ts = (Z_SILL - C[2]) / d[..., 2]  # the sill's top
+    out, show = A.copy(), A * 0.5
+    for nm, t in (("floor", tf), ("parapet", np.where(C[2] + tw * d[..., 2] <= Z_SILL, tw, ts))):
+        first = full(g_first[nm])
+        seen = first & full(g_open)
+        region = first & full(wc._dilate(g_first[nm] * (1 - g_open), 7))  # and a little past it: a painted edge is never just where the built one is
+        Q = (C + t[..., None] * d) * np.array([-1.0, 1.0, 1.0])  # the point that mirrors it
+        L = (Q - C) @ R3
+        with np.errstate(divide="ignore", invalid="ignore"):
+            sx = (0.5 + K * L[..., 0] / -L[..., 2]) * ww - 0.5
+            sy = (1 - (0.5 + K * asp * L[..., 1] / -L[..., 2])) * hh - 0.5
+        ok = region & np.isfinite(sx) & np.isfinite(sy) & (sx >= 0) & (sx <= ww - 1) & (sy >= 0) & (sy <= hh - 1)
+        ix, iy = np.clip(np.nan_to_num(sx), 0, ww - 1).round().astype(int), np.clip(np.nan_to_num(sy), 0, hh - 1).round().astype(int)
+        ok &= full(1 - wc._dilate(1 - g_first[nm] * g_open, 8))[iy, ix]  # the same surface there, in plain sight
+        got = np.where(ok[..., None], A[iy, ix], A)
+        known = ((seen & ~region) | ok).astype(np.float32)
+        fill = wc._push_pull(got * known[..., None], known)
+        w_ = wc._soft(region.astype(np.float32), 1, 1)[..., None]
+        out = out * (1 - w_) + np.where(ok[..., None], got, fill) * w_
+        show[region & ok], show[region & ~ok] = (0, 1, 0), (1, 0, 0)
+        print(f"GROUND {nm}: {100 * region.mean():.1f} % of the picture hidden; {100 * (region & ~ok).sum() / max(region.sum(), 1):.0f} % of that filled from around it", flush=True)
+    wc._save(show, str(path).replace(".png", "_from.png"))  # a check picture: green from the mirror, red filled
+    return wc._save(out, path)
+
+
 # three layers, each with its own colours (decisions 27): the newel and kerb, the room, the night beyond the arches
 CUT = ROOT / "assets/gen/cutouts"
 # inside=False: the newel's pale top is the colour of the lit floor beside it, and taken for floor it was blurred away
 front_paint, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [front], PM, K, CUT / f"{PN}_room_plate.png", seamless=True, inside=KV.get("front", "newel") != "newel")
-room_paint, sky_plate = wc.layers(CUT / f"{PN}_room_plate.png", None, [room], PM, K, CUT / f"{PN}_sky_plate.png")
+room_paint, sky_plate = wc.layers(CUT / f"{PN}_room_plate.png", None, [room, ground] if GROUND else [room], PM, K, CUT / f"{PN}_sky_plate.png")
 # The night beyond the arches: where the wall hid it, each opening's own sky carries on sideways (wc.rows_fill).
 sp = wc.pixels(plate)  # read from the room's picture: in the sky plate the filled gaps are as blue as the sky
 night = ((sp[..., 2] > 1.7 * sp[..., 0]) & (sp[..., 2] > 1.15 * sp[..., 1]) & (sp[..., 2] > 0.15) & (sp[..., 0] - sp[..., 1] < 0.03)).astype(np.float32)  # blue, not the violet of shadowed stone
 night = 1 - wc._dilate(1 - wc._dilate(night, 3), 3)  # the stars are part of it
 # and only where the built wall leaves the sky open: a column's shadowed side is as blue as the night
-wall = np.repeat(np.repeat(wc.key_mask([room, front], PM, K, sp.shape[1] // 2, sp.shape[0] // 2), 2, 0), 2, 1)[:sp.shape[0], :sp.shape[1]]
+wall = np.repeat(np.repeat(wc.key_mask([room, front] + ([ground] if GROUND else []), PM, K, sp.shape[1] // 2, sp.shape[0] // 2), 2, 0), 2, 1)[:sp.shape[0], :sp.shape[1]]
 sky_keep = (1 - wc._dilate(1 - night, 4)) * (1 - wc._dilate(wall, 5))
 wc._save(np.stack([sky_keep, wall, night], -1), CUT / f"{PN}_sky_keep.png")  # a check picture: red the sky kept, green the built wall, blue the painted night
 sky_plate = wc.rows_fill(sky_plate, sky_keep, CUT / f"{PN}_sky_plate.png")
@@ -253,6 +314,8 @@ wc.project_paint(sky, sky_plate, PM, K, cams, 0)
 ACROSS = paint.size[0]  # the strokes are sized in the key painting's own pixels: a finer painting takes finer strokes
 ROOM_STROKE = wc.px_stroke(4.5, K, ACROSS, 5.0 * SW_, 22.0 * SL_, q=Q)
 wc.project_paint(room, room_paint, PM, K, cams, *ROOM_STROKE, 90)
+if GROUND:
+    wc.project_paint(ground, ground_paint(room_paint, CUT / f"{PN}_ground.png"), PM, K, cams, *ROOM_STROKE, 92)
 wc.project_paint(front, front_paint, PM, K, cams, *wc.px_stroke(2.6, K, ACROSS, 4.0 * SW_, 18.0 * SL_, q=Q), 91, facing=True)
 if KV.get("slide") or KV.get("slide_seq"):
     # The slide's picture (scripts/slide.py: every word from code): a sheet just in front of the painted cloth. The

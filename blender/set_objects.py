@@ -455,7 +455,10 @@ if SHOT in ("78", "78a", "79"):
     arm = bpy.data.objects.new("arm", None)
     S.collection.objects.link(arm)
     arm.location = (PIV.x, PIV.y, Z_ARM)
-    arm.rotation_mode = "ZYX"
+    # XYZ: the lift is about the arm's own cross axis, then the arm is turned about the pillar. It was ZYX, which
+    # lifts about the world's Y after the turn: the arm points back toward the spindle, so "up" took the needle
+    # down into the record (human interventions 48: "the tone arm is still clipping into the record").
+    arm.rotation_mode = "XYZ"
 
     def along_x(name, r, x0, x1, mat, z=0.0):
         o = cyl(name, r, x0, x1, mat, n=32)

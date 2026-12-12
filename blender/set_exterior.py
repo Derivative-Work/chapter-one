@@ -823,11 +823,20 @@ if KV.get("bell"):
     eye = Vector((cam.matrix_world.translation.x, cam.matrix_world.translation.y, BTOP - BH))
     for j, az in enumerate(math.radians(float(v)) for v in KV.get("bell_az", "-90,-112.5").split(",")):
         at = Vector((BR * math.cos(az), BR * math.sin(az), BTOP - BH))
-        bell = wc.figure(f"bell_{j}", ROOT / f"assets/gen/cutouts/{KV['bell']}.png", BH, tuple(at), eye, n=120)
+        # The bar the bell hangs from stays still (human interventions 48: "the bells' mounting bars should not be
+        # moving with the bells"): the cut-out is two cards (scripts/bell_parts.py), the bar and its straps on one,
+        # hung a little nearer the camera, the bell on the other, swung about the bar's underside.
+        parts_json = ROOT / f"assets/gen/cutouts/{KV['bell']}_parts.json"
+        two = parts_json.exists() and KV.get("bell_bar", "1") == "1"
+        bell = wc.figure(f"bell_{j}", ROOT / f"assets/gen/cutouts/{KV['bell']}{'_body' if two else ''}.png", BH, tuple(at), eye, n=120)
+        pivot = json.loads(parts_json.read_text())["pivot"] if two else 0.12  # as one card: about the headstock's axle
+        if two:
+            near_ = (eye - at).normalized() * 0.03
+            wc.figure(f"bell_bar_{j}", ROOT / f"assets/gen/cutouts/{KV['bell']}_bar.png", BH, tuple(at + near_), eye + near_, n=60)
         bell_yaw = bell.rotation_euler.z
         hang = bpy.data.objects.new(f"bell_hang_{j}", None)
         bpy.context.scene.collection.objects.link(hang)
-        hang.location, hang.rotation_euler = (at.x, at.y, BTOP - 0.12 * BH), (0, 0, bell.rotation_euler.z)  # the headstock's axle, square to the card: the bell swings in its own plane
+        hang.location, hang.rotation_euler = (at.x, at.y, BTOP - pivot * BH), (0, 0, bell.rotation_euler.z)  # square to the card: the bell swings in its own plane
         bpy.context.view_layer.update()
         bell.parent = hang
         bell.matrix_parent_inverse = hang.matrix_world.inverted()
@@ -921,6 +930,37 @@ if KV.get("queue"):
                   f"{0.5 - l_.y / -l_.z * k_ * S.render.resolution_x / S.render.resolution_y:.3f} of its height from the top"
                   + ("" if l_.z < 0 else " (behind the camera)"))
         SH_W = qa.shape[1] / qa.shape[0]  # the sheet's width over the figure's height
+        if KV.get("tower_shadow", "1") == "1":
+            # The tower's own shadow (human interventions 48: "50: the tower needs the shadow too"): its outline as
+            # the sun sees it (the shaft, the eaves, the roof's break and point: config/exterior_fit.json), laid along
+            # the ground from its foot by the same sun and the same rule as the figures' (a height's shadow is SH_LEN
+            # times as long), draped over the land's height field and hung toward the camera as theirs are.
+            prof = [(0.0, R_FOOT), (RF["z_eave"] - RF["drop"] - 0.01, R_FOOT), (RF["z_eave"] - RF["drop"], RF["r_eave"]), (RF["z_mid"], RF["r_mid"]),
+                    (RF["z_break"], RF["r_break"]), (RF["z_up"], RF["r_up"]), (RF["z_apex"], 0.0)]
+            PX, TS_L, TS_W = 12, RF["z_apex"] * SH_LEN + 2.0, RF["r_eave"] + 1.5
+            ss, ww_ = np.mgrid[0:int(TS_L * PX), 0:int(2 * TS_W * PX)]
+            rad = np.interp(ss / PX / SH_LEN, [z_ for z_, _r in prof], [r_ for _z, r_ in prof])
+            ta = (np.abs(ww_ / PX - TS_W) < rad).astype(np.float32)
+            far_ = np.clip(ss / PX / TS_L, 0, 1)
+            ta = wc._soft(ta, 2, 2) * (1 - far_) + wc._soft(ta, 6, 3) * far_  # softer the farther it falls
+            tint = 1 - (ta * (1.0 - 0.35 * far_))[..., None] * SH_DARK * np.array([1.0, 0.94, 0.8], np.float32)
+            t_img = bpy.data.images.new("tower_shadow", ta.shape[1], ta.shape[0], alpha=True)
+            t_img.pixels.foreach_set(np.concatenate([tint, np.ones_like(ta[..., None])], -1).astype(np.float32).ravel())  # row 0 is the foot
+            sd_, NS_, NW_ = -SUN, 80, 20
+            pd_ = Vector((sd_.y, -sd_.x, 0))
+            tv, tf, tuv = [], [], []
+            for j in range(NS_ + 1):
+                for i in range(NW_ + 1):
+                    q_ = sd_ * (TS_L * j / NS_) + pd_ * (TS_W * (2 * i / NW_ - 1))
+                    q_.z = float(ground(np.array(q_.x), np.array(q_.y)))
+                    tv.append(q_ + (toward_q - q_).normalized() * SH_LIFT)
+            for j in range(NS_):
+                for i in range(NW_):
+                    n_ = j * (NW_ + 1) + i
+                    tf.append((n_, n_ + 1, n_ + NW_ + 2, n_ + NW_ + 1))
+                    tuv += [(i / NW_, j / NS_), ((i + 1) / NW_, j / NS_), ((i + 1) / NW_, (j + 1) / NS_), (i / NW_, (j + 1) / NS_)]
+            wc.tint_sheet("tower_shadow", t_img, tv, tf, tuv)
+            print(f"TOWER SHADOW: {TS_L:.1f} m long from the foot, toward ({sd_.x:.2f}, {sd_.y:.2f})")
     for i in range(count):
         base += GAPQ * (rq.choice((0.62, 0.7, 0.8)) if rq.random() < 0.3 else rq.uniform(0.85, 1.5))
         tall = rq.uniform(1.5, 1.9)
