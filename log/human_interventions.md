@@ -647,3 +647,17 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   browse, stamping, paper rustle"
 - **Done:** see production log 103 on, and decisions 50.
 - **Why:** M5's gate. M5 is not approved.
+
+## 53. 2026-12-12 — One more note on the third animatic: the grooves (human, in chat, while the notes of 52 were being worked on)
+
+- **Said:** "* 78b: the grooves don't look right once you're up close -- looks like it's just going side-to-side
+  with the waveform. Do an actual stereo groove in the displacement and reflection maps with the "V" and distinct
+  left and right channels"
+- **Done:** see production log 104 on, and decisions 51.
+- **Why:** M5's gate. M5 is not approved.
+
+## 54. 2026-12-12 — And the tone arm (human, in chat, straight after 53)
+
+- **Said:** "also the tone arm clips its holder on the way there"
+- **Done:** see production log 104 on, and decisions 51.
+- **Why:** M5's gate. M5 is not approved.

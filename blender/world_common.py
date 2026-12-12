@@ -645,9 +645,14 @@ def own_plate(img, keep, path, only=None):
     return _save(out, path)
 
 
-def _openings_fill(arr, keep, head=60, least=0.002, inset=3):
-    """rows_fill's arithmetic: arr h x w x 3, keep h x w of 0 and 1; the filled picture."""
+def _openings_fill(arr, keep, head=60, least=0.002, inset=3, haze=False):
+    """rows_fill's arithmetic: arr h x w x 3, keep h x w of 0 and 1; the filled picture.
+    haze: under each opening, and under what stands beside it, its sky goes on with its own grain (its lowest
+    stretch mirrored about its foot), evens out and further down becomes one haze for all the openings (human interventions 52: a camera that passes an arch looks
+    down through it, under all the key frame saw: the sill's speckle carried straight down showed as pale stripes,
+    and where one opening's fill met the next's, as a dark wedge)."""
     hh, ww = arr.shape[:2]
+    hz, depth, hazes, kept_ = np.zeros((hh, ww), bool), np.zeros((hh, ww), np.float32), [], keep.astype(np.float32).copy()
     kp, parent, runs, prev = keep > 0.5, [], [], []
 
     def find(i):
@@ -713,13 +718,38 @@ def _openings_fill(arr, keep, head=60, least=0.002, inset=3):
         out[take] = arr[sy[take], sx[take]]
         flat[take] = ((inx & (above >= 0)) | (~inx & (Y != yy)))[take]  # carried straight up or down: evened sideways below
         best[take] = d[take]
+        if haze:
+            # under the opening its own paint goes on, grain and all: each column's lowest stretch, mirrored about its
+            # foot (a sill slants in the key frame, so the foot is each column's own), and beside it the same, mirrored
+            Xm = np.where(X < xa, xa + fold(xa - X - 1, xb - xa + 1), np.where(X > xb, xb - fold(X - xb - 1, xb - xa + 1), X))
+            foot = cb[Xm] - max(ww // 180, 4)  # clear of the sill's own dark line, which is painted over too
+            low = (take | m) & (Y > foot)
+            kept_[low] = 0.0
+            span = np.maximum(np.minimum(ww // 40, foot - ct[Xm] - inset), 1)
+            out[low] = arr[np.clip(foot - inset - fold(Y - foot - 1, span), 0, hh - 1)[low], Xm[low]]
+            flat[low] = False
+            hz[low] = True
+            depth[low] = (Y - foot)[low]
+            a_, b_ = int(rs_[yb]), int(re_[yb])
+            hazes.append(arr[max(yb - 5, wide[0]):yb + 1, a_:b_ + 1].mean((0, 1)))
     even = np.stack([_soft(out[..., c], 6, 2) for c in range(3)], -1)
     out = np.where(flat[..., None], even, out)
-    w = _soft(keep.astype(np.float32), 2, 2)[..., None]
+    if haze and hz.any():
+        r = max(ww // 60, 2)
+        # further down they are one haze, the middle one of them all: a near arch, whose sill the painter left dark,
+        # met its pale neighbours' fill along a slanting line
+        w0 = np.clip(depth / (5.0 * r), 0, 1)
+        w0 = ((w0 * w0 * (3 - 2 * w0)) * hz)[..., None]
+        out = out * (1 - w0) + np.median(np.array(hazes), 0)[None, None] * w0
+        den = np.maximum(_soft(hz.astype(np.float32), r, 2), 1e-6)
+        one = np.stack([_soft(out[..., c] * hz, r, 2) / den for c in range(3)], -1)  # the hazes run into one another
+        w_ = (np.clip(depth / (2.0 * r), 0, 1) * hz)[..., None]  # from an opening's own colour at its sill
+        out = out * (1 - w_) + one * w_
+    w = _soft(kept_, 2, 2)[..., None]
     return arr * w + out * (1 - w)
 
 
-def rows_fill(img, keep, path, least=0.002):
+def rows_fill(img, keep, path, least=0.002, haze=False):
     """A far backdrop seen through openings (a sky through arches): what lies outside keep (h x w, 1 where the picture
     surely shows the backdrop) is filled opening by opening, each pixel from the kept patch nearest to it. Beside an
     opening: that opening's own row, mirrored about its edge, so its sky carries on, grain and all, behind what stood
@@ -727,7 +757,7 @@ def rows_fill(img, keep, path, least=0.002):
     on. A fill from the rim, one colour per row, or each run's mean left a smooth patch behind every column as the
     camera moved (the painter shades and speckles each opening's sky on its own, pale at its own sill); runs fetched
     from far along a row left zigzags. Returns the image saved at path."""
-    return _save(_openings_fill(pixels(img)[..., :3].copy(), keep, least=least), path)
+    return _save(_openings_fill(pixels(img)[..., :3].copy(), keep, least=least, haze=haze), path)
 
 
 def _save(arr, path):
@@ -864,12 +894,18 @@ def room_plate(paint, clean, occluders, pm, k, out_path, grow=5, seamless=False)
     return layers(paint, clean, occluders, pm, k, out_path, grow, seamless)[1]
 
 
-def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, seed=0, spacing=10, margin=1.12, facing=False, alpha=None):
+def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, seed=0, spacing=10, margin=1.12, facing=False, alpha=None, rim=0.0, rim_where=None):
     """Project img onto ob from the key camera (matrix pm, lens/sensor k) as emission: the paint carries the light.
     Then stroke, along the paint's own lines, the faces any camera in cams (matrices along the move) can see.
     dens=0: no strokes (the bare projection shows). facing: for a solid, leave out the faces it hides from itself.
     alpha: a second picture, white where the surface stays and black where it is cut open (a mirror's frame, with
-    its glass taken out); bare paint only."""
+    its glass taken out); bare paint only.
+    rim: the outline painted too (human interventions 52: "see about smoothing/3D painting the edges of the tower's
+    roof"). The bare surface under the strokes ends at the mesh's own edge, a ruled line against the sky, and the
+    strokes end with it. With rim (metres), the stroked copy alone gets a narrow flange along every edge that is the
+    object's outline from the key camera (where rim_where(point) holds, if given), standing out from it across the
+    line of sight, and carrying the paint that lies past the outline (wc.layers carries the object's own colours
+    out there): the strokes on it end where each stroke ends, not along a ruled line."""
     mat = bpy.data.materials.new("paint_" + ob.name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -941,6 +977,45 @@ def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, se
     bm = bmesh.new()
     bm.from_mesh(seen.data)
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if not seen_from(seen.matrix_world @ f.calc_center_median())], context="FACES")
+    if rim:
+        uvl, mw, r3 = bm.loops.layers.uv.active, seen.matrix_world, pm.to_3x3()
+        cam_inv, to_local = pm.inverted(), seen.matrix_world.inverted().to_3x3()
+        proj = lambda c: Vector((c.x / -min(c.z, -0.05), c.y / -min(c.z, -0.05)))
+        offs, edges = {}, []
+        for e_ in bm.edges:
+            if len(e_.link_faces) != 1:
+                continue
+            a_, b_ = (mw @ v.co for v in e_.verts)
+            mid = (a_ + b_) / 2
+            if rim_where and not rim_where(mid):
+                continue
+            pa, pb, pf = (proj(cam_inv @ q) for q in (a_, b_, mw @ e_.link_faces[0].calc_center_median()))
+            d_ = pb - pa
+            if d_.length < 1e-9:
+                continue
+            d_.normalize()
+            perp = Vector((-d_.y, d_.x))
+            if (pf - (pa + pb) / 2).dot(perp) > 0:
+                perp = -perp
+            out_ = (r3 @ Vector((perp.x, perp.y, 0))).normalized()
+            q = s_inv @ (mid + out_ * rim * 1.5)  # a true outline: just outside it the key camera sees past the object
+            if ob.ray_cast(o_loc, (q - o_loc).normalized())[0]:
+                continue
+            edges.append(e_)
+            for v in e_.verts:
+                offs[v] = offs.get(v, Vector()) + out_
+        new = {v: bm.verts.new(v.co + to_local @ (o_.normalized() * rim)) for v, o_ in offs.items()}
+        for e_ in edges:
+            v1, v2 = e_.verts
+            f = bm.faces.new((v1, v2, new[v2], new[v1]))
+            f.normal_update()
+            if (mw.to_3x3() @ f.normal).dot(pm.translation - mw @ f.calc_center_median()) < 0:
+                f.normal_flip()
+            for l in f.loops:
+                c = inv @ l.vert.co
+                z = min(c.z, -0.05)
+                l[uvl].uv = (0.5 + c.x / -z * k, 0.5 + c.y / -z * k * asp)
+        print(seen.name, "rim: a flange of", rim, "m along", len(edges), "outline edges", flush=True)
     bm.to_mesh(seen.data)
     bm.free()
     print(seen.name, "faces", len(seen.data.polygons), "area", round(sum(p.area for p in seen.data.polygons), 1), "flow", len(flow), flush=True)

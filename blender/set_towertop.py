@@ -309,7 +309,7 @@ night = 1 - wc._dilate(1 - wc._dilate(night, 3), 3)  # the stars are part of it
 wall = np.repeat(np.repeat(wc.key_mask([room, front] + ([ground] if GROUND else []), PM, K, sp.shape[1] // 2, sp.shape[0] // 2), 2, 0), 2, 1)[:sp.shape[0], :sp.shape[1]]
 sky_keep = (1 - wc._dilate(1 - night, 4)) * (1 - wc._dilate(wall, 5))
 wc._save(np.stack([sky_keep, wall, night], -1), CUT / f"{PN}_sky_keep.png")  # a check picture: red the sky kept, green the built wall, blue the painted night
-sky_plate = wc.rows_fill(sky_plate, sky_keep, CUT / f"{PN}_sky_plate.png")
+sky_plate = wc.rows_fill(sky_plate, sky_keep, CUT / f"{PN}_sky_plate.png", haze=True)
 wc.project_paint(sky, sky_plate, PM, K, cams, 0)
 ACROSS = paint.size[0]  # the strokes are sized in the key painting's own pixels: a finer painting takes finer strokes
 ROOM_STROKE = wc.px_stroke(4.5, K, ACROSS, 5.0 * SW_, 22.0 * SL_, q=Q)

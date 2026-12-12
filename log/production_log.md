@@ -2948,3 +2948,28 @@ this (two Blender jobs of about 1 GB each, no VRAM); every Blender run here was 
   `archive/m5/notes3_before/audio/`; the edit's sound as it was is made again from them.
 - **Not checked by ear:** the agent cannot hear the chime. The notes are chosen from the measured harmony; the
   audition file is for the human.
+
+## 104. 2026-12-12 — M5 notes 3: the night under the tower top's arches (49 and the five beside it) (GPU: Blender 28 min; peak RSS 18,689 MB of the 20 GB cap)
+
+Human interventions 52: "49: artifacts from missing sky texture being stretched in the bottom right".
+
+- **What it was:** the night beyond the arches is a plate of its own, and where the wall hid it from the key camera
+  each opening's sky was carried on sideways and its lowest row straight down. As 49's camera passes the right-hand
+  arch it looks down through it, below anything the key camera saw there, and the lowest row, drawn down, was
+  streaks. The same streaks stood, less plainly, at the foot of the arches in 47, 51, 52 and 54.
+- **The fill** (`blender/world_common.py rows_fill(haze=True)`, `_openings_fill`; called by
+  `blender/set_towertop.py`): under each opening its sky goes on with its own grain (each column's lowest stretch
+  mirrored about its foot, taken a few pixels above the sill, whose dark line would otherwise be mirrored with
+  it), evens out with depth and further down becomes one pale haze for all the openings, the middle one of their
+  sill colours, joined sideways by a blur. Three passes were looked at bare from 49's camera before the move
+  (`F=154,120 bash scratch/n5/tests.sh t49`, `scratch/n7/s49.jpg`, `u49c.jpg`): an even haze per opening left a
+  wedge where the near arch's dark sill met its neighbours' pale fill; the mirrored grain alone left a dark line at
+  the foot. `set_mirror.py`'s calls are as they were (`haze` off). The plate as it was:
+  `archive/m5/notes3_before/cutouts/`.
+- **Rendered again**, as the plate is shared by every shot of the set:
+  `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s49 s47 s48 s51 s52 s54` (`blender/set_towertop.py`,
+  each under `scripts/capped.sh 20`; peaks 18,689, 18,112, 17,893, 18,142, 18,667 and 17,926 MB; 154, 128, 67, 77,
+  77 and 81 frames) → `renders/m4/towertop/s<shot>_….png`, `review/m4/towertop_s<shot>_move.mp4` and sheets; the
+  frames as they were in `archive/m5/notes3_before/`. Looked at: 49's right-hand arch now ends in a pale blue haze
+  with the painter's grain, with no streaks (`review/m4/towertop_s49_move.jpg`); the others as before but for the
+  arches' feet. `scripts/m5_stage.py 47 48 49 51 52 54`.
