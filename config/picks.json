@@ -1,5 +1,5 @@
 {
- "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/. The walk poses (<fig>_walk<n>, replaced by <fig>_stride<k> and <fig>_climb<k>: production log 60) are the agent's picks, open to the human. The props of stage props2 (prop_bell, prop_banner, prop_scaffold, prop_crane, prop_conveyor, prop_box) and the bin's painted sleeves are the agent's picks too, open to the human (decisions 38).",
+ "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/. The walk poses (<fig>_walk<n>, replaced by <fig>_stride<k> and <fig>_climb<k>: production log 60) are the agent's picks, open to the human. The props of stage props2 (prop_bell, prop_banner, prop_scaffold, prop_crane, prop_conveyor, prop_box) and the bin's painted sleeves are the agent's picks too, open to the human (decisions 38). The margins' drawings (margin_*) and shot 77a's pencil drawing (page_two_drawing) are the agent's picks, open to the human (production log 95).",
  "stills": {
   "concept_cover": "concept_cover_v3_s1110",
   "set_valley": "set_valley_s1109",
@@ -143,6 +143,13 @@
   "fig_founder_back34_climbx13": "fig_founder_back34_climbx13_s1108",
   "fig_founder_back34_climbx14": "fig_founder_back34_climbx14_s1108",
   "fig_founder_back34_climbx15": "fig_founder_back34_climbx15_s1108",
-  "fig_engineer_back_legs": "fig_engineer_back_legs_s1108"
+  "fig_engineer_back_legs": "fig_engineer_back_legs_s1108",
+  "page_two_drawing": "page_two_drawing_s1108",
+  "margin_56_vine": "margin_56_vine_s1108",
+  "margin_61_mill": "margin_61_mill_s1108",
+  "margin_57_author": "margin_57_author_v2_s1108",
+  "margin_58_founder": "margin_58_founder_v2_s1108",
+  "margin_59_probe": "margin_59_probe_v2_s1110",
+  "margin_63_roadmap": "margin_63_roadmap_v2_s1108"
  }
 }

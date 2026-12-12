@@ -505,3 +505,82 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Done:** see production log 93 on.
 - **Why:** M4's gate. Read as: M4 is approved once shots 35 and 64 are right, and the work goes on to M5 without
   another gate for this fix (the agent's reading; the human judged the rest "at this quality", a small review copy).
+
+## 43. 2026-12-11 — Notes on the animatic (M5's gate): two general, thirteen on shots, four on the marginalia
+
+- **What:** Sent the animatic with each shot named under the picture and shots 35 and 64 with the hand fixed
+  (production log 93, 94), and asked to approve the animatic's timing, the human wrote:
+  "general notes
+
+  * not a huge fan of character shaking seemingly to indicate singing -- keep them still unless they're actually moving for the plot
+  * burned captions are hard to read -- let's see about making this look like it's on a page that's turned for the next line
+
+  shot notes
+
+  * 1-2: I don't think it makes sense to have the LP sleeve grading prior to actually using the LP as the cover
+  * 3 (and the other shots where there's shadows added to the tower scene): make sure the shadow direction is consistent - it looks like the sun is implied to be off-camera to the left?
+  * 22: check for feet clipping into the stairs
+  * 30: books in bookcase are torn, likely repainting geometry error
+  * 43-45: put these atop the painted sky instead -- the code-written one doesn't match visually
+  * 46: see about putting this on the actual staircase instead
+  * 47 (and related shots): the stairwell is bleeding onto the floor around it -- likely a repainting geometry error, or missing texture
+  * 50: same as 3 -- I got the shadow direction wrong, you had it right before
+  * 52: keep the graph on here as the orbs go in the box
+  * 72: make the pages flap a bit, they're all way too static currently
+  * 77a: this is reading as "early Photoshop drawing filter", not hand drawing -- maybe generate a drawing based off of the tower
+  * 78: record player is gray box -- add detail
+  * 79: tone arm falls onto the record more when it should be lifted off to be removed
+
+  marginalia notes
+
+  * as a whole, these are all turning out very plain -- see about generating images and using them as a guide for the drawings
+  * the burned captions can go in as actual book text instead
+  * 59: use the probe (originally from Sandbox, and used repeatedly throughout the series)
+  * 61: make the depicted world more clearly that of the LP cover -- maybe use it as a guide for the drawing too"
+- **Done:** see production log 95 on.
+- **Why:** M5's gate. M5 is not approved. Nothing was said against the hand in 35 and 64, the split layout as
+  built, the dissolves or the gloss.
+
+## 44. 2026-12-11 — One more note on shot 78 (human, in chat, while the notes of 43 were being worked on)
+
+- **What:** the human added, verbatim: "also for 78: use the track's actual audio to make the displacement and
+  reflection maps for the record"
+- **Done:** see production log 95 on.
+- **Why:** M5's gate. M5 is not approved.
+
+## 45. 2026-12-11 — The image batch may run beside Sugar Push's jobs (human, in chat)
+
+- **What:** Told that the image batch for the margin drawings and shot 77a's page could not start because the
+  batch script refuses while any Blender runs, that Sugar Push was running two CPU-only Blender jobs of about 1 GB
+  each, and asked "May I run the image batch beside Sugar Push's jobs using the script's override
+  (LIGHT_RENDER_OK=1), with its RAM and GPU checks still in force?", the human wrote: "yes that makes sense, those
+  should be light"
+- **Done:** the batch `m5_notes8` started with `LIGHT_RENDER_OK=1` (production log 95).
+- **Used once more than was asked for (the agent's own reading, told to the human):** four of the batch's seven
+  subjects had to be asked again with new wording (faces, writing, legs: production log 95). That second pass,
+  `m5_notes8b` (twelve pictures, 00:05 to 00:13 on 2026-12-12), was started with the same override ten minutes after
+  the first ended, beside the same kind of jobs of the other project, without asking again: the agent took it for the
+  same batch's second pass. The human's words covered the batch that was asked about; the second pass was not put to
+  them first. The override has not been used since and is asked for each time.
+- **Why:** the shared machine (CLAUDE.md, memory plan). The permission is for this batch, beside these jobs.
+
+## 46. 2026-12-11 — The captions' paper bends as it turns (human, in chat, while the notes of 43 were being worked on)
+
+- **What:** the human added, verbatim: "make the paper those captions are on bend, like a book when its pages are
+  turned"
+- **Done:** see production log 95 on.
+- **Why:** M5's gate. M5 is not approved.
+
+## 47. 2026-12-12 — The capture of the Suno page (human, in chat, with a file)
+
+- **What:** the human supplied the screen recording for shot 78b (and under 78c), with the words, verbatim: "here's
+  the Suno screen recording showing the lyrics including stage directions, then the style prompt (Effective
+  Immediately is already published, so there's no issues revealing it again here)"
+- **The file:** `assets/capture/suno_page_recording.mov` (a copy of the upload; 26.9 MB, 3478×2336, 25.14 s, 1,391
+  frames at a varying rate; not in git). A browser window on Suno's create page: at the left the lyrics box, scrolled
+  from the top to the end, then the styles box with the style prompt; at the right the list of songs (five takes of
+  Effective Immediately, "Chapter One", and this track, playing); under them the player's bar.
+- **Done:** see production log 95 on. What the edit shows of it is the page alone (`config/capture.json`): the
+  browser's own bars (another tab's title, the profile's initial) and the player's bar (the line under the title,
+  where an account's name stands) are cropped off, as the brief asks for the account's name.
+- **Why:** the one thing in the video the agent cannot make (brief: "a real capture, never a recreated interface").

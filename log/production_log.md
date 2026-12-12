@@ -2555,3 +2555,94 @@ accepted. How each was read is decisions 45.
   better non-musical sounds (the placeholders of decisions 6 stand).
 - **Sent to the human (23:03):** `review/m5/animatic_ids_small.mp4`, `review/m4/book_s35_move.mp4`,
   `book_s64_move.mp4`, with the question of M5's gate (the timing) and the request for the Suno capture.
+
+## 95. 2026-12-11/12 — M5, the animatic's notes: the drawings for the margins and for the last page (GPU: ComfyUI, 25 min)
+
+Human interventions 43 (the notes on the animatic), 44, 45, 46. M5 is not approved; this and the next entries are
+the notes being worked through. This entry: the pictures asked of the image model ("these are all turning out very
+plain -- see about generating images and using them as a guide for the drawings"; 59: "use the probe"; 61: "make the
+depicted world more clearly that of the LP cover"; 77a: "maybe generate a drawing based off of the tower").
+
+- **The probe** (59): looked up in the sibling projects, read only (a research agent's report): a polished ball
+  with one large lens in a thick ring a little above its middle, a small dome on top, two hair-thin arms of two
+  segments ending in two-pronged pincers, nothing else. The reference picture
+  `assets/ref/probe_80s.png` is a copy of `../distillation-allegedly/reference/sandbox_rhapsody_probe_80s.png`.
+- **Subjects** (`config/stills.json`, styles `ink` and `pencil` added; every prompt verbatim in
+  `log/prompts/stills/*.txt`, every take in `log/prompts/stills.md`): `margin_56_vine`, `margin_57_author`,
+  `margin_58_founder`, `margin_59_probe` (reference: the probe), `margin_61_mill` (reference: the picked cover),
+  `margin_63_roadmap`, three takes each at 832×1248, seeds 1108 to 1110; `page_two_drawing` (pencil, reference: the
+  picked cover, 928×1024, seeds 1108 to 1111). All on blank paper, no writing asked for anywhere.
+- **Batch 1:** `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m5_notes8 '.venv/bin/python -I scripts/stills.py --stage notes8'`
+  (23:47 to 00:02; the other project ran two CPU-only Blender jobs of about 1 GB each, and the human allowed the
+  override for this batch: human interventions 45). 22 pictures. Lowest available RAM 24.0 GB, peak swap 2.7 GB,
+  peak VRAM 31.3 GB; 29.3 GB available after the server was stopped (`log/render_logs/m5_notes8.out`, `_mem.log`,
+  `_comfy.log`).
+- **Looked at, every take.** Kept: the vine (1108), the mill (1108: the cover's tower and hills inside the hopper),
+  the page's drawing (1108). **Rejected, all three takes of each** (they stay in `assets/gen/stills/`):
+  the scribe (writing drawn on the book's pages; one a face in profile); the Founder (whole faces, writing on the
+  pages); the probe (two bird's legs besides the arms: the prompt's "stands like a bird on thin legs" asked for
+  them); the roadmap (the arrowhead at the lower left, pointing down).
+- **Batch 2, the four asked again** (`v: 2`, stage `notes8b`; the first wording and why it was dropped are in each
+  item's `_v1`): `LIGHT_RENDER_OK=1 scripts/comfy_batch.sh m5_notes8b '.venv/bin/python -I scripts/stills.py --stage notes8b'`
+  (00:05 to 00:13; 12 pictures; lowest available RAM 24.5 GB, peak swap 2.7 GB, peak VRAM 31.3 GB; 28.4 GB
+  available after). **The override was used for this second pass without asking the human again** (human
+  interventions 45 says so).
+- **Picks** (`config/picks.json`; the agent's, open to the human): `margin_57_author_v2_s1108` (the hood hides the
+  head, the pages are blank), `margin_58_founder_v2_s1108` (the hood's shadow over the upper face, blank pages),
+  `margin_59_probe_v2_s1110` (the ball resting on the ground on its two arms), `margin_63_roadmap_v2_s1108` (one
+  arrowhead, at the upper right; boxes with ticks and a ruled scale, no writing). No take with a logo or a hand
+  gone wrong among the picks; no writing in any pick.
+
+## 96. 2026-12-12 — M5, the animatic's notes: what is made by code (CPU)
+
+- **The captions** ("burned captions are hard to read -- let's see about making this look like it's on a page
+  that's turned for the next line"; "make the paper those captions are on bend, like a book when its pages are
+  turned"): `remotion/src/components/Captions.tsx` rewritten. A pad of paper at the foot of the frame carries the
+  sung line; for the next line its top page turns over its bound edge, in fourteen strips each turned a little
+  more than the one before, so the page bends as it lifts (`config/look.json captions`: `turn_f`, `bend_deg`,
+  `page_w_px`, …). The pad leaves between passages. Off in the shots that carry their own words
+  (`off_in_shots`: the chant's lettering, the margins, the run-out, the capture, the bookend).
+- **The margins** (55 to 61, 63): `remotion/src/components/Marginalia.tsx` rewritten. The sung lines are set as
+  the book's own text, each word coming on at its sung frame; the drawings are the picked ink drawings of
+  production log 95, drawn on in pen order: `scripts/margin_trace.py <take> <name> [start=…] [box=…]` thins the
+  drawing to its strokes, orders them as a pen would take them and writes the ink
+  (`remotion/public/gen/margins/<name>.png`) and a grey map of when each stroke is drawn (`<name>_order.png`); check
+  sheets `review/m5/margin_*.jpg`. In 60 the camera draws back to the whole spread as the probes multiply over it.
+- **The last page's drawing** (77a: "this is reading as 'early Photoshop drawing filter', not hand drawing"):
+  `scripts/underdrawing.py` now takes the picked pencil drawing, removes its paper and lays it inside the page's
+  margins → `assets/gen/code/page_chapter_two.png`, `review/m4/page_chapter_two.jpg`. The filter version and its
+  outputs are in `archive/m5/notes1_before/` (`underdrawing_filter.py`, `page_chapter_two_filter.*`).
+- **The record's grooves from the track itself** (human interventions 44): `.venv/bin/python -I scripts/record_grooves.py`
+  reads the master (`audio/mix/chapter-one-premix-m6f10k-nofallback.wav`) and winds it as one groove at 33⅓ rpm
+  (183.3 turns of music, 187.3 with lead-in and lead-out, from 146.3 mm to 60.3 mm): the groove swings with the
+  mid signal under 400 Hz, widens and deepens with the side signal, and its pitch opens where the bass is loud
+  (0.24 to 0.58 mm) → `assets/gen/code/record/grooves_height.png` (the relief, 8192×4096, unrolled),
+  `grooves_gloss.png` (the sheen), `grooves.json`, `review/m5/record_grooves.jpg` (looked at: the bands follow the
+  track's loud and quiet passages). `scripts/record_art.py`: the run-out groove now winds the way the record
+  turns and starts where the music's groove ends (the old etching in `archive/m5/notes1_before/record_etch.png`).
+- **The chant's letters for the stair** (46): `.venv/bin/python -I scripts/chant_letters.py` →
+  `assets/gen/code/chant/letter_0.png` … `letter_4.png`, `letters.json`, `review/m5/chant_letters.jpg`: the letters
+  of the sung line (`config/sleeve.json chant_lines[3]`, read from the timing map), the initial in its bordered
+  square, the rest gilt uncials.
+- **The capture of the Suno page** (human interventions 47): `config/capture.json` (the page's place in the
+  recording, the views, the moves, the two phrases' boxes) and `.venv/bin/python -I scripts/suno_capture.py` →
+  `remotion/public/gen/capture/suno_78b.mp4` (the recording's own pixels, cropped to the page, 120 frames from
+  14.50 s at its own speed), `suno_78c.png` (its frame at 19.5 s, held), `review/m5/capture.jpg` (the views and the
+  phrase boxes drawn over it: the boxes sit on the words). In the edit (`components/Cards.tsx Capture`): 78b the
+  page whole, then a push in to the lyrics and the style prompt; 78c a marker stroke over "odd time signatures" and
+  then over "key change up a step", as the brief has it. Nothing of the interface is redrawn. Cropped off: the
+  browser's bars and the player's bar (an account's name, a profile initial, another tab's title). Shots 78b and
+  78c carry no print finish and the plain grade (`config/look.json`): under the outro's grade the page was too
+  dark to read.
+- **The sleeve before it is a sleeve** (1–2: "I don't think it makes sense to have the LP sleeve grading prior to
+  actually using the LP as the cover"): shots 1 and 2 without wear or print finish (`config/look.json`, `finish`
+  in `components/Look.tsx`).
+- **The chant on the painted sky** (43–45: "put these atop the painted sky instead"): `components/Lettering.tsx`:
+  the sky is shot 42's last frame, held and drifting in slowly through the three shots
+  (`remotion/public/gen/plates/s42_last.png`, from `scripts/m5_stage.py`), a soft dusk behind the word; the caption
+  pad is off there.
+- **Check stills** as frames of the edit: `node scripts/m5_stills.mjs frames <composition> <frame,…> [name]` →
+  `scratch/m5/` (new mode). Looked at: the pad and its turning page at five lines; every margin shot at its middle
+  and its end; the chant over the sky; the capture at nine frames (the dissolve from the etching, the page, the
+  push, each phrase lit). `npx tsc --noEmit -p .`: no errors.
+

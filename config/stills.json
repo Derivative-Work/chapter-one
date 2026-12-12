@@ -15,7 +15,9 @@
   "figure": "a single flat painted theatre-flat cutout figure, 1970s fantasy illustration in gouache with visible brushstrokes, warm amber and deep indigo palette, the whole subject alone and complete in the centre on a plain flat pale grey background, even light, no cast shadow, no scenery, no text, no letters, no numbers, no writing, no logo, no signature, no border, no frame",
   "surface": "painted 1970s fantasy illustration, gouache on board, visible directional brushstrokes that follow the forms, warm amber and deep indigo palette, matte, seen exactly straight on with no perspective and no vanishing point, flat even light with no cast shadows, filling the whole picture from edge to edge, no text, no letters, no numbers, no writing, no logo, no signature, no border, no frame",
   "sprite": "painted in gouache and airbrush in the manner of a 1970s fantasy illustration, visible soft brushwork, the one subject alone and whole in the centre on a plain flat mid-grey background that fills the rest of the picture, even light, no ground, no horizon, no sky gradient, no stars, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame",
-  "sleeve": "the front of an invented 1970s long-playing record sleeve, its printed artwork filling the whole square picture edge to edge, seen flat on, slightly faded offset-print colours, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame, no people"
+  "sleeve": "the front of an invented 1970s long-playing record sleeve, its printed artwork filling the whole square picture edge to edge, seen flat on, slightly faded offset-print colours, no text, no letters, no numbers, no writing, no title, no logo, no signature, no border, no frame, no people",
+  "ink": "a medieval manuscript marginal drawing made by hand with a quill pen in dark brown-black ink: line drawing only, lively slightly uneven hand-drawn lines of varying weight, a little fine hatching for shade, the drawing alone and whole in the middle on a plain flat blank white background, no colour, no wash, no grey tone, no paper texture, no page, no text, no letters, no numbers, no writing, no initials, no signature, no border, no frame",
+  "pencil": "a painter's first underdrawing made by hand in graphite pencil on plain blank cream paper: loose searching pencil lines of uneven weight, some gone over twice, light ruled construction lines left in, a little quick diagonal hatching for the shade, unfinished and fading out toward the edges of the sheet, pencil only, no colour, no paint, no ink, no photograph, no text, no letters, no numbers, no writing, no signature, no border, no frame"
  },
  "items": {
   "concept_cover": {
@@ -2457,6 +2459,100 @@
    ],
    "subject": "A repainting of the reference picture with its layout kept exactly: the same hooded figure seen from directly behind, in the same place, at the same size and in exactly the same pose. Everything above the hem of the pale tabard stays exactly as it is. Below it the two legs are painted again where they are, straight and a little apart: dark blue trousers with painted folds all the way down to the ankles, and short black leather ankle boots that end just above the ankle, with soft highlights, seen from behind; no tall boots. Two legs and two feet only, no shadow on the ground and no floor painted. Painted in the same gouache style, brushwork and colours as the reference picture",
    "_note": "shot 22 (human interventions 39): the picked back view has tall boots; in profile the Engineer wears ankle boots (scripts/climb_views.py back uses these legs under the take's own body)"
+  },
+  "margin_56_vine": {
+   "stage": "notes8",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "subject": "A tall marginal ornament for the outer margin of a book's page: one climbing vine that grows up from the foot of the sheet to its head in slow curves, with curling tendrils, pointed leaves, a few buds and one small bird perched on it",
+   "_note": "human interventions 43: the marginalia were plain; a generated drawing is the guide, and code draws it on (scripts/margin_trace.py)"
+  },
+  "margin_57_author": {
+   "stage": "notes8b",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "subject": "A scribe in a long plain robe sitting alone on a bench at a plain wooden library table, bent over a large open book and reading it, a single candle burning on the table, seen from the side. The deep hood is pulled far forward so that nothing of the head shows: where a face would be there is only the dark inside of the hood, filled with close hatching. The open book's two pages are completely blank bare paper, with nothing drawn or written on them",
+   "_note": "human interventions 43: the marginalia were plain; a generated drawing is the guide, and code draws it on (scripts/margin_trace.py)",
+   "_v1": "rejected (production log 95): every take drew rows of writing on the book's pages, and one a face in profile",
+   "v": 2
+  },
+  "margin_58_founder": {
+   "stage": "notes8b",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "subject": "A tall figure in a long cape with a round clasp and a deep pointed hood, standing and holding a large open book in both hands, reading its very last page, with all the other pages turned over to the left. The hood is pulled far forward and its shadow, filled with close hatching, hides the eyes, the nose and the whole upper face: nothing of the face shows but a chin and a small pleased smile at the bottom of the shadow. The book's pages are completely blank bare paper, with nothing drawn or written on them",
+   "_note": "human interventions 43: the marginalia were plain; a generated drawing is the guide, and code draws it on (scripts/margin_trace.py)",
+   "_v1": "rejected (production log 95): every take drew a whole face under the hood, and two of them writing on the book's pages",
+   "v": 2
+  },
+  "margin_59_probe": {
+   "stage": "notes8b",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "refs": [
+    "assets/ref/probe_80s.png"
+   ],
+   "subject": "A drawing of the small machine of the reference picture, alone and whole, as a strange marginal creature: a smooth polished ball that rests on the ground, with one large round lens set in a thick ring where a face would be, and a small dome on its top. It has exactly two limbs and no others: two very thin straight rods that come out of its two sides low down, each with one small ball joint at its elbow, reaching forward and down to the ground in front of it, where each ends in a tiny two-pronged pincer lying on the ground, as in the reference picture. Nothing else is attached to the ball: no feet, no claws, no hands, no face, no mouth, no second eye, no antenna, no wings, no tail. The same shape and proportions as in the reference picture; a few curved reflections drawn on the ball",
+   "_note": "human interventions 43: the marginalia were plain; a generated drawing is the guide, and code draws it on (scripts/margin_trace.py)",
+   "_v1": "rejected (production log 95): every take gave it two bird's legs as well as its two arms; the probe has two arms and nothing else",
+   "v": 2
+  },
+  "margin_61_mill": {
+   "stage": "notes8",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A great grinding mill drawn tall in the margin: at the top a wide wooden hopper, under it two big toothed gear wheels and a pair of heavy round millstones, at the foot a heap of fine dust falling from the stones. Sliding down into the hopper is a whole small landscape, tipped like a tray: the round stone tower of the reference picture with its pointed tiled roof and its open bell loft, the winding river beside it, the rounded hills with their hedges and trees; the lower edge of the landscape is already crumbling into the mill",
+   "_note": "human interventions 43: the marginalia were plain; a generated drawing is the guide, and code draws it on (scripts/margin_trace.py)"
+  },
+  "margin_63_roadmap": {
+   "stage": "notes8b",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "subject": "A tidy draughtsman's chart drawn with a ruler: one long straight line rising from the lower left to the upper right, with a single arrowhead at its upper right end only; its lower left end is a plain small round dot with no arrowhead. Four small diamond-shaped markers are spaced evenly along the line, and a small flag stands at its upper tip. Under it a ruled baseline with short even tick strokes, and below that a neat row of three empty rectangular boxes, each with a small check mark in its corner. Very clean, straight, even lines, everything aligned",
+   "_note": "human interventions 43: the marginalia were plain; a generated drawing is the guide, and code draws it on (scripts/margin_trace.py)",
+   "_v1": "rejected (production log 95): every take put an arrowhead at the arrow's lower left end, so the road pointed down",
+   "v": 2
+  },
+  "page_two_drawing": {
+   "stage": "notes8",
+   "size": [
+    928,
+    1024
+   ],
+   "takes": 4,
+   "style": "pencil",
+   "refs": [
+    "concept_cover"
+   ],
+   "subject": "A pencil underdrawing of the scene of the reference picture, set out for a painting that has not been begun: the tall round stone tower with its pointed tiled roof and its open bell loft with two bells, standing on its hill, the river winding away below it through rounded hills with hedges and trees, long bars of cloud lightly indicated in the sky. The tower's centre line and the horizon are ruled in lightly; the stone courses are only suggested by a few short strokes",
+   "_note": "human interventions 43, shot 77a: \"maybe generate a drawing based off of the tower\"; replaces the edge-filter drawing of scripts/underdrawing.py"
   }
  }
 }

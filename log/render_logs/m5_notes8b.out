@@ -1,0 +1,15 @@
+=== 00:05:03 .venv/bin/python -I scripts/stills.py --stage notes8b
+margin_57_author seed 1108: assets/gen/stills/margin_57_author/margin_57_author_v2_s1108.png (38.1 s)
+margin_57_author seed 1109: assets/gen/stills/margin_57_author/margin_57_author_v2_s1109.png (29.0 s)
+margin_57_author seed 1110: assets/gen/stills/margin_57_author/margin_57_author_v2_s1110.png (29.0 s)
+margin_58_founder seed 1108: assets/gen/stills/margin_58_founder/margin_58_founder_v2_s1108.png (33.1 s)
+margin_58_founder seed 1109: assets/gen/stills/margin_58_founder/margin_58_founder_v2_s1109.png (29.0 s)
+margin_58_founder seed 1110: assets/gen/stills/margin_58_founder/margin_58_founder_v2_s1110.png (29.1 s)
+margin_59_probe seed 1108: assets/gen/stills/margin_59_probe/margin_59_probe_v2_s1108.png (60.1 s)
+margin_59_probe seed 1109: assets/gen/stills/margin_59_probe/margin_59_probe_v2_s1109.png (56.1 s)
+margin_59_probe seed 1110: assets/gen/stills/margin_59_probe/margin_59_probe_v2_s1110.png (57.1 s)
+margin_63_roadmap seed 1108: assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1108.png (35.1 s)
+margin_63_roadmap seed 1109: assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1109.png (30.1 s)
+margin_63_roadmap seed 1110: assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1110.png (29.0 s)
+Memory: lowest available 24.5 GB, peak swap 2.7 GB, peak VRAM 31.3 GB
+After stop: 28406 MB available

@@ -450,3 +450,37 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | fig_founder_back34_climbx15 (refs: assets/gen/poses/fig_founder_back34_climbx15.png) | 1108 | 1024×1536 | `assets/gen/stills/fig_founder_back34_climbx15/fig_founder_back34_climbx15_s1108.png` | 76.1 | 2026-12-11T15:03:59-05:00 |
 | fig_engineer_back_legs (refs: assets/gen/stills/fig_engineer_back/fig_engineer_back_s1111.png) | 1108 | 1024×1536 | `assets/gen/stills/fig_engineer_back_legs/fig_engineer_back_legs_s1108.png` | 78.3 | 2026-12-11T15:05:17-05:00 |
 | fig_engineer_back_legs (refs: assets/gen/stills/fig_engineer_back/fig_engineer_back_s1111.png) | 1109 | 1024×1536 | `assets/gen/stills/fig_engineer_back_legs/fig_engineer_back_legs_s1109.png` | 76.5 | 2026-12-11T15:06:34-05:00 |
+| margin_56_vine | 1108 | 832×1248 | `assets/gen/stills/margin_56_vine/margin_56_vine_s1108.png` | 39.3 | 2026-12-11T23:48:11-05:00 |
+| margin_56_vine | 1109 | 832×1248 | `assets/gen/stills/margin_56_vine/margin_56_vine_s1109.png` | 29.0 | 2026-12-11T23:48:41-05:00 |
+| margin_56_vine | 1110 | 832×1248 | `assets/gen/stills/margin_56_vine/margin_56_vine_s1110.png` | 29.0 | 2026-12-11T23:49:10-05:00 |
+| margin_57_author | 1108 | 832×1248 | `assets/gen/stills/margin_57_author/margin_57_author_s1108.png` | 33.3 | 2026-12-11T23:49:43-05:00 |
+| margin_57_author | 1109 | 832×1248 | `assets/gen/stills/margin_57_author/margin_57_author_s1109.png` | 29.0 | 2026-12-11T23:50:12-05:00 |
+| margin_57_author | 1110 | 832×1248 | `assets/gen/stills/margin_57_author/margin_57_author_s1110.png` | 29.0 | 2026-12-11T23:50:41-05:00 |
+| margin_58_founder | 1108 | 832×1248 | `assets/gen/stills/margin_58_founder/margin_58_founder_s1108.png` | 33.0 | 2026-12-11T23:51:14-05:00 |
+| margin_58_founder | 1109 | 832×1248 | `assets/gen/stills/margin_58_founder/margin_58_founder_s1109.png` | 29.0 | 2026-12-11T23:51:43-05:00 |
+| margin_58_founder | 1110 | 832×1248 | `assets/gen/stills/margin_58_founder/margin_58_founder_s1110.png` | 29.1 | 2026-12-11T23:52:12-05:00 |
+| margin_59_probe (refs: assets/ref/probe_80s.png) | 1108 | 832×1248 | `assets/gen/stills/margin_59_probe/margin_59_probe_s1108.png` | 60.1 | 2026-12-11T23:53:12-05:00 |
+| margin_59_probe (refs: assets/ref/probe_80s.png) | 1109 | 832×1248 | `assets/gen/stills/margin_59_probe/margin_59_probe_s1109.png` | 56.1 | 2026-12-11T23:54:08-05:00 |
+| margin_59_probe (refs: assets/ref/probe_80s.png) | 1110 | 832×1248 | `assets/gen/stills/margin_59_probe/margin_59_probe_s1110.png` | 58.1 | 2026-12-11T23:55:06-05:00 |
+| margin_61_mill (refs: concept_cover) | 1108 | 832×1248 | `assets/gen/stills/margin_61_mill/margin_61_mill_s1108.png` | 62.1 | 2026-12-11T23:56:09-05:00 |
+| margin_61_mill (refs: concept_cover) | 1109 | 832×1248 | `assets/gen/stills/margin_61_mill/margin_61_mill_s1109.png` | 56.1 | 2026-12-11T23:57:05-05:00 |
+| margin_61_mill (refs: concept_cover) | 1110 | 832×1248 | `assets/gen/stills/margin_61_mill/margin_61_mill_s1110.png` | 56.1 | 2026-12-11T23:58:01-05:00 |
+| margin_63_roadmap | 1108 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_s1108.png` | 33.1 | 2026-12-11T23:58:34-05:00 |
+| margin_63_roadmap | 1109 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_s1109.png` | 29.0 | 2026-12-11T23:59:03-05:00 |
+| margin_63_roadmap | 1110 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_s1110.png` | 30.1 | 2026-12-11T23:59:33-05:00 |
+| page_two_drawing (refs: concept_cover) | 1108 | 928×1024 | `assets/gen/stills/page_two_drawing/page_two_drawing_s1108.png` | 60.4 | 2026-12-12T00:00:33-05:00 |
+| page_two_drawing (refs: concept_cover) | 1109 | 928×1024 | `assets/gen/stills/page_two_drawing/page_two_drawing_s1109.png` | 58.1 | 2026-12-12T00:01:32-05:00 |
+| page_two_drawing (refs: concept_cover) | 1110 | 928×1024 | `assets/gen/stills/page_two_drawing/page_two_drawing_s1110.png` | 57.1 | 2026-12-12T00:02:29-05:00 |
+| page_two_drawing (refs: concept_cover) | 1111 | 928×1024 | `assets/gen/stills/page_two_drawing/page_two_drawing_s1111.png` | 57.1 | 2026-12-12T00:03:26-05:00 |
+| margin_57_author_v2 | 1108 | 832×1248 | `assets/gen/stills/margin_57_author/margin_57_author_v2_s1108.png` | 38.1 | 2026-12-12T00:05:41-05:00 |
+| margin_57_author_v2 | 1109 | 832×1248 | `assets/gen/stills/margin_57_author/margin_57_author_v2_s1109.png` | 29.0 | 2026-12-12T00:06:10-05:00 |
+| margin_57_author_v2 | 1110 | 832×1248 | `assets/gen/stills/margin_57_author/margin_57_author_v2_s1110.png` | 29.0 | 2026-12-12T00:06:40-05:00 |
+| margin_58_founder_v2 | 1108 | 832×1248 | `assets/gen/stills/margin_58_founder/margin_58_founder_v2_s1108.png` | 33.1 | 2026-12-12T00:07:13-05:00 |
+| margin_58_founder_v2 | 1109 | 832×1248 | `assets/gen/stills/margin_58_founder/margin_58_founder_v2_s1109.png` | 29.0 | 2026-12-12T00:07:42-05:00 |
+| margin_58_founder_v2 | 1110 | 832×1248 | `assets/gen/stills/margin_58_founder/margin_58_founder_v2_s1110.png` | 29.1 | 2026-12-12T00:08:11-05:00 |
+| margin_59_probe_v2 (refs: assets/ref/probe_80s.png) | 1108 | 832×1248 | `assets/gen/stills/margin_59_probe/margin_59_probe_v2_s1108.png` | 60.1 | 2026-12-12T00:09:11-05:00 |
+| margin_59_probe_v2 (refs: assets/ref/probe_80s.png) | 1109 | 832×1248 | `assets/gen/stills/margin_59_probe/margin_59_probe_v2_s1109.png` | 56.1 | 2026-12-12T00:10:07-05:00 |
+| margin_59_probe_v2 (refs: assets/ref/probe_80s.png) | 1110 | 832×1248 | `assets/gen/stills/margin_59_probe/margin_59_probe_v2_s1110.png` | 57.1 | 2026-12-12T00:11:04-05:00 |
+| margin_63_roadmap_v2 | 1108 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1108.png` | 35.1 | 2026-12-12T00:11:39-05:00 |
+| margin_63_roadmap_v2 | 1109 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1109.png` | 30.1 | 2026-12-12T00:12:09-05:00 |
+| margin_63_roadmap_v2 | 1110 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1110.png` | 29.0 | 2026-12-12T00:12:38-05:00 |
