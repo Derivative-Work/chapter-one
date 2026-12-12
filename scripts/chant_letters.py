@@ -2,13 +2,13 @@
 the actual staircase instead"): each letter a card of its own, gilt uncials as in shots 43 to 45
 (remotion/src/components/Lettering.tsx), the first an initial in a bordered square. The word is the sung line of the
 timing map (config/sleeve.json chant_lines[3]), never typed here. blender/set_stair.py stands one on each step.
-Usage: .venv/bin/python -I scripts/chant_letters.py  -> assets/gen/code/chant/letter_<i>.png, letters.json, review/m5/chant_letters.jpg
+Usage: .venv/bin/python -I scripts/chant_letters.py  -> assets/gen/code/chant/letter_<i>.png, letter_<i>_wall.png (with a shade under it, for the column), letters.json, review/m5/chant_letters.jpg
 """
 import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 SLEEVE = json.load(open("config/sleeve.json"))
 TM = json.load(open("timing/map.json"))
@@ -38,7 +38,7 @@ def gilt(mask):
     return out
 
 
-cards = []
+cards, walls = [], []
 for i, ch in enumerate(word):
     mask = Image.new("L", (S, S), 0)
     d = ImageDraw.Draw(mask)
@@ -58,11 +58,26 @@ for i, ch in enumerate(word):
         card = base
     Image.fromarray(card.clip(0, 255).astype(np.uint8)).save(OUT / f"letter_{i}.png")
     cards.append(card)
-json.dump({"word": word, "line": line["key"], "start_frame": line["start_frame"], "cards": [f"letter_{i}.png" for i in range(len(word))]}, open(OUT / "letters.json", "w"), indent=1)
-sheet = Image.new("RGB", (S // 2 * len(word), S // 2), (40, 34, 90))
-for i, c in enumerate(cards):
-    im = Image.fromarray(c.clip(0, 255).astype(np.uint8)).resize((S // 2, S // 2), Image.LANCZOS)
-    sheet.paste(im, (S // 2 * i, 0), im)
+    # The same letter for the stair's column (human interventions 48), where gold lies on honey-coloured stone: a
+    # soft shade under it, as of a raised letter lit from the upper right, so that it stands off the stone.
+    al = Image.fromarray(card[..., 3].clip(0, 255).astype(np.uint8))
+    cast = np.asarray(ImageChops.offset(al.filter(ImageFilter.MaxFilter(5)), -11, 13).filter(ImageFilter.GaussianBlur(9))).astype(np.float32) / 255 * 0.62
+    halo = np.asarray(al.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32) / 255 * 0.4
+    sh = np.maximum(cast, halo)
+    a = card[..., 3] / 255
+    wall = np.zeros_like(card)
+    wall[..., 3] = (a + sh * (1 - a)) * 255
+    wall[..., :3] = (card[..., :3] * a[..., None] + rgb("#2a1a3c") * (sh * (1 - a))[..., None]) / np.maximum(wall[..., 3:4] / 255, 1e-6)
+    Image.fromarray(wall.clip(0, 255).astype(np.uint8)).save(OUT / f"letter_{i}_wall.png")
+    walls.append(wall)
+json.dump({"word": word, "line": line["key"], "start_frame": line["start_frame"], "cards": [f"letter_{i}.png" for i in range(len(word))],
+           "wall_cards": [f"letter_{i}_wall.png" for i in range(len(word))]}, open(OUT / "letters.json", "w"), indent=1)
+sheet = Image.new("RGB", (S // 2 * len(word), S), (40, 34, 90))
+sheet.paste((214, 178, 112), (0, S // 2, sheet.width, S))  # the column's stone under the second row
+for j, row in enumerate((cards, walls)):
+    for i, c in enumerate(row):
+        im = Image.fromarray(c.clip(0, 255).astype(np.uint8)).resize((S // 2, S // 2), Image.LANCZOS)
+        sheet.paste(im, (S // 2 * i, S // 2 * j), im)
 Path("review/m5").mkdir(parents=True, exist_ok=True)
 sheet.save("review/m5/chant_letters.jpg", quality=90)
 print(word, line["key"], line["start_frame"], OUT)

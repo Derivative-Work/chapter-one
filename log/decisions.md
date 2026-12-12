@@ -1085,3 +1085,53 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   both phrases stand, and lights them with a marker's stroke. The other songs listed on the page are the creator's
   own, published ("Effective Immediately is already published, so there's no issues revealing it again here").
   The page is seen without print finish: it is a screen, the one thing in the video that is not printed matter.
+
+## 49. 2026-12-12 — How the second animatic's notes were read (agent; human interventions 48 to 50)
+
+- **46, "put the 'SCALA' on the wall instead so it actually reads left to right … on the inner wall so it's also
+  going up … make it so that the outer wall is only visible from the inside or remove it entirely for this shot
+  only".** The stair rises counter-clockwise. Seen from inside, on the outer wall, a word that reads left to right
+  goes down the stair; on the column's near side, seen from outside the well, left to right is up. So the shot is
+  now taken from outside, with the near side of the outer wall left out for this shot only (the human's
+  suggestion), and the word stands on the column (the "inner wall"), one letter over each of five steps, each a
+  riser higher than the last. That needed a key frame of its own (the old paint only covers what the inside camera
+  saw): plate, repaint, projection, as for any set. **A limit that comes with it:** at the column the stair climbs
+  a riser (17 cm) for every 16 cm round the stone, so the word runs up at about 45 degrees and it is its height
+  that fills the frame; the letters are as large as that slope lets five of them be (about a ninth of the frame's
+  height each). The letters carry a soft shade under them because gold on honey-coloured stone read weakly. The
+  earlier shot (letters on the steps, from inside) is archived, not deleted.
+- **49, 54, "still seeing part of the staircase drawn onto the floor"; "also behind the stairwell (by the
+  projection screen)".** Read as: in every tower-top shot, no floor board or parapet stone may carry paint that
+  belongs to the kerb, the newel or the well. The cause was not the repaint this time but the projection: paint
+  goes through an object onto what it hides. The floor and the parapet now have a plate of their own in which
+  every hidden point takes its paint from its mirror point across the room's middle (the room is round and its
+  painting near enough symmetric), which is decisions 29's rule (each surface carries on with its own paint behind
+  an object) applied to the room's own floor. All six tower-top shots were rendered again, not only the two named.
+- **50, "the tower needs the shadow too".** The tower throws a shadow by the same sun and the same rule as the
+  queue's figures (decisions 48: one world, one sun): its own outline, laid along the ground to the right and
+  toward the viewer, 1.4 times its height long, so most of it runs out of the picture. Shot 3 (the cover itself)
+  is unchanged: the cover's painter already shaded the foot.
+- **56–57, "smooth the transition".** Read as the camera: 57 began again at the page's resting view while 56 had
+  ended closer in. 57 now carries on from 56's last view. If the human meant the drawings' change instead, that is
+  still open.
+- **61, "see about animating the gears (might need to use the video model?)", then "if you run the whole thing
+  through the video model it might be able to visibly grind the world too".** The whole drawing goes through the
+  video model (LTX-2.3, image to video, the drawing as its first frame); the pen still draws it on in pen order
+  first, and still takes it away in 63, where the clip carries on. **This is the one place in the edit where a
+  video model's frames are shown.** It stays inside the brief's rules: it is a drawing in the book's margin, not
+  the painted world; nothing in it is lettered; takes were rejected for changing the mill or the view; what the
+  model added by itself is written down (production log 101). The code-made dust is dropped: the clip pours its own.
+- **73, "the bells' mounting bars should not be moving with the bells".** The bell's cut-out is split by code into
+  the beam with its straps (still) and the bell with its crown (swinging about a pivot just under the beam), not
+  asked of the image model again (decisions 36, 48: an exact mend is made in the picture by code).
+- **79, "the tone arm is still clipping into the record".** The last report said the arm now lifted off the
+  record; it did not: it dipped into it. The cause was the arm's rotation order, not the amount of lift, and it
+  also tilted the arm in shot 78, so both were rendered again.
+- **"Cut 84 entirely; that's more for the video description."** Shot 84 is retired (its ID is not used again); its
+  sources stay in `config/liner.json` for the description, which M7 writes. The brief's shot list still shows it:
+  the brief is the human's document and is not edited for this; `config/shots.json` records the retirement.
+- **"Add the 'Derivative Work' screen at the end with socials like the others in the series."** A new last shot,
+  **85** (not a reuse of 84), 5 s: the series' name and the two addresses the sibling projects' end cards show (the
+  channel and the code), read from `config/sleeve.json`. It is set in this record's own back-cover design, as each
+  sibling sets its end card in its own look. It is plain type from code, not a logo. The edit is now 392.96 s
+  (song time + 8 s still holds up to the run-out; the tail after the music is 15.5 s shorter).

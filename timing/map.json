@@ -6,8 +6,8 @@
   "duration": 329.96
  },
  "fps": 24,
- "duration": 408.4583,
- "frames": 9803,
+ "duration": 392.9583,
+ "frames": 9431,
  "segments": [
   {
    "id": "preroll",
@@ -34,9 +34,9 @@
    "type": "silence",
    "edit_start": 337.96,
    "why": "the run-out groove and the closing bookend: added sounds only",
-   "dur": 70.4983,
-   "to_end_of_shot": "84",
-   "edit_end": 408.4583
+   "dur": 54.9983,
+   "to_end_of_shot": "85",
+   "edit_end": 392.9583
   }
  ],
  "dropped": [],
@@ -118,9 +118,9 @@
    "start": 361.9583,
    "start_frame": 8687,
    "first_shot": "81",
-   "end": 408.4583,
-   "end_frame": 9803,
-   "last_shot": "84"
+   "end": 392.9583,
+   "end_frame": 9431,
+   "last_shot": "85"
   }
  ],
  "shots": [
@@ -1941,25 +1941,25 @@
    "insert": false
   },
   {
-   "id": "84",
+   "id": "85",
    "section": "Closing bookend",
    "type": "K",
    "start_frame": 9311,
-   "end_frame": 9803,
-   "frames": 492,
+   "end_frame": 9431,
+   "frames": 120,
    "start": 387.9583,
-   "end": 408.4583,
-   "dur": 20.5,
+   "end": 392.9583,
+   "dur": 5.0,
    "song_start": null,
    "song_end": null,
-   "brief_time": "7:41–7:45",
+   "brief_time": "",
    "cut_on": "End",
    "cut": {
-    "dur_s": 20.5,
-    "note": "one group of links at a time at a fast reader's pace: 10 groups x 1.5 s + 5 further links x 0.8 s + 1.5 s hold (config/sleeve.json card_print.84.pace; human interventions 11). Was 4.0 s."
+    "dur_s": 5.0,
+    "note": "five seconds, as the series card of the video before this one: the shortest end screen the video site allows"
    },
-   "shot": "A sources card in the liner-notes design, listing every link.",
-   "insert": false
+   "shot": "The series card: Derivative Work, with the series' addresses under it, as at the end of the other videos in the series (human interventions 48). Not in the brief's shot list.",
+   "insert": true
   }
  ],
  "sounds": [
@@ -2122,7 +2122,7 @@
    "id": "room_tone_close",
    "source": "room_tone",
    "edit_start": 357.9583,
-   "dur": 50.5,
+   "dur": 35.0,
    "frame": 8591,
    "in_shot": "80",
    "gain_db": 0,

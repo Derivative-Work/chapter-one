@@ -2721,3 +2721,33 @@ decisions 48.
 - **Sent to the human (02:18):** `review/m5/animatic_ids_small.mp4`, with what each note became, the two readings
   left open (43–45's lettering, the picks of the drawings), the override's second use (human interventions 45), and
   the question of M5's gate.
+
+## 99. 2026-12-12 — M5, the second animatic's notes: what is made in code (CPU)
+
+Human interventions 48 to 50; how each note was read is decisions 49.
+
+- **56–57, "smooth the transition":** `remotion/src/components/Marginalia.tsx`: shot 57 starts where 56's camera
+  ends (the same page, `cx = W/2 + 30`, `s = 1.04`) and glides on from there; before, it began again at the
+  page's resting view, which read as a jump. Looked at: `node scripts/m5_stills.mjs frames EditIds
+  5474,5476,5477,5479,… n6` → `scratch/m5/n6.jpg` (the last frames of 56 and the first of 57 are the same view).
+- **"Cut 84 entirely":** `config/shots.json`: shot 84 (the sources card) goes to a new `retired` list with its
+  reason; its ID is not used again. `SourcesCard` is gone from `remotion/src/components/Cards.tsx`; the sources
+  stay in `config/liner.json` (`linkGroups`, `allLinks`) for the video's description. `config/look.json` and
+  `scripts/m2_stills.mjs` lose their shot-84 entries.
+- **"Add the 'Derivative Work' screen at the end with socials like the others in the series":** shot **85** (type
+  K, 5 s, the edit's last): `SeriesCard` in `Cards.tsx`, the series' name and its two addresses from
+  `config/sleeve.json series` (the addresses the sibling projects' end cards show), set in the back cover's own
+  navy, serif capitals and typewriter face rather than in another project's look. The edit's last second goes to
+  black with the room tone (`Edit.tsx`).
+- **The timing map:** `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`, `edit/audio_edl.md`: the
+  edit is now 9,431 frames, 392.958 s, 88 shots (shot 84 was 20.5 s, shot 85 is 5 s; nothing before shot 83 moved).
+  `.venv/bin/python -I scripts/audio_edit.py nofallback` → `edit/audio/chapter-one-edit-nofallback.wav` (392.958 s,
+  −14.0 LUFS, −1.2 dBTP, as before; the old file in `archive/m5/notes2_before/audio/`), staged by
+  `scripts/m2_stage_public.py`. `npx tsc --noEmit -p .`: clean.
+- **73, the bells' bars:** `.venv/bin/python -I scripts/bell_parts.py` → `assets/gen/cutouts/prop_bell_bar.png`
+  (the beam and its straps), `prop_bell_body.png` (the bell with its crown), `prop_bell_parts.json` (the pivot,
+  0.298 of the cut-out's height from its top), check sheet `review/m4/bell_parts.jpg` (the two cards, and the bell
+  swung 24 degrees each way under the bar: no gap, no sliver of the bar on the bell).
+- **Shot 46's letters for the column:** `scripts/chant_letters.py` also writes `letter_<i>_wall.png`: the same
+  gilt letters with a soft shade under each (gold on honey-coloured stone read weakly without it); sheet
+  `review/m5/chant_letters.jpg` (both sets; the earlier files in `archive/m5/notes2_before/chant/`).

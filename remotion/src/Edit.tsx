@@ -13,7 +13,7 @@ import {Look, lookAt} from './components/Look';
 import {DueDateCard, SIDE} from './components/DueDateCard';
 import {Lettering} from './components/Lettering';
 import {Marginalia} from './components/Marginalia';
-import {BackCover, Capture, LinerCard1, LinerCard2, Placeholder, SourcesCard} from './components/Cards';
+import {BackCover, Capture, LinerCard1, LinerCard2, Placeholder, SeriesCard} from './components/Cards';
 import {Captions} from './components/Captions';
 
 const STAMP_SHOTS = new Set((STAMPS.stamps as any[]).map((s) => s.shot));
@@ -58,7 +58,7 @@ export const ShotBody: React.FC<{shot: any}> = ({shot}) => {
   if (id === '80') return <BackCover local={local} frames={shot.frames} />;
   if (id === '82') return <LinerCard1 local={local} />;
   if (id === '83') return <LinerCard2 local={local} />;
-  if (id === '84') return <SourcesCard local={local} />;
+  if (id === '85') return <SeriesCard local={local} />;
   return <Placeholder shot={shot} />;
 };
 
@@ -134,6 +134,8 @@ export const Edit: React.FC<{audio?: boolean}> = ({audio = true}) => {
       ))}
       <Captions frame={frame} beside={splitOn(frame)} />
       <Gloss frame={frame} />
+      {/* the picture goes down with the room tone over the edit's last second */}
+      <AbsoluteFill style={{backgroundColor: '#000', opacity: interpolate(frame, [MAP.frames - 24, MAP.frames - 1], [0, 1], clamp)}} />
       {audio ? <Audio src={staticFile('gen/edit.wav')} /> : null}
     </AbsoluteFill>
   );

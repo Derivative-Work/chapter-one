@@ -27,7 +27,7 @@
   {
    "id": "tail",
    "type": "silence",
-   "to_end_of_shot": "84",
+   "to_end_of_shot": "85",
    "why": "the run-out groove and the closing bookend: added sounds only"
   }
  ],

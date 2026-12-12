@@ -2,7 +2,7 @@
  "nofallback": {
   "master": "audio/mix/chapter-one-premix-m6f10k-nofallback.wav",
   "out": "edit/audio/chapter-one-edit-nofallback.wav",
-  "dur_s": 408.458,
+  "dur_s": 392.958,
   "before_gain": {
    "lufs_i": -16.0,
    "lra": 10.7,

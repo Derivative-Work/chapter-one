@@ -32,7 +32,7 @@ add('k80_back_cover', 'Edit', at('80', 0.7));
 add('k81_returned', 'Edit', SND.stamp_81.frame + 12);
 add('k82_liner_1', 'Edit', at('82', 0.6));
 add('k83_liner_2', 'Edit', at('83', 0.6));
-for (const [n, u] of [['a', 0.12], ['b', 0.5], ['c', 0.99]]) add(`k84_sources_${n}`, 'Edit', at('84', u));
+// shot 84, the sources card, is cut (human interventions 48): its three stills are no longer made
 add('k11_blurb_before_stamp', 'Edit', S['11'].start_frame + 12);
 add('caption_author', 'Edit', Math.round((L['Chapter One|0'].start_frame + L['Chapter One|0'].end_frame) / 2));
 add('caption_engineers', 'Edit', L['Chapter One|1'] ? Math.round((L['Turn the Page|0'].start_frame + L['Turn the Page|0'].end_frame) / 2) : 0);
@@ -54,3 +54,4 @@ for (const j of jobs) {
   console.log(`${j.name}.png  ${j.comp} frame ${j.frame}`);
 }
 fs.writeFileSync(path.join(out, 'stills.json'), JSON.stringify(jobs, null, 1));
+if (path.basename(serveUrl).startsWith('remotion-webpack-bundle-')) fs.rmSync(serveUrl, {recursive: true, force: true});  // not left in /tmp

@@ -601,3 +601,16 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   * add the "Derivative Work" screen at the end with socials like the others in the series"
 - **Done:** see production log 99 on, and decisions 49.
 - **Why:** M5's gate. M5 is not approved.
+
+## 49. 2026-12-12 — More on 49 and 54 (human, in chat, while the notes of 48 were being worked on)
+
+- **What:** the human added, verbatim: "it's also behind the stairwell (by the projection screen)"
+- **Done:** see production log 99 on.
+- **Why:** M5's gate. M5 is not approved.
+
+## 50. 2026-12-12 — 61: the whole drawing through the video model (human, in chat, while the notes of 48 were being worked on)
+
+- **What:** the human added, verbatim: "hm actually if you run the whole thing through the video model it might be able
+  to visibly grind the world too, not just turn the gears"
+- **Done:** see production log 99 on.
+- **Why:** M5's gate. M5 is not approved.

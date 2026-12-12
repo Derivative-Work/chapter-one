@@ -1,5 +1,5 @@
 {
- "_doc": "The brief's shot list (rev 67), verbatim in brief_time, shot and cut_on, with one insert, 77a (the take's coda; decisions 10). type: W the painted world (Blender), O outside objects (Blender, plain), K code (Remotion), R the Suno capture (brief, 'Generated, rendered and real'). cut = where the shot ENDS on this take, as an anchor that scripts/timing_map.py resolves: a lyric line's first word (line), a word (word: [line, index]), a line's end, an estimated bar line (bar_near, timing/bars.json), a measured song time (song_s), an edit-list segment's edge, or a length (dur_s, after the song). Each shot starts where the one before ends; shot 1 starts at edit time 0. IDs never change: inserts take a letter suffix, removals retire their ID.",
+ "_doc": "The brief's shot list (rev 67), verbatim in brief_time, shot and cut_on, with one insert, 77a (the take's coda; decisions 10). type: W the painted world (Blender), O outside objects (Blender, plain), K code (Remotion), R the Suno capture (brief, 'Generated, rendered and real'). cut = where the shot ENDS on this take, as an anchor that scripts/timing_map.py resolves: a lyric line's first word (line), a word (word: [line, index]), a line's end, an estimated bar line (bar_near, timing/bars.json), a measured song time (song_s), an edit-list segment's edge, or a length (dur_s, after the song). Each shot starts where the one before ends; shot 1 starts at edit time 0. IDs never change: inserts take a letter suffix, removals retire their ID (retired: 84, the sources card, kept under 'retired'); 85, the series card, was added at the end (human interventions 48).",
  "shots": [
   {
    "id": "1",
@@ -1035,6 +1035,20 @@
    }
   },
   {
+   "id": "85",
+   "section": "Closing bookend",
+   "type": "K",
+   "brief_time": "",
+   "shot": "The series card: Derivative Work, with the series' addresses under it, as at the end of the other videos in the series (human interventions 48). Not in the brief's shot list.",
+   "cut_on": "End",
+   "cut": {
+    "dur_s": 5.0,
+    "note": "five seconds, as the series card of the video before this one: the shortest end screen the video site allows"
+   }
+  }
+ ],
+ "retired": [
+  {
    "id": "84",
    "section": "Closing bookend",
    "type": "K",
@@ -1044,7 +1058,8 @@
    "cut": {
     "dur_s": 20.5,
     "note": "one group of links at a time at a fast reader's pace: 10 groups x 1.5 s + 5 further links x 0.8 s + 1.5 s hold (config/sleeve.json card_print.84.pace; human interventions 11). Was 4.0 s."
-   }
+   },
+   "retired": "human interventions 48 (2026-12-12): \"cut 84 entirely; that's more for the video description\". The links stay in config/liner.json for the description (M7)."
   }
  ]
 }

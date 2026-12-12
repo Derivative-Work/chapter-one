@@ -1,4 +1,4 @@
-// The flat printed cards: the back cover (80), the liner notes (82, 83), the sources card (84) and the highlight over
+// The flat printed cards: the back cover (80), the liner notes (82, 83), the series card (85) and the highlight over
 // the Suno page (78c). Words come from config/liner.json and config/sleeve.json; config/sleeve.json "card_print" says
 // which liner entries each card prints. The Suno CEO's quote and his walk-back are one note and are never split.
 import React from 'react';
@@ -96,7 +96,7 @@ export const LinerCard2: React.FC<{local: number}> = ({local}) => {
   );
 };
 
-/** The links in groups, in the order the liner notes cite them: a row or a note with its links, each link once.
+/** (For the video's description: shot 84, the sources card, is cut, human interventions 48.) The links in groups, in the order the liner notes cite them: a row or a note with its links, each link once.
  * The label is the stamp's first word, the row's image (the record itself) or the note's printed label. */
 export const linkGroups = (): {label: string; urls: string[]}[] => {
   const seen = new Set<string>();
@@ -118,27 +118,19 @@ export const linkGroups = (): {label: string; urls: string[]}[] => {
 };
 export const allLinks = (): string[] => linkGroups().flatMap((g) => g.urls);
 
-/** One group at a time at a fast reader's pace (config/sleeve.json card_print.84.pace): the group being read is in
- * full ink, the ones already read stay on the card, paler. Everything is in full ink for the closing hold. */
-export const SourcesCard: React.FC<{local: number}> = ({local}) => {
-  const P = SLEEVE.card_print['84'].pace;
-  const groups = linkGroups();
-  let t = 0;
-  const starts = groups.map((g) => { const a = t; t += P.first_link_s + (g.urls.length - 1) * P.more_link_s; return Math.round(a * FPS); });
-  const end = Math.round(t * FPS);
+/** Shot 85, the series card (human interventions 48), in the back cover's design: the series' name, then its two
+ * addresses (config/sleeve.json series). It stands above the middle, so the video site's end-screen tiles can lie
+ * under it (the edit's last second goes to black: Edit.tsx). */
+export const SeriesCard: React.FC<{local: number}> = ({local}) => {
+  const R = SLEEVE.series;
   return (
-    <AbsoluteFill style={{...paper, padding: '0 90px', justifyContent: 'center'}}>
-      <div style={{columnCount: 2, columnGap: 60, fontFamily: MONO, fontSize: 24, lineHeight: 1.2}}>
-        {groups.map((g, i) => {
-          const cur = local >= starts[i] && local < (i + 1 < groups.length ? starts[i + 1] : end);
-          const o = fadeIn(local, starts[i]) * (cur || local >= end ? 1 : 0.62);
-          return (
-            <div key={g.label} style={{marginBottom: 20, breakInside: 'avoid', opacity: o}}>
-              <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 22, letterSpacing: 2.5, textTransform: 'uppercase', color: PAL.rust, marginBottom: 3}}>{g.label}</div>
-              {g.urls.map((u) => <div key={u} style={{overflowWrap: 'anywhere', paddingLeft: 24, textIndent: -24}}>{u.replace(/^https?:\/\//, '')}</div>)}
-            </div>
-          );
-        })}
+    <AbsoluteFill style={{background: `linear-gradient(160deg, #3a3566 0%, ${PAL.indigo} 55%, #1c1b3d 100%)`, color: PAL.paper, fontFamily: SERIF}}>
+      <div style={{position: 'absolute', left: 150, right: 150, top: 168, textAlign: 'center'}}>
+        <div style={{fontSize: 132, fontWeight: 700, letterSpacing: 22, textTransform: 'uppercase', lineHeight: 1.05, opacity: fadeIn(local, 3)}}>{R.title}</div>
+        <div style={{borderTop: `2px solid ${PAL.gold}`, width: 760, margin: '40px auto 44px', opacity: 0.7 * fadeIn(local, 12)}} />
+        {R.socials.map((u: string, i: number) => (
+          <div key={u} style={{fontFamily: TYPE, fontSize: 50, letterSpacing: 2, color: PAL.gold, marginBottom: 18, opacity: fadeIn(local, 18 + i * 8)}}>{u}</div>
+        ))}
       </div>
     </AbsoluteFill>
   );

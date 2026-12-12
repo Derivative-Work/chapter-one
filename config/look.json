@@ -113,7 +113,7 @@
    "81",
    "82",
    "83",
-   "84"
+   "85"
   ],
   "passage_gap_f": 36,
   "turn_f": 9,
@@ -596,10 +596,11 @@
    "wear": 0,
    "grade": "notes"
   },
-  "84": {
+  "85": {
    "depth": 0,
-   "wear": 0,
-   "grade": "notes"
+   "wear": 1,
+   "grade": "outro",
+   "note": "the series card, in the back cover's design"
   }
  }
 }
