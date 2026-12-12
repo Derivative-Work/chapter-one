@@ -2553,3 +2553,5 @@ accepted. How each was read is decisions 45.
   edit should show, and the strip names it. Video and sound are both 408.47 s.
 - **Not yet in it:** the capture of the Suno page (78b, under 78c), which only the human can make; the human's
   better non-musical sounds (the placeholders of decisions 6 stand).
+- **Sent to the human (23:03):** `review/m5/animatic_ids_small.mp4`, `review/m4/book_s35_move.mp4`,
+  `book_s64_move.mp4`, with the question of M5's gate (the timing) and the request for the Suno capture.
