@@ -223,6 +223,12 @@
    "frames": 50,
    "staged": 62
   },
+  "46": {
+   "source": "review/m4/stair_s46_move.mp4",
+   "from_frame": 1,
+   "frames": 128,
+   "staged": 140
+  },
   "47": {
    "source": "review/m4/towertop_s47_move.mp4",
    "from_frame": 1,

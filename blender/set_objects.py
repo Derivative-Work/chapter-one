@@ -49,6 +49,46 @@ def plain(name, rgb, rough=0.6, spec=0.3):
     return m
 
 
+def wood(name, dark, light, scale=9.0, rough=0.42, grain=(1.0, 16.0, 16.0)):
+    """Wood: long streaks of grain along x (grain: how much finer the pattern is along each axis)."""
+    m = plain(name, dark, rough, 0.4)
+    nt = m.node_tree
+    geo, mp, nz, ramp = (nt.nodes.new(t) for t in ("ShaderNodeNewGeometry", "ShaderNodeMapping", "ShaderNodeTexNoise", "ShaderNodeValToRGB"))
+    mp.inputs["Scale"].default_value = grain
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value, nz.inputs["Distortion"].default_value = scale, 7.0, 1.2
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.36, 0.7
+    ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (*dark, 1), (*light, 1)
+    nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    return m
+
+
+def brushed(name, rgb, rough=0.34, grain=(3.0, 420.0, 3.0), depth=0.12):
+    """Brushed metal: fine straight scratches along x, as a turned or drawn sheet has."""
+    m = plain(name, rgb, rough, 0.7)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Metallic"].default_value = 0.92
+    geo, mp, nz, bump = (nt.nodes.new(t) for t in ("ShaderNodeNewGeometry", "ShaderNodeMapping", "ShaderNodeTexNoise", "ShaderNodeBump"))
+    mp.inputs["Scale"].default_value = grain
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 6.0, 3.0
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = depth, 0.0004
+    nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs[0], b.inputs["Normal"])
+    # the scratches show as streaks of lighter and darker metal too: a room with plain walls gives polished metal nothing to mirror
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.3, 0.75
+    ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (*(v * 0.72 for v in rgb), 1), (*(min(v * 1.22, 1) for v in rgb), 1)
+    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Metallic"].default_value = 0.6
+    return m
+
+
 def printed(name, path, rough=0.5):
     m = plain(name, (1, 1, 1), rough, 0.35)
     t = m.node_tree.nodes.new("ShaderNodeTexImage")
@@ -225,13 +265,21 @@ if SHOT in ("78", "78a", "79"):
     # ---- the turntable: a plinth, a platter, the record, a tone arm; no maker's mark anywhere ----
     TOP = 0.78
     REC = ROOT / "assets/gen/code/record"
-    WOOD, BLACK, METAL, RUBBER, WALLM = plain("table", (0.30, 0.17, 0.09), 0.45), plain("plinth", (0.03, 0.03, 0.035), 0.35, 0.5), plain("metal", (0.62, 0.62, 0.64), 0.28, 0.8), plain("rubber", (0.02, 0.02, 0.02), 0.85, 0.2), plain("wall", (0.50, 0.56, 0.50), 0.9, 0.1)
+    WOOD, BLACK, METAL, RUBBER, WALLM = wood("table", (0.2, 0.105, 0.05), (0.36, 0.2, 0.1), 5.0, 0.45), plain("plinth", (0.03, 0.03, 0.035), 0.35, 0.5), plain("metal", (0.62, 0.62, 0.64), 0.28, 0.8), plain("rubber", (0.02, 0.02, 0.02), 0.85, 0.2), plain("wall", (0.72, 0.74, 0.7), 0.9, 0.1)
     METAL.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.9
     box("table_top", (-0.9, -0.45, TOP - 0.04), (0.9, 0.5, TOP), WOOD)
     box("wall", (-4, 0.9, 0), (4, 1.0, 3.2), WALLM)
-    box("plinth", (-0.225, -0.18, TOP), (0.265, 0.18, TOP + 0.055), plain("walnut", (0.16, 0.08, 0.04), 0.4))
-    box("deck", (-0.22, -0.175, TOP + 0.055), (0.26, 0.175, TOP + 0.062), BLACK)
-    Z_DECK = TOP + 0.062
+    # The player (human interventions 43: "record player is gray box -- add detail"): a walnut plinth on four feet
+    # with a metal strip along its front, a brushed top plate, a platter with a stroboscope's dots round its rim and
+    # the lamp that lights them, two speed buttons, a start switch with a pilot lamp, the arm on its own board with
+    # its cueing lever, its anti-skating knob and a cradle to rest in, a spare centre for singles, and the lid's two
+    # hinges at the back. No maker's mark, no word and no number anywhere.
+    FEET = 0.012
+    WALNUT, PLATE = wood("walnut", (0.1, 0.045, 0.02), (0.26, 0.13, 0.06), 11.0, 0.36), brushed("top_plate", (0.7, 0.69, 0.66))
+    box("plinth", (-0.225, -0.18, TOP + FEET), (0.265, 0.18, TOP + FEET + 0.055), WALNUT)
+    box("plinth_strip", (-0.2255, -0.1812, TOP + FEET + 0.047), (0.2655, -0.18, TOP + FEET + 0.055), brushed("strip", (0.6, 0.6, 0.62), 0.3))
+    box("deck", (-0.22, -0.175, TOP + FEET + 0.055), (0.26, 0.175, TOP + FEET + 0.062), PLATE)
+    Z_DECK = TOP + FEET + 0.062
 
     def cyl(name, r, z0, z1, mat, at=(0.0, 0.0), n=96):
         bpy.ops.mesh.primitive_cylinder_add(vertices=n, radius=r, depth=z1 - z0, location=(at[0], at[1], (z0 + z1) / 2))
@@ -242,22 +290,81 @@ if SHOT in ("78", "78a", "79"):
             bpy.ops.object.shade_auto_smooth()
         return o
 
-    def ring(name, r0, r1, z, mat, n=180):
+    def ring(name, r0, r1, z, mat, n=180, unrolled=False):
         verts = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z) for i in range(n) for r in (r0, r1)]
         faces = [(2 * i, 2 * i + 1, 2 * ((i + 1) % n) + 1, 2 * ((i + 1) % n)) for i in range(n)]
         uvs = [((verts[k][0] / 0.0625 + 1) / 2, (verts[k][1] / 0.0625 + 1) / 2) for f_ in faces for k in f_]  # the etching's picture is 125 mm across
+        if unrolled:  # the grooves' maps: across them once round the record from +X, up them from r0 to r1 (scripts/record_grooves.py)
+            uvs = [uv for i in range(n) for uv in ((i / n, 0), (i / n, 1), ((i + 1) / n, 1), ((i + 1) / n, 0))]
         return wc.mesh_object(name, verts, faces, uvs, mat)
 
-    cyl("platter", 0.152, Z_DECK + 0.004, Z_DECK + 0.024, METAL)
-    cyl("mat", 0.148, Z_DECK + 0.024, Z_DECK + 0.027, RUBBER)
+    for k_, (fx, fy) in enumerate(((-0.19, -0.145), (0.23, -0.145), (-0.19, 0.145), (0.23, 0.145))):
+        cyl(f"foot_{k_}", 0.024, TOP, TOP + FEET, RUBBER, at=(fx, fy), n=48)
+        cyl(f"foot_ring_{k_}", 0.027, TOP + FEET - 0.003, TOP + FEET, METAL, at=(fx, fy), n=48)
+
+    def band(name, r, z0, z1, mat, n=180):
+        """The upright side of a cylinder, its picture wrapped once round it."""
+        verts = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z) for i in range(n) for z in (z0, z1)]
+        faces = [(2 * i, 2 * ((i + 1) % n), 2 * ((i + 1) % n) + 1, 2 * i + 1) for i in range(n)]
+        uvs = [uv for i in range(n) for uv in ((i / n, 0), ((i + 1) / n, 0), ((i + 1) / n, 1), (i / n, 1))]
+        return wc.mesh_object(name, verts, faces, uvs, mat)
+
+    # the stroboscope's dots: four rows round the platter's rim, each row its own count, dark on the metal
+    import numpy as np
+    dots = np.ones((96, 4096), np.float32) * 0.62
+    for row, count in enumerate((180, 176, 150, 146)):
+        xs = (np.arange(4096) * count / 4096) % 1.0
+        dots[10 + row * 20:24 + row * 20, xs < 0.5] = 0.05
+    d_img = bpy.data.images.new("strobe_dots", 4096, 96)
+    px_ = np.repeat(dots[..., None], 4, -1)
+    px_[..., 3] = 1
+    d_img.pixels.foreach_set(px_.ravel())
+    d_img.pack()
+    STROBE = plain("strobe", (0.62, 0.62, 0.64), 0.3, 0.8)
+    STROBE.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.85
+    t_ = STROBE.node_tree.nodes.new("ShaderNodeTexImage")
+    t_.image = d_img
+    STROBE.node_tree.links.new(t_.outputs["Color"], STROBE.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    platter = bpy.data.objects.new("platter_turn", None)  # what turns with the record
+    S.collection.objects.link(platter)
+    cyl("platter", 0.152, Z_DECK + 0.004, Z_DECK + 0.024, METAL).parent = platter
+    band("platter_rim", 0.1523, Z_DECK + 0.005, Z_DECK + 0.023, STROBE).parent = platter
+    cyl("platter_skirt", 0.158, Z_DECK, Z_DECK + 0.004, BLACK)
+    # the lamp that lights the dots, at the front left of the platter; its window glows
+    GLOW = plain("lamp_glow", (1.0, 0.25, 0.05), 0.4)
+    GLOW.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.1, 0.015, 1)
+    GLOW.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.1
+    box("strobe_lamp", (-0.143, -0.154, Z_DECK), (-0.121, -0.138, Z_DECK + 0.015), BLACK)
+    box("strobe_cap", (-0.1435, -0.1545, Z_DECK + 0.015), (-0.1205, -0.1375, Z_DECK + 0.0165), METAL)
+    box("strobe_window", (-0.139, -0.1382, Z_DECK + 0.004), (-0.125, -0.1375, Z_DECK + 0.013), GLOW)
+    # two speed buttons and the start switch, along the front
+    for k_, bx in enumerate((-0.198, -0.172)):
+        cyl(f"speed_seat_{k_}", 0.0125, Z_DECK, Z_DECK + 0.0015, BLACK, at=(bx, -0.152), n=48)
+        cyl(f"speed_button_{k_}", 0.0098, Z_DECK + 0.0015, Z_DECK + (0.0045 if k_ == 0 else 0.007), METAL, at=(bx, -0.152), n=48)
+    box("start_seat", (0.168, -0.163, Z_DECK), (0.214, -0.139, Z_DECK + 0.0015), BLACK)
+    box("start_switch", (0.172, -0.16, Z_DECK + 0.0015), (0.198, -0.142, Z_DECK + 0.006), plain("switch", (0.07, 0.07, 0.075), 0.3, 0.6))
+    cyl("pilot_lamp", 0.0026, Z_DECK + 0.0015, Z_DECK + 0.0042, GLOW, at=(0.2065, -0.151), n=24)
+    # a spare centre for singles in its seat at the back left, and the lid's hinges
+    cyl("single_centre", 0.019, Z_DECK, Z_DECK + 0.009, METAL, at=(-0.183, 0.138), n=64)
+    cyl("single_centre_hole", 0.0037, Z_DECK + 0.0085, Z_DECK + 0.0092, BLACK, at=(-0.183, 0.138), n=24)
+    for k_, hx in enumerate((-0.14, 0.18)):
+        box(f"hinge_{k_}", (hx - 0.017, 0.166, Z_DECK - 0.004), (hx + 0.017, 0.181, Z_DECK + 0.012), METAL)
+    cyl("mat", 0.148, Z_DECK + 0.024, Z_DECK + 0.027, RUBBER).parent = platter
     Z_REC = Z_DECK + 0.0285
     cyl("spindle", 0.0036, Z_REC, Z_REC + 0.012, METAL, n=24)
+    import json as _json
+    GROOVES = _json.loads((REC / "grooves.json").read_text())
     LIGHT_AZ = math.radians(float(KV.get("glint", 62)))  # where the light that rakes the grooves stands, round the spindle
 
     def vinyl(name, grooved, etch=None):
         """Black vinyl: the grooves throw two bright wedges, toward the light and away from it, that stay where
         they are while the record turns (they are worked out from where a point is in the room, not on the
-        record); the dead wax is smooth, and what is scribed in it (a grey picture) catches the light."""
+        record); the dead wax is smooth, and what is scribed in it (a grey picture) catches the light.
+        The grooves are the track's own (human interventions 44: "use the track's actual audio to make the
+        displacement and reflection maps for the record"; scripts/record_grooves.py): the height map is the
+        groove itself, cut from the master, and stands in the surface as its relief; the gloss map says how much
+        each spot scatters the light, so the loud passages are the grey bands and the quiet ones stay black, and
+        both turn with the record."""
         m = plain(name, (0.006, 0.006, 0.007), 0.22 if grooved else 0.12, 0.6)
         nt = m.node_tree
         geo, sep = nt.nodes.new("ShaderNodeNewGeometry"), nt.nodes.new("ShaderNodeSeparateXYZ")
@@ -279,13 +386,21 @@ if SHOT in ("78", "78a", "79"):
         r = math_("SQRT", math_("ADD", math_("MULTIPLY", x, x), math_("MULTIPLY", y, y)))
         across = math_("DIVIDE", math_("SUBTRACT", math_("MULTIPLY", y, math.cos(LIGHT_AZ)), math_("MULTIPLY", x, math.sin(LIGHT_AZ))), r)
         wedge = math_("POWER", math_("SUBTRACT", 1.0, math_("MULTIPLY", across, across), clamp=True), 26.0 if grooved else 6.0)
-        if grooved:  # the bands a record's music leaves: denser and looser grooves, ring by ring
-            noise = nt.nodes.new("ShaderNodeTexNoise")
-            noise.noise_dimensions = "1D"
-            noise.inputs["Scale"].default_value, noise.inputs["Detail"].default_value = 900.0, 3.0
-            nt.links.new(r, noise.inputs["W"])
-            wedge = math_("MULTIPLY", wedge, math_("ADD", math_("MULTIPLY", noise.outputs[0], 0.9), 0.25))
-            strength = math_("MULTIPLY", wedge, float(KV.get("sheen", 0.55)))
+        if grooved:  # the bands the record's music leaves, and the groove itself
+            def tex(path):
+                t_ = nt.nodes.new("ShaderNodeTexImage")
+                t_.image = bpy.data.images.load(str(path), check_existing=True)
+                t_.image.colorspace_settings.name = "Non-Color"
+                return t_.outputs["Color"]
+
+            gloss, height = tex(REC / "grooves_gloss.png"), tex(REC / "grooves_height.png")
+            wedge = math_("MULTIPLY", wedge, math_("ADD", math_("MULTIPLY", gloss, 1.25), 0.07))
+            strength = math_("ADD", math_("MULTIPLY", wedge, float(KV.get("sheen", 0.6))), math_("MULTIPLY", gloss, float(KV.get("haze", 0.014))))  # the loud bands are a little grey all the way round
+            nt.links.new(math_("ADD", math_("MULTIPLY", gloss, 0.34), 0.1), nt.nodes["Principled BSDF"].inputs["Roughness"])
+            relief = nt.nodes.new("ShaderNodeBump")
+            relief.inputs["Strength"].default_value, relief.inputs["Distance"].default_value = float(KV.get("relief", 1.0)), GROOVES["depth_m"]
+            nt.links.new(height, relief.inputs["Height"])
+            nt.links.new(relief.outputs[0], nt.nodes["Principled BSDF"].inputs["Normal"])
         else:
             strength = math_("MULTIPLY", wedge, 0.05)
         if etch:
@@ -305,9 +420,10 @@ if SHOT in ("78", "78a", "79"):
 
     record = bpy.data.objects.new("record", None)
     S.collection.objects.link(record)
+    platter.parent = record
     parts = [cyl("vinyl_body", 0.1508, Z_REC - 0.0012, Z_REC - 0.0001, BLACK, n=180),
              ring("vinyl_edge", 0.1463, 0.1508, Z_REC, vinyl("vinyl_lead", False)),
-             ring("vinyl_grooves", 0.0603, 0.1463, Z_REC, vinyl("vinyl_grooves", True)),
+             ring("vinyl_grooves", GROOVES["r_in"], GROOVES["r_out"], Z_REC, vinyl("vinyl_grooves", True), n=360, unrolled=True),
              ring("dead_wax", 0.0498, 0.0603, Z_REC, vinyl("dead_wax", False, REC / "etch.png"))]
     lab = ring("label", 0.0036, 0.05, Z_REC + 0.00005, printed("record_label", REC / "label.png", 0.6))
     uv = lab.data.uv_layers[0].data
@@ -322,8 +438,20 @@ if SHOT in ("78", "78a", "79"):
     to_c = math.atan2(-PIV.y, -PIV.x)
     yaw_for = lambda rad: to_c + math.acos((PIV.length ** 2 + ARM_L ** 2 - rad ** 2) / (2 * PIV.length * ARM_L))  # the arm's heading with the needle `rad` from the spindle
     Z_ARM = Z_REC + 0.022
+    cyl("arm_board", 0.05, Z_DECK, Z_DECK + 0.0025, BLACK, at=(PIV.x, PIV.y), n=64)
     cyl("arm_pillar", 0.016, Z_DECK, Z_ARM - 0.006, METAL, at=(PIV.x, PIV.y), n=48)
-    cyl("arm_base", 0.03, Z_DECK, Z_DECK + 0.006, BLACK, at=(PIV.x, PIV.y), n=48)
+    cyl("arm_base", 0.03, Z_DECK + 0.0025, Z_DECK + 0.008, METAL, at=(PIV.x, PIV.y), n=48)
+    cyl("arm_collar", 0.019, Z_DECK + 0.008, Z_DECK + 0.013, BLACK, at=(PIV.x, PIV.y), n=48)
+    # the anti-skating knob behind the pillar, and the cueing lever in front of it
+    cyl("antiskate", 0.009, Z_DECK + 0.0025, Z_DECK + 0.016, BLACK, at=(PIV.x + 0.03, PIV.y + 0.03), n=32)
+    cyl("antiskate_cap", 0.0062, Z_DECK + 0.016, Z_DECK + 0.0175, METAL, at=(PIV.x + 0.03, PIV.y + 0.03), n=32)
+    box("cue_seat", (PIV.x + 0.014, PIV.y - 0.118, Z_DECK), (PIV.x + 0.04, PIV.y - 0.09, Z_DECK + 0.01), BLACK)
+    cue = cyl("cue_lever", 0.0022, 0.0, 0.034, METAL, n=16)
+    cue.location, cue.rotation_euler = (PIV.x + 0.027, PIV.y - 0.111, Z_DECK + 0.022), (math.radians(38), 0, 0)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0048, location=(PIV.x + 0.027, PIV.y - 0.1215, Z_DECK + 0.0355))
+    bpy.context.object.name = "cue_knob"
+    bpy.context.object.data.materials.append(BLACK)
+    bpy.ops.object.shade_smooth()
     arm = bpy.data.objects.new("arm", None)
     S.collection.objects.link(arm)
     arm.location = (PIV.x, PIV.y, Z_ARM)
@@ -337,6 +465,9 @@ if SHOT in ("78", "78a", "79"):
 
     along_x("arm_tube", 0.0042, -0.03, 0.205, METAL)
     along_x("arm_weight", 0.016, -0.075, -0.035, BLACK)
+    along_x("arm_weight_ring", 0.0164, -0.0395, -0.0365, METAL)
+    along_x("arm_weight_stub", 0.006, -0.082, -0.075, METAL)
+    along_x("arm_sleeve", 0.0058, 0.186, 0.203, BLACK)
     cyl("arm_gimbal", 0.012, -0.008, 0.008, BLACK, n=32).parent = arm
     for nm, lo, hi, mt in (("headshell", (0.2, -0.011, -0.003), (0.25, 0.011, 0.002), BLACK), ("cartridge", (0.212, -0.008, -0.017), (0.243, 0.008, -0.003), plain("cartridge", (0.5, 0.08, 0.06), 0.4)),
                            ("finger_lift", (0.235, 0.011, -0.001), (0.241, 0.03, 0.001), METAL)):
@@ -345,8 +476,17 @@ if SHOT in ("78", "78a", "79"):
     tip.location, tip.parent = (ARM_L, 0, -0.0195), arm
     R_REST = 0.186  # where the needle hangs when the arm is on its rest, clear of the platter
     rest_at = PIV + Vector((math.cos(yaw_for(R_REST)), math.sin(yaw_for(R_REST)), 0)) * 0.15
-    box("arm_rest", (rest_at.x - 0.007, rest_at.y - 0.007, Z_DECK), (rest_at.x + 0.007, rest_at.y + 0.007, Z_ARM - 0.0042 + 0.15 * math.sin(math.radians(1.3))), BLACK)
-    LIFT = math.radians(2.6)  # the needle 10 mm clear of the record
+    # The cradle the arm lies in when it is off the record: a post with two prongs, tall enough that the arm
+    # lies in it REST degrees up, its needle well clear of the platter's edge (human interventions 43: "79: tone arm
+    # falls onto the record more when it should be lifted off to be removed").
+    LIFT, REST = math.radians(float(KV.get("lift", 5.5))), math.radians(3.6)  # the needle 22 mm clear of the record; lying in the cradle, 14 mm
+    z_rest = Z_ARM - 0.0042 + 0.15 * math.sin(REST)
+    cyl("arm_rest", 0.0045, Z_DECK, z_rest - 0.002, BLACK, at=(rest_at.x, rest_at.y), n=24)
+    cyl("arm_rest_foot", 0.011, Z_DECK, Z_DECK + 0.003, BLACK, at=(rest_at.x, rest_at.y), n=32)
+    side_ = Vector((-math.sin(yaw_for(R_REST)), math.cos(yaw_for(R_REST)), 0)) * 0.0075
+    box("arm_rest_seat", (rest_at.x - 0.011, rest_at.y - 0.011, z_rest - 0.003), (rest_at.x + 0.011, rest_at.y + 0.011, z_rest), BLACK)
+    for k_, sg in enumerate((-1, 1)):
+        cyl(f"arm_rest_prong_{k_}", 0.0022, z_rest, z_rest + 0.011, BLACK, at=(rest_at.x + sg * side_.x, rest_at.y + sg * side_.y), n=16)
 
     def arm_key(f, rad, up):
         arm.rotation_euler = (0, -LIFT * up, yaw_for(rad))
@@ -362,13 +502,27 @@ if SHOT in ("78", "78a", "79"):
     bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
     RPM = 100 / 3
     if SHOT == "78":
-        # the needle comes down in the run-out groove and rides it in to the closed ring, which is a little off
-        # centre, so the arm sways once a turn; two turns and a bit
+        # The needle comes down in the run-out groove and rides it in to the closed ring: the groove that is drawn
+        # in the dead wax (scripts/record_art.py: two and a half turns from the last of the music's grooves in to
+        # the ring), the needle on it at every frame as the record turns under it. The ring is a little off centre,
+        # so once there the arm sways once a turn.
+        tip_az = lambda rad: math.atan2(PIV.y + ARM_L * math.sin(yaw_for(rad)), PIV.x + ARM_L * math.cos(yaw_for(rad)))  # where the needle is, round the spindle
+        R0, R1, WINDS = GROOVES["r_in"], 0.0535, 2.5
+        LAND, U0 = 9, 0.05  # the frame the needle is down on, and how far along the run-out groove
+        base = lambda f: (f - 1) / 24 * RPM * 6
+        rad_land = R0 - (R0 - R1) * U0
+        deg0 = U0 * WINDS * 360 - math.degrees(tip_az(rad_land)) - base(LAND)
         for f in range(1, N + 1):
-            spin(f, (f - 1) / 24 * RPM * 6)
-            t = (f - 1) / 24
-            rad = max(0.0535, 0.0603 - 0.0034 * max(t - 0.4, 0) * RPM / 60 * 2.2) + 0.0005 * math.sin(2 * math.pi * t * RPM / 60)
-            arm_key(f, rad, max(1 - (f - 1) / 9, 0) ** 2)
+            spin(f, deg0 + base(f))
+            u, rad = U0, rad_land
+            if f > LAND:
+                for _ in range(3):
+                    u = U0 + (base(f) - base(LAND) + math.degrees(tip_az(rad) - tip_az(rad_land))) / (360 * WINDS)
+                    rad = R0 - (R0 - R1) * min(u, 1.0)
+            if u >= 1:
+                rad += 0.0005 * math.sin(2 * math.pi * (f - 1) / 24 * RPM / 60)
+            arm_key(f, rad, max(1 - (f - 1) / (LAND - 1), 0) ** 2)
+        print(f"the needle is down on frame {LAND}, {rad_land * 1000:.1f} mm from the spindle, and in the closed ring from frame {next((f for f in range(LAND, N + 1) if U0 + (base(f) - base(LAND)) / (360 * WINDS) >= 1), None)}", flush=True)
         cam = camera((0.30, -0.62, TOP + 0.42), (0.03, -0.01, Z_REC), 40)
         move(cam, 1, (0.30, -0.62, TOP + 0.42), (0.03, -0.01, Z_REC))
         move(cam, N, (0.25, -0.52, TOP + 0.36), (0.03, -0.02, Z_REC))
@@ -394,18 +548,19 @@ if SHOT in ("78", "78a", "79"):
         move(cam, HOLD, spot + out_ * 0.1 + Vector((0, 0, 0.105)), spot)
         move(cam, N, spot + out_ * 0.092 + Vector((0, 0, 0.1)), spot)
     else:
-        # shot 79: the record still turning, the arm lifts on the click and swings out to its rest
+        # shot 79: the record still turning, the arm lifts clear on the click, swings out over the record's edge
+        # and is laid in its cradle, where it stays up off the deck
         click = next(s_["frame"] for s_ in TM["sounds"] if s_["id"] == "tone_arm") - SHOT_MAP["79"]["start_frame"] + 1
         print("the arm lifts on frame", click, flush=True)
+        ease = lambda v: v * v * (3 - 2 * v)
         for f in range(1, N + 1):
             spin(f, (f - 1) / 24 * RPM * 6)
             t = (f - 1) / 24
-            up = min(max((f - click) / 7, 0), 1)
-            out = min(max((f - click - 9) / 22, 0), 1)
-            out = out * out * (3 - 2 * out)
+            up = ease(min(max((f - click) / 8, 0), 1))
+            out = ease(min(max((f - click - 8) / 24, 0), 1))
             rad = (0.0535 + 0.0005 * math.sin(2 * math.pi * t * RPM / 60) * (1 - up)) * (1 - out) + R_REST * out
-            down = min(max((f - click - 31) / 8, 0), 1)  # and settles on its rest
-            arm_key(f, rad, up * up * (3 - 2 * up) * (1 - 0.5 * down * down * (3 - 2 * down)))
+            down = ease(min(max((f - click - 32) / 7, 0), 1))  # laid in the cradle
+            arm_key(f, rad, up * (1 - (1 - REST / LIFT) * down))
         cam = camera((0.34, -0.5, TOP + 0.3), (0.09, 0.0, Z_REC + 0.01), 45)
         move(cam, 1, (0.34, -0.5, TOP + 0.3), (0.09, 0.0, Z_REC + 0.01))
         move(cam, N, (0.36, -0.53, TOP + 0.31), (0.1, 0.0, Z_REC + 0.012))

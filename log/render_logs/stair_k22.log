@@ -8,7 +8,7 @@ paint fit repaint_stair_room_plate: background paint on the object 2.49 % of it,
 room_seen faces 6845 area 30.5 flow 1322
 /home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:198: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   cm.use_nodes = True
-01:20.913  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:50.469  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
 Warning: Tool cannot be set with an empty space
 SEEN founder frame 1: from 0 degrees off its back, 1.80 m away, at 144 degrees round
@@ -29,8 +29,8 @@ SEEN engineer_3 frame 95: from -26 degrees off its back, 2.14 m away, at 182 deg
 Info: Saved as "stair_paint.blend"
 built: 257 objects, 2 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-01:31.394  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k22_f0030.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k22_f0030.png
+00:56.054  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k22_f0085.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k22_f0085.png
 
 Blender quit
-capped.sh: peak RSS 12290 MB
+capped.sh: peak RSS 12243 MB

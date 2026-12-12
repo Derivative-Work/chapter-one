@@ -1016,3 +1016,72 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
     human's real capture and is not recreated. The highlight boxes of 78c sit where `config/look.json` puts them
     and are fitted to the capture when it arrives.
   - The non-musical sounds are still the code-made placeholders of decisions 6.
+
+## 48. 2026-12-12 — How the animatic's notes were read (agent; human interventions 43, 44, 46, 47)
+
+- **"Not a huge fan of character shaking seemingly to indicate singing -- keep them still."** A figure moves only
+  when the story moves it. The rocking is off wherever it stood for singing: the Author in 9 and 18 (`fig_sway`
+  dropped), the Engineers with their candles in 48 (`sway=0`), the queue in 50 (`queue_sway`, now off unless asked
+  for). Walking, climbing, the pumping fist, the page-turning hand and the raised arms stay: they are the story.
+- **"Burned captions are hard to read … on a page that's turned for the next line"; "make the paper … bend."** The
+  sung line lies on a pad of paper at the foot of the frame, in the book's type, dark on cream; each next line is
+  the page under the one that turns away. The turning page is cut into strips that each turn a little further, so
+  it bends from its bound edge as a leaf does. The pad leaves in the gaps between passages. Where a shot carries
+  its own words the pad is off.
+- **1–2, the sleeve's grade before there is a sleeve.** Shots 1 and 2 (the bin, the hand finding the record) are
+  shown plain: no ring wear, no print finish. The printed look begins where the cover fills the frame.
+- **3 and 50, the sun.** The human: "it looks like the sun is implied to be off-camera to the left", and of
+  decisions 46's bearing (straight behind the tower), "I got the shadow direction wrong, you had it right before".
+  So decisions 46 is withdrawn and decisions 45's reading stands, now stated as a bearing: the cover lights its
+  tower from the left and shades its foot to the right, so the sun stands off the picture's left edge, 50 degrees
+  left of the cover camera's line of sight; shadows fall to the right and a little toward the viewer, about one
+  and a half figure-heights long. One world, one sun: any shadow added to the tower's scene in any shot runs from
+  that bearing (`set_exterior.py shadow=`), and the set prints where the sun lies across the picture. **Only shot
+  50 has added shadows**; shot 3 is the cover itself and has none added, so nothing in it changed.
+- **22, feet in the steps.** A climber is a flat card; where a trailing foot hangs lower than the tread the card
+  stands on, the step in front cut it off. The card now hangs 0.3 m nearer the camera and is made smaller by the
+  same measure about the camera (`near=0.3`), so the picture of it is unchanged but nothing of the stair stands in
+  front of its feet. One camera view, as before (human interventions 40).
+- **30, "books in bookcase are torn, likely repainting geometry error".** It was: the close key's reference was
+  the wide painting seen from the close camera, and on the left bookcase's two low shelves the wide camera had
+  looked down on the books' tops, so each top stood half a book to the left of its spine; the repaint kept the
+  step. The two rows are set straight in the picked repaint itself (`scripts/straighten_books.py`: each scanline
+  slid along the shelf until its colours lie over the spines), rather than asking the image model again: the
+  books stay the ones that were approved, and the fix is exact.
+- **43–45, "put these atop the painted sky instead".** The words lie on shot 42's last frame, held: the same sky,
+  the same constellations, so the three shots read as 42 carrying on. The lettering itself (gilt uncials from
+  code) is unchanged; the note was read as being about the sky ("the code-written one doesn't match visually").
+  Open for the human if the letters were meant too.
+- **46, "see about putting this on the actual staircase instead".** Shot 46 is now a rendered shot of the stair
+  (type W; 59 W shots, 22 K): the five letters of the sung word stand one to a step, each rising out of its step
+  in turn while the camera climbs behind them, the initial in its bordered square nearest. The letters are cards
+  made by code (`scripts/chant_letters.py`), bare, on the stroked stair.
+- **47 and the other tower-top shots, "the stairwell is bleeding onto the floor around it".** Two things were
+  found. (1) Geometry: the repaint's kerb is 0.30 m wide and was built 0.16 m wide, so the outer half of the
+  painted kerb lay on the floor and slid over it in every move; the kerb is refitted (`KERB_W`, measured by laying
+  the key camera's rings over the painting). (2) Paint: on the well's side of the room the repaint carried the
+  well's violet stone over the parapet and left the floor beside the kerb a dark smear without boards. The room is
+  round, so each such point of the parapet and floor takes the paint of the point that mirrors it across the
+  room's middle, read through the key camera (`scripts/room_even.py`): each surface carries on with its own paint
+  (decisions 29), without a new repaint. The well's own wall, the kerb and the steps keep their paint.
+- **52, "keep the graph on here".** The cloth keeps the last picture of 51's climbing line and number while the
+  crystals go into the box.
+- **72, "make the pages flap".** Each falling copy opens and closes in its own time, the cover widest, each leaf a
+  little behind the one before; the copies fall where they fell.
+- **77a, "early Photoshop drawing filter".** The drawing on the last page is now a pencil drawing made by the
+  image model from the picked cover (the tower, the hills), with its paper removed and laid on the page by code.
+- **78, "record player is gray box -- add detail"; "use the track's actual audio".** The deck is built as one: a
+  walnut plinth on feet, a brushed plate, a platter with strobe dots and a lamp, speed buttons, a start switch, an
+  arm with its bearing, weight, anti-skate dial, cue lever and rest. The record's surface is the master itself,
+  wound as a groove (production log 96): its relief and its sheen both come from that map. The needle rides the
+  run-out groove that the etching shows.
+- **79, the arm.** It lifts off the record first (the cue lever), then swings out and is lowered onto its rest.
+- **The margins.** The human's four notes are taken together: the lines are the book's text (so no caption pad
+  there), the drawings are generated pictures drawn on in pen order (the picture itself, uncovered in the order
+  a pen would take its strokes, keeps the hand of the drawing; paths redrawn by code from it would not), 59 is the probe of the series, 61's hopper holds the cover's tower and hills.
+- **The capture (human interventions 47).** The page alone is shown: the recording is cropped to the page, so the
+  browser's bars and the player's bar (an account's name, a profile initial, another tab's title) are not in the
+  picture and nothing needs blurring. 78b is the recording at its own speed; 78c holds one frame of it, in which
+  both phrases stand, and lights them with a marker's stroke. The other songs listed on the page are the creator's
+  own, published ("Effective Immediately is already published, so there's no issues revealing it again here").
+  The page is seen without print finish: it is a screen, the one thing in the video that is not printed matter.

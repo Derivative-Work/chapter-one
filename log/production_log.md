@@ -2646,3 +2646,52 @@ depicted world more clearly that of the LP cover"; 77a: "maybe generate a drawin
   and its end; the chant over the sky; the capture at nine frames (the dissolve from the etching, the page, the
   push, each phrase lit). `npx tsc --noEmit -p .`: no errors.
 
+## 97. 2026-12-12 — M5, the animatic's notes: the sets mended and the noted shots rendered again (GPU: Blender, 75 min)
+
+One Blender at a time, each under `scripts/capped.sh`; the other project's two light CPU-only Blender jobs ran
+beside. Every change was tried bare first (`scratch/n5/tests.sh`, tags `u<shot>`), then on one stroked frame where
+the set is stroked (`STILL=<frame> bash scratch/n5/renders.sh <job>`, tags `k<shot>`), then rendered
+(`bash scratch/n5/renders.sh <jobs> > log/render_logs/m5_notes1_renders.out`, 00:43 to 01:34). What each render
+replaced is in `archive/m5/notes1_before/` (frames by set, review moves and sheets); how each note was read is
+decisions 48.
+
+- **The turntable** (78, 78a, 79; `blender/set_objects.py`): built out as a deck (plinth on feet with `wood()`,
+  brushed plate, strobe-dot rim, lamp, buttons, switch, hinges, arm with bearing, weight, anti-skate dial, cue lever
+  and rest); the record's grooved ring takes `grooves_height.png` as its relief and `grooves_gloss.png` as its
+  sheen (production log 96); the needle follows the drawn run-out groove ("the needle is down on frame 9, 60.0 mm
+  from the spindle, and in the closed ring from frame 112"); in 79 "the arm lifts on frame 37", swings out and is
+  laid on its rest. Looked at: `u78`, `u78a`, `u79` stills, then the moves. The brushed plate first came out flat
+  grey (nothing to mirror): its scratches now carry lighter and darker metal.
+- **The tower top** (47, 48, 49, 51, 52, 54; `blender/set_towertop.py`):
+  - the kerb refitted: `scratch/n5/kerb_overlay.py` laid the key camera's rings over the repaint at several widths
+    and heights; the painted top is 0.30 m wide (built 0.16 m): `KERB_W`.
+  - `scripts/capped.sh 8 blender -b --python blender/set_towertop.py -- still floor_mask=assets/gen/cutouts/towertop_floor_mask.png`
+    → the mask (red the floor, green the parapet, as the key camera sees them) and the camera (`.json`);
+  - `.venv/bin/python -I scripts/room_even.py assets/gen/cutouts/repaint_towertop_inset.png assets/gen/cutouts/repaint_towertop_even.png assets/gen/cutouts/repaint_towertop_inset_clean.png assets/gen/cutouts/repaint_towertop_even_clean.png`
+    ("5.3 % of the picture changed; 0.9 % of that read from a neighbour's mirror") → the paint and the clean plate
+    with the parapet and the floor beside the well in the room's own paint; `review/m4/towertop_even.jpg` (before,
+    after, what changed). Looked at close: the parapet is the same stone all round, boards lie beside the kerb, the
+    well keeps its own wall.
+  - one stroked frame of 47 on the new paint (peak 13.6 GB), then the moves with `paint=…_even.png
+    clean=…_even_clean.png plate_name=repaint_towertop_even`: 47 (16.9 GB), 48 with `sway=0` (17.5), 49 (17.4),
+    51 (16.9), 52 with `slide=assets/gen/code/counter_51/counter_0077.png` (17.6), 54 (16.8).
+- **The library:** 9 and 18 without `fig_sway` (15.2, 17.0 GB). 30:
+  `.venv/bin/python -I scripts/straighten_books.py assets/gen/cutouts/repaint_library_s30_matched.png assets/gen/cutouts/repaint_library_s30_straight.png 36,392,502,508 40,566,512,674`
+  ("scanlines slid by 0 to 16 px", "-1 to 17 px"; `review/m4/library_s30_straight.jpg`), one stroked frame, then the
+  move with `paint=…_straight.png plate_name=repaint_library_s30s_plate` (**peak 21.3 GB, under the cap of 22 by
+  0.7 GB**: the tightest of the set; a cap of 22 is the plan's ceiling, so this shot wants `bake=1` kept and
+  nothing added).
+- **The stair:** 22 with `near=0.3` (frames 31 and 85 bare, with and without: without, the step cuts the trailing
+  foot off; with, the foot shows; one stroked frame; 17.0 GB). 46, new (`letters=46 n=128 lens=13.5 a0=30
+  r_fig=1.0 r_out=0.22 tall=0.42 grow=0.1 climb=90,91`; 13.5 GB): a dozen bare trials of where the letters stand
+  (`scratch/n5/u46.jpg`); a first render with `lens=15 a0=40 … climb=90,92` cut the initial off at the foot of the
+  frame and is in `archive/m5/s46_v1/`.
+- **Outside:** 50 with the sun 50 degrees left of the cover camera's line of sight and the queue still (18.4 GB;
+  "SUN frame 1: the horizon under the sun is at -0.726 of the picture's width": off the left edge; the shadows
+  fall to the right and a little toward the viewer). 72 with the leaves flapping (8.0 GB; four frames two apart
+  looked at: the copies open and close).
+- **The book:** 77a with the new `page_chapter_two.png` (19.9 GB).
+- `scripts/review_move.sh`: a shot after the take's end (78a, 79) is cut without sound; it had stopped on them.
+- **Review moves and sheets** (`review/m4/<set>_s<shot>_move.mp4`, `.jpg`): all of the above; looked at as sheets
+  (`scratch/n5/tt_done.jpg`, `done2.jpg`, `done3.jpg`, `ob.jpg`).
+- **Shot 46 is type W** (`config/shots.json`); `.venv/bin/python -I scripts/timing_map.py` (no time changed).

@@ -357,6 +357,19 @@ if SHOT == "6":
             else:
                 leaves = [(first, gape, curl())] + [(rest_m, gape * (0.7 - 0.22 * k_), curl()) for k_ in range(3)] + [(back_m, 0.0, curl() * 0.5)]
                 ob, _l = wc.booklet(f"rain_book_{i}", leaves, w, h)
+            if LOOK != "stapled" and KV.get("flap", "1") == "1":
+                # The leaves flap as it falls (human interventions 43: "make the pages flap a bit, they're all way
+                # too static"): each copy opens and closes in its own time, the cover widest, each leaf a little
+                # behind the one before it, the back cover the other way.
+                rf = random.Random(wc.SEED + 7200 + i)  # its own draw: the rain falls where it fell before
+                beat, ph0, deep = rf.uniform(1.3, 2.8), rf.uniform(0, 6.28), rf.uniform(0.3, 0.55)
+                for li, lf in enumerate(o_ for o_ in _l if "_leaf" in o_.name):
+                    base = -lf.rotation_euler.y
+                    for f in range(1, N6 + 1, 2):
+                        sw = math.sin(2 * math.pi * beat * (f - 1) / 24 + ph0 - 0.55 * li)
+                        ang = base * (1 + deep * sw) if base > 0.01 else -math.radians(14) * (0.5 + 0.5 * sw) * deep * 2
+                        lf.rotation_euler = (0, -ang, 0)
+                        lf.keyframe_insert("rotation_euler", frame=f)
             drift = Vector((rng.uniform(-1.1, 1.1), rng.uniform(-0.5, 0.5), 0))
             speed = fall * rng.uniform(0.8, 1.2)
             phase = rng.uniform(0, 1)  # where in its fall it is as the shot opens: the rain is already falling
@@ -868,21 +881,23 @@ if KV.get("queue"):
     # the one ahead (close behind a friend, or hanging back), stands a little off the line, is its own height and
     # build and its shirt its own shade; the head moves up on some pulses of the music and not on others, and the
     # step runs back down the line, each one moving up a moment after the one ahead, each in its own time and at
-    # its own pace, and now and then someone misses a turn and takes two at the next; standing, each shifts its
-    # weight in its own time; a few have turned to the one behind.
+    # its own pace, and now and then someone misses a turn and takes two at the next; a few have turned to the one behind.
     TINTS = [(1, 1, 1), (0.9, 0.94, 1.06), (1.06, 0.97, 0.86), (0.88, 0.88, 0.9), (1.02, 0.9, 0.9), (0.95, 1.02, 0.9)]
     base, lag = 0.0, 0.0
     moves = [n_ for n_ in range(len(beats)) if rq.random() < 0.62]  # the pulses on which the head of the queue moves up
-    # Each figure's shadow on the grass (human interventions 39: "this needs shadows"; 41: "make sure the shadows are
-    # consistent with where the sun is shown to be"): the cut-out's own shape, soft, laid along the ground away from
-    # the sun. The cover shows no sun, only where it has set: the sky is palest at the horizon just left of the
-    # tower, 0.47 of the way across the cover, which from the cover's camera is 2 degrees left of straight ahead
-    # (+Y). So the shadows run toward that camera, and in any picture they point away from the spot on the horizon
-    # under the glow (printed below as SUN for the shot's first and last frame, to hold against the picture). The
-    # sun is at the horizon, so they are long and fade out. A sheet that darkens what is behind it, seen by the
-    # camera only, and hung a little toward the camera from the ground so that it stands before the lawn's strokes.
+    # Each figure's shadow on the grass (human interventions 39: "this needs shadows"): the cut-out's own shape, soft,
+    # laid along the ground away from the sun. Where the sun is (human interventions 43: "it looks like the sun is
+    # implied to be off-camera to the left", and of the bearing tried after human interventions 41, straight behind
+    # the tower, "I got the shadow direction wrong, you had it right before"): the cover lights its tower from the
+    # left and paints the tower's own shade at its foot to the right and a little toward the viewer, so the sun
+    # stands off the picture's left edge, beyond the tower's left shoulder: 50 degrees left of the cover camera's
+    # line of sight (+Y), high enough that a figure's shadow is about one and a half times its height. Every shadow
+    # added to the tower's scene runs from that one bearing, in every shot (printed below as SUN for the shot's first
+    # and last frame: where the horizon under the sun lies across the picture; under 0, off its left edge). A sheet
+    # that darkens what is behind it, seen by the camera only, hung a little toward the camera from the ground so
+    # that it stands before the lawn's strokes.
     # shadows=0: none. shadow=<length in figure heights>,<the sun's bearing, degrees right of +Y>,<how dark>,<metres toward the camera>
-    SH_LEN, SH_AZ, SH_DARK, SH_LIFT = (float(v) for v in KV.get("shadow", "3.0,-2,0.6,0.35").split(","))
+    SH_LEN, SH_AZ, SH_DARK, SH_LIFT = (float(v) for v in KV.get("shadow", "1.4,-50,0.6,0.35").split(","))
     SUN = Vector((math.sin(math.radians(SH_AZ)), math.cos(math.radians(SH_AZ)), 0))
     sh_img = None
     if KV.get("shadows", "1") == "1":
@@ -890,7 +905,7 @@ if KV.get("queue"):
         st = max(qa.shape[0] // 160, 1)
         qa = np.pad(qa[::st, ::st], ((6, 6), (12, 12)))
         qa = wc._soft((qa > 0.5).astype(np.float32), 1, 2)
-        fall = np.linspace(0.12, 1.0, qa.shape[0])[:, None] ** 0.8  # top row first: the shadow fades out toward the head's end
+        fall = np.linspace(0.6, 1.0, qa.shape[0])[:, None]  # top row first: the head's end of the shadow is the paler
         # the legs are a few pixels wide and seen from far off: a soft patch where the feet stand holds the shadow to them
         yy_, xx_ = np.mgrid[0:qa.shape[0], 0:qa.shape[1]]
         feet = np.clip(1.25 - np.hypot((xx_ - qa.shape[1] / 2) / (0.2 * qa.shape[0]), (yy_ - (qa.shape[0] - 7)) / (0.2 * qa.shape[0])), 0, 1)
@@ -921,7 +936,8 @@ if KV.get("queue"):
         lag += rq.uniform(0.8, 4.2)  # frames behind the one ahead
         pace = rq.uniform(1.4, 2.6)  # how quickly the step is taken
         skips = {n_ for n_ in moves if rq.random() < 0.14}
-        sway_t, sway_p, sway_a = rq.uniform(38, 70), rq.uniform(0, 6.28), math.radians(rq.uniform(0.8, 2.6))
+        # queue_sway=1: standing, each rocks a little in its own time. Off: a figure moves only when the story moves it (human interventions 43)
+        sway_t, sway_p, sway_a = rq.uniform(38, 70), rq.uniform(0, 6.28), math.radians(rq.uniform(0.8, 2.6)) * float(KV.get("queue_sway", 0))
         back = rq.random() < 0.1
         yaw0 = ob.rotation_euler.z
 

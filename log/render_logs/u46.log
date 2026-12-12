@@ -1,0 +1,25 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:99: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_stair_room_plate: background paint on the object 2.49 % of it, object paint on the background 0.35 %; the object covers 22.8 % of the picture
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:198: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm.use_nodes = True
+00:05.190  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+LETTER 0: on step 6, 40 degrees ahead of the camera at frame 1, up from frame 1
+LETTER 1: on step 7, 60 degrees ahead of the camera at frame 1, up from frame 15
+LETTER 2: on step 8, 80 degrees ahead of the camera at frame 1, up from frame 29
+LETTER 3: on step 9, 100 degrees ahead of the camera at frame 1, up from frame 43
+LETTER 4: on step 10, 120 degrees ahead of the camera at frame 1, up from frame 57
+Info: Saved as "stair_paint.blend"
+built: 9 objects, 0 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:06.003  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/u46_f0001.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/u46_f0001.png
+00:06.790  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/u46_f0060.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/u46_f0060.png
+
+Blender quit
+capped.sh: peak RSS 1453 MB

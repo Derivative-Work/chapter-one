@@ -103,7 +103,7 @@ Each shot ends at its cut. Brief time is the brief's target on the planned 7:00 
 | 43 | K | 2:51.83–2:54.96 | 4124–4199 | 3.12 | 163.83–166.96 | 3:37–3:39 | "Synergia!" |  |
 | 44 | K | 2:54.96–2:58.21 | 4199–4277 | 3.25 | 166.96–170.21 | 3:39–3:41 | "Velocitas!" |  |
 | 45 | K | 2:58.21–3:01.75 | 4277–4362 | 3.54 | 170.21–173.75 | 3:41–3:43 | "Scala!" |  |
-| 46 | K | 3:01.75–3:07.08 | 4362–4490 | 5.33 | 173.75–179.08 | 3:43–3:46 | The spoken line |  |
+| 46 | W | 3:01.75–3:07.08 | 4362–4490 | 5.33 | 173.75–179.08 | 3:43–3:46 | The spoken line |  |
 | 47 | W | 3:07.08–3:12.42 | 4490–4618 | 5.33 | 179.08–184.42 | 3:46–3:52 | The chant returns | the brief cuts when the chant returns; the take drops the second chant, so the cut is the solo's first note (synth enters 184.0-184.5 s) |
 | 48 | W | 3:12.42–3:15.21 | 4618–4685 | 2.79 | 184.42–187.21 | 3:52–4:00 | The solo's first note | moved: the monks sit on the solo's first bar, before the drums come in at 187.5 s |
 | 49 | W | 3:15.21–3:21.62 | 4685–4839 | 6.42 | 187.21–193.62 | 4:00–4:08 | Downbeat, 4 bars on |  |

@@ -1,0 +1,39 @@
+objects_s78 exit 0 capped.sh: peak RSS 1381 MB 00:43:14
+objects_s78: 120 frames at song 329.958 s
+objects_s78a exit 0 capped.sh: peak RSS 1461 MB 00:43:29
+Invalid duration for option ss: None
+Error parsing options for input file audio/mix/chapter-one-premix-m6f10k-nofallback.wav.
+Error opening input files: Invalid argument
+objects_s79 exit 0 capped.sh: peak RSS 1379 MB 00:43:42
+Invalid duration for option ss: None
+Error parsing options for input file audio/mix/chapter-one-premix-m6f10k-nofallback.wav.
+Error opening input files: Invalid argument
+towertop_s47 exit 0 capped.sh: peak RSS 16946 MB 00:46:50
+towertop_s47: 128 frames at song 179.083 s
+towertop_s48 exit 0 capped.sh: peak RSS 17531 MB 00:50:04
+towertop_s48: 67 frames at song 184.417 s
+towertop_s49 exit 0 capped.sh: peak RSS 17426 MB 00:52:38
+towertop_s49: 154 frames at song 187.208 s
+towertop_s51 exit 0 capped.sh: peak RSS 16904 MB 00:54:55
+towertop_s51: 77 frames at song 200.0 s
+towertop_s52 exit 0 capped.sh: peak RSS 17553 MB 00:58:17
+towertop_s52: 77 frames at song 203.208 s
+towertop_s54 exit 0 capped.sh: peak RSS 16760 MB 00:59:59
+towertop_s54: 81 frames at song 212.833 s
+library_s9 exit 0 capped.sh: peak RSS 15185 MB 01:01:41
+library_s9: 95 frames at song 38.792 s
+library_s18 exit 0 capped.sh: peak RSS 16955 MB 01:03:38
+library_s18: 115 frames at song 70.625 s
+library_s30 exit 0 capped.sh: peak RSS 21255 MB 01:06:42
+library_s30: 57 frames at song 112.458 s
+stair_s22 exit 0 capped.sh: peak RSS 17002 MB 01:10:07
+stair_s22: 95 frames at song 84.167 s
+stair_s46 exit 0 capped.sh: peak RSS 13578 MB 01:13:26
+stair_s46: 128 frames at song 173.75 s
+ext_s50 exit 0 capped.sh: peak RSS 18356 MB 01:19:00
+ext_s50: 153 frames at song 193.625 s
+ext_s72 exit 0 capped.sh: peak RSS 7983 MB 01:21:01
+ext_s72: 89 frames at song 277.5 s
+book_s77a exit 0 capped.sh: peak RSS 19925 MB 01:34:30
+book_s77a: 356 frames at song 315.125 s
+renders done 01:34:31

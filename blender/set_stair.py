@@ -225,6 +225,7 @@ if PAINT:
             n_ = int(np.searchsorted(beats, f, side="right")) - 1
             return n_ + (f - beats[n_]) / (beats[n_ + 1] - beats[n_])
 
+        NEAR = float(KV.get("near", 0))
         cards = [("founder", "fig_founder", 1.92)] + [(f"engineer_{i}", "fig_engineer", 1.8) for i in range(int(KV.get("engineers", 4)))]
         for n_, (nm, pic, tall) in enumerate(cards):
             walk, start, up = None, KEY_A + A0 - n_ * GAP_A, 0.0
@@ -258,6 +259,16 @@ if PAINT:
                 a = start + DA * (steps - first)
                 q = polar(a, R_FIG, helix_z(a) + up)
                 d = view_at(f)[0] - q
+                # A flat card turned to the camera cuts into the riser of the step above it, which then hides part of
+                # the boots (human interventions 43: "22: check for feet clipping into the stairs"). near=<m>: the card
+                # stands that much nearer the camera along the line of sight, and that much smaller, so it is where it
+                # was in the picture and at the size it was, and in front of the step its feet are on.
+                if NEAR:
+                    q_ = q + d.normalized() * NEAR
+                    sc = (d.length - NEAR) / d.length
+                    ob.scale = (ob.scale.x / abs(ob.scale.x) * sc, sc, sc)
+                    ob.keyframe_insert("scale", frame=f)
+                    q = q_
                 ob.location, ob.rotation_euler = q, (math.radians(90), 0, math.atan2(d.x, -d.y))
                 # how the climber is seen: 0 degrees from straight behind, 90 in profile, 180 from the front; the
                 # heading is the helix's tangent. Below zero it goes off to the camera's left.
@@ -268,11 +279,11 @@ if PAINT:
                 if others:
                     show = "back" if abs(seen) <= 22.5 and "back" in others else "back34" if abs(seen) <= 67.5 and "back34" in others else ""
                     left = seen < 0 if abs(seen) < 150 else ob.scale.x < 0
-                    ob.scale.x = -1 if left else 1
+                    ob.scale.x = (-1 if left else 1) * abs(ob.scale.y)
                     ob.keyframe_insert("scale", frame=f)
                     for v_, w_ in others.items():
                         wc.step(w_, f, climbed(f))
-                        w_.root.location, w_.root.rotation_euler, w_.root.scale.x = ob.location, ob.rotation_euler, ob.scale.x
+                        w_.root.location, w_.root.rotation_euler, w_.root.scale = ob.location, ob.rotation_euler, ob.scale
                         for k_ in ("location", "rotation_euler", "scale"):
                             w_.root.keyframe_insert(k_, frame=f)
                     for v_, w_ in [("", walk)] + list(others.items()):
@@ -282,6 +293,31 @@ if PAINT:
                                 c_.keyframe_insert("hide_render", frame=f)
                 ob.keyframe_insert("location", frame=f)
                 ob.keyframe_insert("rotation_euler", frame=f)
+    if KV.get("letters"):
+        # Shot 46 (human interventions 43: "see about putting this on the actual staircase instead"): the chant's
+        # last word, a letter to a step, going up the stair ahead of the camera: gilt cards made by code
+        # (scripts/chant_letters.py), each standing on the middle of its tread and turned to the camera, each coming
+        # up out of its step in its turn. Bare paint, as everything that moves; clear of the tread's strokes.
+        import json
+        L = json.loads((ROOT / "assets/gen/code/chant/letters.json").read_text())
+        n_ = len(L["cards"])
+        per = min(16.0, S.frame_end * 0.55 / n_)
+        A0, EVERY, R_L, TALL = float(KV.get("a0", 30)), float(KV.get("every", 1)), float(KV.get("r_fig", 1.3)), float(KV.get("tall", 0.6))
+        k0 = round((KEY_A + A0) / DA)
+        for i, nm in enumerate(L["cards"]):
+            a = (k0 + i * EVERY + 0.5) * DA
+            foot = polar(a, R_L + float(KV.get("r_out", 0.0)) * i, helix_z(a) + RISE / 2 + 0.022)
+            ob = wc.figure(f"letter_{i}", ROOT / "assets/gen/code/chant" / nm, (TALL + float(KV.get("grow", 0.0)) * i) * (1.12 if i == 0 else 1.0), (0, 0, 0), (0, -1, 0), n=40)
+            for f in range(1, S.frame_end + 1):
+                u = min(max((f - 1 - i * per) / 9, 0), 1)
+                up = 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2  # out and a little over, then back
+                d = view_at(f)[0] - foot
+                ob.location = foot + Vector((0, 0, -0.5 * TALL * (1 - up))) if u > 0 else Vector((0, 0, -200))
+                ob.rotation_euler = (math.radians(90), 0, math.atan2(d.x, -d.y))
+                ob.scale = (max(up, 0.01),) * 3
+                for k_ in ("location", "rotation_euler", "scale"):
+                    ob.keyframe_insert(k_, frame=f)
+            print(f"LETTER {i}: on step {k0 + i * EVERY:.0f}, {a - climb_at(1):.0f} degrees ahead of the camera at frame 1, up from frame {1 + i * per:.0f}")
     wc.paint_light()
 
 wc.render_setup(KV)

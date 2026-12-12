@@ -80,7 +80,11 @@ well = [wc.lathe("well_wall", [(R_STAIR, Z_PIT), (R_STAIR, 0.0)], n=120, mat=sto
         wc.lathe("pit", [(0.01, Z_PIT), (R_STAIR, Z_PIT)], n=48, mat=wood_d)]
 verts, faces = [], []
 NK = 40
-for (ri, ro, a_from, a_to) in ((R_STAIR, R_STAIR + 0.16, WELL[0], WELL[1]),):  # the kerb along the well's outer arc
+# Fitted to the painted kerb (human interventions 43: "the stairwell is bleeding onto the floor around it"): its
+# top is 0.30 m wide in the repaint, measured by laying the key camera's rings over it; built 0.16 m wide, the
+# outer half of the painted top lay on the floor and slid over it in every move.
+KERB_W = float(KV.get("kerb_w", 0.30))
+for (ri, ro, a_from, a_to) in ((R_STAIR, R_STAIR + KERB_W, WELL[0], WELL[1]),):  # the kerb along the well's outer arc
     for i in range(NK + 1):
         a = a_from + (a_to - a_from) * i / NK
         verts += [polar(a, ri, 0.0), polar(a, ri, 0.42), polar(a, ro, 0.42), polar(a, ro, 0.0)]
@@ -89,8 +93,8 @@ for (ri, ro, a_from, a_to) in ((R_STAIR, R_STAIR + 0.16, WELL[0], WELL[1]),):  #
         faces += [(b, b + 4, b + 5, b + 1), (b + 1, b + 5, b + 6, b + 2), (b + 2, b + 6, b + 7, b + 3)]
 kerb = wc.solid("kerb", verts, faces, stone)
 a_low = math.radians(WELL[0])  # and across the well's low end, where the steps go under the floor
-kerb_end = wc.obox("kerb_end", polar(WELL[0], (R_COL + R_STAIR + 0.16) / 2, 0.21), (math.cos(a_low), math.sin(a_low), 0), (-math.sin(a_low), math.cos(a_low), 0), (0, 0, 1),
-                   (R_STAIR + 0.16 - R_COL, 0.16, 0.42), stone)
+kerb_end = wc.obox("kerb_end", polar(WELL[0], (R_COL + R_STAIR + KERB_W) / 2, 0.21), (math.cos(a_low), math.sin(a_low), 0), (-math.sin(a_low), math.cos(a_low), 0), (0, 0, 1),
+                   (R_STAIR + KERB_W - R_COL, 0.16, 0.42), stone)
 parts += well + [kerb, kerb_end]
 
 # ---- parapet, columns and arches: one wall with depth, the openings cut out of it ----
@@ -190,6 +194,17 @@ PN = KV.get("plate_name", "repaint_towertop")
 SL_, SW_ = float(KV.get("sl", 1.0)), float(KV.get("sw", 1.0))
 cam.location, cam.rotation_euler, cam.data.lens = KEY_POS, (KEY_AIM - KEY_POS).to_track_quat("-Z", "Y").to_euler(), KEY_LENS
 PM, K = wc.cam_matrices(cam, [1])[0], KEY_LENS / 36
+
+if KV.get("floor_mask"):
+    # Where the key camera sees the boarded floor, and the camera itself, for scripts/floor_fix.py (human
+    # interventions 43: the repaint carried the well's stone over the boards beside it).
+    floor_ = [o for o in parts if o.name == "floor"][0]
+    para_ = [o for o in parts if o.name == "parapet"][0]
+    fm = wc.key_mask([floor_], PM, K, 1317, 741, hiders=[o for o in parts if o.name not in ("floor", "sky")])
+    pm_ = wc.key_mask([para_], PM, K, 1317, 741, hiders=[o for o in parts if o.name not in ("parapet", "sky")])
+    wc._save(np.stack([fm, pm_, fm * 0], -1), ROOT / KV["floor_mask"])  # red the floor, green the parapet
+    json.dump(dict(pm=[list(r) for r in PM], k=K, well=WELL, r_kerb=R_STAIR + KERB_W, r_in=R_IN, r_out=R_OUT, z_sill=Z_SILL, pool=list(POOL)), open(str(ROOT / KV["floor_mask"]) + ".json", "w"))
+    sys.exit(0)
 
 if PLATE:
     bpy.ops.object.light_add(type="SPOT", location=POOL + Vector((0, -0.3, 4.0)))
