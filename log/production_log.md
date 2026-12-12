@@ -2519,3 +2519,37 @@ accepted. How each was read is decisions 45.
 - **Shot 70's review move** was one frame short of its 38 rendered frames (cut by an earlier `review_move.sh`):
   cut again from the same frames (`scripts/review_move.sh library 70 s70`); the short one is in
   `archive/m4/notes4_before/`.
+
+## 94. 2026-12-11 — M5: the animatic (CPU: Remotion, 33 min)
+
+- **The edit** (`remotion/src/Edit.tsx`; decisions 47): every shot at its frames from `timing/map.json`. W and O
+  shots play their M4 moves; the stamp shots 11, 13, 15, 17 and 31 take the split layout (`config/split.json`: the
+  picture before each pushed left and held with a slow drift, the due-date card at the right, in and out over nine
+  frames); 78b comes in over 78a and 83 over 82 in twelve frames; 78a carries its gloss on frames 22 to 58; the
+  sung line's caption sits under the picture while the card is in (`components/Captions.tsx beside=`); each `Look`
+  has its own filter ids (`components/Look.tsx`), as two are now on screen at once. `EditIds` is the same edit with
+  a strip under the picture naming the shot, the frame within it and the edit time (human interventions 34).
+  `npx tsc --noEmit -p .`: no errors.
+- **The pictures:** `.venv/bin/python -I scripts/m5_stage.py` → `remotion/public/gen/shots/s<id>.mp4` (64 shots,
+  960×540, every frame a key frame, the last frame held 12 frames past the shot and through the stamp beside it;
+  523 MB) and `timing/m5_sources.json` (what each shows: the review moves of M4; shots 3 and 4 the two parts of
+  `ext_s34_move.mp4`, shot 7 `stair_repaint_move.mp4`). It refuses a source shorter than its shot (it found shot
+  70's: production log 93).
+- **Check stills:** `node scripts/m5_stills.mjs` → `review/m5/stills/*.png` (107 stills, 2 s each: every shot at
+  its middle, the card sliding in and out, each stamp before and after it lands, the gloss, both dissolves, two of
+  `EditIds`); sheets `review/m5/shots_a.jpg`, `shots_b.jpg` (every shot), `checks.jpg` (`scripts/frames_sheet.py`).
+  Looked at: every W and O shot shows its picture, every K shot its component, 78b and 78c the grey stand-in. The
+  gloss was first set too late (the move has passed the etching's first word by frame 66): moved to frames 22–58.
+- **The render:** `scripts/m5_animatic.sh 6 > log/render_logs/m5_animatic.log` (22:26–23:00; `npx remotion render
+  EditIds review/m5/animatic_ids.mp4 --scale=0.5 --crf=17 --concurrency=6`, 1,992 s for 9,803 frames; lowest
+  available RAM 18.3 GB, peak swap 3.0 GB, in `log/render_logs/m5_animatic_mem.log`; no GPU; another project's
+  three CPU-only Blender jobs ran beside it). →
+  - `review/m5/animatic_ids.mp4` (960×576, 6:48.5, 138 MB): each shot named under the picture;
+  - `review/m5/animatic.mp4` (960×540, 112 MB): the same with the strip cropped off;
+  - `review/m5/animatic_ids_small.mp4` (19 MB, crf 31): the copy that can be sent;
+  - `review/m5/animatic.jpg`: 48 frames across the edit.
+- **Looked at:** the sheet, and eight frames pulled from the file (the card sliding in at shot 11 and out at 18,
+  shots 35 and 64 with the new hand, 40, the gloss, the dissolve into 78b, the last stamp): each is the frame the
+  edit should show, and the strip names it. Video and sound are both 408.47 s.
+- **Not yet in it:** the capture of the Suno page (78b, under 78c), which only the human can make; the human's
+  better non-musical sounds (the placeholders of decisions 6 stand).

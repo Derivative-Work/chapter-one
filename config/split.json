@@ -1,0 +1,13 @@
+{
+ "_doc": "The split layout for the stamp shots (human interventions 37, 39; decisions 45): through a run of stamps the due-date card lies at the right of the frame and the picture is pushed to the left; each stamp lands while the wonder it names is still on screen. pictures: each W shot of the run with the stamp shot that lands beside it (the picture holds its last frame through that shot), or null. after: the shot at whose start the card leaves. The last stamp (shot 81) is the card alone. Read by remotion/src/Edit.tsx and scripts/m5_stage.py.",
+ "runs": [
+  {"pictures": [["10", "11"], ["12", "13"], ["14", "15"], ["16", "17"]], "after": "18"},
+  {"pictures": [["30", "31"]], "after": "32"}
+ ],
+ "move_f": 9,
+ "drift_per_f": 0.00022,
+ "dissolve_in": {"78b": 12, "83": 12},
+ "_dissolve_in": "frames over which a shot comes in over the one before it, from its cut on (brief: the etching dissolves into the page; liner card 1 dissolves into card 2)",
+ "gloss_78a": {"from_f": 22, "to_f": 58, "in_f": 6},
+ "_gloss_78a": "the caption that glosses the etching's first word (config/sleeve.json etching_78a.caption): the frames of shot 78a between which the word is in the picture (the move reaches it near frame 30 and has passed it by frame 66)"
+}

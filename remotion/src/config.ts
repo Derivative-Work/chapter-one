@@ -1,17 +1,19 @@
 // Shared settings: the frame and the look (config/look.json), the seeds, the timing map, and every word on screen
-// (config/stamps.json, config/liner.json, config/sleeve.json). After Sitting On It's config.ts (same author, MIT).
+// (config/stamps.json, config/liner.json, config/sleeve.json), and the split layout of the stamp shots (config/split.json). After Sitting On It's config.ts (same author, MIT).
 import look from '../../config/look.json';
 import seeds from '../../config/seeds.json';
 import tmap from '../../timing/map.json';
 import stamps from '../../config/stamps.json';
 import liner from '../../config/liner.json';
 import sleeve from '../../config/sleeve.json';
+import split from '../../config/split.json';
 
 export const LOOK = look as any;
 export const MAP = tmap as any;
 export const STAMPS = stamps as any;
 export const LINER = liner as any;
 export const SLEEVE = sleeve as any;
+export const SPLIT = split as any;
 export const PAL = LOOK.palette as Record<string, string>;
 export const W = LOOK.frame.width as number;
 export const H = LOOK.frame.height as number;

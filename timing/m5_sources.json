@@ -1,0 +1,389 @@
+{
+ "_doc": "M5: what each W and O shot of the animatic shows (scripts/m5_stage.py). staged: frames in remotion/public/gen/shots/s<id>.mp4, the last frame held past the shot's own.",
+ "shots": {
+  "1": {
+   "source": "review/m4/objects_s1_move.mp4",
+   "from_frame": 1,
+   "frames": 96,
+   "staged": 108
+  },
+  "2": {
+   "source": "review/m4/objects_s2_move.mp4",
+   "from_frame": 1,
+   "frames": 96,
+   "staged": 108
+  },
+  "3": {
+   "source": "review/m4/ext_s34_move.mp4",
+   "from_frame": 1,
+   "frames": 397,
+   "staged": 409
+  },
+  "4": {
+   "source": "review/m4/ext_s34_move.mp4",
+   "from_frame": 398,
+   "frames": 191,
+   "staged": 203
+  },
+  "5": {
+   "source": "review/m4/book_s5_move.mp4",
+   "from_frame": 1,
+   "frames": 114,
+   "staged": 126
+  },
+  "6": {
+   "source": "review/m4/ext_s6_move.mp4",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "7": {
+   "source": "review/m4/stair_repaint_move.mp4",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "8": {
+   "source": "review/m4/library_s8_move.mp4",
+   "from_frame": 1,
+   "frames": 77,
+   "staged": 89
+  },
+  "9": {
+   "source": "review/m4/library_s9_move.mp4",
+   "from_frame": 1,
+   "frames": 95,
+   "staged": 107
+  },
+  "10": {
+   "source": "review/m4/library_s10_move.mp4",
+   "from_frame": 1,
+   "frames": 127,
+   "staged": 237
+  },
+  "12": {
+   "source": "review/m4/library_s12_move.mp4",
+   "from_frame": 1,
+   "frames": 42,
+   "staged": 112
+  },
+  "14": {
+   "source": "review/m4/library_s14_move.mp4",
+   "from_frame": 1,
+   "frames": 31,
+   "staged": 142
+  },
+  "16": {
+   "source": "review/m4/library_s16_move.mp4",
+   "from_frame": 1,
+   "frames": 138,
+   "staged": 226
+  },
+  "18": {
+   "source": "review/m4/library_s18_move.mp4",
+   "from_frame": 1,
+   "frames": 115,
+   "staged": 127
+  },
+  "19": {
+   "source": "review/m4/book_s19_move.mp4",
+   "from_frame": 1,
+   "frames": 84,
+   "staged": 96
+  },
+  "20": {
+   "source": "review/m4/book_s20_move.mp4",
+   "from_frame": 1,
+   "frames": 37,
+   "staged": 49
+  },
+  "21": {
+   "source": "review/m4/ext_s21_move.mp4",
+   "from_frame": 1,
+   "frames": 89,
+   "staged": 101
+  },
+  "22": {
+   "source": "review/m4/stair_s22_move.mp4",
+   "from_frame": 1,
+   "frames": 95,
+   "staged": 107
+  },
+  "23": {
+   "source": "review/m4/library_s23_move.mp4",
+   "from_frame": 1,
+   "frames": 61,
+   "staged": 73
+  },
+  "24": {
+   "source": "review/m4/library_s24_move.mp4",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "25": {
+   "source": "review/m4/library_s25_move.mp4",
+   "from_frame": 1,
+   "frames": 152,
+   "staged": 164
+  },
+  "26": {
+   "source": "review/m4/library_s26_move.mp4",
+   "from_frame": 1,
+   "frames": 72,
+   "staged": 84
+  },
+  "27": {
+   "source": "review/m4/library_s27_move.mp4",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "28": {
+   "source": "review/m4/vault_s28_move.mp4",
+   "from_frame": 1,
+   "frames": 58,
+   "staged": 70
+  },
+  "29": {
+   "source": "review/m4/library_s29_move.mp4",
+   "from_frame": 1,
+   "frames": 89,
+   "staged": 101
+  },
+  "30": {
+   "source": "review/m4/library_s30_move.mp4",
+   "from_frame": 1,
+   "frames": 57,
+   "staged": 122
+  },
+  "32": {
+   "source": "review/m4/library_s32_move.mp4",
+   "from_frame": 1,
+   "frames": 72,
+   "staged": 84
+  },
+  "33": {
+   "source": "review/m4/ext_s33_move.mp4",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "34": {
+   "source": "review/m4/library_s34_move.mp4",
+   "from_frame": 1,
+   "frames": 128,
+   "staged": 140
+  },
+  "35": {
+   "source": "review/m4/book_s35_move.mp4",
+   "from_frame": 1,
+   "frames": 38,
+   "staged": 50
+  },
+  "36": {
+   "source": "review/m4/library_s36_move.mp4",
+   "from_frame": 1,
+   "frames": 172,
+   "staged": 184
+  },
+  "37": {
+   "source": "review/m4/vault_s37_move.mp4",
+   "from_frame": 1,
+   "frames": 162,
+   "staged": 174
+  },
+  "38": {
+   "source": "review/m4/mirror_s38_move.mp4",
+   "from_frame": 1,
+   "frames": 143,
+   "staged": 155
+  },
+  "39": {
+   "source": "review/m4/library_s39_move.mp4",
+   "from_frame": 1,
+   "frames": 184,
+   "staged": 196
+  },
+  "40": {
+   "source": "review/m4/book_s40_move.mp4",
+   "from_frame": 1,
+   "frames": 39,
+   "staged": 51
+  },
+  "41": {
+   "source": "review/m4/library_s41_move.mp4",
+   "from_frame": 1,
+   "frames": 59,
+   "staged": 71
+  },
+  "42": {
+   "source": "review/m4/ext_s42_move.mp4",
+   "from_frame": 1,
+   "frames": 50,
+   "staged": 62
+  },
+  "47": {
+   "source": "review/m4/towertop_s47_move.mp4",
+   "from_frame": 1,
+   "frames": 128,
+   "staged": 140
+  },
+  "48": {
+   "source": "review/m4/towertop_s48_move.mp4",
+   "from_frame": 1,
+   "frames": 67,
+   "staged": 79
+  },
+  "49": {
+   "source": "review/m4/towertop_s49_move.mp4",
+   "from_frame": 1,
+   "frames": 154,
+   "staged": 166
+  },
+  "50": {
+   "source": "review/m4/ext_s50_move.mp4",
+   "from_frame": 1,
+   "frames": 153,
+   "staged": 165
+  },
+  "51": {
+   "source": "review/m4/towertop_s51_move.mp4",
+   "from_frame": 1,
+   "frames": 77,
+   "staged": 89
+  },
+  "52": {
+   "source": "review/m4/towertop_s52_move.mp4",
+   "from_frame": 1,
+   "frames": 77,
+   "staged": 89
+  },
+  "53": {
+   "source": "review/m4/ext_s53_move.mp4",
+   "from_frame": 1,
+   "frames": 154,
+   "staged": 166
+  },
+  "54": {
+   "source": "review/m4/towertop_s54_move.mp4",
+   "from_frame": 1,
+   "frames": 81,
+   "staged": 93
+  },
+  "62": {
+   "source": "review/m4/library_s62_move.mp4",
+   "from_frame": 1,
+   "frames": 107,
+   "staged": 119
+  },
+  "64": {
+   "source": "review/m4/book_s64_move.mp4",
+   "from_frame": 1,
+   "frames": 52,
+   "staged": 64
+  },
+  "65": {
+   "source": "review/m4/objects_s65_move.mp4",
+   "from_frame": 1,
+   "frames": 63,
+   "staged": 75
+  },
+  "66": {
+   "source": "review/m4/library_s66_move.mp4",
+   "from_frame": 1,
+   "frames": 33,
+   "staged": 45
+  },
+  "67": {
+   "source": "review/m4/objects_s67_move.mp4",
+   "from_frame": 1,
+   "frames": 92,
+   "staged": 104
+  },
+  "68": {
+   "source": "review/m4/library_s68_move.mp4",
+   "from_frame": 1,
+   "frames": 63,
+   "staged": 75
+  },
+  "69": {
+   "source": "review/m4/ext_s69_move.mp4",
+   "from_frame": 1,
+   "frames": 39,
+   "staged": 51
+  },
+  "70": {
+   "source": "review/m4/library_s70_move.mp4",
+   "from_frame": 1,
+   "frames": 38,
+   "staged": 50
+  },
+  "71": {
+   "source": "review/m4/vault_s71_move.mp4",
+   "from_frame": 1,
+   "frames": 58,
+   "staged": 70
+  },
+  "72": {
+   "source": "review/m4/ext_s72_move.mp4",
+   "from_frame": 1,
+   "frames": 89,
+   "staged": 101
+  },
+  "73": {
+   "source": "review/m4/ext_s73_move.mp4",
+   "from_frame": 1,
+   "frames": 115,
+   "staged": 127
+  },
+  "74": {
+   "source": "review/m4/gatefold_s74_move.mp4",
+   "from_frame": 1,
+   "frames": 492,
+   "staged": 504
+  },
+  "75": {
+   "source": "review/m4/objects_s75_move.mp4",
+   "from_frame": 1,
+   "frames": 39,
+   "staged": 51
+  },
+  "76": {
+   "source": "review/m4/book_s76_move.mp4",
+   "from_frame": 1,
+   "frames": 65,
+   "staged": 77
+  },
+  "77": {
+   "source": "review/m4/book_s77_move.mp4",
+   "from_frame": 1,
+   "frames": 103,
+   "staged": 115
+  },
+  "77a": {
+   "source": "review/m4/book_s77a_move.mp4",
+   "from_frame": 1,
+   "frames": 356,
+   "staged": 368
+  },
+  "78": {
+   "source": "review/m4/objects_s78_move.mp4",
+   "from_frame": 1,
+   "frames": 120,
+   "staged": 132
+  },
+  "78a": {
+   "source": "review/m4/objects_s78a_move.mp4",
+   "from_frame": 1,
+   "frames": 96,
+   "staged": 108
+  },
+  "79": {
+   "source": "review/m4/objects_s79_move.mp4",
+   "from_frame": 1,
+   "frames": 72,
+   "staged": 84
+  }
+ }
+}

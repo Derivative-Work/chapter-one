@@ -3,7 +3,7 @@
 // (config/look.json: full on a flat object, about 20% deep inside the world), the sleeve wear on sleeve shots only
 // (ring wear, scuffed corners, the call-number sticker, a plastic jacket's drifting glare), and the grade.
 // Everything random is seeded from config/seeds.json.
-import React from 'react';
+import React, {useId} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, Easing} from 'remotion';
 import {H, LOOK, PAL, W, clamp, seed, MONO} from '../config';
 import {smooth} from '../rand';
@@ -38,6 +38,8 @@ const Screen: React.FC<{id: string; angle: number; color: string; pitch: number}
 
 export const Look: React.FC<{state: LookState; children: React.ReactNode}> = ({state, children}) => {
   const frame = useCurrentFrame();
+  // its own ids: two looks can be on screen at once (a dissolve, the card beside a picture), each with its own strength
+  const u = useId().replace(/[^a-zA-Z0-9]/g, '');
   const print = 1 + (P.inside - 1) * state.depth; // 1 on a flat object, print.inside deep in the world
   const g = state.grade;
   const mis = P.misregistration_px * print;
@@ -50,7 +52,7 @@ export const Look: React.FC<{state: LookState; children: React.ReactNode}> = ({s
       <svg width={0} height={0} style={{position: 'absolute'}}>
         <defs>
           {/* misregistration: the red plate and the blue plate each printed slightly off */}
-          <filter id="look-misreg" x="-2%" y="-2%" width="104%" height="104%" colorInterpolationFilters="sRGB">
+          <filter id={`look-misreg-${u}`} x="-2%" y="-2%" width="104%" height="104%" colorInterpolationFilters="sRGB">
             <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
             <feOffset in="r" dx={mis} dy={-mis * 0.4} result="r2" />
             <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
@@ -59,24 +61,24 @@ export const Look: React.FC<{state: LookState; children: React.ReactNode}> = ({s
             <feBlend in="r2" in2="g" mode="screen" result="rg" />
             <feBlend in="rg" in2="b2" mode="screen" />
           </filter>
-          <filter id="look-tooth" x="0" y="0" width="100%" height="100%">
+          <filter id={`look-tooth-${u}`} x="0" y="0" width="100%" height="100%">
             <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={seed('paper')} result="n" />
             <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.24  0.9 0.9 0 0 -0.62" />
           </filter>
-          <filter id="look-fibre" x="0" y="0" width="100%" height="100%">
+          <filter id={`look-fibre-${u}`} x="0" y="0" width="100%" height="100%">
             <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves={2} seed={seed('paper') + 1} result="n" />
             <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.4  0 0 0 0 0.25  0 1.4 0 0 -0.62" />
           </filter>
-          <filter id="look-scuff" x="0" y="0" width="100%" height="100%">
+          <filter id={`look-scuff-${u}`} x="0" y="0" width="100%" height="100%">
             <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves={4} seed={seed('wear')} result="n" />
             <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 3.2 0 -1.35" result="m" />
             <feComposite in="SourceGraphic" in2="m" operator="in" />
           </filter>
-          <Screen id="look-c" angle={15} color="#00a0c8" pitch={P.halftone_pitch_px} />
-          <Screen id="look-m" angle={75} color="#c8006e" pitch={P.halftone_pitch_px} />
-          <Screen id="look-y" angle={0} color="#e6c800" pitch={P.halftone_pitch_px} />
-          <Screen id="look-k" angle={45} color="#201a16" pitch={P.halftone_pitch_px} />
-          <radialGradient id="look-corner">
+          <Screen id={`look-c-${u}`} angle={15} color="#00a0c8" pitch={P.halftone_pitch_px} />
+          <Screen id={`look-m-${u}`} angle={75} color="#c8006e" pitch={P.halftone_pitch_px} />
+          <Screen id={`look-y-${u}`} angle={0} color="#e6c800" pitch={P.halftone_pitch_px} />
+          <Screen id={`look-k-${u}`} angle={45} color="#201a16" pitch={P.halftone_pitch_px} />
+          <radialGradient id={`look-corner-${u}`}>
             <stop offset="0" stopColor="#f6eedc" stopOpacity="1" />
             <stop offset="0.55" stopColor="#f6eedc" stopOpacity="0.55" />
             <stop offset="1" stopColor="#f6eedc" stopOpacity="0" />
@@ -85,7 +87,7 @@ export const Look: React.FC<{state: LookState; children: React.ReactNode}> = ({s
       </svg>
       {/* the picture, graded, with its plates off register */}
       {/* scaled a hair so the shifted plates never leave a bare strip at the frame's edge */}
-      <AbsoluteFill style={{filter: `${mis > 0.05 ? 'url(#look-misreg) ' : ''}saturate(${g.saturate}) brightness(${g.brightness})`, transform: `scale(${1 + (mis * 2.5) / H})`}}>
+      <AbsoluteFill style={{filter: `${mis > 0.05 ? `url(#look-misreg-${u}) ` : ''}saturate(${g.saturate}) brightness(${g.brightness})`, transform: `scale(${1 + (mis * 2.5) / H})`}}>
         {children}
       </AbsoluteFill>
       {/* grade: amber into the lights, indigo into the shadows */}
@@ -99,29 +101,29 @@ export const Look: React.FC<{state: LookState; children: React.ReactNode}> = ({s
       {/* halftone rosettes */}
       <AbsoluteFill style={{mixBlendMode: 'multiply', opacity: P.halftone_opacity * print}}>
         <svg width={W} height={H}>
-          {['c', 'm', 'y', 'k'].map((k) => <rect key={k} width={W} height={H} fill={`url(#look-${k})`} opacity={k === 'y' ? 0.5 : 0.75} />)}
+          {['c', 'm', 'y', 'k'].map((k) => <rect key={k} width={W} height={H} fill={`url(#look-${k}-${u})`} opacity={k === 'y' ? 0.5 : 0.75} />)}
         </svg>
       </AbsoluteFill>
       {/* paper tooth and fibre */}
       <AbsoluteFill style={{mixBlendMode: 'multiply', opacity: P.tooth_opacity * print}}>
-        <svg width={W} height={H}><rect width={W} height={H} filter="url(#look-tooth)" /></svg>
+        <svg width={W} height={H}><rect width={W} height={H} filter={`url(#look-tooth-${u})`} /></svg>
       </AbsoluteFill>
       <AbsoluteFill style={{mixBlendMode: 'multiply', opacity: P.tooth_opacity * 0.6 * print}}>
-        <svg width={W} height={H}><rect width={W} height={H} filter="url(#look-fibre)" /></svg>
+        <svg width={W} height={H}><rect width={W} height={H} filter={`url(#look-fibre-${u})`} /></svg>
       </AbsoluteFill>
       {wear > 0.01 ? (
         <AbsoluteFill style={{opacity: wear}}>
           {/* ring wear: the record's edge rubbed through the sleeve */}
           <svg width={W} height={H} style={{position: 'absolute', mixBlendMode: 'screen', opacity: WR.ring_opacity}}>
-            <g filter="url(#look-scuff)">
+            <g filter={`url(#look-scuff-${u})`}>
               <circle cx={W / 2} cy={H / 2} r={ringR} fill="none" stroke="#f3ead6" strokeWidth={26} />
               <circle cx={W / 2} cy={H / 2} r={ringR - 30} fill="none" stroke="#f3ead6" strokeWidth={8} opacity={0.6} />
             </g>
           </svg>
           {/* scuffed corners and edges */}
           <svg width={W} height={H} style={{position: 'absolute', opacity: WR.corner_opacity}}>
-            <g filter="url(#look-scuff)">
-              {[[0, 0], [W, 0], [0, H], [W, H]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={150} fill="url(#look-corner)" />)}
+            <g filter={`url(#look-scuff-${u})`}>
+              {[[0, 0], [W, 0], [0, H], [W, H]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={150} fill={`url(#look-corner-${u})`} />)}
               <rect x={0} y={0} width={W} height={9} fill="#f6eedc" opacity={0.8} />
               <rect x={0} y={H - 9} width={W} height={9} fill="#f6eedc" opacity={0.8} />
               <rect x={0} y={0} width={7} height={H} fill="#f6eedc" opacity={0.8} />
