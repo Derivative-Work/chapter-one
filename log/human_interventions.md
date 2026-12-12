@@ -661,3 +661,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Said:** "also the tone arm clips its holder on the way there"
 - **Done:** see production log 104 on, and decisions 51.
 - **Why:** M5's gate. M5 is not approved.
+
+## 55. 2026-12-12 — Notes on the fourth animatic (human, in chat, after `review/m5/animatic_ids_small.mp4` was sent)
+
+- **Said:** "* 5, and all of the others that use the book like this: see about making the page turn more naturally,
+  and also make the geometry of the page follow what is drawn (rather than just assuming it starts out as a flat
+  rectangle). Goal here is to make it look like it's turning the pages, and not a printout of a book at an angle
+  * that's all I could tell at this resolution
+  * audio to follow later"
+- **Done:** see production log 110 on.
+- **Why:** M5's gate. M5 is not approved. The human will record the sounds listed after the fourth animatic later.

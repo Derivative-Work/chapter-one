@@ -1183,3 +1183,48 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   through the one on the record's side. That prong is now a lip of 3.5 mm, which the lifted arm clears by 1.5 mm
   before it is lowered behind it; the far one is the stop, as tall as it was. The script prints the clearance and
   refuses to render without it.
+
+## 52. 2026-12-12 — The book's pages as they are drawn, and a page that bends as it turns (agent; human interventions 55)
+
+- **The note:** "5, and all of the others that use the book like this: see about making the page turn more
+  naturally, and also make the geometry of the page follow what is drawn (rather than just assuming it starts out
+  as a flat rectangle). Goal here is to make it look like it's turning the pages, and not a printout of a book at
+  an angle". Read as: the six shots in which a page of the lectern book turns or lifts (5, 35, 64, 76, 77, 77a).
+  The other three shots on the same build (19, 20, 40) are rendered again with them, so that the book is one book.
+- **What was wrong:** each top page was a flat rectangle on which the painting was projected. The painter drew
+  neither page as a rectangle: head and foot are waves, the fore-edge a curve. So a leaf that turned took a
+  rectangle of the picture with it, straight across the painted waves, and it turned as a stiff board about the
+  gutter. (Both were listed as faults left in production log 64.)
+- **The page as drawn** (`scripts/fit_page.py` → `config/book_fit.json`, sheet `review/m4/page_fit.jpg`): the cream
+  of each top page is traced in the picked repaint as far as the pencil lines round it, on the gutter's side as far
+  as the ribbon. In `blender/set_book.py` each page is a sheet of 48 × 32 whose outline, from the key camera, is
+  that outline. Its height is the agent's reading: the wave the painter gave the foot and the head is taken as
+  the page's cross-section (up out of the gutter, over a hump, down to the stack, and on the right up again to a
+  fore-edge that stands off the stack), at the scale the painter drew the stack's own thickness (52 px of the
+  picture to its 40 mm): a hump of 9 to 16 mm. The key camera looks almost straight down on the page, so the
+  waves it sees cannot all be height (that would be a hump of 12 cm): what is left over is the outline's own
+  shape. The stacks end along the same lines. `relief=0` gives the outline alone, flat.
+- **A page that turns** (`bent()`): each row of the sheet is a chain of short pieces, each with a length and an
+  angle. At rest they are the right page's as drawn; landed they are the left page's as drawn, so a leaf that
+  has turned lies as the painter drew that side (the page changes its outline by some millimetres on the way; the
+  left page is drawn a tenth narrower than the right, and the stiff leaf used to overhang it). Between, the angles
+  go from the one to the other with the turn, and a bend is added: while the page is lifted its fore-edge leads
+  and its belly hangs behind, past upright it falls and its fore-edge trails (up to 35 degrees either way,
+  `curl=`), never more than the page has turned, so that it cannot pass through the page it left or the one it
+  lands on; the foot goes a little ahead of the head (`twist=0.05`). The frames and the angles of each shot's lift
+  are as they were: the turn keeps its place in the music.
+- **Light:** the paint carries the light, so a bent page would not look bent. Where a page stands off the light
+  its paint is multiplied toward the room's violet shade (`page_shade=0.70,0.64,0.74` at upright), and it throws
+  a soft shade on the page it leaves and now on the page it comes down on. That shade lies under the page and dies
+  away over a hand's breadth past its fore-edge (`shade_soft=0.3`), as under a wide lamp: one even shade over the
+  whole page beneath, as it was, read as a grey board when the leaf stood near the gutter.
+- **The hand** lies under the fore-edge and goes where that edge goes, at a tilt under which the page is nowhere
+  below the hand's plane within the fingers' reach (`tip()`; the set prints the least distance and refuses to
+  render if the page would cross the hand: human interventions 37, 39, 42).
+- **Found on the way:** with the stacks ending along the drawn waves, the middles of the outer faces of each cover
+  board lay under a stack; the stroked copy keeps a face whose middle a camera sees, so the boards' rims lost their
+  strokes and the lectern's orange strokes lay over them. The boards are now cut 20 × 20 (`SEEN_DEBUG=1` lists what
+  a stroked copy keeps). The Founder's shadow in 20 hangs 24 mm over the stack, clear of the humps.
+- **Not done:** a page has no thickness and does not show the next page's words through it; the leaves of shot 5
+  turn by themselves, as they did (no hand is in that shot); the cover's half in 40 still swings as a stiff
+  board, which a board is.

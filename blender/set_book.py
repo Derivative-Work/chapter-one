@@ -10,9 +10,18 @@ slanted top the book, open at chapter one: two sides of pages fanning out to the
 repaint), a ribbon in the gutter running out over the foot of the page and over the lectern's lip. Every page is blank in the paint; the page's words are
 laid over it from code (scripts/page.py, config/sleeve.json), as the slide's are.
 
-What moves is paper theatre (brief: flat when it's an object): pages are stiff sheets that turn about the gutter, the
-cover's left half swings shut the same way, a hand is a flat card lying on the page, a shadow is a dark sheet that
-lets the paint through. Run under scripts/capped.sh.
+The pages are built as the picked repaint draws them (human interventions 55: "make the geometry of the page follow
+what is drawn (rather than just assuming it starts out as a flat rectangle)"): scripts/fit_page.py traces each top
+page's outline in the picture (a wave at head and foot, a curved fore-edge), and each page is a sheet whose outline
+from the key camera is that outline, lying on the cross-section the painter gave it (the foot's wave: up from the
+gutter over a hump and down to the fore-edge). The stacks under them end along the same lines.
+
+A page that turns is paper, not a board ("make it look like it's turning the pages, and not a printout of a book at
+an angle"): it bends along its width as it goes (bent()), its fore-edge leading while it is lifted and trailing as it
+falls, a little twisted, and it lands as the other side's page is drawn; where it stands off the light it is in
+shade, and it shades the page it leaves and the page it comes down on. The cover's left half swings shut stiff, as a
+board does; a hand is a flat card lying on the page; a shadow is a dark sheet that lets the paint through.
+Run under scripts/capped.sh.
 """
 import json
 import math
@@ -66,51 +75,6 @@ STAND = [wc.box("floor", (7.0, 7.0, 0.02), (0, 0, -0.01), floor_m, cuts=6),
          wc.box("lectern_base", (0.62, 0.5, 0.08), (0, 0, 0.04), wood_d), wc.box("lectern_post", (0.34, 0.26, 0.98), (0, 0.02, 0.57), wood),
          wc.box("lectern_top", (0.92, 0.62, 0.05), (0, -0.02, 1.12), wood, rot=(TILT, 0, 0)), wc.box("lectern_lip", (0.92, 0.04, 0.06), (0, -0.30, 1.01), wood, rot=(TILT, 0, 0))]
 
-# ---- the book: two boards, two blocks of pages, the ribbon ----
-BY, BL = (BOARD[1] + BOARD[2]) / 2, BOARD[2] - BOARD[1]
-
-
-def block(name, side, out):
-    """One side's pages: a stack that fans out from the top sheet down to the boards, so its edges show. It has no top
-    face: its top is the page sheet lying on it, which carries no brushstrokes (strokes on the stack's top stood over
-    the page, however high it was lifted, and blotted its words out, as they did the slide's small title)."""
-    lo = [(0.006, FOOT[0]), (out[0], FOOT[0]), (out[0], HEAD[0]), (0.006, HEAD[0])]
-    hi = [(0.006, FOOT[1]), (out[1], FOOT[1]), (out[1], HEAD[1]), (0.006, HEAD[1])]
-    verts = [P(side * x, y, 0.01) for x, y in lo] + [P(side * x, y, H_R) for x, y in hi]
-    return wc.solid(name, verts, [(0, 1, 2, 3), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], paper, cuts=3)
-
-
-RIGHT = [wc.obox("board_r", P(BOARD[0] / 2, BY, 0), EX, EY, UP, (BOARD[0], BL, 0.02), board), block("pages_r", 1, OUT_R)]
-LEFT = [wc.obox("board_l", P(-BOARD[0] / 2, BY, 0), EX, EY, UP, (BOARD[0], BL, 0.02), board), block("pages_l", -1, OUT_L)]
-# the ribbon: down the gutter between the two sides and over the foot of the pages and the boards. Its tail, across
-# the lectern's top and off its lip, is not built: it stays in the lectern's own paint, as the painter laid it (built
-# 2 mm above the wood it lay under the wood's brushstrokes, and the painted-out wood showed in its place). It stays
-# where it is when the book is shut on it: it marks chapter one
-path = [(0.0, HEAD[1], 0.034), (0.0, 0.05, 0.03), (0.0, FOOT[1], 0.034), (0.001, FOOT[0], 0.014), (0.001, BOARD[1], 0.012), (0.002, BOARD[1] - 0.012, -0.0095)]
-rv = [P(x + s * 0.008, y, h) for x, y, h in path for s in (-1, 1)]
-ribbon = wc.solid("ribbon", rv, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(path) - 1)], silk, cuts=1)
-
-
-def sheet(name, side, h, nx=20, ny=14, pw=PW):
-    """One page as a stiff sheet that turns about the gutter: its own frame is the book's, its origin on the gutter."""
-    verts = [(side * (0.006 + pw * ix / nx), PY + PH * (iy / ny - 0.5), 0.0) for iy in range(ny + 1) for ix in range(nx + 1)]
-    faces = [(iy * (nx + 1) + ix, iy * (nx + 1) + ix + 1, (iy + 1) * (nx + 1) + ix + 1, (iy + 1) * (nx + 1) + ix) for iy in range(ny) for ix in range(nx)]
-    ob = wc.solid(name, verts, faces, paper)
-    ob.matrix_world = frame_at(0, 0, h)
-    return ob
-
-
-# the top page of the unread side (it lifts in shots 35, 64, 76, 77) and, for shot 5, three more on top of it that turn
-# The two open pages are sheets lying LIFTED just above the stacks, in bare paint
-LIFTED = 0.0015
-top = sheet("page_top", 1, H_R + LIFTED)
-top_l = sheet("page_top_l", -1, H_L + LIFTED, pw=OUT_L[1] - 0.006)
-# (no wider than the read side's top sheet, where they land)
-# under the top page, the next one: bare ground, and on it Chapter Two's pencil underdrawing (the insert 77a; decisions 10)
-NEXT = [sheet("page_next", 1, H_R + 0.0003)] if SHOT == "77a" else []
-LEAVES = [sheet(f"leaf_{i}", 1, H_R + LIFTED + 0.0012 * (i + 1), pw=OUT_L[1] - 0.008) for i in range(3)] if SHOT == "5" else []
-bpy.context.view_layer.update()
-
 # ---- the key camera: above the reader's side of the lectern, looking down the page ----
 bpy.ops.object.camera_add()
 cam = bpy.context.object
@@ -120,6 +84,123 @@ S.camera = cam
 KEY_POS, KEY_AIM, KEY_LENS = Vector((0.0, -0.85, 2.25)), P(0, 0.0, 0.03), 28
 cam.location, cam.rotation_euler, cam.data.lens = KEY_POS, (KEY_AIM - KEY_POS).to_track_quat("-Z", "Y").to_euler(), KEY_LENS
 PM, K = wc.cam_matrices(cam, [1])[0], KEY_LENS / 36
+
+# ---- the pages as drawn (scripts/fit_page.py; config/book_fit.json) ----
+FIT = json.loads((ROOT / "config/book_fit.json").read_text())
+NXG, NYG = 48, 32  # a page's grid: across from the gutter, up from the foot
+ASP = FIT["size"][0] / FIT["size"][1]
+B3 = np.array([list(EX), list(EY), list(UP)])  # the book's frame: rows x, y, h
+O3 = np.array(O)
+
+
+def world(g):
+    """Points in the book's frame (x across, y up the page, h off the boards), any shape (.., 3), as world points."""
+    return O3 + np.asarray(g) @ B3
+
+
+def pic(p):
+    """Where the key camera's picture has the world point p: (u, v) in pixels of the picked repaint, v down."""
+    c = PM.inverted() @ Vector(p)
+    return (0.5 + c.x / -c.z * K) * FIT["size"][0], (0.5 - c.y / -c.z * K * ASP) * FIT["size"][1]
+
+
+def _smooth(a, n=2):
+    for _ in range(n):
+        a = np.convolve(np.r_[a[0], a, a[-1]], (0.25, 0.5, 0.25), "valid")
+    return a
+
+
+# what the painter drew as 4 cm of stacked pages at the foot: so many pixels of the picture
+BAND = abs(pic(P(0.2, FOOT[0], 0.01))[1] - pic(P(0.2, FOOT[1], H_R))[1])
+
+
+def fitted(side):
+    """One side's top page at rest, (NYG + 1, NXG + 1, 3) in the book's frame. Its outline, seen from the key camera,
+    is the outline traced in the picture. Its height: the wave the painter gave its foot and its head is its
+    cross-section (the page comes up out of the gutter, over a hump, and down to the stack near the fore-edge),
+    at the scale the painter drew the stack's own thickness; where the wave is lowest away from the gutter the page
+    lies on the stack."""
+    s_ = FIT["sides"][side]
+    foot, head, gut, fore = (np.array(s_[k_]) for k_ in ("foot", "head", "gutter", "fore"))
+    a_, b_ = np.linspace(0, 1, NXG + 1)[None, :, None], np.linspace(0, 1, NYG + 1)[:, None, None]
+    px = ((1 - b_) * foot[None] + b_ * head[None] + (1 - a_) * gut[:, None] + a_ * fore[:, None]
+          - ((1 - a_) * (1 - b_) * foot[0] + a_ * (1 - b_) * foot[-1] + (1 - a_) * b_ * head[0] + a_ * b_ * head[-1]))
+    away = np.linspace(0, 1, NXG + 1) >= 0.4
+    wave = _smooth(sum(c[away, 1].max() - c[:, 1] for c in (foot, head)) / 2)
+    h = H_R + wave * (H_R - 0.01) / BAND * float(KV.get("relief", 1.0))
+    o, g = np.array(PM.translation), np.zeros((NYG + 1, NXG + 1, 3))
+    for j in range(NYG + 1):
+        for i in range(NXG + 1):
+            d = np.array(wc.cam_ray(PM, K, ASP, px[j, i, 0] / FIT["size"][0], 1 - px[j, i, 1] / FIT["size"][1]))
+            p = o + d * ((h[i] - (o - O3) @ B3[2]) / (d @ B3[2]))
+            g[j, i] = B3 @ (p - O3)
+    print(f"PAGE {side}: across {abs(g[..., 0]).min() * 100:.1f} to {abs(g[..., 0]).max() * 100:.1f} cm from the gutter, foot {g[0, :, 1].min() * 100:.1f} to {g[0, :, 1].max() * 100:.1f}, "
+          f"head {g[-1, :, 1].min() * 100:.1f} to {g[-1, :, 1].max() * 100:.1f} cm; its height {h.min() * 1000:.0f} mm at the gutter, {h.max() * 1000:.0f} mm on the hump "
+          f"({np.argmax(h) / NXG * 100:.0f}% of the way out), {h[-1] * 1000:.0f} mm at the fore-edge (the stack's top {H_R * 1000:.0f} mm; {BAND:.0f} px of the picture to the stack's 40 mm)", flush=True)
+    return g
+
+
+RG, LG = fitted("right"), fitted("left")
+FACES = [(j * (NXG + 1) + i, j * (NXG + 1) + i + 1, (j + 1) * (NXG + 1) + i + 1, (j + 1) * (NXG + 1) + i) for j in range(NYG) for i in range(NXG)]
+
+# ---- the book: two boards, two blocks of pages, the ribbon ----
+BY, BL = (BOARD[1] + BOARD[2]) / 2, BOARD[2] - BOARD[1]
+
+
+def block(name, side, out, g):
+    """One side's pages: a stack that fans out from the top sheet down to the boards, so its edges show; its upper
+    edge runs along the top page's own outline (g). It has no top face: its top is the page sheet lying on it, which
+    carries no brushstrokes (strokes on the stack's top stood over the page, however high it was lifted, and blotted
+    its words out, as they did the slide's small title)."""
+    xs, ys = 0.006 + (out[0] - 0.006) * np.linspace(0, 1, NXG + 1), FOOT[0] + (HEAD[0] - FOOT[0]) * np.linspace(0, 1, NYG + 1)
+    edges = [  # (the line at the boards, the line along the top sheet), each run the way the plain block's face ran
+        ([(side * x, FOOT[0], 0.01) for x in xs], [tuple(v) for v in g[0]]),
+        ([(side * out[0], y, 0.01) for y in ys], [tuple(v) for v in g[:, -1]]),
+        ([(side * x, HEAD[0], 0.01) for x in xs[::-1]], [tuple(v) for v in g[-1, ::-1]]),
+        ([(side * 0.006, y, 0.01) for y in ys[::-1]], [tuple(v) for v in g[::-1, 0]])]
+    verts, faces, RW = [P(side * 0.006, FOOT[0], 0.01), P(side * out[0], FOOT[0], 0.01), P(side * out[0], HEAD[0], 0.01), P(side * 0.006, HEAD[0], 0.01)], [(0, 1, 2, 3)], 4
+    for lo, hi in edges:
+        k0, n = len(verts), len(lo)
+        for r in range(RW + 1):
+            verts += [P(*(np.array(l_) * (1 - r / RW) + np.array(h_) * (r / RW))) for l_, h_ in zip(lo, hi)]
+        faces += [(k0 + r * n + i, k0 + r * n + i + 1, k0 + (r + 1) * n + i + 1, k0 + (r + 1) * n + i) for r in range(RW) for i in range(n - 1)]
+    return wc.solid(name, verts, faces, paper)
+
+
+# the boards are cut fine (20 x 20): the stroked copy keeps a face whose middle a camera sees, and with nine faces to a
+# side the middles of the outer ones lay under the stacks: the boards' rims had no strokes, and the lectern's lay over them
+RIGHT = [wc.obox("board_r", P(BOARD[0] / 2, BY, 0), EX, EY, UP, (BOARD[0], BL, 0.02), board, cuts=19), block("pages_r", 1, OUT_R, RG)]
+LEFT = [wc.obox("board_l", P(-BOARD[0] / 2, BY, 0), EX, EY, UP, (BOARD[0], BL, 0.02), board, cuts=19), block("pages_l", -1, OUT_L, LG)]
+# the ribbon: down the gutter between the two sides and over the foot of the pages and the boards. Its tail, across
+# the lectern's top and off its lip, is not built: it stays in the lectern's own paint, as the painter laid it (built
+# 2 mm above the wood it lay under the wood's brushstrokes, and the painted-out wood showed in its place). It stays
+# where it is when the book is shut on it: it marks chapter one
+path = [(0.0, HEAD[1], 0.034), (0.0, 0.05, 0.03), (0.0, FOOT[1], 0.034), (0.001, FOOT[0], 0.014), (0.001, BOARD[1], 0.012), (0.002, BOARD[1] - 0.012, -0.0095)]
+rv = [P(x + s * 0.008, y, h) for x, y, h in path for s in (-1, 1)]
+ribbon = wc.solid("ribbon", rv, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(path) - 1)], silk, cuts=1)
+
+
+def lifted(g, dh):
+    g = np.array(g)
+    g[..., 2] += dh
+    return g
+
+
+def sheet(name, g):
+    """One page: a sheet on the grid g (the book's frame). A page that turns is moved by bent(), a frame at a time."""
+    return wc.solid(name, [tuple(v) for v in world(g).reshape(-1, 3)], FACES, paper)
+
+
+# the top page of the unread side (it lifts in shots 35, 64, 76, 77) and, for shot 5, three more on top of it that turn
+# The two open pages are sheets lying LIFTED just above the stacks, in bare paint
+LIFTED = 0.0015
+top = sheet("page_top", lifted(RG, LIFTED))
+top_l = sheet("page_top_l", lifted(LG, LIFTED))
+# under the top page, the next one: bare ground; on it, in the insert 77a, Chapter Two's pencil underdrawing (decisions 10)
+NEXT = [sheet("page_next", lifted(RG, 0.0003))] if SHOT in ("35", "64", "76", "77", "77a") else []
+LEAF_H = lambda i: LIFTED + 0.0012 * (i + 1)  # how high the i-th leaf lies on the unread side; it lands as the (2 - i)-th on the read side
+LEAVES = [sheet(f"leaf_{i}", lifted(RG, LEAF_H(i))) for i in range(3)] if SHOT == "5" else []
+bpy.context.view_layer.update()
 
 if PLATE:
     bpy.ops.object.light_add(type="AREA", location=(0.3, -0.2, 3.0))
@@ -237,7 +318,7 @@ for ob in [top, top_l] + LEAVES + NEXT:
     wc.project_paint(ob, front_paint, PM, K, cams, 0)
 
 
-def tint_sheet(name, img, corners, uvs=((0, 0), (1, 0), (1, 1), (0, 1)), fade=False):
+def tint_sheet(name, img, corners=None, uvs=((0, 0), (1, 0), (1, 1), (0, 1)), fade=False, grid=None):
     """A sheet that lets what is under it through, darkened by a picture (ink on a page, a shadow): as the slide's.
     fade: the darkening can be keyed, from none (0) to the picture's own (1), on the sheet's "fade" node."""
     m = bpy.data.materials.new(name)
@@ -256,9 +337,32 @@ def tint_sheet(name, img, corners, uvs=((0, 0), (1, 0), (1, 1), (0, 1)), fade=Fa
     else:
         nt.links.new(ti.outputs["Color"], tb.inputs["Color"])
     nt.links.new(tb.outputs["BSDF"], nt.nodes["Material Output"].inputs["Surface"])
-    ob = wc.mesh_object(name, [tuple(c) for c in corners], [(0, 1, 2, 3)], list(uvs), m)
+    if grid is not None:  # a sheet that lies on a page: its points (rows, columns, 3) in the world, a (u, v) for each
+        pts, uv2 = grid
+        nr, nc = pts.shape[:2]
+        faces = [(j * nc + i, j * nc + i + 1, (j + 1) * nc + i + 1, (j + 1) * nc + i) for j in range(nr - 1) for i in range(nc - 1)]
+        flat = uv2.reshape(-1, 2)
+        ob = wc.mesh_object(name, [tuple(v) for v in pts.reshape(-1, 3)], faces, [tuple(flat[k_]) for f_ in faces for k_ in f_], m)
+    else:
+        ob = wc.mesh_object(name, [tuple(c) for c in corners], [(0, 1, 2, 3)], list(uvs), m)
     ob.visible_shadow = False
     return ob
+
+
+def page_uv(g, side=1):
+    """A picture laid across a page as it was across the plain rectangle: its left edge on the gutter, its right on
+    the fore-edge of the rectangle the page was first built as; its foot and head on that rectangle's."""
+    return np.stack([(side * g[..., 0] - 0.006) / PW, (g[..., 1] - FOOT[1]) / (HEAD[1] - FOOT[1])], -1)
+
+
+def ringed(g, side, fore=0.03, ends=0.012):
+    """A page's grid carried on past its fore-edge and past its foot and its head: for a shade that falls a little
+    wider than the page that throws it. Returns the points and a (u, v) for each, 0 to 1 over the whole."""
+    out = np.concatenate([g, g[:, -1:] + np.array((side * fore, 0, 0))], 1)
+    out = np.concatenate([out[:1] - np.array((0, ends, 0)), out, out[-1:] + np.array((0, ends, 0))], 0)
+    u = (side * out[..., 0] - 0.006) / (PW + fore - 0.006)
+    v = (out[..., 1] - (FOOT[1] - ends)) / (HEAD[1] - FOOT[1] + 2 * ends)
+    return out, np.stack([u, v], -1)
 
 
 def lying(name, cutout, width, anchor=(0.5, 0.0), flip=False):
@@ -318,11 +422,122 @@ def turn(e, base, f, angle, h):
     e.keyframe_insert("location", frame=f)
 
 
+def follow(e, f, m):
+    """Set the hinge at frame f to the matrix m."""
+    e.matrix_world = m
+    e.keyframe_insert("rotation_quaternion", frame=f)
+    e.keyframe_insert("location", frame=f)
+
+
+# ---- a page that turns (human interventions 55) ----
+# A page is paper: it bends along its width. Each row of its grid, from the gutter out, is a chain of short pieces,
+# each with a length and an angle (0: lying on the unread side; 180 degrees: lying on the read side). At rest on the
+# unread side the lengths and angles are the right page's as drawn; landed on the read side they are the left page's
+# as drawn: the leaf that has turned lies as the painter drew that side's page, outline and all. Between, every
+# piece's angle goes from the one to the other with the turn (e, 0 to 1), and to that is added the bend: while the
+# page is lifted its fore-edge leads (a hand or a draught has it by the edge, and its belly hangs behind); once it
+# is past upright it falls and its fore-edge trails. The bend is never more than the page has turned, so no part of
+# it goes under the page it left or the page it comes down on. A little twist: the foot goes ahead of the head.
+def _chain(g):
+    d = np.diff(g, axis=1)
+    return np.hypot(d[..., 0], d[..., 2]), np.arctan2(d[..., 2], d[..., 0])
+
+
+LEN_R, PHI_R = _chain(RG)
+LEN_L, PHI_L = _chain(LG)
+PHI_L = np.mod(PHI_L, 2 * math.pi)
+_at_points = lambda a: np.concatenate([a[:, :1], (a[:, 1:] + a[:, :-1]) / 2, a[:, -1:]], 1)
+UMID, ROWS = (np.arange(NXG) + 0.5) / NXG, np.linspace(0, 1, NYG + 1)
+CURL, TWIST = math.radians(float(KV.get("curl", 35))), float(KV.get("twist", 0.05))
+
+
+def sag(e):
+    """How far the fore-edge's angle is ahead of the page's middle (behind it, past upright), in radians."""
+    return np.sign(np.sin(2 * np.pi * e)) * np.minimum(CURL * np.abs(np.sin(2 * np.pi * e)), 0.6 * np.pi * np.minimum(e, 1 - e))
+
+
+def bent(e, dh0=0.0, dh1=0.0, off=0.0):
+    """The page turned by e (0: at rest on the unread side, dh0 above the stack; 1: landed on the read side, dh1
+    above it): its grid in the book's frame, and for each point how far it stands off the light (0: lying, 1: on
+    edge). off: the sheet lies that far off the page's face (its words)."""
+    er = np.clip(e + TWIST * (0.5 - ROWS) * math.sin(math.pi * min(max(e, 0.0), 1.0)), 0, 1)[:, None]
+    ln, phi = LEN_R * (1 - er) + LEN_L * er, PHI_R * (1 - er) + PHI_L * er + sag(er) * (2 * UMID[None] - 1)
+    g = np.empty_like(RG)
+    g[:, 0, 0] = RG[:, 0, 0] * (1 - er[:, 0]) + LG[:, 0, 0] * er[:, 0]
+    g[:, 0, 2] = (RG[:, 0, 2] + dh0) * (1 - er[:, 0]) + (LG[:, 0, 2] + dh1) * er[:, 0]
+    g[:, 1:, 0] = g[:, :1, 0] + np.cumsum(ln * np.cos(phi), 1)
+    g[:, 1:, 2] = g[:, :1, 2] + np.cumsum(ln * np.sin(phi), 1)
+    g[..., 1] = RG[..., 1] * (1 - er) + LG[..., 1] * er
+    pv = _at_points(phi)
+    if off:
+        g[..., 0] -= off * np.sin(pv)
+        g[..., 2] += off * np.cos(pv)
+    return g, 1 - np.abs(np.cos(pv - _at_points(PHI_R)))
+
+
+TURNS = []  # (a sheet, the turn at a frame, bent()'s other arguments)
+
+
+def turns(ob, e_of, **kw):
+    """The sheet ob is a page that turns: e_of(frame) says how far. Where it stands off the light its paint is in shade."""
+    if ob.data.materials and "bend" not in ob.data.attributes:
+        nt = ob.data.materials[0].node_tree
+        emi = next((n_ for n_ in nt.nodes if n_.type == "EMISSION"), None)
+        if emi is None:  # a sheet of ink or shade: it darkens what is under it and takes that page's shade with it
+            TURNS.append((ob, e_of, kw))
+            return
+        ob.data.attributes.new("bend", "FLOAT", "POINT")
+        src = emi.inputs["Color"].links[0].from_socket
+        at, sh, mu = nt.nodes.new("ShaderNodeAttribute"), nt.nodes.new("ShaderNodeMix"), nt.nodes.new("ShaderNodeMix")
+        at.attribute_name = "bend"
+        sh.data_type = mu.data_type = "RGBA"
+        mu.blend_type = "MULTIPLY"
+        rgba = lambda n_, k_: [i_ for i_ in n_.inputs if i_.name == k_ and i_.type == "RGBA"][0]
+        rgba(sh, "A").default_value = (1, 1, 1, 1)
+        rgba(sh, "B").default_value = tuple(float(v) for v in KV.get("page_shade", "0.70,0.64,0.74").split(",")) + (1,)  # the room's violet shade on paper
+        mu.inputs["Factor"].default_value = 1.0
+        nt.links.new(at.outputs["Fac"], sh.inputs["Factor"])
+        nt.links.new(src, rgba(mu, "A"))
+        nt.links.new(sh.outputs["Result"], rgba(mu, "B"))
+        nt.links.new(mu.outputs["Result"], emi.inputs["Color"])
+    TURNS.append((ob, e_of, kw))
+
+
+def on_frame(scene, *_):
+    for ob, e_of, kw in TURNS:
+        g, bend = bent(e_of(scene.frame_current), **kw)
+        ob.data.vertices.foreach_set("co", world(g).astype(np.float32).ravel())
+        if "bend" in ob.data.attributes:
+            ob.data.attributes["bend"].data.foreach_set("value", bend.astype(np.float32).ravel())
+        ob.data.update()
+
+
+def tip(e, y, reach):
+    """Where a hand under the fore-edge lies when the page is turned by e: a frame (as frame_at's) on the fore-edge
+    at the row nearest y up the page, tilted so that the page is nowhere under it for `reach` in from the edge (a
+    page's edge across the fingers reads as a page through a hand: human interventions 37, 39, 42). Also returns how
+    little the page stands over that plane within the reach (never under it), and the tilt in degrees."""
+    g = bent(e, dh0=LIFTED)[0]
+    row = g[int(np.argmin(np.abs(RG[:, -1, 1] - y)))]
+    d = row[-1] - row[:-1]
+    near = np.hypot(d[:, 0], d[:, 2]) <= reach
+    th = float(np.arctan2(d[near, 2], d[near, 0]).max())
+    over = float((d[near, 0] * math.sin(th) - d[near, 2] * math.cos(th)).min())  # 0: it touches the plane at one point, and is over it everywhere else
+    m = Matrix.Identity(4)
+    for i, v in enumerate((EX * math.cos(th) + UP * math.sin(th), EY, UP * math.cos(th) - EX * math.sin(th), P(row[-1, 0], 0, row[-1, 2]))):
+        for j in range(3):
+            m[j][i] = v[j]
+    return m, over, math.degrees(th)
+
+
+FLAT_TIP = frame_at(0.006 + PW, 0, H_R + LIFTED)  # where the plain rectangle had its fore-edge: the hand was laid by it
+
+
 # the page's words, from code: over the top page of the unread side, and turning with it
 words = None
 if KV.get("page"):
-    words = tint_sheet("page_words", wc.load(ROOT / KV["page"]), [P(0.006, FOOT[1], H_R + LIFTED + 0.0004), P(0.006 + PW, FOOT[1], H_R + LIFTED + 0.0004), P(0.006 + PW, HEAD[1], H_R + LIFTED + 0.0004), P(0.006, HEAD[1], H_R + LIFTED + 0.0004)])
-RIDE = [top] + ([words] if words else [])
+    words = tint_sheet("page_words", wc.load(ROOT / KV["page"]), grid=(world(bent(0, dh0=LIFTED, off=0.0004)[0]), page_uv(RG)))
+RIDE, SHADE_TC = [], None  # what rides the page's fore-edge: the hand
 if SHOT in ("35", "64", "76", "77", "77a"):
     # The Author's hand: a right hand (the picked left hand, mirrored), reaching in from the reader's side of the
     # page's outer edge, its thumb toward the reader. Where the page lifts, the hand is under it: its fingers go in
@@ -366,7 +581,7 @@ if SHOT in ("35", "64", "76", "77", "77a"):
         nt.nodes.remove(nt.nodes["Principled BSDF"])
         ti, tb, tc = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeTexCoord")
         ti.image = hand.data.materials[0].node_tree.nodes["Image Texture"].image
-        tc.object = top
+        SHADE_TC = tc  # the edge is read in the frame of what carries the hand (set below)
         sx, mr, mu, mu2, v, mx = (nt.nodes.new(t) for t in ("ShaderNodeSeparateXYZ", "ShaderNodeMapRange", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeValue", "ShaderNodeMix"))
         mr.interpolation_type = "SMOOTHERSTEP"
         for k_, x in (("From Min", 0.006 + PW + 0.25 * sh_w), ("From Max", 0.006 + PW + sh_w), ("To Min", 1.0), ("To Max", 0.0)):
@@ -397,17 +612,58 @@ if SHOT in ("35", "64", "76", "77", "77a"):
         put(hsh, None, hx, hy, H_R + LIFTED - 0.0004, ht)
         HAND.append(hsh)
         hand_fade = v.outputs[0]
-    if SHOT != "77a":
-        RIDE += HAND
+    RIDE += HAND
 top_h, top_q = hinge("hinge_top", RIDE, H_R + LIFTED)
+E0 = frame_at(0, 0, H_R + LIFTED)  # a hinge at rest
+sh_px = np.ones((64, 64, 4), np.float32)  # a page's shade on the page under it: soft at its foot, its head and its fore-edge
+edge = np.clip(np.minimum(np.arange(64), 63 - np.arange(64)) / 6.0, 0, 1)
+sh_px[..., :3] = 1 - (edge[:, None] * np.clip((63 - np.arange(64)) / 6.0, 0, 1)[None, :])[..., None] * (1 - np.array([0.52, 0.46, 0.60], np.float32))
+sh_img = bpy.data.images.new("page_shade", 64, 64, alpha=True)
+sh_img.pixels.foreach_set(sh_px.ravel())
+
+
+def shaded(name, g, side, e_of, dh):
+    """The shade a turning page throws on the page under it, dh above the stack: on the side it leaves (side 1) it
+    deepens as the page rises and is gone when the page stands upright; on the side it comes down on (side -1) it
+    gathers as the page falls and goes as the page lands."""
+    pts, uv = ringed(lifted(g, dh), side)
+    ob = tint_sheet(name, sh_img, grid=(world(pts), uv), fade=True)
+    nt = ob.data.materials[0].node_tree
+    fade = nt.nodes["fade"].outputs[0]
+    # the shade lies under the page and no further: it ends, softly, where the page's fore-edge stands over the
+    # stack (one even shade over the whole page under a leaf that stood near the gutter read as a grey board)
+    tc, sx, mr, mu, rv = (nt.nodes.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeSeparateXYZ", "ShaderNodeMapRange", "ShaderNodeMath", "ShaderNodeValue"))
+    mr.interpolation_type, mu.operation = "SMOOTHSTEP", "MULTIPLY"
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 1.0, 0.0
+    ad = nt.nodes.new("ShaderNodeMath")
+    ad.inputs[1].default_value = float(KV.get("shade_soft", 0.3))
+    mix = nt.nodes["fade"].outputs[0].links[0].to_node
+    nt.links.new(tc.outputs["UV"], sx.inputs[0])
+    nt.links.new(sx.outputs["X"], mr.inputs["Value"])
+    nt.links.new(rv.outputs[0], mr.inputs["From Min"])
+    nt.links.new(rv.outputs[0], ad.inputs[0])
+    nt.links.new(ad.outputs[0], mr.inputs["From Max"])
+    nt.links.new(fade, mu.inputs[0])
+    nt.links.new(mr.outputs["Result"], mu.inputs[1])
+    nt.links.new(mu.outputs[0], mix.inputs["Factor"])
+    reach = rv.outputs[0]
+    for f in range(1, N + 1):
+        a = 180 * e_of(f)
+        reach.default_value = (side * bent(e_of(f))[0][NYG // 2, -1, 0] - 0.006) / (PW + 0.03 - 0.006)  # full under the page, dying away over shade_soft past its edge (a wide lamp)
+        reach.keyframe_insert("default_value", frame=f)
+        fade.default_value = (min(a / 8.0, 1.0) * (1 - min(max((a - 45) / 50, 0.0), 1.0)) if side > 0 else
+                              0.9 * ease((a - 95) / 60) * (1 - ease((a - 168) / 12)))
+        fade.keyframe_insert("default_value", frame=f)
+    return ob
+
 
 if SHOT == "5":  # the book opens to the page: three leaves turn from the unread side to the read side, one after another
-    for i, leaf in enumerate(reversed(LEAVES)):  # the top one first
-        e, q0 = hinge(f"hinge_leaf_{i}", [leaf], H_R + LIFTED + 0.0012 * (3 - i))
+    for i, leaf in enumerate(reversed(LEAVES)):  # the top one first; it lands lowest
         f0, f1 = 14 + i * 16, 14 + i * 16 + 30
-        for f in range(1, N + 1):
-            t = ease((f - f0) / (f1 - f0))
-            turn(e, q0, f, 180 * t, (H_R + LIFTED + 0.0012 * (3 - i)) * (1 - t) + (H_L + LIFTED + 0.0012 * (i + 1)) * t)
+        e_of = lambda f, f0=f0, f1=f1: ease((f - f0) / (f1 - f0))
+        turns(leaf, e_of, dh0=LEAF_H(2 - i), dh1=LEAF_H(i))
+        shaded(f"leaf_shade_{i}", RG, 1, e_of, LEAF_H(2 - i) - 0.0005)
+        shaded(f"leaf_shade_l_{i}", LG, -1, e_of, LEAF_H(i) - 0.0005)
 if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge, the hand with it
     LIFT = {"77a": (1, 72, 34, 180),  # from where 77 leaves it, the page goes over
             "35": (8, 38, 0, 18), "64": (max(4, round(20 * N / 52)), N, 0, 12),  # 64 was 52 frames, and is 36 since 63 holds longer (human interventions 52)
@@ -419,26 +675,34 @@ if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge,
     if SHOT != "77a":
         L0 = float(KV.get("lift0", 3.0))
         LIFT = (LIFT[0], LIFT[1], max(LIFT[2], L0), max(LIFT[3], L0))
+    REACH = (h_anchor[0] - 0.022) * h_w  # the fingers' length under the page when the hand is in
     if UNDER and SHOT in ("35", "64"):
         # the page starts up as the fingertips come under its edge, not after the hand has come to rest: the fingers lift it
-        reach = (h_anchor[0] - 0.022) * h_w  # the fingers' length under the page when the hand is in
-        touch = next(f for f in range(1, N + 1) if HAND_IN * (1 - ease((f - 1) / HAND_BY)) <= reach)
+        touch = next(f for f in range(1, N + 1) if HAND_IN * (1 - ease((f - 1) / HAND_BY)) <= REACH)
         LIFT = (min(LIFT[0], touch), LIFT[1], LIFT[2], LIFT[3])
-        print(f"HAND the fingertips are under the page's edge from frame {touch}; the page lifts from frame {LIFT[0]}; {reach * 100:.1f} cm of the fingers under it")
-    # under the lifting page the next one falls into its shade: a soft dark sheet on the stack, deepening as the page rises
-    sh_px = np.ones((64, 64, 4), np.float32)
-    edge = np.clip(np.minimum(np.arange(64), 63 - np.arange(64)) / 6.0, 0, 1)
-    sh_px[..., :3] = 1 - (edge[:, None] * np.clip((63 - np.arange(64)) / 6.0, 0, 1)[None, :])[..., None] * (1 - np.array([0.52, 0.46, 0.60], np.float32))
-    sh_img = bpy.data.images.new("page_shade", 64, 64, alpha=True)
-    sh_img.pixels.foreach_set(sh_px.ravel())
-    shade = tint_sheet("page_shade", sh_img, [P(0.006, FOOT[1] - 0.012, H_R + LIFTED - 0.001), P(PW + 0.03, FOOT[1] - 0.012, H_R + LIFTED - 0.001), P(PW + 0.03, HEAD[1] + 0.012, H_R + LIFTED - 0.001), P(0.006, HEAD[1] + 0.012, H_R + LIFTED - 0.001)], fade=True)
-    fade = shade.data.materials[0].node_tree.nodes["fade"].outputs[0]
+        print(f"HAND the fingertips are under the page's edge from frame {touch}; the page lifts from frame {LIFT[0]}; {REACH * 100:.1f} cm of the fingers under it")
+    A_OF = lambda f: LIFT[2] + (LIFT[3] - LIFT[2]) * ease((f - LIFT[0]) / max(LIFT[1] - LIFT[0], 1))  # degrees the page has turned
+    E_OF = lambda f: A_OF(f) / 180
+    turns(top, E_OF, dh0=LIFTED, dh1=LIFTED + 0.0012)
+    if words:
+        turns(words, E_OF, dh0=LIFTED, dh1=LIFTED + 0.0012, off=0.0004)
+    # under the lifting page the next one falls into its shade, deepening as the page rises; and where the page
+    # comes down (77a) the read side's page is in its shade until it lands
+    shaded("page_shade", RG, 1, E_OF, 0.00045)  # over the next page (0.3 mm), under its drawing (0.6 mm): two sheets at one height, and the drawing was gone
+    if SHOT == "77a":
+        shaded("page_shade_l", LG, -1, E_OF, LIFTED + 0.0007)
+    # the hand lies under the page's fore-edge and goes where that edge goes, at the edge's own tilt
+    CARRY_TO = float(KV.get("carry_to", 40.0)) if SHOT == "77a" else 180.0  # in 77a the hand lets the page go there
+    if SHADE_TC:
+        SHADE_TC.object = top_h
+    gaps = []
     for f in range(1, N + 1):
-        a = LIFT[2] + (LIFT[3] - LIFT[2]) * ease((f - LIFT[0]) / max(LIFT[1] - LIFT[0], 1))
-        over = min(max((a - 90) / 90, 0.0), 1.0)  # past upright it comes down on the read side
-        turn(top_h, top_q, f, a, (H_R + LIFTED) * (1 - over) + (H_L + LIFTED + 0.0012) * over)
-        fade.default_value = min(a / 8.0, 1.0) * (1 - min(max((a - 45) / 50, 0.0), 1.0))  # an upright page shades nothing under it
-        fade.keyframe_insert("default_value", frame=f)
+        m, over, th = tip(min(A_OF(f), CARRY_TO) / 180, hy, REACH + 0.01)
+        follow(top_h, f, m @ FLAT_TIP.inverted() @ E0)
+        gaps.append((over, th))
+    print(f"HAND under the fore-edge: within the fingers' reach the page comes no nearer the hand's plane than {min(g_[0] for g_ in gaps) * 1000:.2f} mm (the hand lies {0.8 if UNDER else -5.0:.1f} mm under that plane); "
+          f"the edge's tilt goes from {gaps[0][1]:.1f} to {max(g_[1] for g_ in gaps):.1f} degrees", flush=True)
+    assert min(g_[0] for g_ in gaps) > -1e-6, "the page would cross the hand"
     if UNDER and SHOT in ("35", "64"):  # the hand comes in under the edge before the page lifts
         for h_ in HAND:
             rest = h_.location.copy()
@@ -447,13 +711,10 @@ if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge,
                 h_.keyframe_insert("location", frame=f)
 if SHOT == "77a":
     # the drawing, pencil on the next page's bare ground: no colour, no brushstrokes
-    tint_sheet("page_drawing", wc.load(ROOT / KV["page2"]), [P(0.006, FOOT[1], H_R + 0.0006), P(0.006 + PW, FOOT[1], H_R + 0.0006), P(0.006 + PW, HEAD[1], H_R + 0.0006), P(0.006, HEAD[1], H_R + 0.0006)])
-    # the hand lets the page go: it follows the page up a little and draws back off its outer edge
-    hand_h, hand_q = hinge("hinge_hand", HAND, H_R + LIFTED)
+    tint_sheet("page_drawing", wc.load(ROOT / KV["page2"]), grid=(world(lifted(RG, 0.0006)), page_uv(RG)))
+    # the hand lets the page go: it follows the page up a little (carry_to) and draws back off its outer edge
     rests = [h_.location.copy() for h_ in HAND]
     for f in range(1, N + 1):
-        a = LIFT[2] + (LIFT[3] - LIFT[2]) * ease((f - LIFT[0]) / max(LIFT[1] - LIFT[0], 1))
-        turn(hand_h, hand_q, f, min(a, 40.0), H_R + LIFTED)
         for h_, rest in zip(HAND, rests):
             h_.location = rest + EX * (0.75 * ease((f - 2) / 22))
             h_.keyframe_insert("location", frame=f)
@@ -476,7 +737,7 @@ if SHOT == "20":  # the Founder's shadow falls across the page: his cut-out's sh
     for f in range(1, N + 1):  # it slides in along its own length until his head lies on the page under the heading
         t = ease((f - 1) / (N - 7))
         back = 0.8 * (1 - t)
-        put(sh, f, 0.31 - ux * (h_ + back), 0.02 - uy * (h_ + back), H_R + 0.012, ang)
+        put(sh, f, 0.31 - ux * (h_ + back), 0.02 - uy * (h_ + back), H_R + 0.024, ang)  # over the pages' humps (16 mm): at 12 mm the hump stood through it, a bright strip in the shadow
 if SHOT == "40":  # the Founder's hand slams the book shut: the read side swings over onto the unread side, the hand flat on it
     back = wc.obox("board_back", P(-BOARD[0] / 2, BY, -0.0104), EX, EY, UP, (BOARD[0], BL, 0.0006), None)  # the board's outside, unseen while the book lies open
     t_ = wc.tex("paint_board_back", (0.30, 0.06, 0.05), vary=0.3, grain=0.25, seed=71)
@@ -531,11 +792,14 @@ if SHOT == "40":  # the Founder's hand slams the book shut: the read side swings
             put(hand, f, hx + 0.3 * (1 - t), hy + 0.1 * (1 - t), H_R + H_L + 0.016 + 0.45 * (1 - t), ht)
 
 wc.paint_light()
+if TURNS:
+    bpy.app.handlers.frame_change_pre.append(on_frame)
+    S.frame_set(1)
 if "hand_shade" in bpy.data.objects:  # where the hand lies in the page's own frame, to hold against the shade's reach
     for f_ in (1, N):
         S.frame_set(f_)
         hs_, dg = bpy.data.objects["hand_shade"], bpy.context.evaluated_depsgraph_get()
-        m_ = top.evaluated_get(dg).matrix_world.inverted() @ hs_.evaluated_get(dg).matrix_world
+        m_ = top_h.evaluated_get(dg).matrix_world.inverted() @ hs_.evaluated_get(dg).matrix_world
         xs_ = [(m_ @ v.co) for v in hs_.data.vertices]
         print(f"HAND frame {f_}: in the page's frame the hand's card runs from x {min(v.x for v in xs_):.3f} to {max(v.x for v in xs_):.3f} (the page's edge is at {0.006 + PW:.3f}), {min(v.z for v in xs_) * 1000:.1f} to {max(v.z for v in xs_) * 1000:.1f} mm off it")
     S.frame_set(1)

@@ -3133,3 +3133,78 @@ ruled gilt lines). Now the image model paints each flat-on in its set's hand (pr
   and 350 s; `scratch/n7/animatic_check.jpg`): each carries its shot's strip and the changed picture.
 - **Sent to the human:** `review/m5/animatic_ids_small.mp4` and `review/m5/chimes.mp3` (the chime at 34 and 64,
   old and new: production log 103). The agent cannot hear either.
+
+## 110. 2026-12-12 — M5 notes 4: the book's pages built as they are drawn, and a page that bends as it turns; all nine book shots rendered again (GPU: Blender about 80 min in two runs; peak RSS 22,280 MB)
+
+Human interventions 55: "5, and all of the others that use the book like this: see about making the page turn
+more naturally, and also make the geometry of the page follow what is drawn (rather than just assuming it starts
+out as a flat rectangle). Goal here is to make it look like it's turning the pages, and not a printout of a book
+at an angle". How it was read and what was built: decisions 52.
+
+- **The pages as drawn:** `.venv/bin/python -I scripts/fit_page.py` (new) → `config/book_fit.json` (each top
+  page's head, foot, fore-edge and gutter as points of the picked repaint `repaint_book_s1109`), sheet
+  `review/m4/page_fit.jpg`. Printed: right page 95,273 px, its foot drawn 28.7 px lower at the gutter than at its
+  outer corner; left page 93,182 px, its foot from 12.7 px lower at the gutter to 12.8 px higher on the hump, 31 %
+  of the way out.
+- **`blender/set_book.py`** (the file as it was: `archive/m5/notes4_before/set_book.py`): the key camera is set up
+  before the book; `fitted()` casts the traced outline from it onto the page's cross-section; `block()` ends the
+  stacks along the page's outline; `bent()`, `turns()` and a frame handler move a turning page; `tip()` carries
+  the hand; `shaded()` is the shade on the page under it; what lies on a page (the words, 77a's drawing, the
+  shades) is a sheet on the page's own grid (`tint_sheet(grid=)`, `page_uv`, `ringed`). It prints, for each side:
+  "PAGE right: across 1.0 to 33.5 cm from the gutter … its height 39 mm at the gutter, 59 mm on the hump … (the
+  stack's top 50 mm; 52 px of the picture to the stack's 40 mm)"; "PAGE left: … 50 mm at the gutter, 66 mm on the
+  hump (29% of the way out), 58 mm at the fore-edge"; and for the hand: "within the fingers' reach the page comes
+  no nearer the hand's plane than 0.00 mm (the hand lies 0.8 mm under that plane); the edge's tilt goes from 13.6
+  to 36.4 degrees" (35; 27.3 in 64, 13.6 throughout 76, 60.8 in 77, 69.9 in 77a).
+- **Bare tests** (`bash scratch/n5/tests.sh t5 t35 t77 t77a t64 t76 t40 t19 t20`, each `scripts/capped.sh 8 blender
+  -b --python blender/set_book.py -- still res=960x540 spp=24 paint=assets/gen/stills/repaint_book/
+  repaint_book_s1109.png page=assets/gen/code/page_chapter_one.png strokes=0 shot=… n=… frames=… tag=u<shot>`;
+  `renders/m4/book/u<shot>_f….png`, logs `log/render_logs/u<shot>.log`, peaks 1.3 to 1.5 GB; sheets
+  `scratch/n8/u5.jpg`, `u35.jpg`, `u77a.jpg`, `rest.jpg`). Two faults found and mended there:
+  77a's pencil drawing was gone (its sheet and the shade's lay at one height: the shade now at 0.45 mm, the
+  drawing at 0.6 mm); in 20 the Founder's shadow had a bright strip where the left page's hump stood through its
+  sheet (the sheet now 24 mm over the stack, was 12).
+- **Stroked frames before the moves** (`STILL=30 bash scratch/n5/renders.sh s5 s20`, `STILL=38 … s35`, `STILL=30 …
+  s77a`; `renders/m4/book/k<shot>_f….png`; peaks 17.3, 17.3, 19.6, 20.2 GB; `scratch/n8/stroked.jpg`): the stacks'
+  strokes follow the drawn waves.
+- **First run of the moves** (`ARCH=archive/m5/notes4_before bash scratch/n5/renders.sh s5 s35 s64 s76 s77 s77a s40
+  s20 s19`, 15:01 to 15:37; the frames of production logs 93, 102 and 108 moved to
+  `archive/m5/notes4_before/book/`). **Rejected**, in `archive/m5/notes4_rim_fault/`: along the right board in
+  77a a row of dark dashes lay on the lectern, apart from the board (`scratch/n8/marks.jpg`, `marks2.jpg`).
+  Cause (`SEEN_DEBUG=1 STILL=100 bash scratch/n5/renders.sh s77a`; `blender/world_common.py` now prints what a
+  stroked copy keeps when that is set): the stroked copy keeps a face whose middle a camera sees; each board had
+  nine faces to a side, and with the stacks ending along the drawn waves the middles of four of them lay under a
+  stack. The board's rim had no strokes of its own and the lectern's orange strokes lay over it. The boards are now
+  cut 20 × 20 (`book_seen` 680 → 2,038 faces, 0.4 → 0.5 m²); one stroked frame (`STILL=100 … s77a`,
+  `scratch/n8/marks3.jpg`): the rim is the board's again.
+- **The shade under a lifted page** was one even shade over the whole page beneath; under a leaf that stood near
+  the gutter it read as a grey board (`scratch/n8/s5seq.jpg`). It now lies under the page and dies away past its
+  fore-edge (`shade_soft=0.3`; first tried ending at the edge: nothing of it showed; `scratch/n8/shade.jpg`). The
+  second run was stopped during shot 5 for this and started again.
+- **The moves** (`ARCH=archive/m5/notes4_rim_fault bash scratch/n5/renders.sh s5 s35 s64 s76 s77 s77a s40 s20 s19`,
+  15:46 to 16:24; each `scripts/capped.sh 22 blender -b --python blender/set_book.py -- anim res=960x540 spp=24
+  bake=1 paint=assets/gen/stills/repaint_book/repaint_book_s1109.png page=assets/gen/code/page_chapter_one.png
+  tag=s<shot> shot=<shot> n=<frames>`; 40 with `arm=fig_founder_arm_long hand_w=1.6 arm_anchor=0.175,0.5 grip=0.36
+  back=assets/gen/code/book_back_paint.png`, 77a with `page2=assets/gen/code/page_chapter_two.png`):
+
+  | shot | frames | peak RSS | |
+  |---|---|---|---|
+  | 5 | 114 | 18,202 MB | three leaves turn, one after another |
+  | 35 | 38 | 19,806 MB | the hand comes under the fore-edge, the page lifts to 18° |
+  | 64 | 36 | 19,763 MB | the same, to 12° |
+  | 76 | 65 | 19,652 MB | the hand under the edge, the page still |
+  | 77 | 103 | 20,243 MB | the page lifts to 34° |
+  | 77a | 356 | 20,302 MB | the page goes over; the next page's drawing |
+  | 40 | 39 | 16,226 MB | the book is slammed shut (the build only) |
+  | 20 | 37 | 17,852 MB | the Founder's shadow (the build, the shadow's height) |
+  | 19 | 84 | 22,280 MB | down the page (the build only) |
+
+  → `renders/m4/book/s<shot>_….png`, `review/m4/book_s<shot>_move.mp4` and sheets. Shot 19 went 280 MB over the
+  22 GB it is capped at and passed; it has been at the cap since production log 64.
+- **The machine:** Sugar Push's Blender (two, then three processes) ran beside every run; 32 to 34 GB of RAM
+  available before each. A shell of Sugar Push's session waits for this project's renders and every Blender to
+  end; it was left alone.
+- **Looked at:** every sheet (`scratch/n8/sheets_a.jpg`, `sheets_b.jpg`), shot 5's leaf frame by frame
+  (`scratch/n8/s5seq.jpg`): the leaf peels up from its fore-edge, stands, falls with its edge trailing and lands
+  as the left page is drawn; the hand stays under the edge. **Not judged by the agent:** how the turn reads in
+  motion.

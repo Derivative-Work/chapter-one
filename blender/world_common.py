@@ -978,6 +978,10 @@ def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, se
     seen.name = ob.name + "_seen"
     bm = bmesh.new()
     bm.from_mesh(seen.data)
+    if os.environ.get("SEEN_DEBUG"):  # which faces the stroked copy keeps: centre, area, kept or not
+        for f in bm.faces:
+            c_ = seen.matrix_world @ f.calc_center_median()
+            print(f"SEEN {seen.name} {c_.x:.3f} {c_.y:.3f} {c_.z:.3f} area {f.calc_area():.4f} {'kept' if seen_from(c_) else 'left out'}", flush=True)
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if not seen_from(seen.matrix_world @ f.calc_center_median())], context="FACES")
     if rim:
         uvl, mw, r3 = bm.loops.layers.uv.active, seen.matrix_world, pm.to_3x3()
