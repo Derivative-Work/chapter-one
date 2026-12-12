@@ -151,6 +151,15 @@
   "margin_57_author": "margin_57_author_v2_s1108",
   "margin_58_founder": "margin_58_founder_v2_s1108",
   "margin_59_probe": "margin_59_probe_v2_s1110",
-  "margin_63_roadmap": "margin_63_roadmap_v2_s1108"
+  "margin_63_roadmap": "margin_63_roadmap_v2_s1108",
+  "margin_60_probe_side": "margin_60_probe_side_s1108",
+  "margin_60_probe_back": "margin_60_probe_back_s1108",
+  "margin_60_probe_above": "margin_60_probe_above_s1109",
+  "margin_60_probe_reach": "margin_60_probe_reach_s1108",
+  "margin_60_probe_up": "margin_60_probe_up_s1108",
+  "margin_60_probe_peer": "margin_60_probe_peer_s1108",
+  "surf_coil_scales": "surf_coil_scales_s1108",
+  "surf_pour_gold": "surf_pour_gold_s1108",
+  "surf_book_back": "surf_book_back_s1108"
  }
 }

@@ -1,4 +1,13 @@
 {
  "_doc": "The Margins' drawings that code chooses between (remotion/src/components/Marginalia.tsx). swarm: the drawings of the probe that multiply over the spread in shot 60, each traced by scripts/margin_trace.py into remotion/public/gen/margins/<name>.png and <name>_order.png; the first is 59's own. Each probe of the swarm takes one of them by its place's hash (config/seeds.json main), never the same as the one drawn before it (human interventions 52: \"add more takes of the drawing here (including different angles of the probe) so they're not all the same\").",
- "swarm": ["margin_probe"]
+ "swarm": [
+  "margin_probe",
+  "margin_probe_side",
+  "margin_probe_peer",
+  "margin_probe_back",
+  "margin_probe_reach",
+  "margin_probe_above",
+  "margin_probe_up",
+  "margin_probe_back2"
+ ]
 }

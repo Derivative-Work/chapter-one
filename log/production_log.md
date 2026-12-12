@@ -3002,7 +3002,7 @@ distinct left and right channels") and 54 ("the tone arm clips its holder on the
   `objects_s79_move.mp4` and sheets; `scripts/m5_stage.py 78 78a 79`. 78b and 78c are the capture, over 78a's
   last frames as before.
 
-## 106. 2026-12-12 — M5 notes 3: the roof's outline brushed, not ruled; the six shots on the low key frame rendered again (GPU: Blender 12 min; peak RSS 7,771 MB)
+## 106. 2026-12-12 — M5 notes 3: the roof's outline brushed, not ruled; the six shots on the low key frame rendered again (GPU: Blender 12 min; peak RSS 7,800 MB)
 
 Human interventions 52: "44 and similar: see about smoothing/3D painting the edges of the tower's roof". 43 to 45 lie
 on 42's last frame, and 42 is one of six shots on the key frame from under the eaves (6, 33, 42, 53, 69, 72).
@@ -3021,10 +3021,38 @@ on 42's last frame, and 42 is one of six shots on the key frame from under the e
 - **Rendered:** `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s42 s6 s33 s53 s69 s72` (each
   `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/
   repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16` with the shot's own `n=`, `extra=` and
-  `clouds=` as in production logs 68 and 70 on; peaks 7.5 to 7.8 GB; "rim: a flange of 0.12 m along 99 outline
+  `clouds=` as in production logs 68 and 70 on; peaks 7.4 to 7.8 GB; "rim: a flange of 0.12 m along 99 outline
   edges" in each) → `renders/m4/exterior/s<shot>_….png` (50, 76, 76, 154, 39 and 89 frames),
   `review/m4/ext_s<shot>_move.mp4` and sheets; the frames as they were in `archive/m5/notes3_before/exterior/`.
   One frame of each looked at (`scratch/n7/ext_rim.jpg`): the outline is brushed in all six, nothing else moved.
   `scripts/m5_stage.py 6 33 42 43 44 45 53 69 72` (with `plates/s42_last.png`, the chant's sky).
 - **Not done:** the cover's key frame (the shots from the lawn) and the key frame of 21 keep their edges; the note
   names 44, and there the roof is small or soft against its sky. Say if those should follow.
+
+## 107. 2026-12-12 — M5 notes 3: an image batch (the probe from six sides, the coil's scales, the gold, the book's back board); the swarm of 60 drawn from eight drawings (GPU: FLUX.2 29 min, peak VRAM 31.3 GB)
+
+Human interventions 52: "60: add more takes of the drawing here (including different angles of the probe) so
+they're not all the same"; and the paint for 37, 40 and 71 (production log 108).
+
+- **The batch:** `bash scratch/n7/batch.sh` = `scripts/comfy_batch.sh m5_notes3 '.venv/bin/python -I scripts/stills.py
+  --stage notes10'` (10:10 to 10:39; no Blender on the machine: Sugar Push's render had ended; lowest available
+  RAM 30.6 GB, peak swap 1.8 GB; 36.2 GB available after the stop) → 27 takes, three each (seeds 1108 to 1110) of
+  `margin_60_probe_side`, `_back`, `_above`, `_reach`, `_up`, `_peer` (832 × 1248, the ink style, the series'
+  probe `assets/ref/probe_80s.png` as reference), `surf_coil_scales` (2048 × 768), `surf_pour_gold` (1024 × 2048;
+  both with the picked vault painting as reference) and `surf_book_back` (1024 × 1408, the picked book painting as
+  reference) in `assets/gen/stills/<item>/`; prompts verbatim in `log/prompts/stills/`, a row a take in
+  `log/prompts/stills.md`; logs `log/render_logs/m5_notes3_batch.out`, `_comfy.log`, `_mem.log`.
+- **Looked at, every take** (`review/m5/probe_takes_a.jpg`, `_b.jpg`). No take has writing, a face or a logo. Picked
+  (`config/picks.json`): side 1108, back 1108 and 1110 (two different views from behind, both used), above 1109,
+  reach 1108, up 1108, peer 1108. Not used: back 1109 and up 1109 (a third limb), reach 1109 and 1110 (a claw of
+  three or four prongs where the probe has a pincer of two), side 1109 and peer 1109 (a second small lens),
+  side 1110 (small and faint), above 1108 and 1110, up 1110 and peer 1110 (sound, but one of a kind is enough).
+  The surfaces: production log 108.
+- **Traced** in pen order, as 59's own drawing was: `.venv/bin/python -I scripts/margin_trace.py <take>
+  margin_probe_<view>` for the seven → `remotion/public/gen/margins/margin_probe_side|back|back2|above|reach|up|
+  peer.png` and `_order.png`, sheets `review/m5/margin_probe_<view>.jpg` (19 to 36 thousand strokes each).
+- **The swarm** (`config/margins.json swarm`, eight drawings with 59's own; `remotion/src/components/
+  Marginalia.tsx`): the first seven probes of the swarm go through the new drawings in turn, the rest take one by
+  their place's hash (seed main), never the one drawn just before; each is still mirrored or not by its own
+  hash, so there are sixteen looks. Stills of the edit at frames 5890, 5930, 5975 and 6020:
+  `review/m5/swarm_60.jpg` (`node scripts/m5_stills.mjs frames Edit 5890,5930,5975,6020 sw`).

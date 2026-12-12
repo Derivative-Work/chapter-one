@@ -1,5 +1,5 @@
 {
- "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone. Stage 'surf_library' (M4, decisions 23): flat-on paintings of single surfaces, mapped onto built geometry; references are the cover and the set's picked painting; two takes, the agent picks. Stage 'repaint': a plain render of a built set, repainted by the model with the layout kept, to be projected back onto that set's geometry from the same camera (decisions 24); a ref with a slash is a file path. Stage 'walk' (M4, human interventions 32): the two walking figures in three more poses of the same walk, each a repaint of a collage (scripts/walk_collage.py: the picked take's own body over plain legs drawn in the pose), so that a marching card can change pose on and between the pulses. Stage 'gait' (M4, human interventions 33; decisions 33): the two walking figures in the eight poses of one worked-out walk, on level ground ('stride') and up the stair ('climb'), each a repaint of a collage (scripts/walk_collage.py: the picked take's own body, its arms swung, over plain legs drawn in the pose); it replaces stage 'walk'. Stage 'figures2' (M4): further views of the Founder and the Author for shots 47, 8, 9 and 34, each with the cover and the figure's picked take as references. Stage book: the book close-up's key frame (blender/set_book.py), repainted with both pages blank. Stage 'notes9' (M5; human interventions 48): shot 46's key frame, the spiral stair seen from outside its well with the near wall away (blender/set_stair.py out=1), repainted with the layout kept and the column's stone left blank for the word that code puts on it.",
+ "_doc": "M3 (and M2's look test): FLUX.2 [dev] paintings via ComfyUI (scripts/stills.py). Prompt = the item's subject + its style. The concept cover comes first and, once the human approves a take, sets the palette and stroke style for everything else (brief, generation rules): later items take it as a reference (\"refs\"). Every surface is prompted blank: every word on screen comes from code. No artist, band, album, film or book is named in any prompt. Keep away from Middle-earth (pale square bell tower with a tiled pointed roof, river valley, no black spire, no lone mountain, no ring, no eye, no small folk); the crystal is a plain glass sphere on a plinth; no knives, rugs, gongs or armoured creatures. Stage 'cover': the concept cover. Stage 'looktest': provisional paintings for M2's lectern set, made before the cover is approved and to be regenerated with it as reference. Stages 'sets', 'popups' and 'figures' (M3 proper) take the approved cover (config/picks.json) as reference; their prompts ask for its style and colours only, not its picture. The cast is invented archetypes with faces hidden: hooded, in profile or in shadow; no lookalike of anyone. Stage 'surf_library' (M4, decisions 23): flat-on paintings of single surfaces, mapped onto built geometry; references are the cover and the set's picked painting; two takes, the agent picks. Stage 'repaint': a plain render of a built set, repainted by the model with the layout kept, to be projected back onto that set's geometry from the same camera (decisions 24); a ref with a slash is a file path. Stage 'walk' (M4, human interventions 32): the two walking figures in three more poses of the same walk, each a repaint of a collage (scripts/walk_collage.py: the picked take's own body over plain legs drawn in the pose), so that a marching card can change pose on and between the pulses. Stage 'gait' (M4, human interventions 33; decisions 33): the two walking figures in the eight poses of one worked-out walk, on level ground ('stride') and up the stair ('climb'), each a repaint of a collage (scripts/walk_collage.py: the picked take's own body, its arms swung, over plain legs drawn in the pose); it replaces stage 'walk'. Stage 'figures2' (M4): further views of the Founder and the Author for shots 47, 8, 9 and 34, each with the cover and the figure's picked take as references. Stage book: the book close-up's key frame (blender/set_book.py), repainted with both pages blank. Stage 'notes9' (M5; human interventions 48): shot 46's key frame, the spiral stair seen from outside its well with the near wall away (blender/set_stair.py out=1), repainted with the layout kept and the column's stone left blank for the word that code puts on it. Stage 'notes10' (M5; human interventions 52): six more drawings of the probe for the swarm of shot 60, and three flat-on paintings in a set's own hand for things that move and so cannot be stroked: the hide of shot 37's coil, the gold that pours in 28 and 71, the back board of the book shut in shot 40.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -2568,6 +2568,132 @@
    ],
    "subject": "Repaint the first reference picture as one hand-painted gouache illustration, keeping its layout exactly: the same spiral stair seen from the same viewpoint, the same thick round stone column standing in the middle of the picture, the same wedge-shaped steps winding round it, coming up from the lower left, passing in front of the column and climbing away to the upper right, each step in the same place and at the same size, and the same curved wall of large stone blocks behind on the left. The steps are worn pale stone, not wood: mottled ochre and warm grey treads with a shallow hollow worn by feet, their risers in shadow. The column is built of large plain blocks of pale honey-coloured stone with fine joints, its face left smooth and bare: no carving, no inscription, no marks, no ornament. Paint the light as an illustrator would, in broad flat patches of colour with visible brushwork: warm amber lamplight on the column and on the edges of the steps, soft-edged painted shadows in deep indigo and violet under each step and on the wall behind, loose edges, nothing photographic and nothing computer-rendered. No people, no handrail, no window, no lantern, no writing. Use the stone, the brushwork and the palette of the second reference picture",
    "_note": "human interventions 48 (shot 46): the chant's last word goes up the column, read from left to right; the column is seen from outside the well, the wall's near side taken away for this shot. Projected by blender/set_stair.py out=1; the letters are cards from code (scripts/chant_letters.py)"
+  },
+  "margin_60_probe_side": {
+   "stage": "notes10",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "refs": [
+    "assets/ref/probe_80s.png"
+   ],
+   "subject": "A drawing of the small machine of the reference picture, alone and whole, as a strange marginal creature: a smooth polished ball with one large round lens set in a thick ring where a face would be, and a small dome on its top. It has exactly two limbs and no others: two very thin straight rods that come out of its two sides low down, each with one small ball joint at its elbow and a tiny two-pronged pincer at its end. Nothing else is attached to the ball: no feet, no legs, no claws, no hands, no face, no mouth, no second eye, no antenna, no wings, no tail. The same machine and proportions as in the reference picture, but drawn in a different pose from a different side: seen exactly from its left side, in profile, facing left: the lens ring is a narrow upright oval at the ball's left edge, the dome on top; the ball rests on the ground and the one arm on the near side reaches forward to the left and down, its pincer lying on the ground; the far arm is only just seen behind it. A few curved reflections drawn on the ball",
+   "_note": "human interventions 52 (\"60: add more takes of the drawing here (including different angles of the probe) so they're not all the same\"): the probe of 59 from another side or in another pose, for the swarm of 60"
+  },
+  "margin_60_probe_back": {
+   "stage": "notes10",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "refs": [
+    "assets/ref/probe_80s.png"
+   ],
+   "subject": "A drawing of the small machine of the reference picture, alone and whole, as a strange marginal creature: a smooth polished ball with one large round lens set in a thick ring where a face would be, and a small dome on its top. It has exactly two limbs and no others: two very thin straight rods that come out of its two sides low down, each with one small ball joint at its elbow and a tiny two-pronged pincer at its end. Nothing else is attached to the ball: no feet, no legs, no claws, no hands, no face, no mouth, no second eye, no antenna, no wings, no tail. The same machine and proportions as in the reference picture, but drawn in a different pose from a different side: seen from behind and a little to one side: the lens is turned away and cannot be seen, only the edge of its ring at the far side of the ball; the smooth round back of the ball fills the drawing, the dome on top; the two arms reach away from the viewer and down to the ground on either side, their pincers on the ground beyond the ball. A few curved reflections drawn on the ball's back",
+   "_note": "human interventions 52 (\"60: add more takes of the drawing here (including different angles of the probe) so they're not all the same\"): the probe of 59 from another side or in another pose, for the swarm of 60"
+  },
+  "margin_60_probe_above": {
+   "stage": "notes10",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "refs": [
+    "assets/ref/probe_80s.png"
+   ],
+   "subject": "A drawing of the small machine of the reference picture, alone and whole, as a strange marginal creature: a smooth polished ball with one large round lens set in a thick ring where a face would be, and a small dome on its top. It has exactly two limbs and no others: two very thin straight rods that come out of its two sides low down, each with one small ball joint at its elbow and a tiny two-pronged pincer at its end. Nothing else is attached to the ball: no feet, no legs, no claws, no hands, no face, no mouth, no second eye, no antenna, no wings, no tail. The same machine and proportions as in the reference picture, but drawn in a different pose from a different side: seen from high above, looking steeply down on it: the dome is near the middle of the round ball, the lens ring is a wide oval at the ball's lower edge, looking toward the bottom of the drawing; the two arms spread out to the lower left and lower right and lie on the ground, each bent once at its elbow, each ending in its small pincer; a small shadow hatched on the ground under the ball",
+   "_note": "human interventions 52 (\"60: add more takes of the drawing here (including different angles of the probe) so they're not all the same\"): the probe of 59 from another side or in another pose, for the swarm of 60"
+  },
+  "margin_60_probe_reach": {
+   "stage": "notes10",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "refs": [
+    "assets/ref/probe_80s.png"
+   ],
+   "subject": "A drawing of the small machine of the reference picture, alone and whole, as a strange marginal creature: a smooth polished ball with one large round lens set in a thick ring where a face would be, and a small dome on its top. It has exactly two limbs and no others: two very thin straight rods that come out of its two sides low down, each with one small ball joint at its elbow and a tiny two-pronged pincer at its end. Nothing else is attached to the ball: no feet, no legs, no claws, no hands, no face, no mouth, no second eye, no antenna, no wings, no tail. The same machine and proportions as in the reference picture, but drawn in a different pose from a different side: seen from the front and a little from the right, the ball resting on the ground and leaning forward: one arm is planted on the ground beside it, the other arm is lifted and stretched straight out to the side, its small pincer open in the air as if about to pick something up; the big lens looks along the lifted arm. A few curved reflections drawn on the ball",
+   "_note": "human interventions 52 (\"60: add more takes of the drawing here (including different angles of the probe) so they're not all the same\"): the probe of 59 from another side or in another pose, for the swarm of 60"
+  },
+  "margin_60_probe_up": {
+   "stage": "notes10",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "refs": [
+    "assets/ref/probe_80s.png"
+   ],
+   "subject": "A drawing of the small machine of the reference picture, alone and whole, as a strange marginal creature: a smooth polished ball with one large round lens set in a thick ring where a face would be, and a small dome on its top. It has exactly two limbs and no others: two very thin straight rods that come out of its two sides low down, each with one small ball joint at its elbow and a tiny two-pronged pincer at its end. Nothing else is attached to the ball: no feet, no legs, no claws, no hands, no face, no mouth, no second eye, no antenna, no wings, no tail. The same machine and proportions as in the reference picture, but drawn in a different pose from a different side: seen from the front and from slightly below, the ball tipped back so that the big lens looks up toward the top of the drawing; both arms are braced on the ground behind it, bent at their elbows, like a seated animal looking up at the sky. A few curved reflections drawn on the ball",
+   "_note": "human interventions 52 (\"60: add more takes of the drawing here (including different angles of the probe) so they're not all the same\"): the probe of 59 from another side or in another pose, for the swarm of 60"
+  },
+  "margin_60_probe_peer": {
+   "stage": "notes10",
+   "size": [
+    832,
+    1248
+   ],
+   "takes": 3,
+   "style": "ink",
+   "refs": [
+    "assets/ref/probe_80s.png"
+   ],
+   "subject": "A drawing of the small machine of the reference picture, alone and whole, as a strange marginal creature: a smooth polished ball with one large round lens set in a thick ring where a face would be, and a small dome on its top. It has exactly two limbs and no others: two very thin straight rods that come out of its two sides low down, each with one small ball joint at its elbow and a tiny two-pronged pincer at its end. Nothing else is attached to the ball: no feet, no legs, no claws, no hands, no face, no mouth, no second eye, no antenna, no wings, no tail. The same machine and proportions as in the reference picture, but drawn in a different pose from a different side: seen from its right side in three-quarter view, facing right, crouched low: the ball leans far forward over its two arms, which are folded close under it with their elbows out to the sides and their pincers together on the ground just in front, and the lens looks down at the ground between them, as if it were reading something very small there. A few curved reflections drawn on the ball",
+   "_note": "human interventions 52 (\"60: add more takes of the drawing here (including different angles of the probe) so they're not all the same\"): the probe of 59 from another side or in another pose, for the swarm of 60"
+  },
+  "surf_coil_scales": {
+   "stage": "notes10",
+   "size": [
+    2048,
+    768
+   ],
+   "takes": 3,
+   "style": "surface",
+   "refs": [
+    "assets/gen/stills/repaint_vault/repaint_vault_s1108.png"
+   ],
+   "_note": "human interventions 52 (\"37: the dragon needs repainting so it doesn't look CG either\"): the hide of shot 37's coil, painted in the vault painting's hand in place of the strip of scales made by code (scripts/scales.py); code makes it repeat and wraps it round the coil (scripts/coil_paint.py). Coils under gold, never a head (guardrails)",
+   "subject": "A close view of the scaly hide of an enormous serpent, nothing else: a wall of large overlapping rounded scales in even horizontal rows that run across the whole picture from its left edge to its right edge, laid like roof tiles, every scale overlapping the next one to its right, about twenty scales across and eight rows high, all the same size. Painted by the painter of the reference picture, in that picture's hand and colours: the deep ultramarine and indigo of its stone walls, each scale a few loose strokes of blue with a darker violet shadow where the next scale lies over it and a paler, slightly warm rim along its free edge, uneven and hand-painted, no two scales alike. The hide fills the whole picture and runs off all four edges: no outline of an animal, no head, no eye, no mouth, no teeth, no claws, no wings, no spines, no horns, no belly, no tail, no ground, no gold, no coins, no background"
+  },
+  "surf_pour_gold": {
+   "stage": "notes10",
+   "size": [
+    1024,
+    2048
+   ],
+   "takes": 3,
+   "style": "surface",
+   "refs": [
+    "assets/gen/stills/repaint_vault/repaint_vault_s1108.png"
+   ],
+   "_note": "human interventions 52 (\"71 and similar: the flowing gold still looks CG -- something about the texture lacking detail and harshness of the edge\"): the gold that pours through the vault's door (shots 28, 71), painted in the vault painting's hand in place of the stipple cut from its heaps and enlarged (scripts/gold_strip.py); code evens its light and makes it repeat (scripts/pour_paint.py)",
+   "subject": "A deep heap of gold coins seen straight down from above, nothing else, filling the whole picture and running off all four edges: many hundreds of small round coins lying over one another every way up, tilted and overlapping, all about the same size, about thirty coins across the picture's width. Painted by the painter of the reference picture exactly as that picture paints the coins of its heaps of gold: each coin a round dab of amber and golden ochre with a small pale yellow light on it and a thin dark orange-brown shadow under its edge, deep burnt orange and red-brown in the gaps between the coins, loose and hand-painted, no two coins alike. No markings or faces on the coins. The same everywhere, from edge to edge: no floor, no walls, no door, no pillars, no chest, no jewels, no cups, no crowns, no objects other than coins"
+  },
+  "surf_book_back": {
+   "stage": "notes10",
+   "size": [
+    1024,
+    1408
+   ],
+   "takes": 3,
+   "style": "surface",
+   "refs": [
+    "repaint_book"
+   ],
+   "_note": "human interventions 52 (\"40: same for the book's cover\"): the back board of the lectern book, which the Founder's hand slams shut in shot 40, painted in the book painting's hand in place of the board made by code (scripts/covers.py book_album_back). No words on it (no painted text)",
+   "subject": "The closed back cover of the great old book of the reference picture, seen exactly straight on and filling the whole picture from edge to edge: a board bound in worn dark red leather, the same deep crimson and oxblood red as the leather edges of the book in the reference picture, painted in that picture's hand. Near its edges a plain border of two thin gilt lines, a little rubbed, with a small plain gilt diamond in each corner; inside the border nothing but leather. The leather is old and handled: its grain shows in loose brushstrokes, darker and scuffed toward the four corners and along the edges, a little paler and worn in the middle, a few scratches. No title, no ornament in the middle, no clasp, no label, no picture, no pages, no table, no hands"
   }
  }
 }
