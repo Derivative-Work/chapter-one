@@ -4,20 +4,15 @@
 [INFO ] mpfb.init ..............................: Build info 20261010
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
+ARM the lifted arm passes 1.5 mm over the cradle's near lip (prong -1)
 the arm lifts on frame 37
 /home/antiai-aiclub/Projects/chapter-one/blender/set_objects.py:118: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   S.world.use_nodes = True
 Info: Saved as "objects_shot79.blend"
 built: 67 objects, 0 brushstroke layers
-00:02.596  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0001.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0001.png
-00:02.744  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0030.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0030.png
-00:02.889  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0045.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0045.png
-00:03.041  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0072.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0072.png
+00:04.105  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0020.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/objects/u79_f0020.png
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
 
 Blender quit
-capped.sh: peak RSS 1371 MB
+capped.sh: peak RSS 3988 MB

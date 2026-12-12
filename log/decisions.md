@@ -1154,3 +1154,32 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   bells before "Chapter One." and at the end are not touched. The human chose A, G, D by ear at M1 from three
   pieces of the stem (human interventions 9); a sampler can play what the chords ask for, which is what this
   note asks. For the human's ear: `review/m5/chimes.mp3`.
+
+## 51. 2026-12-12 — The record's groove as a stereo cut, and the arm's cradle (agent; human interventions 53, 54)
+
+- **What was wrong:** the groove was one line that swung sideways with the sum of the channels, its width following
+  their difference: from close by, a waveform drawn on the record. A record's groove is a V whose two walls are
+  cut at 45 degrees by two coils at right angles: the wall on the spindle's side carries the left channel, the
+  wall on the edge's side the right.
+- **Now** (`scripts/record_grooves.py`): each wall's top edge is moved by its own channel. Where the channels agree
+  the groove swings sideways as before; where they differ it widens and deepens or narrows, and its two edges are
+  no longer parallel. What moves the walls is each channel as a lathe is fed it (even to 500 Hz, falling above,
+  nothing over 1.5 kHz: finer notes are finer than the map). The maps are four times as fine (16,384 × 8,192: a row
+  is 10.5 micrometres) so that a wall is some seven rows wide. The groove is cut wide and loud, a third of the way
+  from turn to turn where the track is silent (0.04 to 0.33 mm across, median 0.15 mm, the turns 0.23 to 0.58 mm
+  apart, never less than 0.12 mm of land between two turns: the script checks). That is wider than a long-playing
+  side's groove and about what a twelve-inch single's is; the track is five and a half minutes on a twelve-inch
+  side, so there is room, and the walls can be told apart in the macro.
+- **The reflection:** a third map (`grooves_walls.png`) says for every spot which wall it is and how that wall
+  turns to the light along the groove, which is its own channel's slope there. In `blender/set_objects.py` the
+  wall that faces the light is bright and warm and the other takes the window's blue, at 0.42 of it; a wall faces
+  away from its own side of the groove, so the two change places from the half of the record toward the light to
+  the far half. The land between is black from close by. From across the room a groove is finer than a pixel, and
+  the walls run together into the grey bands of the loud passages (the small gloss map, as before), faded in with
+  the camera's distance between 0.22 and 0.6 m.
+- **Not done:** which wall is which cannot be read off the picture; nothing is lettered there. The relief is a
+  bump in the shading, not moved geometry (a groove is 0.15 mm).
+- **The cradle:** its two prongs were both 11 mm tall, and the arm, which swings in 10 mm over the seat, went
+  through the one on the record's side. That prong is now a lip of 3.5 mm, which the lifted arm clears by 1.5 mm
+  before it is lowered behind it; the far one is the stop, as tall as it was. The script prints the clearance and
+  refuses to render without it.

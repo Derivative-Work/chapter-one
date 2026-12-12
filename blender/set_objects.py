@@ -394,8 +394,35 @@ if SHOT in ("78", "78a", "79"):
                 return t_.outputs["Color"]
 
             gloss, height = tex(REC / "grooves_gloss.png"), tex(REC / "grooves_height.png")
-            wedge = math_("MULTIPLY", wedge, math_("ADD", math_("MULTIPLY", gloss, 1.25), 0.07))
+            # The groove's two walls, each with its own channel (human interventions 53; scripts/record_grooves.py:
+            # red the wall on the spindle's side, the left channel; green the wall on the edge's side, the right).
+            # A wall faces away from its own side of the groove: on the half of the record toward the light the
+            # spindle-side walls face it, on the far half the edge-side walls do. The wall that faces the light is
+            # bright and warm, the other is in its shade and takes the window's blue; the land between is black.
+            # From far off the two run together into the grey bands of the loud passages.
+            wsep = nt.nodes.new("ShaderNodeSeparateColor")
+            nt.links.new(tex(REC / "grooves_walls.png"), wsep.inputs[0])
+            w_in, w_out = wsep.outputs["Red"], wsep.outputs["Green"]
+            toward = math_("DIVIDE", math_("ADD", math_("MULTIPLY", x, math.cos(LIGHT_AZ)), math_("MULTIPLY", y, math.sin(LIGHT_AZ))), r)
+            side_in = math_("ADD", math_("MULTIPLY", toward, 4.0), 0.5, clamp=True)
+            lit = math_("ADD", math_("MULTIPLY", w_in, side_in), math_("MULTIPLY", w_out, math_("SUBTRACT", 1.0, side_in)))
+            both = math_("ADD", w_in, w_out)
+            SHADE, WK, LAND = float(KV.get("shade", 0.42)), float(KV.get("walls_k", 5.0)), float(KV.get("land", 0.12))
+            seen = math_("ADD", math_("MULTIPLY", lit, 1 - SHADE), math_("MULTIPLY", both, SHADE))
+            # from across the room a groove is finer than a pixel and the walls' glints run together into the grey
+            # of the loud bands (the small gloss map); from close by the land between the walls is black
+            far = nt.nodes.new("ShaderNodeMapRange")
+            far.interpolation_type = "SMOOTHSTEP"
+            far.inputs["From Min"].default_value, far.inputs["From Max"].default_value = 0.22, 0.6
+            far.inputs["To Min"].default_value, far.inputs["To Max"].default_value = LAND, 1.0
+            nt.links.new(nt.nodes.new("ShaderNodeCameraData").outputs["View Distance"], far.inputs["Value"])
+            wedge = math_("MULTIPLY", wedge, math_("ADD", math_("MULTIPLY", seen, WK), math_("MULTIPLY", far.outputs["Result"], math_("ADD", math_("MULTIPLY", gloss, 1.25), 0.07))))
             strength = math_("ADD", math_("MULTIPLY", wedge, float(KV.get("sheen", 0.6))), math_("MULTIPLY", gloss, float(KV.get("haze", 0.014))))  # the loud bands are a little grey all the way round
+            tint = nt.nodes.new("ShaderNodeMix")
+            tint.data_type = "RGBA"
+            tint.inputs["A"].default_value, tint.inputs["B"].default_value = (0.5, 0.63, 0.95, 1), (0.9, 0.86, 0.8, 1)
+            nt.links.new(math_("DIVIDE", lit, math_("ADD", both, 0.001)), tint.inputs["Factor"])
+            nt.links.new(tint.outputs["Result"], nt.nodes["Principled BSDF"].inputs["Emission Color"])
             nt.links.new(math_("ADD", math_("MULTIPLY", gloss, 0.34), 0.1), nt.nodes["Principled BSDF"].inputs["Roughness"])
             relief = nt.nodes.new("ShaderNodeBump")
             relief.inputs["Strength"].default_value, relief.inputs["Distance"].default_value = float(KV.get("relief", 1.0)), GROOVES["depth_m"]
@@ -488,8 +515,16 @@ if SHOT in ("78", "78a", "79"):
     cyl("arm_rest_foot", 0.011, Z_DECK, Z_DECK + 0.003, BLACK, at=(rest_at.x, rest_at.y), n=32)
     side_ = Vector((-math.sin(yaw_for(R_REST)), math.cos(yaw_for(R_REST)), 0)) * 0.0075
     box("arm_rest_seat", (rest_at.x - 0.011, rest_at.y - 0.011, z_rest - 0.003), (rest_at.x + 0.011, rest_at.y + 0.011, z_rest), BLACK)
+    # The prong on the record's side is a low lip, the far one a tall stop: the arm swings in over the lip at its
+    # lifted height and is lowered behind it. Both were 11 mm tall, and the arm, which swings 10 mm over the seat,
+    # went through the near one (human interventions 54: "the tone arm clips its holder on the way there").
+    near_sg = -1 if yaw_for(R_REST) > yaw_for(0.1) else 1  # the side the arm comes from
     for k_, sg in enumerate((-1, 1)):
-        cyl(f"arm_rest_prong_{k_}", 0.0022, z_rest, z_rest + 0.011, BLACK, at=(rest_at.x + sg * side_.x, rest_at.y + sg * side_.y), n=16)
+        tall = 0.0035 if sg == near_sg else 0.011
+        cyl(f"arm_rest_prong_{k_}", 0.0022, z_rest, z_rest + tall, BLACK, at=(rest_at.x + sg * side_.x, rest_at.y + sg * side_.y), n=16)
+    clear_ = (Z_ARM + 0.15 * math.sin(LIFT) - 0.0042) - (z_rest + 0.0035)
+    print(f"ARM the lifted arm passes {clear_ * 1000:.1f} mm over the cradle's near lip (prong {near_sg})", flush=True)
+    assert clear_ > 0.001, "the lifted arm would go through the cradle's lip"
 
     def arm_key(f, rad, up):
         arm.rotation_euler = (0, -LIFT * up, yaw_for(rad))

@@ -2973,3 +2973,31 @@ Human interventions 52: "49: artifacts from missing sky texture being stretched 
   frames as they were in `archive/m5/notes3_before/`. Looked at: 49's right-hand arch now ends in a pale blue haze
   with the painter's grain, with no streaks (`review/m4/towertop_s49_move.jpg`); the others as before but for the
   arches' feet. `scripts/m5_stage.py 47 48 49 51 52 54`.
+
+## 105. 2026-12-12 — M5 notes 3: the record's groove as a stereo cut, and the arm's cradle; 78, 78a and 79 rendered again (GPU: Blender Eevee 4 min; peak RSS 4.3 GB)
+
+Human interventions 53 ("78b: the grooves don't look right once you're up close -- looks like it's just going
+side-to-side with the waveform. Do an actual stereo groove in the displacement and reflection maps with the 'V' and
+distinct left and right channels") and 54 ("the tone arm clips its holder on the way there"). Decisions 51.
+
+- **The maps:** `.venv/bin/python -I scripts/record_grooves.py` (23 s, 3.6 GB) → `assets/gen/code/record/
+  grooves_height.png` (16,384 × 8,192, 16-bit: the V), `grooves_walls.png` (red the spindle-side wall, the left
+  channel; green the edge-side wall, the right; blue all that is wall), `grooves_gloss.png` (small, for the
+  roughness and the far view), `grooves.json` (187.3 turns; the groove 0.039 to 0.333 mm across, median 0.148; the
+  turns 0.234 to 0.584 mm apart; least land 0.123 mm; deepest 0.166 mm), sheet `review/m5/record_grooves.jpg`
+  (right: a stretch of the loudest turn and of a quiet one, the relief over the walls). The maps as they were:
+  `archive/m5/notes3_before/record/`.
+- **Two things tried and changed:** the relief in 8 bits showed terraces on the walls (back to 16); where the
+  groove runs slantwise across the map's rows its edges were stepped, so the relief is softened by 0.8 of a row.
+- **The record's material** (`blender/set_objects.py vinyl()`): the walls map lights each wall by the side it
+  faces (`shade=` 0.42 for the wall in shade, `walls_k=` 5, `land=` 0.12 from close by), the grey of the loud
+  bands comes in with the camera's distance. Tried on stills first (`bash scratch/n5/tests.sh t78a t78 t79`; one
+  frame of 78a at 1920 × 1080, `review/m5/record_grooves_close.jpg`: under it a part six times enlarged, each
+  groove a warm wall and a blue one whose edges are not parallel).
+- **The cradle:** the prong on the record's side is a lip of 3.5 mm; "ARM the lifted arm passes 1.5 mm over the
+  cradle's near lip". Frames 40 to 72 of 79 looked at around the cradle (`scratch/n7/u79.jpg`): the arm comes in
+  over the lip and is lowered against the stop.
+- **Rendered:** `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s78 s78a s79` → `renders/m4/objects/
+  s78_…` (120 frames), `s78a_…` (96), `s79_…` (72), `review/m4/objects_s78_move.mp4`, `objects_s78a_move.mp4`,
+  `objects_s79_move.mp4` and sheets; `scripts/m5_stage.py 78 78a 79`. 78b and 78c are the capture, over 78a's
+  last frames as before.
