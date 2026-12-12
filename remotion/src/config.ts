@@ -8,6 +8,7 @@ import liner from '../../config/liner.json';
 import sleeve from '../../config/sleeve.json';
 import split from '../../config/split.json';
 import capture from '../../config/capture.json';
+import clips from '../../config/clips.json';
 
 export const LOOK = look as any;
 export const MAP = tmap as any;
@@ -16,6 +17,7 @@ export const LINER = liner as any;
 export const SLEEVE = sleeve as any;
 export const SPLIT = split as any;
 export const CAPTURE = capture as any;
+export const CLIPS = clips as any;
 export const PAL = LOOK.palette as Record<string, string>;
 export const W = LOOK.frame.width as number;
 export const H = LOOK.frame.height as number;

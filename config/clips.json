@@ -1,0 +1,30 @@
+{
+ "_doc": "M5 (human interventions 48, 50): LTX-2.3 clips made from a picked still, image to video (scripts/clips.py, inside scripts/comfy_batch.sh). So far one: the margin drawing of the mill (shot 61, and on under 63), the whole drawing run through the video model so that the gears turn and the world in the hopper is ground. Prompt = camera + the clip's prompt. Nothing is prompted with a word to draw; a take with any writing, a face or a logo is rejected (CLAUDE.md). The graph and its settings are Sitting On It's (its scripts/clips.py; same author, MIT): the distilled checkpoint, one stage, 8 steps at CFG 1 (at CFG 1 the negative prompt has no effect; it is recorded for the day the CFG changes). 'image': the still, laid on white and scaled to 'size'. 'mode': free = the still is the first frame and nothing holds the last; loop = the last frame is guided back to the still at 'last_strength'. frames must be 8k+1.",
+ "model": {
+  "ckpt": "ltx-2.3-22b-distilled-fp8.safetensors",
+  "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
+  "steps": 8,
+  "cfg": 1.0,
+  "sampler": "euler_ancestral",
+  "scheduler": "linear_quadratic"
+ },
+ "fps": 24,
+ "camera": "A static, locked-off view of a pen-and-ink drawing on a sheet of plain white paper. The camera does not move, zoom or pan, and the paper does not move. ",
+ "negative": "camera movement, zoom, pan, colour, photograph, writing, letters, numbers, signature, watermark, people, hands, pen",
+ "clips": {
+  "margin_mill": {
+   "image": "remotion/public/gen/margins/margin_mill.png",
+   "size": [
+    832,
+    1248
+   ],
+   "frames": 217,
+   "mode": "free",
+   "takes": 3,
+   "prompt": "The drawing moves as hand-drawn animation. The two big wooden cogwheels at the sides of the mill turn steadily. The tall hopper is filled with a tiny landscape of rounded hills, trees, a winding river and a round tower with a pointed roof, and all of it sinks slowly down the funnel into the two stone rollers at the bottom, which turn and grind it. Grit and dust pour out under the rollers in a steady stream, and the heap on the ground below grows. By the end the tower has gone down between the rollers and the hopper is nearly empty. The wooden frame of the mill stands still. Black ink lines on white paper in the style of an old engraving, crisp lines, no colour, nothing written.",
+   "_note": "shot 61 from the frame the pen has finished the drawing on, and shot 63 while the pen takes it away again (remotion/src/components/Marginalia.tsx): 132 + 80 frames, and 217 is the next 8k+1",
+   "pick": 1110,
+   "edit_frames": 217
+  }
+ }
+}

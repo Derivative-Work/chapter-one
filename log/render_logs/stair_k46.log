@@ -1,26 +1,24 @@
-/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:99: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:113: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   S.world.use_nodes = True
 [INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
 [INFO ] mpfb.init ..............................: Build info 20261010
 [INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
-paint fit repaint_stair_room_plate: background paint on the object 2.49 % of it, object paint on the background 0.35 %; the object covers 22.8 % of the picture
-room_seen faces 6478 area 28.8 flow 1322
-/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:198: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
-  cm.use_nodes = True
-00:17.574  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+room_seen faces 4564 area 18.2 flow 1277
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:205: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  lm.use_nodes = True
+00:03.348  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
-Warning: Tool cannot be set with an empty space
-LETTER 0: on step 7, 60 degrees ahead of the camera at frame 1, up from frame 1
-LETTER 1: on step 8, 80 degrees ahead of the camera at frame 1, up from frame 15
-LETTER 2: on step 9, 100 degrees ahead of the camera at frame 1, up from frame 29
-LETTER 3: on step 10, 120 degrees ahead of the camera at frame 1, up from frame 43
-LETTER 4: on step 11, 140 degrees ahead of the camera at frame 1, up from frame 57
+LETTER 0: on step 29, -40 degrees round the column from the camera's bearing, its middle -0.07 m from the facing tread, on from frame 1
+LETTER 1: on step 30, -20 degrees round the column from the camera's bearing, its middle +0.10 m from the facing tread, on from frame 15
+LETTER 2: on step 31, +0 degrees round the column from the camera's bearing, its middle +0.28 m from the facing tread, on from frame 29
+LETTER 3: on step 32, +20 degrees round the column from the camera's bearing, its middle +0.45 m from the facing tread, on from frame 43
+LETTER 4: on step 33, +40 degrees round the column from the camera's bearing, its middle +0.62 m from the facing tread, on from frame 57
 Info: Saved as "stair_paint.blend"
-built: 15 objects, 2 brushstroke layers
+built: 12 objects, 1 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:22.359  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k46_f0128.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k46_f0128.png
+00:08.690  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k46_f0100.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/stair/k46_f0100.png
 
 Blender quit
-capped.sh: peak RSS 10312 MB
+capped.sh: peak RSS 5452 MB

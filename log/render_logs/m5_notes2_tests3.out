@@ -1,0 +1,3 @@
+p46 exit 0 2 saved; 00:02.463  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library capped.sh: peak RSS 2480 MB 06:57:14
+u46 exit 0 5 saved; 00:02.653  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library capped.sh: peak RSS 1424 MB 06:57:20
+tests3 done 06:57:20

@@ -56,7 +56,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   A cut sent to the human for notes names each shot under the picture: shot ID, frame within the shot, edit time
   (`scripts/stringout.py ids`; human interventions 34). One shot's move for review: `scripts/review_move.sh <set> <shot> <tag>`.
 - **Seeds:** every random process, in Blender and in Remotion, reads its seed from `config/seeds.json`; main 1108.
-- **Shot IDs** (1–84, 78a–78c, and the insert 77a for the take's coda) never change: inserts take a letter suffix,
+- **Shot IDs** (1–85, 78a–78c, and the insert 77a for the take's coda; 84, the sources card, is retired and 85 is the
+  series' end card: human interventions 48) never change: inserts take a letter suffix,
   removals retire their ID. Types: W the painted world (59: 46, the chant's letters on the stair, is rendered, human
   interventions 43), O outside objects rendered plainly (6), K code in Remotion (22), R the capture (1).
 - **Driving Blender:** headless `bpy` scripts in `blender/` (Blender 5.2). After every change to a set, render a
@@ -131,10 +132,15 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   (`scripts/record_grooves.py`: the relief and the sheen; human interventions 44).
   **A fault in a picked repaint** is mended in the picture by code where the mend is exact, not by asking the image
   model again (decisions 48): a round room's surface takes its own paint from the point that mirrors it
-  (`scripts/room_even.py`, the tower top; `set_towertop.py floor_mask=` gives it the masks and the camera); rows of
+  (`scripts/room_even.py`, the tower top; `set_towertop.py floor_mask=` gives it the masks and the camera), and its
+  floor and parapet are one object with a plate of their own, filled the same way wherever a kerb or a post hid them
+  from the key camera, so that nothing's paint is projected through it onto them (`ground=1`; decisions 49); rows of
   books painted in two pieces are slid straight (`scripts/straighten_books.py`). A card whose feet a step would cut
-  off hangs nearer the camera, scaled about it (`set_stair.py near=`); letters stand on the stair as cards
-  (`letters=<shot>`, `scripts/chant_letters.py`).
+  off hangs nearer the camera, scaled about it (`set_stair.py near=`). Shot 46 is the stair from outside its well, the wall's near side left out
+  (`set_stair.py out=1`, a key frame of its own): the chant's word goes up the column, a letter over each step, read
+  left to right (`letters=46`, `scripts/chant_letters.py`; decisions 49). A cut-out with a part that moves and a part
+  that stays is split by code (`scripts/bell_parts.py`: the bell under its beam). The tower throws its own shadow
+  by the same sun (`set_exterior.py tower_shadow=`). The deck's arm turns in `XYZ` order (pitch about its own axis).
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
 - **The edit** (M5 on; decisions 47): `remotion/src/Edit.tsx` puts every shot at its frames from `timing/map.json`. W and O
   shots are their rendered moves, staged by `scripts/m5_stage.py` (`timing/m5_sources.json` says what each shows); a
@@ -142,11 +148,14 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   at the right; the dissolves and 78a's gloss are set there too). Check stills: `node scripts/m5_stills.mjs` (any frames of the edit:
   `… frames <composition> <frame,…> [name]` → `scratch/m5/`), then
   `scripts/m5_animatic.sh` renders `review/m5/animatic_ids.mp4` (each shot named under the picture, for notes) and
-  `animatic.mp4`. Two looks can be on screen at once, so each `Look` carries its own filter ids.
+  `animatic.mp4`. Remotion's bundles are copies of `remotion/public`: the scripts clear theirs, and none may be left
+  in `/tmp`, which is memory here (production log 102). Two looks can be on screen at once, so each `Look` carries its own filter ids.
   The sung line lies on a pad of paper at the foot of the frame, its page turning and bending for the next line
   (`components/Captions.tsx`, `config/look.json captions`; off in the shots that carry their own words). The margins
   (55–61, 63) set the lines as the book's text beside ink drawings from the image model, drawn on in pen order
-  (`scripts/margin_trace.py`; 59 is the series' probe, `assets/ref/probe_80s.png`). The chant's words (43–45) lie on
+  (`scripts/margin_trace.py`; 59 is the series' probe, `assets/ref/probe_80s.png`). The mill (61, 63) is the one
+  place a video model's frames are shown: the drawing run whole through LTX-2.3, image to video (`config/clips.json`,
+  `scripts/clips.py` inside `scripts/comfy_batch.sh`, `scripts/clip_frames.py`; decisions 49). The chant's words (43–45) lie on
   shot 42's last frame. The capture (78b, 78c) is the human's recording cropped to the page (`config/capture.json`,
   `scripts/suno_capture.py`): the browser's and the player's bars, where an account's name stands, are not shown.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding

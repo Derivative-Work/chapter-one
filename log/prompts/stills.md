@@ -484,3 +484,6 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | margin_63_roadmap_v2 | 1108 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1108.png` | 35.1 | 2026-12-12T00:11:39-05:00 |
 | margin_63_roadmap_v2 | 1109 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1109.png` | 30.1 | 2026-12-12T00:12:09-05:00 |
 | margin_63_roadmap_v2 | 1110 | 832×1248 | `assets/gen/stills/margin_63_roadmap/margin_63_roadmap_v2_s1110.png` | 29.0 | 2026-12-12T00:12:38-05:00 |
+| repaint_stair_s46 (refs: renders/m4/stair/out46_f0001.png, assets/gen/stills/repaint_stair_s7_treads/repaint_stair_s7_treads_s1108.png) | 1108 | 1536×864 | `assets/gen/stills/repaint_stair_s46/repaint_stair_s46_s1108.png` | 104.2 | 2026-12-12T07:13:50-05:00 |
+| repaint_stair_s46 (refs: renders/m4/stair/out46_f0001.png, assets/gen/stills/repaint_stair_s7_treads/repaint_stair_s7_treads_s1108.png) | 1109 | 1536×864 | `assets/gen/stills/repaint_stair_s46/repaint_stair_s46_s1109.png` | 96.1 | 2026-12-12T07:15:26-05:00 |
+| repaint_stair_s46 (refs: renders/m4/stair/out46_f0001.png, assets/gen/stills/repaint_stair_s7_treads/repaint_stair_s7_treads_s1108.png) | 1110 | 1536×864 | `assets/gen/stills/repaint_stair_s46/repaint_stair_s46_s1110.png` | 97.1 | 2026-12-12T07:17:03-05:00 |

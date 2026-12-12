@@ -3,6 +3,8 @@
   blender -b --python blender/set_stair.py -- <still|orbit> [res=WxH] [spp=N] [tag=T] [q=0.55] [strokes=1] [frames=..]
   blender -b --python blender/set_stair.py -- plate [res=WxH]             the plain key frame to repaint (decisions 24)
   blender -b --python blender/set_stair.py -- <still|anim> paint=<repaint> clean=<clean plate> [frames=..]   shot 7's climb
+  blender -b --python blender/set_stair.py -- plate out=1 [tag=..]            shot 46's key frame: the stair from outside, the near wall away
+  blender -b --python blender/set_stair.py -- <still|anim> out=1 paint=<repaint> letters=46 n=128   shot 46: the word up the column
 
 Design: the picked painting set_stair (a helix round a column, lamplit). Every surface is built (decisions 23): the
 wall is a cylinder with the library's stone painting, the column a cylinder, each step a wedge with a tread and a
@@ -28,6 +30,13 @@ N_TURN, TURNS, RISE = 18, 2, 0.172  # steps per turn, turns, metres per step
 N = N_TURN * TURNS
 H = N * RISE
 DA = 360 / N_TURN
+# out=1 (shot 46; human interventions 48: "put the "SCALA" on the wall instead so it actually reads left to right -- try
+# to see if there's a way to show it on the inner wall so it's also going up. It might help to make it so that the
+# outer wall is only visible from the inside or remove it entirely for this shot only"): the stair seen from outside
+# its well, at bearing OUT_A, with the wall's near side taken away. On the column's near side the stair goes up from
+# left to right, so a word laid along it reads the way it climbs.
+OUT = KV.get("out") == "1"
+OUT_A, OUT_GAP = 630.0, 80.0  # the camera's bearing (the stair's second turn); the wall is left out this far to each side of it
 
 
 def polar(a_deg, r, z):
@@ -48,6 +57,8 @@ verts = [tuple(polar(360 * i / NA, R, Z0 + (Z1 - Z0) * j / NZ)) for j in range(N
 faces, uvs = [], []
 for j in range(NZ):
     for i in range(NA):
+        if OUT and abs((360 * (i + 0.5) / NA - OUT_A + 180) % 360 - 180) < OUT_GAP:
+            continue
         a, b = j * NA + i, j * NA + (i + 1) % NA
         faces.append((b, a, a + NA, b + NA))
         uvs += [((i + 1) / NA, j / NZ), (i / NA, j / NZ), (i / NA, (j + 1) / NZ), ((i + 1) / NA, (j + 1) / NZ)]
@@ -85,6 +96,9 @@ for i in range(-2, N + 14):
         faces += [(n, n + 1, n + 2, n + 3), (n + 4, n + 5, n + 1, n), (n + 7, n + 6, n + 9, n + 8)]
         u0, u1 = k / NR, (k + 1) / NR
         uvs += [(u0, 0.3), (u1, 0.3), (u1, 0.9), (u0, 0.9), (u0, 0.0), (u1, 0.0), (u1, 0.3), (u0, 0.3), (u1, 0.5), (u0, 0.5), (u0, 1), (u1, 1)]
+        if OUT and k == NR - 1:  # the step's outer end, which stood in the wall: closed, as a cut stone is
+            faces.append((n + 1, n + 7, n + 8, n + 2))
+            uvs += [(0.9, 0.3), (0.9, 0.0), (1.0, 0.0), (1.0, 0.3)]
     am = (a0 + a1) / 2
     for t in (0.25, 0.75):  # along the tread, and along the riser
         a = a0 + (a1 - a0) * t
@@ -137,11 +151,76 @@ if PLATE or PAINT:
     cam.animation_data_clear()
     aim.animation_data_clear()
     cam.location, aim.location = pose(KEY_A)
+    if OUT:
+        # 0.8 m outside the wall's line, 1 m above the tread that faces it, looking a little down at the column's
+        # near side where the word will stand: the column, the treads fanning out from it toward the camera, the far
+        # wall behind. A 38 mm key frame; the shot (43 to 48 mm) stays inside it. The word climbs as steeply as the
+        # stair does at the column (a riser, 17 cm, for every 16 cm round it), so its height fills the frame and
+        # its width cannot: the letters are as large as that slope lets five of them be.
+        KEY_LENS = float(KV.get("key_lens", 38))
+        OUT_TOP = (math.floor(OUT_A / DA) + 1) * RISE  # the top of the tread at the camera's bearing
+        cam.location, aim.location = polar(OUT_A, float(KV.get("out_r", 3.0)), OUT_TOP + float(KV.get("out_h", 1.0))), polar(OUT_A, R_COL, OUT_TOP + 0.27)
     cam.data.lens = KEY_LENS
     S.frame_set(1)
     bpy.context.view_layer.update()
     pm, k = cam.matrix_world.copy(), KEY_LENS / cam.data.sensor_width
-if PAINT:
+if PAINT and OUT:
+    # Shot 46 from outside the well. The camera stays where the key camera stands and only turns and closes in
+    # (nothing is uncovered: no clean plate, no split by object), from the foot of the word to its head.
+    import json
+    S.frame_end = NF = int(KV.get("n", 128))
+    L0, L1 = (float(v) for v in KV.get("lens", "43,48").split(","))
+    A0_, A1_ = (float(v) for v in KV.get("aim_h", "0.22,0.275").split(","))  # the aim's height above the tread that faces the camera
+    for f in range(1, NF + 1):
+        t_ = (f - 1) / (NF - 1)
+        t_ = t_ * t_ * (3 - 2 * t_)
+        aim.location, cam.data.lens = polar(OUT_A, R_COL, OUT_TOP + A0_ + (A1_ - A0_) * t_), L0 + (L1 - L0) * t_
+        aim.keyframe_insert("location", frame=f)
+        cam.data.keyframe_insert("lens", frame=f)
+    cams = wc.cam_matrices(cam, [1, NF // 2, NF])
+    wc.STROKES = KV.get("strokes", "1") == "1"
+    room = wc.joined("room", [wall, steps, column])
+    wc.project_paint(room, wc.load(ROOT / PAINT), pm, k, cams, float(KV.get("dens", 88)), 0.06, 0.014, 90, margin=0.75)
+    if KV.get("letters"):
+        # The chant's last word up the column (scripts/chant_letters.py: gilt cards made by code): one letter on
+        # the stone over each of the five steps of the near side, its foot 16 cm above its own tread, so each stands
+        # one riser higher than the last and the word, read from left to right, climbs with the stair. Each lies on
+        # the column's round, 25 mm off the stone (clear of its strokes), bare paint, and comes on in its turn.
+        L = json.loads((ROOT / "assets/gen/code/chant/letters.json").read_text())
+        CARDS_ = L.get("wall_cards", L["cards"])  # with a shade under each letter: gold on honey stone
+        n_ = len(CARDS_)
+        per = min(16.0, NF * 0.55 / n_)
+        TALL, R_L = float(KV.get("tall", 0.23)), R_COL + 0.025  # 23 cm: the cards' corners lap, the letters in them do not
+        for i, nm in enumerate(CARDS_):
+            st_ = math.floor(OUT_A / DA) + i - (n_ - 1) // 2  # its step
+            a_mid = (st_ + 0.5) * DA
+            tall = TALL
+            z_mid = (st_ + 1) * RISE + float(KV.get("up", 0.16)) + tall / 2
+            half = math.degrees(tall / 2 / R_L)
+            NU = 14
+            lv = [tuple(polar(a_mid + half * (2 * u_ / NU - 1), R_L + 0.001 * i, z_mid + tall * (v_ - 0.5))) for v_ in (0, 1) for u_ in range(NU + 1)]
+            lf = [(u_, u_ + 1, u_ + NU + 2, u_ + NU + 1) for u_ in range(NU)]
+            luv = [c_ for u_ in range(NU) for c_ in ((u_ / NU, 0), ((u_ + 1) / NU, 0), ((u_ + 1) / NU, 1), (u_ / NU, 1))]
+            lm = bpy.data.materials.new(f"letter_{i}")
+            lm.use_nodes = True
+            nt = lm.node_tree
+            nt.nodes.remove(nt.nodes["Principled BSDF"])
+            t_, e_, tr_, mix_, on_ = (nt.nodes.new(k_) for k_ in ("ShaderNodeTexImage", "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader", "ShaderNodeMath"))
+            t_.image, t_.extension, on_.operation = wc.load(ROOT / "assets/gen/code/chant" / nm), "CLIP", "MULTIPLY"
+            nt.links.new(t_.outputs["Color"], e_.inputs["Color"])
+            nt.links.new(t_.outputs["Alpha"], on_.inputs[0])
+            nt.links.new(on_.outputs[0], mix_.inputs[0])
+            nt.links.new(tr_.outputs[0], mix_.inputs[1])
+            nt.links.new(e_.outputs[0], mix_.inputs[2])
+            nt.links.new(mix_.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+            lo = wc.mesh_object(f"letter_{i}", lv, lf, luv, lm)
+            lo.visible_shadow = False
+            for f in range(1, NF + 1):
+                on_.inputs[1].default_value = min(max((f - 1 - i * per) / 7, 0.0), 1.0)
+                on_.inputs[1].keyframe_insert("default_value", frame=f)
+            print(f"LETTER {i}: on step {st_}, {a_mid - OUT_A:+.0f} degrees round the column from the camera's bearing, its middle {z_mid - OUT_TOP:+.2f} m from the facing tread, on from frame {1 + i * per:.0f}")
+    wc.paint_light()
+elif PAINT:
     S.frame_end = int(KV.get("n", 77))  # shot 7 is 3.2 s
     cam.data.lens = float(KV.get("lens", SHOT_LENS))
     if "climb" in KV:  # another shot on the same key frame: its own climb, inside what the key frame saw

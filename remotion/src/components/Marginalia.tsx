@@ -11,7 +11,7 @@
 //    and the rest of the page), 61 and 63 (the mill with the cover's world going into it; redrawn as a roadmap).
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile} from 'remotion';
-import {H, LINES, PAL, SERIF, SHOTS, W, clamp, seed} from '../config';
+import {CLIPS, H, LINES, PAL, SERIF, SHOTS, W, clamp, seed} from '../config';
 import {hash} from '../rand';
 
 const PAGE_W = 1900; // a page, in the frame's own pixels at scale 1: from the gutter at x = -60 to the fore-edge at 1840
@@ -19,13 +19,14 @@ const PAGE_H = 2400;
 const BOX = {x: 1180, y: 90, w: 600, h: 900}; // the outer margin's drawing
 const TEXT = {x: 150, y: 150, size: 59, pitch: 94};
 
-/** A generated drawing, drawn on up to p (0..1) of its pen's way; p >= 1: all of it. */
-const Ink: React.FC<{name: string; p: number; x: number; y: number; w: number; h: number; id: string; flip?: boolean}> = ({name, p, x, y, w, h, id, flip}) => {
+/** A generated drawing, drawn on up to p (0..1) of its pen's way; p >= 1: all of it. src: another picture of the
+ * same drawing in its place (a frame of its clip), under the same pen's way. */
+const Ink: React.FC<{name: string; p: number; x: number; y: number; w: number; h: number; id: string; flip?: boolean; src?: string}> = ({name, p, x, y, w, h, id, flip, src}) => {
   if (p <= 0) return null;
   const K = 60;
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: h, mixBlendMode: 'multiply', isolation: 'isolate', background: '#fff', transform: flip ? 'scaleX(-1)' : undefined}}>
-      <Img src={staticFile(`gen/margins/${name}.png`)} style={{position: 'absolute', left: 0, top: 0, width: w, height: h}} />
+      <Img src={staticFile(src ?? `gen/margins/${name}.png`)} style={{position: 'absolute', left: 0, top: 0, width: w, height: h}} />
       {p < 1 ? (
         <>
           <svg width={0} height={0} style={{position: 'absolute'}}>
@@ -127,8 +128,10 @@ export const Marginalia: React.FC<{shot: string; local: number}> = ({shot, local
     );
   }
   if (shot === '57') {
+    // the same page as 56: the camera goes on from where 56 left it (human interventions 48: "56-57: smooth the transition")
+    const g = interpolate(t, [0, 1], [0, 1], {easing: Easing.inOut(Easing.quad)});
     return (
-      <Table {...glide}>
+      <Table cx={W / 2 + 30 + 14 * g} cy={H / 2} s={1.04 + 0.03 * g}>
         <Sheet><Type lines={[0, 1]} frame={frame} /><Ink name="margin_vine" id="mv" p={1} {...VINE} /><Ink name="margin_author" id="ma" p={on(0.02, 0.86)} {...AUTHOR} /></Sheet>
       </Table>
     );
@@ -163,8 +166,33 @@ export const Marginalia: React.FC<{shot: string; local: number}> = ({shot, local
       </Table>
     );
   }
+  // The mill moves (human interventions 48, 50: "see about animating the gears", "if you run the whole thing through
+  // the video model it might be able to visibly grind the world too"): the drawing run through the video model
+  // (config/clips.json margin_mill; scripts/clips.py, clip_frames.py). The pen draws the clip's first frame; from the
+  // frame the pen is done the clip runs, through the rest of 61 and on under 63, where the pen takes it away again.
+  const MILL = CLIPS.clips.margin_mill as any;
+  const MILL_AT = Math.round(0.35 * (SHOTS['61'].frames as number));
+  const millSrc = (k: number) => `gen/margins/margin_mill/f_${String(Math.min(Math.max(k, 0), MILL.edit_frames - 1)).padStart(4, '0')}.jpg`;
+  if (shot === '61' && MILL.edit_frames) {
+    return (
+      <Table {...glide}>
+        <Sheet><Type lines={[8, 9]} frame={frame} /><Ink name="margin_mill" id="mm" p={interpolate(local, [4, MILL_AT], [0, 1], clamp)} src={millSrc(local - MILL_AT)} {...BOX} /></Sheet>
+      </Table>
+    );
+  }
+  if (shot === '63' && MILL.edit_frames) {
+    return (
+      <Table {...glide}>
+        <Sheet>
+          <Type lines={[8, 9, 10, 11]} frame={frame} />
+          <Ink name="margin_mill" id="mm" p={1 - on(0.02, 0.42) + (t < 0.02 ? 1 : 0)} src={millSrc((SHOTS['61'].frames as number) - MILL_AT + local)} {...BOX} />
+          <Ink name="margin_roadmap" id="mr" p={on(0.3, 0.9)} {...BOX} />
+        </Sheet>
+      </Table>
+    );
+  }
   if (shot === '61') {
-    // the mill, the cover's world going into it; once it is drawn the dust falls
+    // (without a clip) the mill, the cover's world going into it; once it is drawn the dust falls
     const dust = Array.from({length: 90}, (_, i) => {
       const born = 0.5 + 0.48 * hash(S, 30, i);
       const age = (t - born) * frames / 24;

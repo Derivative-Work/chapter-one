@@ -1,0 +1,10 @@
+=== 07:12:06 .venv/bin/python -I scripts/stills.py repaint_stair_s46
+repaint_stair_s46 seed 1108: assets/gen/stills/repaint_stair_s46/repaint_stair_s46_s1108.png (104.2 s)
+repaint_stair_s46 seed 1109: assets/gen/stills/repaint_stair_s46/repaint_stair_s46_s1109.png (96.1 s)
+repaint_stair_s46 seed 1110: assets/gen/stills/repaint_stair_s46/repaint_stair_s46_s1110.png (97.1 s)
+=== 07:17:06 .venv/bin/python -I scripts/clips.py margin_mill
+margin_mill seed 1108: assets/gen/clips/margin_mill/margin_mill_s1108.mp4 (67.3 s)
+margin_mill seed 1109: assets/gen/clips/margin_mill/margin_mill_s1109.mp4 (59.1 s)
+margin_mill seed 1110: assets/gen/clips/margin_mill/margin_mill_s1110.mp4 (57.4 s)
+Memory: lowest available 24.8 GB, peak swap 14.5 GB, peak VRAM 31.2 GB
+After stop: 34496 MB available

@@ -2794,3 +2794,60 @@ One Blender at a time under `scripts/capped.sh`, never beside ComfyUI; each chan
   → `review/m4/objects_s78_move.mp4`, `objects_s79_move.mp4`.
 - Echoes: `log/render_logs/m5_notes2_tt.out`, `m5_notes2_tests1.out`, `m5_notes2_tests2.out`, `m5_notes2_r2.out`;
   per-job logs `log/render_logs/<set>_s<shot>.log`.
+
+## 101. 2026-12-12 — M5, the second animatic's notes: shot 46 from outside the stair, and the mill by the video model (GPU: ComfyUI 9 min, Blender 5 min)
+
+- **46, the word up the column.** `blender/set_stair.py out=1`: the camera stands outside the well at the stair's
+  second turn (bearing 630 degrees, 0.8 m outside the wall's line, 1 m above the tread that faces it), the wall is
+  left out for 80 degrees to each side of it, and the steps' outer ends are closed. On the column's near side the
+  stair goes up from left to right. The letters (`letter_<i>_wall.png`, production log 99) lie on the column's
+  round, one over each of five steps, each 16 cm above its own tread and 25 mm off the stone, 23 cm tall, and
+  come on in turn. Layout tried on the plain plate first (`scratch/n6/t_46.jpg`): the first camera (4 m out, 30
+  mm) showed mostly steps and small letters; the word's height, not its width, is what fills the frame (decisions
+  49), so the camera came in.
+  - Plate: `scripts/capped.sh 8 blender -b --python blender/set_stair.py -- plate out=1 tag=out46` →
+    `renders/m4/stair/out46_f0001.png` (38 mm).
+  - Repaint: `config/stills.json` `repaint_stair_s46` (stage `notes9`; references: the plate, and shot 7's picked
+    repaint for the stone and the hand); three takes, seeds 1108 to 1110, 96 to 104 s each →
+    `assets/gen/stills/repaint_stair_s46/`; prompt verbatim in `log/prompts/stills/repaint_stair_s46.txt`, rows in
+    `log/prompts/stills.md`. All three keep the layout (the plate's edges laid over each:
+    `scratch/n6/rp46_drift.jpg`; sheet `scratch/n6/rp46.jpg`), none has writing, a figure or a mark on the column.
+    **Picked: seed 1110** (`config/picks.json`): the far wall in indigo shade and the column lit from the right,
+    as in shot 7's stair; 1108 lights the whole column pale, where gold reads worst; 1109 paints the far wall warm.
+  - Projected from the key camera on the built stair, no clean plate (the camera only turns and closes in, 43 to
+    48 mm, inside the key frame). Bare frames 1, 64, 128 at 1920×1080 (`scratch/n6/u46.jpg`); stroked frame 100
+    (`STILL=100 bash scratch/n5/renders.sh s46`, peak RSS 5,452 MB); the move
+    (`ARCH=archive/m5/notes2_before bash scratch/n5/renders.sh s46`, peak 7,199 MB) →
+    `renders/m4/stair/s46_####.png`, `review/m4/stair_s46_move.mp4`, `.jpg`. The earlier shot 46 (the letters on
+    the steps, from inside) is in `archive/m5/notes2_before/stair/`.
+- **61 (and 63), the mill.** `scripts/clips.py` (new; the graph and settings of Sitting On It's `clips.py`, read
+  there, not changed) with `config/clips.json`: LTX-2.3 distilled (`ltx-2.3-22b-distilled-fp8.safetensors`, Gemma
+  text encoder, 8 steps, CFG 1, `euler_ancestral`, `linear_quadratic`), image to video: the picked drawing
+  (`remotion/public/gen/margins/margin_mill.png`) laid on white as the first frame, 832×1248, 217 frames at 24
+  fps, nothing pinned at the end. Seeds `config/seeds.json m5_clips` (1108 to 1110), 57 to 67 s each →
+  `assets/gen/clips/margin_mill/margin_mill_s<seed>.mp4`; prompt verbatim in `log/prompts/clips/margin_mill.txt`,
+  rows in `log/prompts/clips.md`.
+  - Sheet: `.venv/bin/python -I scripts/clip_frames.py sheet margin_mill` → `review/m5/clip_margin_mill.jpg`
+    (twelve frames of each take). 1108: the frame widens and the mill grows parts it did not have: rejected. 1109:
+    the world sinks only late, and the mill's frame changes: rejected. **Picked: 1110**: the cogwheels turn, the
+    land and the tower sink through the hopper into the rollers, grit pours, the heap grows, the hopper is nearly
+    empty at the end; the mill and the view stay where they are. No writing, face or mark in any frame looked at
+    (`scratch/n6/mill_frames.jpg`: frames 0, 45, 90, 132, 165, 216). What the model added by itself: the heap
+    spreads much wider than the drawing's and its grains become small rings, and in the last second the hopper's
+    side boards splay; the edit shows frames 0 to about 166.
+  - Frames: `.venv/bin/python -I scripts/clip_frames.py frames margin_mill 1110` →
+    `remotion/public/gen/margins/margin_mill/f_0000.jpg` … `f_0216.jpg` (each frame's paper brought to white and
+    its ink to the drawing's ink; the picture wanders at most 2.7 px from the first frame), and `pick`,
+    `edit_frames` in `config/clips.json`.
+  - `Marginalia.tsx`: the pen draws the clip's first frame over the first 35 % of shot 61, then the clip runs
+    (132 frames in 61) and carries on under shot 63 while the pen takes it away; the code-made dust is gone.
+    Looked at: `node scripts/m5_stills.mjs frames EditIds 6054,6095,6135,6180,6226,6335,6346,6356,6368,6390 mill`
+    → `scratch/m5/mill.jpg`.
+- **The batch:** `scripts/comfy_batch.sh m5_notes2 '.venv/bin/python -I scripts/stills.py repaint_stair_s46'
+  '.venv/bin/python -I scripts/clips.py margin_mill'` (07:12 to 07:21, from `scratch/n6/batch.sh`; ComfyUI started
+  fresh, the models freed between the two stages and at the end, the server stopped). Lowest available RAM 24.8
+  GB, peak swap 14.5 GB (there before the batch: see production log 102), peak VRAM 31.2 GB; 34.5 GB available
+  after the stop; samples in `log/render_logs/m5_notes2_mem.log`. The machine was idle (no other project's job,
+  271 MiB on the GPU), so the override was not used. Two starts before it were refused by the batch script
+  ("A render is running"): its check for a Remotion render matched the words of the shell command that started
+  it, not a render; started from a script file it ran.
