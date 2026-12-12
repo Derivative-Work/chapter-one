@@ -2695,3 +2695,29 @@ decisions 48.
 - **Review moves and sheets** (`review/m4/<set>_s<shot>_move.mp4`, `.jpg`): all of the above; looked at as sheets
   (`scratch/n5/tt_done.jpg`, `done2.jpg`, `done3.jpg`, `ob.jpg`).
 - **Shot 46 is type W** (`config/shots.json`); `.venv/bin/python -I scripts/timing_map.py` (no time changed).
+
+## 98. 2026-12-12 — M5, the animatic's notes: the animatic rendered again (CPU: Remotion, 34 min)
+
+- **Staged:** `.venv/bin/python -I scripts/m5_stage.py` → the 17 shots rendered again and shot 46 (65 W and O
+  shots now), and `remotion/public/gen/plates/s42_last.png` (frame 50 of `ext_s42_move.mp4`, the chant's sky).
+- **Check stills:** `node scripts/m5_stills.mjs` → `review/m5/stills/` (107 stills), sheets `review/m5/shots_a.jpg`,
+  `shots_b.jpg`, `checks.jpg` (`scripts/frames_sheet.py`). Looked at, every shot: the pad under the sung lines and
+  off where a shot carries its own words (the pad was first left on under the chant's lettering and over the
+  initial on the stair: 43 to 46 added to `captions.off_in_shots`); 1 and 2 plain; the margins; the chant on the
+  sky; 46 on the stair; the tower top's parapet one stone all round; 52's graph; the capture in 78b and 78c.
+- **The render:** `scripts/m5_animatic.sh 6 > log/render_logs/m5_animatic2.log` (01:42 to 02:15; 1,974 s for
+  9,803 frames at concurrency 6; lowest available RAM 13.5 GB, peak swap 10.2 GB, most of it there before the
+  render began, in `log/render_logs/m5_animatic2_mem.log`; no GPU; the other project's CPU-only Blender jobs ran
+  beside it). →
+  - `review/m5/animatic_ids.mp4` (960×576, 6:48.5, 144 MB): each shot named under the picture;
+  - `review/m5/animatic.mp4` (960×540, 117 MB);
+  - `review/m5/animatic_ids_small.mp4` (19.6 MB): the copy that can be sent;
+  - `review/m5/animatic.jpg`: 48 frames across the edit.
+  The first animatic and its stills and sheets are in `archive/m5/notes1_before/` (`animatic/`, `stills/`).
+- **Looked at:** thirteen frames pulled from the file (`scratch/m5/an.jpg`: shots 1, 18, 39 with its page
+  turning, 44, 46, 52, 60, 72, 77a, 78, 78b, 78c with the first phrase lit, 79): each is the frame the edit should
+  show, and the strip names it. Video 408.46 s, sound 408.47 s.
+- **Not in it:** the human's better non-musical sounds (the placeholders of decisions 6 stand).
+- **Sent to the human (02:18):** `review/m5/animatic_ids_small.mp4`, with what each note became, the two readings
+  left open (43–45's lettering, the picks of the drawings), the override's second use (human interventions 45), and
+  the question of M5's gate.
