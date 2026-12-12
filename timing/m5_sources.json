@@ -286,8 +286,8 @@
   "64": {
    "source": "review/m4/book_s64_move.mp4",
    "from_frame": 1,
-   "frames": 52,
-   "staged": 64
+   "frames": 36,
+   "staged": 48
   },
   "65": {
    "source": "review/m4/objects_s65_move.mp4",

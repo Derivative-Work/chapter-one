@@ -11,7 +11,7 @@
 //    and the rest of the page), 61 and 63 (the mill with the cover's world going into it; redrawn as a roadmap).
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile} from 'remotion';
-import {CLIPS, H, LINES, PAL, SERIF, SHOTS, W, clamp, seed} from '../config';
+import {CLIPS, H, LINES, MARGINS, PAL, SERIF, SHOTS, W, clamp, seed, smooth} from '../config';
 import {hash} from '../rand';
 
 const PAGE_W = 1900; // a page, in the frame's own pixels at scale 1: from the gutter at x = -60 to the fore-edge at 1840
@@ -74,7 +74,7 @@ const Sheet: React.FC<{verso?: boolean; children?: React.ReactNode}> = ({verso, 
 /** The camera: the point of the page at the middle of the frame, and the scale. */
 const Table: React.FC<{cx: number; cy: number; s: number; children: React.ReactNode}> = ({cx, cy, s, children}) => (
   <AbsoluteFill style={{backgroundColor: '#2a211a'}}>
-    <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: `translate(${W / 2 - cx * s}px, ${H / 2 - cy * s}px) scale(${s})`}}>{children}</div>
+    <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: smooth(`translate(${W / 2 - cx * s}px, ${H / 2 - cy * s}px) scale(${s})`)}}>{children}</div>
   </AbsoluteFill>
 );
 
@@ -82,7 +82,7 @@ const S = seed('marginalia');
 // Shot 60: the probes that follow the first, over both pages of the spread: the margins first, nearest the first
 // probe first, then whatever of the page is bare; none on the type or on the first probe.
 const SWARM = (() => {
-  const out: {x: number; y: number; w: number; flip: boolean; d: number}[] = [];
+  const out: {x: number; y: number; w: number; flip: boolean; d: number; name: string}[] = [];
   const keep = [[TEXT.x - 30, TEXT.y - 30, 1010, 4 * TEXT.pitch + 90], [BOX.x - 20, BOX.y - 20, BOX.w + 40, BOX.h + 40]];
   const cell = 215;
   let n = 0;
@@ -94,10 +94,21 @@ const SWARM = (() => {
       const y = gy + 110 * (hash(S, 43, n) - 0.5);
       if (keep.some(([kx, ky, kw, kh]) => x + w > kx && x < kx + kw && y + w * 1.5 > ky && y < ky + kh)) continue;
       if (x < -60 && x + w > -80) continue; // not across the gutter
-      out.push({x, y, w, flip: hash(S, 44, n) < 0.5, d: Math.hypot(x + w / 2 - (BOX.x + 300), (y + w * 0.75 - (BOX.y + 450)) * 1.3)});
+      out.push({x, y, w, flip: hash(S, 44, n) < 0.5, d: Math.hypot(x + w / 2 - (BOX.x + 300), (y + w * 0.75 - (BOX.y + 450)) * 1.3), name: ''});
     }
   }
-  return out.sort((a, b) => a.d - b.d);
+  out.sort((a, b) => a.d - b.d);
+  // which drawing each is (config/margins.json): by its hash, and never the one drawn just before it; the first few
+  // go through the drawings in turn, so that every view has been seen before any comes twice
+  const names = MARGINS.swarm as string[];
+  let last = 0; // 59's own drawing stands on the page already
+  out.forEach((q, i) => {
+    let k = i < names.length - 1 ? i + 1 : Math.floor(hash(S, 46, i) * names.length) % names.length;
+    if (k === last) k = (k + 1) % names.length;
+    q.name = names[k];
+    last = k;
+  });
+  return out;
 })();
 
 export const Marginalia: React.FC<{shot: string; local: number}> = ({shot, local}) => {
@@ -157,7 +168,7 @@ export const Marginalia: React.FC<{shot: string; local: number}> = ({shot, local
     const n = SWARM.length;
     const born = (i: number) => 0.05 + 0.8 * (Math.log(1 + i) / Math.log(1 + n));
     const probe = (side: boolean) => SWARM.map((q, i) => (q.x < -60) !== side ? null
-      : <Ink key={i} name="margin_probe" id={`ms${i}`} p={interpolate(t, [born(i), born(i) + 0.085], [0, 1], clamp)} x={q.x + (side ? PAGE_W + 60 : 0)} y={q.y} w={q.w} h={q.w * 1.5} flip={q.flip} />);
+      : <Ink key={i} name={q.name} id={`ms${i}`} p={interpolate(t, [born(i), born(i) + 0.085], [0, 1], clamp)} x={q.x + (side ? PAGE_W + 60 : 0)} y={q.y} w={q.w} h={q.w * 1.5} flip={q.flip} />);
     return (
       <Table cx={W / 2 + 28 + (-60 - W / 2 - 28) * g} cy={H / 2 + 420 * g} s={1.07 + (0.52 - 1.07) * g}>
         <Sheet verso>{probe(true)}</Sheet>
@@ -185,8 +196,9 @@ export const Marginalia: React.FC<{shot: string; local: number}> = ({shot, local
       <Table {...glide}>
         <Sheet>
           <Type lines={[8, 9, 10, 11]} frame={frame} />
-          <Ink name="margin_mill" id="mm" p={1 - on(0.02, 0.42) + (t < 0.02 ? 1 : 0)} src={millSrc((SHOTS['61'].frames as number) - MILL_AT + local)} {...BOX} />
-          <Ink name="margin_roadmap" id="mr" p={on(0.3, 0.9)} {...BOX} />
+          {/* in frames, not in parts of the shot: the shot's added length (human interventions 52) is all held on the finished roadmap */}
+          <Ink name="margin_mill" id="mm" p={local < 2 ? 1 : 1 - interpolate(local, [2, 34], [0, 1], clamp)} src={millSrc((SHOTS['61'].frames as number) - MILL_AT + local)} {...BOX} />
+          <Ink name="margin_roadmap" id="mr" p={interpolate(local, [24, 72], [0, 1], clamp)} {...BOX} />
         </Sheet>
       </Table>
     );

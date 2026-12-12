@@ -9,6 +9,7 @@ import sleeve from '../../config/sleeve.json';
 import split from '../../config/split.json';
 import capture from '../../config/capture.json';
 import clips from '../../config/clips.json';
+import margins from '../../config/margins.json';
 
 export const LOOK = look as any;
 export const MAP = tmap as any;
@@ -18,6 +19,7 @@ export const SLEEVE = sleeve as any;
 export const SPLIT = split as any;
 export const CAPTURE = capture as any;
 export const CLIPS = clips as any;
+export const MARGINS = margins as any;
 export const PAL = LOOK.palette as Record<string, string>;
 export const W = LOOK.frame.width as number;
 export const H = LOOK.frame.height as number;
@@ -35,3 +37,12 @@ export const TYPE = "'Special Elite', 'Courier Prime', monospace";
 export const MONO = "'Courier Prime', monospace";
 export const UNCIAL = "'Uncial Antiqua', 'Old Standard TT', serif";
 export const SANS = "'Inter', sans-serif";
+
+/** Smooth movement for a layer of type or a picture that is scaled or moved slowly (human interventions 52: "pixel
+ * jumping on text … likely need subpixel layout throughout"). Chrome draws a layer that is only moved and scaled in
+ * 2D straight onto the pixel grid, and there a line of type sits on whole pixels vertically: under a slow zoom each
+ * line jumped a pixel every few frames (a picture, half a pixel). With a hair of perspective the layer is drawn
+ * once and laid in as a texture, resampled in both directions, as sharp as before (measured: production log 103).
+ * Usage: transform: smooth(`translate(...) scale(...)`). The tilt is 0.05 degrees about a point 40,000 px away:
+ * less than a fiftieth of a pixel anywhere in the frame. */
+export const smooth = (t: string): string => `perspective(40000px) ${t} rotateX(0.05deg)`;

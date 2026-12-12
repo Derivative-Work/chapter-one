@@ -48,7 +48,7 @@ for (const j of jobs) {
   if (filter && !j.name.includes(filter)) continue;
   comps[j.comp] ??= await selectComposition({serveUrl, id: j.comp, browserExecutable, chromiumOptions: {gl: 'swangle'}});
   await renderStill({composition: comps[j.comp], serveUrl, frame: j.frame, output: path.join(out, `${j.name}.png`), browserExecutable,
-    chromiumOptions: {gl: 'swangle'}, overwrite: true, scale: 0.5});
+    chromiumOptions: {gl: 'swangle'}, overwrite: true, scale: Number(process.env.SCALE ?? 0.5)});
   n++;
   console.log(`${j.name}.png  ${j.comp} frame ${j.frame}`);
 }

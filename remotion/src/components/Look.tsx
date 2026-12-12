@@ -5,7 +5,7 @@
 // Everything random is seeded from config/seeds.json.
 import React, {useId} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, Easing} from 'remotion';
-import {H, LOOK, PAL, W, clamp, seed, MONO} from '../config';
+import {H, LOOK, PAL, SLEEVE, TYPE, W, clamp, seed, MONO} from '../config';
 import {smooth} from '../rand';
 
 export type LookState = {depth: number; wear: number; grade: Record<string, number>; finish?: number};
@@ -130,12 +130,13 @@ export const Look: React.FC<{state: LookState; children: React.ReactNode}> = ({s
               <rect x={W - 7} y={0} width={7} height={H} fill="#f6eedc" opacity={0.8} />
             </g>
           </svg>
-          {/* the call-number sticker: blank until the number is given */}
+          {/* the sticker: the disclosure, typed (config/sleeve.json; human interventions 52) */}
           {WR.sticker.show ? (
             <div style={{position: 'absolute', left: WR.sticker.x, top: WR.sticker.y, width: WR.sticker.w, height: WR.sticker.h,
               background: '#f4efe2', borderRadius: 6, transform: 'rotate(-1.6deg)', boxShadow: '0 1px 3px rgba(0,0,0,0.35)',
-              border: '1px solid #cfc6ae', fontFamily: MONO}}>
-              {[0.32, 0.56, 0.8].map((y) => <div key={y} style={{position: 'absolute', left: '12%', right: '12%', top: `${y * 100}%`, borderTop: '1px solid #c9c0aa'}} />)}
+              border: '1px solid #cfc6ae', fontFamily: TYPE, fontSize: WR.sticker.font_px, lineHeight: 1.42, color: '#282422', textAlign: 'center',
+              display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: 5}}>
+              {(SLEEVE.sticker.lines as string[]).map((l) => <div key={l} style={{whiteSpace: 'nowrap'}}>{l}</div>)}
             </div>
           ) : null}
           {/* the plastic jacket's glare, drifting */}

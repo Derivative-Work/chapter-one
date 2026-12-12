@@ -410,7 +410,8 @@ if SHOT == "5":  # the book opens to the page: three leaves turn from the unread
             turn(e, q0, f, 180 * t, (H_R + LIFTED + 0.0012 * (3 - i)) * (1 - t) + (H_L + LIFTED + 0.0012 * (i + 1)) * t)
 if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge, the hand with it
     LIFT = {"77a": (1, 72, 34, 180),  # from where 77 leaves it, the page goes over
-            "35": (8, 38, 0, 18), "64": (20, 52, 0, 12), "76": (1, 65, 0, 0), "77": (6, 103, 0, 34)}[SHOT]  # frames from, to; degrees from, to
+            "35": (8, 38, 0, 18), "64": (max(4, round(20 * N / 52)), N, 0, 12),  # 64 was 52 frames, and is 36 since 63 holds longer (human interventions 52)
+             "76": (1, 65, 0, 0), "77": (6, 103, 0, 34)}[SHOT]  # frames from, to; degrees from, to
     # lift0=<degrees>: the page already stands that far off the stack at its outer edge, and the hand goes in under it
     # there (human interventions 39: "the page is cutting into the hand": lying level with the stack's top, the hand
     # was crossed by the brushstrokes of the stack's fore-edge, which stand some millimetres proud of it).

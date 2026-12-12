@@ -2885,3 +2885,66 @@ One Blender at a time under `scripts/capped.sh`, never beside ComfyUI; each chan
 - **Not in it:** the human's better non-musical sounds (the placeholders of decisions 6 stand).
 - **Sent to the human (08:1x):** `review/m5/animatic_ids_small.mp4`, with what each note became, the correction
   about the arm, and the question of M5's gate.
+
+## 103. 2026-12-12 — M5, the third animatic's notes: the sticker's words, type that moves smoothly, 63 held, the chime on a sampler (GPU: post-filter 1 min, Blender 3 min; CPU otherwise)
+
+Human interventions 52. What needed no image model; the rest follows in 104 on. Sugar Push was rendering beside
+this (two Blender jobs of about 1 GB each, no VRAM); every Blender run here was one at a time under its cap.
+
+- **The sticker** (2, 3, 74, 75; "put 'AI-generated satire directed by Derivative Work' in the sticker at the top
+  right wherever it appears"): the words are `config/sleeve.json` `sticker.lines`. On the sleeve
+  (`scripts/sleeve_art.py`: `worn(label=)`, 286 × 132 px with 24 px type, where the call number's label was 150 ×
+  118; the call number stays on the due-date card) → `assets/gen/code/sleeves/album_front.png`, sheet
+  `review/m4/sleeves.jpg`. Over the picture (`remotion/src/components/Look.tsx`; `config/look.json wear.sticker`:
+  320 × 150 px at 1540, 48, 25 px type, where it was a blank 230 × 140). The album's front is seen in shots 2 and
+  65 (the gatefold's lid before it opens): both rendered again,
+  `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s2 s65` (`blender/set_objects.py … shot=2`, `shot=65
+  key=70`; peaks 923 and 832 MB) → `renders/m4/objects/s2_…`, `s65_…`, `review/m4/objects_s2_move.mp4`,
+  `objects_s65_move.mp4` and sheets. Looked at in the edit's stills of 3, 11, 74, 75, 80 and 85 (`scratch/m5/sm.jpg`):
+  the words read, and the sticker stands clear of the series card's name.
+- **Type that jumped** (57; "pixel jumping on text is pronounced here; likely need subpixel layout throughout").
+  Measured on the edit's frames 5500 to 5511 at full size (`scratch/n7/pc.py`, the shift of a window between
+  frames by phase correlation): as the page is scaled, a line of type moved sideways evenly (0.65 px a frame) but
+  stood still for five frames and then jumped a whole pixel down (−1.04 px at 5501→5502 and at 5507→5508), and the
+  ornament beside it half a pixel at the same frames. Chrome draws a layer that is only moved and scaled in 2D
+  straight onto the pixel grid, where a line of type sits on whole pixels vertically. `will-change: transform`,
+  `text-rendering: geometricPrecision` and `preserve-3d` changed nothing; a rotation of 0.02 degrees spread the
+  jump over two frames. With a hair of perspective (`perspective(40000px) … rotateX(0.05deg)`) the layer is drawn
+  once and laid in as a texture: the same window now moves 0.14 to 0.32 px every frame, and the type is as sharp
+  as before (`scratch/n7/sharp.png`, the three side by side). The tilt moves nothing by a fiftieth of a pixel.
+  `remotion/src/config.ts smooth()`, used wherever a layer with type or a picture is scaled or moved slowly: the
+  margins' table (`Marginalia.tsx`), the held picture's drift in the split layout (`Edit.tsx`), the chant's
+  lettering and its plate (`Lettering.tsx`), the due-date card (`DueDateCard.tsx`), the back cover and the liner
+  notes (`Cards.tsx`). The sibling projects rounded their offsets to whole pixels, which suits a move of several
+  pixels a frame; these move a fraction of one.
+- **63 held longer** ("it can eat into 64 a bit"): `config/shots.json` 63's cut is 16 frames after the chime
+  (song time 259.917 s, where it was on the chime at 259.25 s), so 63 is 96 frames and 64 is 36;
+  `scripts/timing_map.py` → `timing/map.json`, `edit/audio_edl.md` (nothing else moved: 9,431 frames). In 63 the
+  mill is drawn off and the roadmap on by frame 72, as before, so the added second is all held on the finished
+  roadmap (`Marginalia.tsx`: in frames, not in parts of the shot), and the chime rings over it. 64's page lifts in
+  its 36 frames (`blender/set_book.py`: the lift's frames follow the shot's length):
+  `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s64` (peak 19,475 MB) → `renders/m4/book/s64_…`,
+  `review/m4/book_s64_move.mp4`. `scripts/m5_stage.py 2 64 65`.
+- **The chime on a sampler** ("see about turning the bells into a sampler instrument, then play notes that make
+  sense in the chords surrounding it"). On the percussion stem the take's bells are near-pure tones that ring
+  over one another (`scratch/n7/bells.py`, `spec.py`: the first run plays A, G, E, A, A, F sharp, E, D, C, 9 cents
+  sharp; the last plays A, G, A, E, D, 3 to 5 cents flat). Three notes of the last run stand clear enough to be
+  samples: the long D at 309.9 s (1.57 s, everything else 28 dB under it), the E at 308.98 s and the A at 308.11 s
+  (`config/edl.json bell_sampler`). `scripts/premix.py` cuts each, keeps what lies within 250 cents of its pitch
+  (which takes out the other notes' tails; that costs 0.02 to 0.62 dB), and plays any note from the nearest of
+  them by resampling, its strike on its pulse; a note rings on under the next and is let go over 0.3 s. For each
+  pulse it reports how each of the twelve notes sits with what the other stems play while it sounds
+  (`timing/premix.json`). At 123.2 s (shot 34) a line in the band goes C, A over a G in the bass, to an F chord
+  and back to G: the chime is now **C, A, G** (the best or second best note at each pulse: +0.68, +0.82, +0.76),
+  where it was A, G, D. At 259.2 s (shot 63 to 64) the band holds a bare G and D before the Reprise in G: the
+  chime is **D, B, G**, the chord itself coming down to its root (+0.66, +0.08 for the third, which nobody else
+  plays there, +0.85). Both are as loud as before over their first half second (−20.6 and −21.0 dB; before −20.7).
+  The premix differs from the take only at 123.19 to 124.96 s and 259.17 to 260.94 s. Then, as always after a
+  change to the music: `scripts/postfilter.sh` (music-deslop bb374a4, clean before and after; 27 s a run),
+  `scripts/failure_map.py`, `scripts/timing_map.py`, `scripts/audio_edit.py nofallback` (−14.0 LUFS, −1.2 dBTP, as
+  before), `scripts/m2_stage_public.py`. To hear it: `.venv/bin/python -I scripts/chime_audition.py
+  archive/m5/notes3_before/audio/chapter-one-premix-m6f10k-nofallback.wav` → `review/m5/chimes.mp3` (each spot
+  with the old chime, then with the new; 39 s). The masters and the premix as they were are in
+  `archive/m5/notes3_before/audio/`; the edit's sound as it was is made again from them.
+- **Not checked by ear:** the agent cannot hear the chime. The notes are chosen from the measured harmony; the
+  audition file is for the human.

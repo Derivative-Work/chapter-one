@@ -5,7 +5,7 @@
 // config/sleeve.json card_heading (human interventions 11).
 import React from 'react';
 import {AbsoluteFill, interpolate, Easing} from 'remotion';
-import {H, PAL, SHOTS, SLEEVE, SOUNDS, STAMPS, TYPE, SERIF, W, clamp, seed} from '../config';
+import {H, PAL, SHOTS, SLEEVE, SOUNDS, STAMPS, TYPE, SERIF, W, clamp, seed, smooth} from '../config';
 import {hash} from '../rand';
 
 const CW = 1000; // card space
@@ -87,7 +87,7 @@ export const DueDateCard: React.FC<{frame: number; focus: string; local: number;
       {/* the inside of the sleeve */}
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, #8a7458 0%, #5d4c39 80%)`}} />
       <div style={{position: 'absolute', left: cx, top: H / 2 + jolt, width: 0, height: 0,
-        transform: `scale(${scale}) translate(${-CW / 2}px, ${-cy}px)`, transformOrigin: '0 0'}}>
+        transform: smooth(`scale(${scale}) translate(${-CW / 2}px, ${-cy}px)`), transformOrigin: '0 0'}}>
         {/* the pocket, glued to the sleeve */}
         <div style={{position: 'absolute', left: -60, top: 880, width: CW + 120, height: 760, background: '#c9a66b',
           boxShadow: '0 4px 14px rgba(0,0,0,0.4)', borderRadius: 4}} />

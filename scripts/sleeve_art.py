@@ -1,7 +1,7 @@
 """The printed faces of the sleeves in the library's bin (shots 1, 2), made by code: every sleeve invented, no words.
 
-  the album's own front: the approved cover as it is, with the library's call-number sticker (the number is
-    config/sleeve.json card_heading.call_number; nothing else is lettered on the front: the edit letters nothing there)
+  the album's own front: the approved cover as it is, with the sticker that carries the disclosure (the words are
+    config/sleeve.json sticker.lines, human interventions 52; nothing else is lettered on the front)
   the other sleeves: the paint model's invented sleeves where there are any (assets/gen/stills/bin_sleeve_<n>/, stage
     props2) and plain printed designs drawn here (bands, rings, a sun, checks, a horizon) in faded inks
   every front gets ring wear (the record's edge rubbed through), scuffed corners and a blank call-number sticker
@@ -65,8 +65,9 @@ def design(k):
     return im
 
 
-def worn(im, sticker=None, wear=1.0):
-    """Ring wear, scuffed corners and edges, a little fading, a call-number sticker (blank, or typed lines)."""
+def worn(im, sticker=None, wear=1.0, label=(150, 118, 27, 33)):
+    """Ring wear, scuffed corners and edges, a little fading, a sticker (blank, or typed lines; label: its width,
+    height, type size and line step)."""
     im = im.convert("RGB").resize((S, S), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32)
     a = a * 0.9 + 255 * 0.06  # faded
@@ -81,14 +82,14 @@ def worn(im, sticker=None, wear=1.0):
     a = a * (1 - rub) + np.array([236, 228, 208], np.float32) * rub
     im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
     if sticker is not None:
-        w, h = 150, 118
+        w, h, fs, step = label
         x, y = S - w - 46, 46
         lab = Image.new("RGB", (w, h), (244, 240, 226))
         d = ImageDraw.Draw(lab)
         d.rectangle((0, 0, w - 1, h - 1), outline=(150, 140, 120))
-        f = typed(27)
+        f = typed(fs)
         for i, line in enumerate(sticker):
-            d.text(((w - d.textlength(line, font=f)) / 2, 10 + i * 33), line, font=f, fill=(40, 36, 34))
+            d.text(((w - d.textlength(line, font=f)) / 2, (h - step * len(sticker)) / 2 + 3 + i * step), line, font=f, fill=(40, 36, 34))
         lab = lab.rotate(float(rng.uniform(-2.5, 2.5)), expand=True, fillcolor=None, resample=Image.BICUBIC)
         mask = Image.new("L", (w, h), 255).rotate(0, expand=True)
         im.paste(lab, (x, y), lab.convert("L").point(lambda v: 255 if v > 8 else 0))
@@ -103,7 +104,8 @@ for k in range(COUNT):
     im.save(OUT / f"front_{k:02d}.png")
     fronts.append(im)
 cover = Image.open(f"assets/gen/stills/concept_cover/{PICKS['concept_cover']}.png")
-album = worn(cover, sticker=SLEEVE["card_heading"]["call_number"], wear=0.55)
+# the album's sticker carries the disclosure (human interventions 52), larger than a call-number sticker to hold it
+album = worn(cover, sticker=SLEEVE["sticker"]["lines"], wear=0.55, label=(286, 132, 24, 36))
 album.save(OUT / "album_front.png")
 back = Image.new("RGB", (S, S), (226, 216, 192))
 d = ImageDraw.Draw(back)
@@ -117,4 +119,4 @@ sheet = Image.new("RGB", (9 * 260 + 10, 3 * 260 + 10), (30, 30, 34))
 for i, im in enumerate([album, back] + fronts[:25]):
     sheet.paste(im.resize((250, 250), Image.LANCZOS), (10 + (i % 9) * 260, 10 + (i // 9) * 260))
 sheet.save("review/m4/sleeves.jpg", quality=90)
-print(COUNT, "fronts,", len(painted), "painted on hand; album sticker", SLEEVE["card_heading"]["call_number"])
+print(COUNT, "fronts,", len(painted), "painted on hand; album sticker", SLEEVE["sticker"]["lines"])

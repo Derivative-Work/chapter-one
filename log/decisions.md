@@ -1135,3 +1135,22 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   channel and the code), read from `config/sleeve.json`. It is set in this record's own back-cover design, as each
   sibling sets its end card in its own look. It is plain type from code, not a logo. The edit is now 392.96 s
   (song time + 8 s still holds up to the run-out; the tail after the music is 15.5 s shorter).
+
+## 50. 2026-12-12 — How the third animatic's notes were read (agent; human interventions 52)
+
+- **The sticker's words** are three lines, "AI-generated satire / directed by / Derivative Work", in the sleeve's
+  typewriter face, on both stickers: the one printed on the album's front (shots 2, 65) and the one the look lays
+  over the picture (3, 74, 75, 80 to 85). The call number that the album's sticker carried stays on the due-date
+  card. Both stickers are larger for it.
+- **"Subpixel layout throughout"** is done by how the layer is drawn, not by rounding: see production log 103.
+  Every slow move and zoom of a layer with type or a picture goes through `smooth()`.
+- **63 "can eat into 64 a bit":** 16 frames, two thirds of a second. 64 keeps a second and a half, enough for the
+  hand to come under the page and lift it; the cut used to fall on the chime and now the chime rings over the
+  finished roadmap.
+- **"Page turn audio" is read as the chime** that is added at the two page turns (shots 34 and 64); the paper's
+  own sound is in the list of sounds for the human to record. The notes: C, A, G at the first (with the band's
+  own line there), D, B, G at the second (the G chord coming down to its root). Both end on G, the note the bass
+  holds at both places, and both go up a sixth and come down, so they are heard as one figure. The take's own
+  bells before "Chapter One." and at the end are not touched. The human chose A, G, D by ear at M1 from three
+  pieces of the stem (human interventions 9); a sampler can play what the chords ask for, which is what this
+  note asks. For the human's ear: `review/m5/chimes.mp3`.

@@ -37,11 +37,12 @@
   "glare_period_f": 220,
   "sticker": {
    "show": true,
-   "x": 1590,
-   "y": 56,
-   "w": 230,
-   "h": 140,
-   "_doc": "The call-number sticker: blank until a call number is given (not in the brief)."
+   "x": 1540,
+   "y": 48,
+   "w": 320,
+   "h": 150,
+   "font_px": 25,
+   "_doc": "The sticker at the sleeve's top right: it carries the disclosure (config/sleeve.json sticker.lines; human interventions 52), and is larger than the blank one it replaces (230 by 140) to hold it."
   }
  },
  "grades": {

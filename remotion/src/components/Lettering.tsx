@@ -3,7 +3,7 @@
 // Shot 46, the letters climbing the stair, is a rendered shot of the stair itself (blender/set_stair.py letters=46).
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile} from 'remotion';
-import {H, LINES, PAL, SHOTS, SLEEVE, UNCIAL, W, clamp} from '../config';
+import {H, LINES, PAL, SHOTS, SLEEVE, UNCIAL, W, clamp, smooth} from '../config';
 
 const SHOT_LINE: Record<string, string> = {'43': SLEEVE.chant_lines[0], '44': SLEEVE.chant_lines[1], '45': SLEEVE.chant_lines[2]};
 const word = (shot: string) => (LINES[SHOT_LINE[shot]].text as string).replace(/[^A-Za-z]/g, '').toUpperCase();
@@ -19,7 +19,7 @@ const HOLD1 = SHOTS['45'].end_frame as number;
 const Sky: React.FC<{frame: number}> = ({frame}) => (
   <AbsoluteFill style={{background: '#12112b'}}>
     <Img src={staticFile('gen/plates/s42_last.png')} style={{width: W, height: H, transformOrigin: '50% 34%',
-      transform: `scale(${interpolate(frame, [HOLD0, HOLD1], [1, 1.07], clamp)})`}} />
+      transform: smooth(`scale(${interpolate(frame, [HOLD0, HOLD1], [1, 1.07], clamp)})`)}} />
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 30% at 50% 50%, rgba(16,11,44,0.66) 0%, rgba(16,11,44,0.4) 55%, rgba(16,11,44,0) 100%)',
       opacity: interpolate(frame, [HOLD0, HOLD0 + 8], [0, 1], clamp)}} />
   </AbsoluteFill>
@@ -51,7 +51,7 @@ export const Lettering: React.FC<{shot: string; local: number}> = ({shot, local}
   return (
     <AbsoluteFill>
       <Sky frame={local + (SHOTS[shot].start_frame as number)} />
-      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', transform: `scale(${drift})`}}>
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', transform: smooth(`scale(${drift})`)}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
           <Initial ch={w[0]} size={big * 1.9} p={interpolate(local, [0, 6], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)})} />
           <div style={{display: 'flex', fontFamily: UNCIAL, fontSize: big, lineHeight: 1.1, letterSpacing: 6}}>

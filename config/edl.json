@@ -223,6 +223,40 @@
   "xfade_ms": 10,
   "fade_out_s": 0.25
  },
+ "bell_sampler": {
+  "_doc": "The take's bells as an instrument (human interventions 52: \"see about turning the bells into a sampler instrument, then play notes that make sense in the chords surrounding it\"). On the percussion stem the bells are near-pure tones that ring over one another; three notes of the take's last run stand clear enough to be samples: its long last D (309.9 s), the E before it (308.98 s) and the A before that (308.11 s). Each is cut from from_s to to_s, kept within clean_cents of its own pitch (a band-pass run both ways, which takes the other notes' tails out; notch_hz for a tail that lies nearer), and brought to one level (level_dbfs, its peak: set so that the chime is as loud over its first half second as the old one was, -20.7 dB). A note is played from the sample nearest to it, resampled to its pitch in equal temperament (a4_hz; the take is in tune with it to a cent at both spots), its strike on its pulse. Unlike the old chime's pieces of the stem, a note rings on under the next and is let go over damp_s. Which notes: bells[].notes, chosen by scripts/premix.py's report of how well each of the twelve fits what the other stems play while it sounds.",
+  "stem": "audio/stems/suno/6 Percussion.wav",
+  "samples": [
+   {
+    "note": "D6",
+    "from_s": 309.88,
+    "onset_s": 309.895,
+    "to_s": 311.45
+   },
+   {
+    "note": "E6",
+    "from_s": 308.968,
+    "onset_s": 308.983,
+    "to_s": 309.875
+   },
+   {
+    "note": "A6",
+    "from_s": 308.098,
+    "onset_s": 308.113,
+    "to_s": 308.965,
+    "notch_hz": [
+     1567.0
+    ]
+   }
+  ],
+  "clean_cents": 250,
+  "level_dbfs": -22.8,
+  "a4_hz": 440.0,
+  "fade_in_ms": 8,
+  "fade_out_s": 0.25,
+  "damp_s": 0.3,
+  "ring_s": 1.1
+ },
  "bells": [
   {
    "id": "chime_1",
@@ -242,6 +276,11 @@
     123.205,
     123.608,
     124.003
+   ],
+   "notes": [
+    "C6",
+    "A6",
+    "G6"
    ]
   },
   {
@@ -254,6 +293,11 @@
     259.184,
     259.597,
     259.987
+   ],
+   "notes": [
+    "D6",
+    "B6",
+    "G6"
    ]
   },
   {

@@ -3,7 +3,7 @@
 // which liner entries each card prints. The Suno CEO's quote and his walk-back are one note and are never split.
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, interpolate, Easing, staticFile} from 'remotion';
-import {CAPTURE, FPS, H, LINER, LOOK, MONO, PAL, SANS, SERIF, SLEEVE, STAMPS, TYPE, W, clamp} from '../config';
+import {CAPTURE, FPS, H, LINER, LOOK, MONO, PAL, SANS, SERIF, SLEEVE, STAMPS, TYPE, W, clamp, smooth} from '../config';
 
 const paper: React.CSSProperties = {background: `linear-gradient(180deg, ${PAL.paper} 0%, ${PAL.paper_shade} 100%)`, color: PAL.ink, fontFamily: SERIF};
 const ROWS: Record<string, any> = Object.fromEntries(LINER.rows.map((r: any) => [r.id, r]));
@@ -16,7 +16,7 @@ export const BackCover: React.FC<{local: number; frames: number}> = ({local, fra
   const B = SLEEVE.back_cover;
   const s = interpolate(local, [0, frames], [1.0, 1.03], clamp);
   return (
-    <AbsoluteFill style={{background: `linear-gradient(160deg, #3a3566 0%, ${PAL.indigo} 55%, #1c1b3d 100%)`, color: PAL.paper, fontFamily: SERIF, transform: `scale(${s})`}}>
+    <AbsoluteFill style={{background: `linear-gradient(160deg, #3a3566 0%, ${PAL.indigo} 55%, #1c1b3d 100%)`, color: PAL.paper, fontFamily: SERIF, transform: smooth(`scale(${s})`)}}>
       <div style={{position: 'absolute', left: 150, top: 96, right: 150}}>
         <div style={{fontSize: 34, letterSpacing: 14, textTransform: 'uppercase', color: PAL.gold}}>{SLEEVE.band}</div>
         <div style={{fontSize: 68, fontWeight: 700, marginTop: 10, lineHeight: 1.08}}>{SLEEVE.album}</div>
@@ -172,7 +172,7 @@ export const Capture: React.FC<{shot: string; local: number; frames: number}> = 
   const s = W / vw;
   return (
     <AbsoluteFill style={{backgroundColor: '#000', overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: pw, height: ph, transformOrigin: '0 0', transform: `scale(${s}) translate(${-vx}px, ${-vy}px)`}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: pw, height: ph, transformOrigin: '0 0', transform: smooth(`scale(${s}) translate(${-vx}px, ${-vy}px)`)}}>
         {shot === '78b'
           ? <OffthreadVideo src={staticFile('gen/capture/suno_78b.mp4')} muted style={{width: pw, height: ph}} />
           : <Img src={staticFile('gen/capture/suno_78c.png')} style={{width: pw, height: ph}} />}

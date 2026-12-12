@@ -7,7 +7,7 @@
 // shot after the run begins. The last stamp (81) is the card alone.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {FPS, H, LOOK, MAP, SERIF, SHOTS, SLEEVE, SPLIT, STAMPS, W, clamp} from './config';
+import {FPS, H, LOOK, MAP, SERIF, SHOTS, SLEEVE, SPLIT, STAMPS, W, clamp, smooth} from './config';
 import {Fonts} from './Fonts';
 import {Look, lookAt} from './components/Look';
 import {DueDateCard, SIDE} from './components/DueDateCard';
@@ -39,7 +39,7 @@ export const splitOn = (frame: number): number =>
 const Picture: React.FC<{id: string; from?: number; held?: boolean}> = ({id, from = 0, held = false}) => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{transform: held ? `scale(${1 + (SPLIT.drift_per_f as number) * f})` : undefined}}>
+    <AbsoluteFill style={{transform: held ? smooth(`scale(${1 + (SPLIT.drift_per_f as number) * f})`) : undefined}}>
       <OffthreadVideo src={staticFile(`gen/shots/s${id}.mp4`)} muted startFrom={from} style={{width: W, height: H}} />
     </AbsoluteFill>
   );

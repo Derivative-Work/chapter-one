@@ -751,10 +751,10 @@
    "type": "K",
    "brief_time": "5:37–5:42",
    "shot": "The drawing of the mill redraws itself as a tidy roadmap. \"We called it a roadmap.\"",
-   "cut_on": "The chime",
+   "cut_on": "Two thirds of a second after the chime",
    "cut": {
-    "song_s": 259.25,
-    "note": "the chime (the take's bell, added at 259.25 s), just after 'roadmap.' ends (259.0 s)"
+    "song_s": 259.9167,
+    "note": "16 frames after the chime (the take's bell, added at 259.25 s, just after 'roadmap.' ends at 259.0 s): the roadmap is held longer and the chime rings over it (human interventions 52: \"63: hold this for a bit longer, it can eat into 64 a bit\"); before, the cut was on the chime"
    }
   },
   {

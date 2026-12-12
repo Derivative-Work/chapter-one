@@ -1,7 +1,7 @@
 {
  "bell": {
-  "dur_s": 1.826,
-  "peak_dbfs": -20.2
+  "dur_s": 1.771,
+  "peak_dbfs": -19.2
  },
  "placed": [
   {
@@ -13,10 +13,39 @@
     123.608,
     124.003
    ],
-   "bell_db_first_0.5s": -20.7,
+   "bell_db_first_0.5s": -20.6,
    "song_db_there": -19.7,
-   "added_from_s": 123.176,
-   "added_dur_s": 1.826
+   "added_from_s": 123.188,
+   "added_dur_s": 1.771,
+   "notes": [
+    {
+     "note": "C6",
+     "hz": 1046.5,
+     "from_sample": "D6",
+     "semitones": -1.95,
+     "rings_s": 0.7,
+     "fit": 0.68,
+     "best": "C+0.68 G+0.58 F+0.34 D+0.33 A+0.20"
+    },
+    {
+     "note": "A6",
+     "hz": 1760.0,
+     "from_sample": "A6",
+     "semitones": 0.01,
+     "rings_s": 0.69,
+     "fit": 0.82,
+     "best": "A+0.82 G+0.32 C+0.31 D+0.24 F+0.16"
+    },
+    {
+     "note": "G6",
+     "hz": 1567.98,
+     "from_sample": "A6",
+     "semitones": -1.99,
+     "rings_s": 0.96,
+     "fit": 0.76,
+     "best": "A+0.78 G+0.76 C+0.66 F+0.62 D+0.54"
+    }
+   ]
   },
   {
    "id": "chime_3",
@@ -27,11 +56,66 @@
     259.597,
     259.987
    ],
-   "bell_db_first_0.5s": -20.7,
+   "bell_db_first_0.5s": -21.0,
    "song_db_there": -23.6,
-   "added_from_s": 259.155,
-   "added_dur_s": 1.831
+   "added_from_s": 259.169,
+   "added_dur_s": 1.774,
+   "notes": [
+    {
+     "note": "D6",
+     "hz": 1174.66,
+     "from_sample": "D6",
+     "semitones": 0.05,
+     "rings_s": 0.71,
+     "fit": 0.66,
+     "best": "G+0.85 D+0.66 B+0.05 C+0.01 E-0.00"
+    },
+    {
+     "note": "B6",
+     "hz": 1975.53,
+     "from_sample": "A6",
+     "semitones": 2.01,
+     "rings_s": 0.69,
+     "fit": 0.08,
+     "best": "G+0.89 D+0.75 B+0.08 A+0.03 E+0.00"
+    },
+    {
+     "note": "G6",
+     "hz": 1567.98,
+     "from_sample": "A6",
+     "semitones": -1.99,
+     "rings_s": 0.96,
+     "fit": 0.85,
+     "best": "G+0.85 D+0.73 B+0.07 A+0.03 E+0.01"
+    }
+   ]
   }
  ],
- "premix_peak_dbfs": -3.26
+ "premix_peak_dbfs": -3.26,
+ "sampler": [
+  {
+   "note": "D6",
+   "hz": 1171.5087890625,
+   "cents": -4.6,
+   "strike": 720,
+   "kept_db": -0.02,
+   "dur_s": 1.57
+  },
+  {
+   "note": "E6",
+   "hz": 1315.155029296875,
+   "cents": -4.4,
+   "strike": 720,
+   "kept_db": -0.62,
+   "dur_s": 0.91
+  },
+  {
+   "note": "A6",
+   "hz": 1759.46044921875,
+   "cents": -0.5,
+   "strike": 720,
+   "kept_db": -0.62,
+   "dur_s": 0.87
+  }
+ ]
 }

@@ -120,8 +120,8 @@ Each shot ends at its cut. Brief time is the brief's target on the planned 7:00 
 | 60 | K | 4:04.29–4:11.00 | 5863–6024 | 6.71 | 236.29–243.00 | 5:16–5:23 | "I drew a mill" |  |
 | 61 | K | 4:11.00–4:19.46 | 6024–6227 | 8.46 | 243.00–251.46 | 5:23–5:31 | "I called it" |  |
 | 62 | W | 4:19.46–4:23.92 | 6227–6334 | 4.46 | 251.46–255.92 | 5:31–5:37 | "We called it" | after 'world.' (the word's end is not clear on the stem; estimate) |
-| 63 | K | 4:23.92–4:27.25 | 6334–6414 | 3.33 | 255.92–259.25 | 5:37–5:42 | The chime | the chime (the take's bell, added at 259.25 s), just after 'roadmap.' ends (259.0 s) |
-| 64 | W | 4:27.25–4:29.42 | 6414–6466 | 2.17 | 259.25–261.42 | 5:42–5:48 | The Grand Reprise's first downbeat |  |
+| 63 | K | 4:23.92–4:27.92 | 6334–6430 | 4.00 | 255.92–259.92 | 5:37–5:42 | Two thirds of a second after the chime | 16 frames after the chime (the take's bell, added at 259.25 s, just after 'roadmap.' ends at 259.0 s): the roadmap is held longer and the chime rings over it (human interventions 52: "63: hold this for a bit longer, it can eat into 64 a bit"); before, the cut was on the chime |
+| 64 | W | 4:27.92–4:29.42 | 6430–6466 | 1.50 | 259.92–261.42 | 5:42–5:48 | The Grand Reprise's first downbeat |  |
 | 65 | W | 4:29.42–4:32.04 | 6466–6529 | 2.62 | 261.42–264.04 | 5:48–5:53 | "(Chapter one!)" |  |
 | 66 | W | 4:32.04–4:33.42 | 6529–6562 | 1.38 | 264.04–265.42 | 5:53–5:55 | "The warnings" |  |
 | 67 | W | 4:33.42–4:37.25 | 6562–6654 | 3.83 | 265.42–269.25 | 5:55–5:59 | "(No spoilers!)" |  |
