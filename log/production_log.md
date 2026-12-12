@@ -2485,3 +2485,37 @@ accepted. How each was read is decisions 45.
 - **Sent to the human** (16:20): `review/m4/stringout_ids_small.mp4`, and the single moves
   `review/m4/stair_s22_move.mp4`, `ext_s50_move.mp4`, `towertop_s47_move.mp4`, `library_s29_move.mp4`, with the
   question of M4's approval asked again. M4 is not approved.
+
+## 93. 2026-12-11 — M4, fourth notes: the fingers alone go under the page (shots 35, 64, 76, 77, 77a; GPU: Blender, 28 min)
+
+- **The note** (human interventions 42): "35/64: page is still cutting through the hand". Looked at the frames of
+  production log 92 (`renders/m4/book/s35_*.png`, `s64_*.png`, crops at full size): the hand went in to the web of
+  its thumb, so the page's straight edge ran across the palm with the thumb on top of the page (decisions 47).
+- **`blender/set_book.py`:** `hand_anchor` now defaults to `0.205,0.68` (the fingers under the page, short of their
+  roots; 9.2 cm of them; it was `0.359,0.68`). `hand_shade=<strength, default 0.9>` and `hand_shade_w=<metres,
+  default 0.06>`: a copy of the hand's card 0.4 mm over it and under the page, camera only, whose material darkens
+  the hand from the page's edge outward (the distance is read in the page's own frame: a Texture Coordinate node
+  with the page as its object) and leaves the thumb out. In 35 and 64 the page starts to lift on the frame the
+  fingertips come under its edge (frame 5 of shot 35, 8 of shot 64; it was 8 and 20). In 77a the shade fades over
+  the first ten frames as the page leaves the hand. The set prints where the hand lies (`HAND frame …: in the
+  page's frame the hand's card runs from x … (the page's edge is at 0.353)`).
+- **Tried bare** (`F=1,3,4,5,6,8,10,14,24,38 bash scratch/n4/tests.sh t35`, tag `u35`, 1.4 GB), three times: the
+  first shade was too faint to see (a quarter darker for 4 cm) and darkened a rim round the thumb; with
+  `hand_shade=0` beside it the difference was measured (`u35d`): it sat at the edge as meant. Then deeper and wider,
+  the thumb left out.
+- **One brushed frame set** before the moves: `STILL=1,6,10,38 bash scratch/n4/renders.sh s35` →
+  `renders/m4/book/k35_f0001.png` … (19.4 GB): no stroke of the stack crosses the hand; the fingers go under the
+  edge, the palm and thumb stay beside the book.
+- **The moves:** `ARCH=archive/m4/notes4_before bash scratch/n4/queue_run5.sh s35 s64 s76 s77 s77a`
+  (21:58–22:26; `scripts/capped.sh 22`, `bake=1`; the frames before this run moved to
+  `archive/m4/notes4_before/book/`, their review moves copied beside them; memory every 2 s in
+  `log/render_logs/m4_notes5r_mem.log`: lowest available RAM 11.8 GB, peak swap 2.8 GB, peak VRAM 10.1 GB; another
+  project's two to three CPU-only Blender jobs of about 1 GB each ran beside it). Every job ended with exit 0 and
+  its full count of frames: 35 (38 frames, peak 19.6 GB), 64 (52, 19.4), 76 (65, 18.5), 77 (103, 19.8), 77a (356,
+  19.9). Frames `renders/m4/book/s<shot>_NNNN.png`, logs `log/render_logs/book_s<shot>.log`, sheets and moves
+  `review/m4/book_s<shot>_move.jpg`, `.mp4`.
+- **Looked at**, every sheet, and the joins 76 → 77 and 77 → 77a (`s77_0103` beside `s77a_0001` … `0026`): the hand
+  lies the same at each cut; in 77a it lets the page go and draws back off the book in eight frames.
+- **Shot 70's review move** was one frame short of its 38 rendered frames (cut by an earlier `review_move.sh`):
+  cut again from the same frames (`scripts/review_move.sh library 70 s70`); the short one is in
+  `archive/m4/notes4_before/`.

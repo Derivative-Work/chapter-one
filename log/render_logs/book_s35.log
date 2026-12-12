@@ -12,50 +12,55 @@ Warning: Tool cannot be set with an empty space
 book_left_seen faces 114 area 0.4 flow 252
 /home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:244: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
-01:14.463  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:364: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+01:16.465  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
+HAND the fingertips are under the page's edge from frame 5; the page lifts from frame 5; 9.2 cm of the fingers under it
+HAND frame 1: in the page's frame the hand's card runs from x 0.371 to 0.862 (the page's edge is at 0.353), -0.4 to -0.4 mm off it
+HAND frame 38: in the page's frame the hand's card runs from x 0.251 to 0.743 (the page's edge is at 0.353), -0.4 to -0.4 mm off it
 Info: Saved as "book_paint.blend"
-built: 25 objects, 4 brushstroke layers
+built: 26 objects, 4 brushstroke layers
 strokes frozen into meshes
-01:26.732  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0001.png'
-01:29.005  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0002.png'
-01:30.881  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0003.png'
-01:32.868  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0004.png'
-01:34.839  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0005.png'
-01:36.815  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0006.png'
-01:38.785  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0007.png'
-01:40.724  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0008.png'
-01:42.704  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0009.png'
-01:44.679  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0010.png'
-01:46.672  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0011.png'
-01:48.644  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0012.png'
-01:50.569  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0013.png'
-01:52.545  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0014.png'
-01:54.515  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0015.png'
-01:56.521  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0016.png'
-01:58.490  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0017.png'
-02:00.474  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0018.png'
-02:02.463  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0019.png'
-02:04.435  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0020.png'
-02:06.434  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0021.png'
-02:08.398  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0022.png'
-02:10.265  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0023.png'
-02:12.152  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0024.png'
-02:14.020  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0025.png'
-02:15.868  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0026.png'
-02:17.738  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0027.png'
-02:19.581  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0028.png'
-02:21.444  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0029.png'
-02:23.319  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0030.png'
-02:25.180  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0031.png'
-02:27.061  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0032.png'
-02:28.912  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0033.png'
-02:30.816  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0034.png'
-02:33.778  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0035.png'
-02:37.128  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0036.png'
-02:40.616  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0037.png'
-02:44.020  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0038.png'
+01:28.580  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0001.png'
+01:30.745  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0002.png'
+01:32.597  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0003.png'
+01:34.467  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0004.png'
+01:36.295  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0005.png'
+01:38.132  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0006.png'
+01:39.982  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0007.png'
+01:41.819  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0008.png'
+01:43.648  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0009.png'
+01:45.508  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0010.png'
+01:47.347  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0011.png'
+01:49.196  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0012.png'
+01:51.042  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0013.png'
+01:52.878  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0014.png'
+01:54.705  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0015.png'
+01:56.544  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0016.png'
+01:58.388  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0017.png'
+02:00.240  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0018.png'
+02:02.071  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0019.png'
+02:03.955  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0020.png'
+02:05.838  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0021.png'
+02:07.724  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0022.png'
+02:09.579  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0023.png'
+02:11.463  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0024.png'
+02:13.359  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0025.png'
+02:15.250  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0026.png'
+02:17.184  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0027.png'
+02:19.109  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0028.png'
+02:20.989  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0029.png'
+02:22.901  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0030.png'
+02:24.809  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0031.png'
+02:26.753  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0032.png'
+02:28.659  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0033.png'
+02:30.580  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0034.png'
+02:32.456  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0035.png'
+02:34.327  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0036.png'
+02:36.175  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0037.png'
+02:38.032  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/s35_0038.png'
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
 
 Blender quit
-capped.sh: peak RSS 19530 MB
+capped.sh: peak RSS 19556 MB

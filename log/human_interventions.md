@@ -495,3 +495,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   be..."
 - **Done:** see production log 91 on.
 - **Why:** M4's gate. M4 is not approved.
+
+## 42. 2026-12-11 — Notes on the fourth labelled stringout: one left; M4 passed with it
+
+- **What:** Sent the stringout made after the third notes (production log 92) and asked to approve M4, the human
+  wrote: "* 35/64: page is still cutting through the hand
+
+  everything else is fine (as far as I can tell at this quality) for you to keep going"
+- **Done:** see production log 93 on.
+- **Why:** M4's gate. Read as: M4 is approved once shots 35 and 64 are right, and the work goes on to M5 without
+  another gate for this fix (the agent's reading; the human judged the rest "at this quality", a small review copy).

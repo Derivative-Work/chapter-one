@@ -333,9 +333,12 @@ if SHOT in ("35", "64", "76", "77", "77a"):
     # "face the hand the other way, as one would actually do while turning a page"): the fingers under the page's
     # outer edge, the palm's heel beside the book, and the thumb, a card of its own cut from the same picture
     # (scripts/hand_parts.py), lying over the page and going with it.
-    # The defaults are the palm-up hand as tried on shot 35 (production log 87): the web of the thumb on the page's edge.
+    # The defaults: the fingers alone go under the page, short of their roots; the palm and the thumb stay beside the
+    # book (human interventions 42: "page is still cutting through the hand": with the web of the thumb on the page's
+    # edge, hand_anchor=0.359,0.68, the edge ran straight across the palm with the thumb lying on the page, and the
+    # page seemed to pass through the hand). Where the page stands over the fingers it shades them (hand_shade).
     # The earlier hand, its back up: hand_cut=fig_author_hand_bare thumb= hand_anchor=0.97,0.36 hand_flip=1 hand_w=0.56 hand=0.3,0,166.
-    h_anchor = tuple(float(v) for v in KV.get("hand_anchor", "0.359,0.68").split(","))
+    h_anchor = tuple(float(v) for v in KV.get("hand_anchor", "0.205,0.68").split(","))
     h_flip, h_w = KV.get("hand_flip", "0") == "1", float(KV.get("hand_w", 0.5))
     hand = lying("hand", KV.get("hand_cut", "fig_author_hand_up_bare"), h_w, anchor=h_anchor, flip=h_flip)
     hx, hy, ht = (float(v) for v in KV.get("hand", "0.345,-0.02,0").split(","))
@@ -345,6 +348,55 @@ if SHOT in ("35", "64", "76", "77", "77a"):
         thumb = lying("thumb", KV.get("thumb", "fig_author_thumb_up"), h_w, anchor=h_anchor, flip=h_flip)
         put(thumb, None, hx, hy, H_R + LIFTED + 0.004, ht)
         HAND.append(thumb)
+    hand_fade = None
+    if UNDER and float(KV.get("hand_shade", 0.9)) > 0:
+        # the page's shade on the hand: a sheet the hand's own shape, just over it and under the page, that darkens the
+        # hand beside the page's outer edge and lets go of it hand_shade_w further out. How far a point is from the
+        # edge is read in the page's own frame, so the shade stays at the edge while the hand slides in under it.
+        # The thumb lies beside the page, not under it: the shade leaves it out (its own cut-out's shape, a little wider).
+        sh_w = float(KV.get("hand_shade_w", 0.06))
+        hsh = hand.copy()
+        hsh.data = hand.data.copy()
+        hsh.name = "hand_shade"
+        S.collection.objects.link(hsh)
+        SCALE["hand_shade"] = SCALE["hand"]
+        m = bpy.data.materials.new("hand_shade")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        ti, tb, tc = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeTexCoord")
+        ti.image = hand.data.materials[0].node_tree.nodes["Image Texture"].image
+        tc.object = top
+        sx, mr, mu, mu2, v, mx = (nt.nodes.new(t) for t in ("ShaderNodeSeparateXYZ", "ShaderNodeMapRange", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeValue", "ShaderNodeMix"))
+        mr.interpolation_type = "SMOOTHERSTEP"
+        for k_, x in (("From Min", 0.006 + PW + 0.25 * sh_w), ("From Max", 0.006 + PW + sh_w), ("To Min", 1.0), ("To Max", 0.0)):
+            mr.inputs[k_].default_value = x
+        mu.operation = mu2.operation = "MULTIPLY"
+        v.name, mx.data_type = "fade", "RGBA"
+        v.outputs[0].default_value = float(KV.get("hand_shade", 0.9))
+        mx.inputs["A"].default_value = (1, 1, 1, 1)
+        mx.inputs["B"].default_value = (0.24, 0.14, 0.24, 1)  # the page's shade on skin: warmer than its shade on paper
+        nt.links.new(tc.outputs["Object"], sx.inputs[0])
+        nt.links.new(sx.outputs["X"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], mu.inputs[0])
+        if len(HAND) > 1:
+            th_px = wc.pixels(wc.load(CUT / f"{KV.get('thumb', 'fig_author_thumb_up')}.png"))
+            off = 1 - np.minimum(wc._dilate((th_px[..., 3] > 0.2).astype(np.float32), 4), 1.0)
+            keep = wc.pixels(ti.image).copy()
+            keep[..., 3] *= wc._soft(off, 2, 2)
+            ti.image = bpy.data.images.new("hand_shade_shape", ti.image.size[0], ti.image.size[1], alpha=True)
+            ti.image.pixels.foreach_set(keep[::-1].ravel())
+        nt.links.new(ti.outputs["Alpha"], mu.inputs[1])
+        nt.links.new(mu.outputs[0], mu2.inputs[0])
+        nt.links.new(v.outputs[0], mu2.inputs[1])
+        nt.links.new(mu2.outputs[0], mx.inputs["Factor"])
+        nt.links.new(mx.outputs["Result"], tb.inputs["Color"])
+        nt.links.new(tb.outputs["BSDF"], nt.nodes["Material Output"].inputs["Surface"])
+        hsh.data.materials[0] = m
+        hsh.visible_shadow = hsh.visible_diffuse = hsh.visible_glossy = hsh.visible_transmission = hsh.visible_volume_scatter = False
+        put(hsh, None, hx, hy, H_R + LIFTED - 0.0004, ht)
+        HAND.append(hsh)
+        hand_fade = v.outputs[0]
     if SHOT != "77a":
         RIDE += HAND
 top_h, top_q = hinge("hinge_top", RIDE, H_R + LIFTED)
@@ -362,9 +414,16 @@ if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge,
     # lift0=<degrees>: the page already stands that far off the stack at its outer edge, and the hand goes in under it
     # there (human interventions 39: "the page is cutting into the hand": lying level with the stack's top, the hand
     # was crossed by the brushstrokes of the stack's fore-edge, which stand some millimetres proud of it).
+    HAND_IN, HAND_BY = float(KV.get("hand_in", 0.12)), max(LIFT[0] + 2, 4)  # how far out the hand starts, the frame it is in by
     if SHOT != "77a":
         L0 = float(KV.get("lift0", 3.0))
         LIFT = (LIFT[0], LIFT[1], max(LIFT[2], L0), max(LIFT[3], L0))
+    if UNDER and SHOT in ("35", "64"):
+        # the page starts up as the fingertips come under its edge, not after the hand has come to rest: the fingers lift it
+        reach = (h_anchor[0] - 0.022) * h_w  # the fingers' length under the page when the hand is in
+        touch = next(f for f in range(1, N + 1) if HAND_IN * (1 - ease((f - 1) / HAND_BY)) <= reach)
+        LIFT = (min(LIFT[0], touch), LIFT[1], LIFT[2], LIFT[3])
+        print(f"HAND the fingertips are under the page's edge from frame {touch}; the page lifts from frame {LIFT[0]}; {reach * 100:.1f} cm of the fingers under it")
     # under the lifting page the next one falls into its shade: a soft dark sheet on the stack, deepening as the page rises
     sh_px = np.ones((64, 64, 4), np.float32)
     edge = np.clip(np.minimum(np.arange(64), 63 - np.arange(64)) / 6.0, 0, 1)
@@ -383,7 +442,7 @@ if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge,
         for h_ in HAND:
             rest = h_.location.copy()
             for f in range(1, N + 1):
-                h_.location = rest + EX * (float(KV.get("hand_in", 0.12)) * (1 - ease((f - 1) / max(LIFT[0] + 2, 4))))
+                h_.location = rest + EX * (HAND_IN * (1 - ease((f - 1) / HAND_BY)))
                 h_.keyframe_insert("location", frame=f)
 if SHOT == "77a":
     # the drawing, pencil on the next page's bare ground: no colour, no brushstrokes
@@ -397,6 +456,9 @@ if SHOT == "77a":
         for h_, rest in zip(HAND, rests):
             h_.location = rest + EX * (0.75 * ease((f - 2) / 22))
             h_.keyframe_insert("location", frame=f)
+        if hand_fade:  # the page leaves the hand, and its shade with it
+            hand_fade.default_value = float(KV.get("hand_shade", 0.9)) * (1 - ease((f - 1) / 10))
+            hand_fade.keyframe_insert("default_value", frame=f)
 if SHOT == "20":  # the Founder's shadow falls across the page: his cut-out's shape as a dark sheet over the book
     a = wc.pixels(wc.load(CUT / "fig_founder_bust_bare.png"))[..., 3]  # his hooded head in profile, the one shape of him that reads as a shadow
     a = np.concatenate([a, np.repeat(a[-1:], a.shape[0], 0)], 0)  # and his shoulders carried on down, off the lectern
@@ -468,6 +530,14 @@ if SHOT == "40":  # the Founder's hand slams the book shut: the read side swings
             put(hand, f, hx + 0.3 * (1 - t), hy + 0.1 * (1 - t), H_R + H_L + 0.016 + 0.45 * (1 - t), ht)
 
 wc.paint_light()
+if "hand_shade" in bpy.data.objects:  # where the hand lies in the page's own frame, to hold against the shade's reach
+    for f_ in (1, N):
+        S.frame_set(f_)
+        hs_, dg = bpy.data.objects["hand_shade"], bpy.context.evaluated_depsgraph_get()
+        m_ = top.evaluated_get(dg).matrix_world.inverted() @ hs_.evaluated_get(dg).matrix_world
+        xs_ = [(m_ @ v.co) for v in hs_.data.vertices]
+        print(f"HAND frame {f_}: in the page's frame the hand's card runs from x {min(v.x for v in xs_):.3f} to {max(v.x for v in xs_):.3f} (the page's edge is at {0.006 + PW:.3f}), {min(v.z for v in xs_) * 1000:.1f} to {max(v.z for v in xs_) * 1000:.1f} mm off it")
+    S.frame_set(1)
 wc.render_setup(KV)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "renders/m4/book_paint.blend"))
 wc.render(MODE, KV, ROOT / "renders/m4/book", KV.get("tag", "p"))

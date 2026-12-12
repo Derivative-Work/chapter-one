@@ -980,3 +980,39 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   follow the sun; the cover is the approved picture and is not repainted.
 - Shot 52's camera goes in less (`push=0.07` from 0.12): with the belt nearer the middle the box's foot stood on
   the picture's lower edge at the end of the move.
+
+## 47. 2026-12-11 — The fourth notes: the hand under the page; M4 passed; how the animatic is put together (agent; human interventions 42)
+
+- **"35/64: page is still cutting through the hand."** The third notes' fix (decisions 45) took the fault to be the
+  brushstrokes of the page stack coming up through the hand, and they were; but the picture still read as a page
+  passing through a hand, because the hand went in up to the web of its thumb: the page's straight edge ran across
+  the palm with the thumb lying on top of the page. Now the fingers alone go under, short of their roots
+  (`hand_anchor=0.205,0.68`): the palm and the thumb stay beside the book and nothing of the hand lies on both sides
+  of the page. The page shades the fingers at its edge (`hand_shade`, a sheet the hand's own shape that darkens it
+  for 6 cm from the edge, read in the page's own frame so it stays at the edge while the hand slides in), and it
+  starts to lift on the frame the fingertips come under it rather than after the hand has come to rest.
+- **76, 77 and 77a share the hand** and are rendered again with it, so the page turn reads the same wherever it is
+  seen, though the note named 35 and 64 only (the agent's choice; the old frames are in
+  `archive/m4/notes4_before/`). The thumb no longer lies on the page (decisions 43 put it there); its card stays, as
+  it keeps the thumb over the book's edge.
+- **M4's gate:** "everything else is fine (as far as I can tell at this quality) for you to keep going" is read as
+  M4 approved with this fix, and M5 begun without another gate for it. The open choices of decisions 37 to 46 were
+  not objected to and stand as they are in the cut (shot 72 as the paperback, the brushed synth, no front view of
+  the climbers, the cover's own lighting); they can still be changed at M5's gate or M6's.
+- **The animatic (M5)** is `remotion/src/Edit.tsx`, rendered at 960×540:
+  - W and O shots are M4's moves as they are (`scripts/m5_stage.py`; they were rendered at 960×540, the animatic's
+    size, so M5 needs no Blender of its own beyond fixes).
+  - **The stamp shots** (11, 13, 15, 17, 31) take the split layout as tried (`config/split.json`): the picture
+    before each is pushed left and holds its last frame with a slow drift while its stamp lands on the card at the
+    right; the card comes in with a run's first stamp and leaves as the shot after the run begins. The pop-ups have
+    come to rest by then, so a held frame loses no action; a camera that keeps moving through the stamp is left for
+    the finals (M6), where every shot is rendered again in any case. Open for the human at M5's gate. The last
+    stamp (81) is the card alone, full frame, as in M2. The sung line's caption moves under the picture while the
+    card is in.
+  - **Dissolves** where the brief names them (78a into 78b, 82 into 83): twelve frames, from the cut on.
+  - **78a's gloss** ("Hindi and Urdu: listen.", `config/sleeve.json`) is a caption in the captions' type, italic,
+    on while the etching's first word is in the picture (frames 22 to 58 of the shot).
+  - **The capture (78b, and under 78c's highlight) is still a labelled grey stand-in:** the Suno page must be the
+    human's real capture and is not recreated. The highlight boxes of 78c sit where `config/look.json` puts them
+    and are fitted to the capture when it arrives.
+  - The non-musical sounds are still the code-made placeholders of decisions 6.

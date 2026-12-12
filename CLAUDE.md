@@ -113,7 +113,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   what it looks at (`along()`), never to one side of it or lower; words from code lie on a bare sheet, never on or
   under a stroked surface (strokes stand over anything laid on their surface, however high, and up to 18 mm proud of
   it: a card that lies level with a stroked surface is crossed by them, so the turned page starts a little open, `lift0=`; decisions 45); the page's heading is
-  `scripts/page.py`, the page-turning hand lies palm up with its thumb a card of its own over the page (decisions 43), the crystal apart from its plinth `scripts/orb.py`.
+  `scripts/page.py`, the page-turning hand lies palm up, its fingers alone under the page (never the palm: a page's edge across a palm with the thumb on top reads as a page through a hand; decisions 47, human interventions 42), shaded by the page at its edge (`hand_shade`), its thumb a card of its own (decisions 43), the crystal apart from its plinth `scripts/orb.py`.
   **Code-made pieces** (decisions 36): what must be exact, in step with the music or lettered is made by a script
   with a check sheet in `review/m4/`, never asked of the image model: `scripts/orb_windows.py`, `coins.py`, `gold_strip.py`,
   `scales.py`, `covers.py`, `box_parts.py`, `hand_parts.py`, `underdrawing.py`, `constellations.py`, `counter.py`, `box_tag.py`, `unbell.py`, `pullback.py`; a card can show piece by piece from
@@ -127,6 +127,12 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   rendered plainly in Eevee, without paint or strokes; their printed faces are code-made (`scripts/sleeve_art.py`,
   `record_art.py`, `gatefold_art.py`).
   Fallback for any set that won't come together: a projection-painted plate with a camera move.
+- **The edit** (M5 on; decisions 47): `remotion/src/Edit.tsx` puts every shot at its frames from `timing/map.json`. W and O
+  shots are their rendered moves, staged by `scripts/m5_stage.py` (`timing/m5_sources.json` says what each shows); a
+  run of stamps takes the split layout of `config/split.json` (the picture pushed left and held, the due-date card
+  at the right; the dissolves and 78a's gloss are set there too). Check stills: `node scripts/m5_stills.mjs`, then
+  `scripts/m5_animatic.sh` renders `review/m5/animatic_ids.mp4` (each shot named under the picture, for notes) and
+  `animatic.mp4`. Two looks can be on screen at once, so each `Look` carries its own filter ids.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).
 - **Sibling projects** in `~/Projects` are reference only: read them for method, never modify them.

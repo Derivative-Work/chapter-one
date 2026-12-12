@@ -12,16 +12,25 @@ Warning: Tool cannot be set with an empty space
 book_left_seen faces 114 area 0.4 flow 252
 /home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:244: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
-01:39.811  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:364: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+01:11.716  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
+HAND the fingertips are under the page's edge from frame 5; the page lifts from frame 5; 9.2 cm of the fingers under it
+HAND frame 1: in the page's frame the hand's card runs from x 0.371 to 0.862 (the page's edge is at 0.353), -0.4 to -0.4 mm off it
+HAND frame 38: in the page's frame the hand's card runs from x 0.251 to 0.743 (the page's edge is at 0.353), -0.4 to -0.4 mm off it
 Info: Saved as "book_paint.blend"
-built: 25 objects, 4 brushstroke layers
+built: 26 objects, 4 brushstroke layers
 strokes frozen into meshes
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-02:01.913  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0001.png'
+01:23.723  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0001.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0001.png
-02:09.792  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0009.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0009.png
+01:27.192  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0006.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0006.png
+01:30.565  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0010.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0010.png
+01:33.946  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0038.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/k35_f0038.png
 
 Blender quit
-capped.sh: peak RSS 19302 MB
+capped.sh: peak RSS 19350 MB

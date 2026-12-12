@@ -5,22 +5,15 @@
 paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 1.67 %; the object covers 22.0 % of the picture
 /home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:244: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
-00:18.578  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:14.742  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+HAND the fingertips are under the page's edge from frame 5; the page lifts from frame 5; 9.2 cm of the fingers under it
 Info: Saved as "book_paint.blend"
 built: 12 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:19.587  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0001.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0001.png
-00:20.588  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0005.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0005.png
-00:21.555  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0009.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0009.png
-00:22.607  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0013.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0013.png
-00:23.491  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0024.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0024.png
-00:24.465  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0038.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0038.png
+00:15.520  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35d_f0010.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35d_f0010.png
+00:16.261  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35d_f0038.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35d_f0038.png
 
 Blender quit
-capped.sh: peak RSS 1413 MB
+capped.sh: peak RSS 1377 MB
