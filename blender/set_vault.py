@@ -281,9 +281,14 @@ if OPEN:
         w = (1.2 + (0.9 + 0.7 * BIG) * out) * np.sqrt(np.clip(s / 1.0, 0, 1)) * (1 + LUMP * 0.6 * np.sin(2.9 * s + 0.4) * out)
         h0 = (1.05 - (0.6 - 0.3 * BIG) * out) * np.sqrt(np.clip(s / 1.4, 0, 1))
         lump = 0.55 * np.sin(3.1 * x + 1.3) * np.sin(2.3 * s + 0.7) + 0.45 * np.sin(5.3 * x - 2.0 * s + 2.1)
-        return h0 * (1 - np.clip(np.abs(x) / np.maximum(w, 1e-3), 0, 1) ** 2) ** 0.8 * (1 + LUMP * lump), w
+        h = h0 * (1 - np.clip(np.abs(x) / np.maximum(w, 1e-3), 0, 1) ** 2) ** 0.8 * (1 + LUMP * lump)
+        # and it is coins, not a skin: its back is knobbly at a coin's size, so its outline against the room is too
+        # (human interventions 52: "harshness of the edge between the flow and the rest of the scene")
+        knob = 0.5 * (np.sin(83.0 * x + 1.1) * np.sin(71.0 * s + 0.3) + np.sin(57.0 * x - 49.0 * s + 2.0) * np.sin(64.0 * x + 38.0 * s))
+        return h + KNOB * knob * np.clip(h / 0.06, 0, 1), w
 
-    NU, NV = 29, 72
+    KNOB = float(KV.get("knob", 0.009))
+    NU, NV = (241, 420) if KNOB else (29, 72)  # fine enough to carry the knobs
     gu, gv = np.meshgrid(np.linspace(-1, 1, NU), np.linspace(0, 1, NV) ** 1.5)  # finer toward the nose
 
     def pour_coords(F):
@@ -300,10 +305,16 @@ if OPEN:
     # strip of crisp outlined coins, scripts/coins.py): the strip is the heaps' own stipple (scripts/gold_strip.py),
     # the pour is lit as the painting lights a heap, bright gold along its crest and a deep orange where it meets the
     # floor, and its rim is ragged, dabs of gold thinning out over the flags, not a clean line.
-    pm_, pt, pe = lit("pour", wc.load(ROOT / KV.get("pour_strip", "assets/gen/code/gold_strip.png")), repeat=True)
+    POUR = KV.get("pour_strip", "assets/gen/code/pour_paint.png")  # painted by the image model (scripts/pour_paint.py); before, the stipple made by code: assets/gen/code/gold_strip.png
+    pm_, pt, pe = lit("pour", wc.load(ROOT / POUR), repeat=True)
+    if "pour_paint" in POUR:
+        pt.extension = "MIRROR"  # it repeats mirrored: no seam
     nt = pm_.node_tree
     geo, mp, sep, mul = (nt.nodes.new(k) for k in ("ShaderNodeNewGeometry", "ShaderNodeMapping", "ShaderNodeSeparateXYZ", "ShaderNodeMapRange"))
-    PSC = float(KV.get("pour_scale", 2.4))  # the strip's dabs as large as the coins the painting has at the pour's distance
+    # the painted strip is seven coins across: 0.77 m of floor, a coin of 11 cm, as the painting's own coins are at
+    # the pour's distance (the stipple: 2.4). It repeats mirrored, and the mirror's line is kept off the pour's crest
+    PSC = float(KV.get("pour_scale", 0.7 if "pour_paint" in POUR else 2.4))
+    mp.inputs["Location"].default_value[0] = 0.31 if "pour_paint" in POUR else 0.0
     mp.inputs["Scale"].default_value = (1 / (1.1 * PSC), 1 / (2.2 * PSC), 1)
     nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
     nt.links.new(mp.outputs["Vector"], pt.inputs["Vector"])
@@ -365,15 +376,104 @@ if OPEN:
     for l_ in list(shader_mix.inputs[0].links):
         nt.links.remove(l_)
     nt.links.new(mixs.outputs[0], shader_mix.inputs[0])
+    mp2 = None
+    if KV.get("dabs", "1") == "1":
+        # The join with the room (human interventions 52): the pour met the floor and the heaps along a clean line.
+        # Now it thins out into single coins wherever it comes down to what it lies on: `clear` is each point's
+        # height over the floor or the heap under it (set every frame with the mesh), and where that is small, or at
+        # the rim, the gold shows only as round dabs a coin across, fewer and fewer; they travel with the flow.
+        tongue.data.attributes.new("clear", "FLOAT", "POINT")
+        COIN = float(KV.get("coin", 0.085))
+        at, cl, mx, mp2, vo, sc, thr, dth, a1, a2, both = (nt.nodes.new(k) for k in ("ShaderNodeAttribute", "ShaderNodeMapRange", "ShaderNodeMath", "ShaderNodeMapping", "ShaderNodeTexVoronoi", "ShaderNodeSeparateColor", "ShaderNodeMapRange", "ShaderNodeMapRange", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeMath"))
+        at.attribute_name = "clear"
+        cl.inputs["From Min"].default_value, cl.inputs["From Max"].default_value = 0.0, float(KV.get("clear", 0.16))
+        cl.inputs["To Min"].default_value, cl.inputs["To Max"].default_value = 1.0, 0.0
+        nt.links.new(at.outputs["Fac"], cl.inputs["Value"])
+        edge.inputs["To Min"].default_value, edge.inputs["To Max"].default_value = 0.0, 1.0
+        mx.operation = "MAXIMUM"  # how near its edge: 1 on the ground or at the rim
+        nt.links.new(cl.outputs[0], mx.inputs[0])
+        nt.links.new(edge.outputs[0], mx.inputs[1])
+        mp2.inputs["Scale"].default_value = (1 / COIN, 1 / COIN, 1 / COIN)
+        nt.links.new(geo.outputs["Position"], mp2.inputs["Vector"])
+        vo.feature, vo.inputs["Scale"].default_value, vo.inputs["Randomness"].default_value = "F1", 1.0, 1.0
+        nt.links.new(mp2.outputs["Vector"], vo.inputs["Vector"])
+        nt.links.new(vo.outputs["Color"], sc.inputs[0])
+        thr.inputs["From Min"].default_value, thr.inputs["From Max"].default_value = 0.2, 1.0
+        thr.inputs["To Min"].default_value, thr.inputs["To Max"].default_value = 0.0, 0.93
+        dth.inputs["From Min"].default_value, dth.inputs["From Max"].default_value = 0.0, 0.45
+        dth.inputs["To Min"].default_value, dth.inputs["To Max"].default_value = 1.6, 0.42
+        for n_ in (thr, dth):
+            nt.links.new(mx.outputs[0], n_.inputs["Value"])
+        a1.operation = a2.operation = "GREATER_THAN"
+        nt.links.new(sc.outputs[0], a1.inputs[0])  # this coin is there
+        nt.links.new(thr.outputs[0], a1.inputs[1])
+        nt.links.new(dth.outputs[0], a2.inputs[0])  # and round: within the coin's own radius
+        nt.links.new(vo.outputs["Distance"], a2.inputs[1])
+        both.operation = "MULTIPLY"
+        nt.links.new(a1.outputs[0], both.inputs[0])
+        nt.links.new(a2.outputs[0], both.inputs[1])
+        for l_ in list(shader_mix.inputs[0].links):
+            nt.links.remove(l_)
+        nt.links.new(both.outputs[0], shader_mix.inputs[0])
     tongue.data.materials.append(pm_)
     tongue.visible_shadow = False
     for f in range(1, N + 1):
         mp.inputs["Location"].default_value[1] = (nose(1) - nose(f)) / (2.2 * PSC)
         mp.inputs["Location"].keyframe_insert("default_value", frame=f)
+        if mp2:
+            mp2.inputs["Location"].default_value[1] = (nose(1) - nose(f)) / COIN
+            mp2.inputs["Location"].keyframe_insert("default_value", frame=f)
+
+    # Under its edge the pour throws a soft warm shade on what it lies on: a sheet a little wider than the pour and
+    # ahead of its nose, lying on the floor and the heaps, seen by the camera only (wc.tint_sheet's kind)
+    WIDE, AHEAD = 1.22, 0.3
+    ground = lambda x, y: np.maximum(heap(x, y), 0.0)
+    shade_ob = None
+    if KV.get("pour_shadow", "1") == "1":
+        SU, SV = 61, 140
+        su, sv = np.meshgrid(np.linspace(-1, 1, SU), np.linspace(0, 1, SV) ** 1.5)
+
+        def shade_coords(F):
+            y = (F - AHEAD) + (YB - F + AHEAD) * sv
+            _h, w = pour(0 * y, np.maximum(y, F + 0.02), F)
+            x = su * (w * WIDE + 0.12)
+            return np.stack([x, y, ground(x, y) + 0.006], -1).reshape(-1, 3)
+
+        sm_ = bpy.data.materials.new("pour_shade")
+        sm_.use_nodes = True
+        snt = sm_.node_tree
+        snt.nodes.remove(snt.nodes["Principled BSDF"])
+        su_, ss, sr, smix, stb = (snt.nodes.new(k) for k in ("ShaderNodeUVMap", "ShaderNodeSeparateXYZ", "ShaderNodeMapRange", "ShaderNodeMix", "ShaderNodeBsdfTransparent"))
+        su_.uv_map = "edge"
+        snt.links.new(su_.outputs["UV"], ss.inputs[0])
+        sr.interpolation_type = "SMOOTHSTEP"
+        sr.inputs["From Min"].default_value, sr.inputs["From Max"].default_value = 1.0, 0.72  # nothing at the sheet's edge, full under the pour's
+        sr.inputs["To Min"].default_value, sr.inputs["To Max"].default_value = 0.0, float(KV.get("pour_shadow_k", 0.6))
+        snt.links.new(ss.outputs["X"], sr.inputs["Value"])
+        smix.data_type = "RGBA"
+        snt.links.new(sr.outputs[0], smix.inputs["Factor"])
+        [i_ for i_ in smix.inputs if i_.name == "A" and i_.type == "RGBA"][0].default_value = (1, 1, 1, 1)
+        [i_ for i_ in smix.inputs if i_.name == "B" and i_.type == "RGBA"][0].default_value = (0.42, 0.2, 0.2, 1)  # the painting's shadow on gold and stone: a deep red-brown
+        snt.links.new([o for o in smix.outputs if o.type == "RGBA"][0], stb.inputs["Color"])
+        snt.links.new(stb.outputs[0], snt.nodes["Material Output"].inputs["Surface"])
+        shade_ob = wc.solid("pour_shade", shade_coords(F0).tolist(), [(j * SU + i, j * SU + i + 1, (j + 1) * SU + i + 1, (j + 1) * SU + i) for j in range(SV - 1) for i in range(SU - 1)])
+        e_uv = shade_ob.data.uv_layers.new(name="edge")
+        for lp in shade_ob.data.loops:  # x: 0 along its middle, 1 at its edge, and 1 at its far-ahead end too
+            e_uv.data[lp.index].uv = (max(abs(float(su.ravel()[lp.vertex_index])), 1.0 - float(sv.ravel()[lp.vertex_index]) * 9.0), 0.0)
+        shade_ob.data.materials.clear()
+        shade_ob.data.materials.append(sm_)
+        shade_ob.visible_shadow = shade_ob.visible_diffuse = shade_ob.visible_glossy = shade_ob.visible_transmission = shade_ob.visible_volume_scatter = False
 
     def on_frame(scene, *_):
-        tongue.data.vertices.foreach_set("co", pour_coords(nose(scene.frame_current)).ravel())
+        F = nose(scene.frame_current)
+        co = pour_coords(F)
+        tongue.data.vertices.foreach_set("co", co.ravel())
+        if "clear" in tongue.data.attributes:
+            tongue.data.attributes["clear"].data.foreach_set("value", (co[:, 2] - ground(co[:, 0], co[:, 1])).astype(np.float32))
         tongue.data.update()
+        if shade_ob:
+            shade_ob.data.vertices.foreach_set("co", shade_coords(F).ravel())
+            shade_ob.data.update()
 
     bpy.app.handlers.frame_change_pre.append(on_frame)
     # loose coins thrown out ahead of it: each flies from the doorway, lands on the pour or the flags and is carried on
@@ -402,30 +502,104 @@ if OPEN:
                 break
 
 if SHOT == "37":
-    sc_m, _t, sc_e = lit("scales", wc.load(ROOT / "assets/gen/code/scales.png"), repeat=True)
+    # The hide (human interventions 52: "the dragon needs repainting so it doesn't look CG either"): painted by the
+    # image model in the vault painting's hand and made to repeat (scripts/coil_paint.py; scales=<the old strip made
+    # by code>), one tile from the ridge of the back down to the belly on either flank. It was one flat strip of
+    # scales twice round a perfect tube, evenly lit, cut off clean where it went into the gold. Now the body is lit
+    # as the room lights a thing: warm from the lantern on what faces up, dark with the gold's glow on what faces
+    # down; it is a little uneven in girth; and where it goes into the gold, coins lie against it (`clear`, as on
+    # the pour: round gaps a coin across, through which the gold behind shows, more of them the nearer the gold).
+    SC_PAINT = KV.get("scales", "assets/gen/code/scales_paint.png")
+    PAINTED = "scales_paint" in SC_PAINT
+    sc_m, sc_t, sc_e = lit("scales", wc.load(ROOT / SC_PAINT), repeat=True)
     sc_e.inputs["Strength"].default_value = 1.2
+    if PAINTED:
+        nt = sc_m.node_tree
+        geo, sep, lit_, low_, mul, add, at, cl, mp2, vo, scol, thr, dth, a1, a2, both = (nt.nodes.new(k) for k in (
+            "ShaderNodeNewGeometry", "ShaderNodeSeparateXYZ", "ShaderNodeMapRange", "ShaderNodeMapRange", "ShaderNodeMix", "ShaderNodeMix", "ShaderNodeAttribute", "ShaderNodeMapRange",
+            "ShaderNodeMapping", "ShaderNodeTexVoronoi", "ShaderNodeSeparateColor", "ShaderNodeMapRange", "ShaderNodeMapRange", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeMath"))
+        rgba = lambda node, name: [i_ for i_ in node.inputs if i_.name == name and i_.type == "RGBA"][0]
+        rout = lambda node: [o for o in node.outputs if o.type == "RGBA"][0]
+        nt.links.new(geo.outputs["Normal"], sep.inputs[0])
+        for n_, (f0, f1, t0, t1) in ((lit_, (-0.35, 0.9, 0.0, 1.0)), (low_, (-0.1, -0.9, 0.0, 1.0))):
+            n_.interpolation_type = "SMOOTHSTEP"
+            n_.inputs["From Min"].default_value, n_.inputs["From Max"].default_value, n_.inputs["To Min"].default_value, n_.inputs["To Max"].default_value = f0, f1, t0, t1
+            nt.links.new(sep.outputs["Z"], n_.inputs["Value"])
+        mul.data_type = add.data_type = "RGBA"
+        mul.blend_type, add.blend_type = "MULTIPLY", "ADD"
+        mul.inputs["Factor"].default_value = 1.0
+        shade = nt.nodes.new("ShaderNodeMix")  # what faces down is in violet shadow, what faces up takes the lantern
+        shade.data_type = "RGBA"
+        nt.links.new(lit_.outputs[0], shade.inputs["Factor"])
+        rgba(shade, "A").default_value = (0.5, 0.45, 0.7, 1)
+        rgba(shade, "B").default_value = (1.05, 1.0, 0.94, 1)
+        nt.links.new(sc_t.outputs["Color"], rgba(mul, "A"))
+        nt.links.new(rout(shade), rgba(mul, "B"))
+        nt.links.new(low_.outputs[0], add.inputs["Factor"])  # and the gold's glow from below
+        nt.links.new(rout(mul), rgba(add, "A"))
+        rgba(add, "B").default_value = (0.1, 0.04, 0.0, 1)  # faint: at (0.5, 0.2, 0.03) the flank's shadow side went orange and was lost against the gold
+        nt.links.new(rout(add), sc_e.inputs["Color"])
+        at.attribute_name = "clear"
+        cl.inputs["From Min"].default_value, cl.inputs["From Max"].default_value, cl.inputs["To Min"].default_value, cl.inputs["To Max"].default_value = 0.0, float(KV.get("clear", 0.07)), 1.0, 0.0
+        nt.links.new(at.outputs["Fac"], cl.inputs["Value"])
+        COIN = float(KV.get("coin", 0.085))
+        mp2.inputs["Scale"].default_value = (1 / COIN, 1 / COIN, 1 / COIN)
+        nt.links.new(geo.outputs["Position"], mp2.inputs["Vector"])  # in the room, not on the body: the coins lie still and the body slides by
+        vo.feature, vo.inputs["Scale"].default_value, vo.inputs["Randomness"].default_value = "F1", 1.0, 1.0
+        vo.voronoi_dimensions = "3D"
+        nt.links.new(mp2.outputs["Vector"], vo.inputs["Vector"])
+        nt.links.new(vo.outputs["Color"], scol.inputs[0])
+        thr.inputs["From Min"].default_value, thr.inputs["From Max"].default_value, thr.inputs["To Min"].default_value, thr.inputs["To Max"].default_value = 0.1, 1.0, 0.0, 0.97
+        dth.inputs["From Min"].default_value, dth.inputs["From Max"].default_value, dth.inputs["To Min"].default_value, dth.inputs["To Max"].default_value = 0.0, 0.5, 1.6, 0.3
+        for n_ in (thr, dth):
+            nt.links.new(cl.outputs[0], n_.inputs["Value"])
+        a1.operation = a2.operation = "GREATER_THAN"
+        nt.links.new(scol.outputs[0], a1.inputs[0])
+        nt.links.new(thr.outputs[0], a1.inputs[1])
+        nt.links.new(dth.outputs[0], a2.inputs[0])
+        nt.links.new(vo.outputs["Distance"], a2.inputs[1])
+        both.operation = "MULTIPLY"
+        nt.links.new(a1.outputs[0], both.inputs[0])
+        nt.links.new(a2.outputs[0], both.inputs[1])
+        shader_mix = next(n_ for n_ in nt.nodes if n_.type == "MIX_SHADER")
+        if KV.get("coil_dabs", "1") == "1":
+            for l_ in list(shader_mix.inputs[0].links):
+                nt.links.remove(l_)
+            nt.links.new(both.outputs[0], shader_mix.inputs[0])
+    if KV.get("coil_flat") == "1":  # a test: the body in one flat colour, to see its outline
+        for l_ in list(sc_e.inputs["Color"].links):
+            sc_m.node_tree.links.remove(l_)
+        sc_e.inputs["Color"].default_value = (1, 0, 1, 1)
+    coils = []
     slide = loose_coins(90)
     # each coil: where it arches (x, y), which way its arch faces, when it comes up, how big round and how thick
     for ci, (cx, cy, face, late, R, r) in enumerate(((3.3, 2.5, -29, 0, 1.3, 0.42), (3.1, 3.9, -20, 36, 0.9, 0.32))):  # in the right heap's deep gold, each broadside to the camera; the second passes behind the far pillar
         hz = float(heap(np.array(cx), np.array(cy)))
-        MU, MV = 96, 18
-        tv = [((R + r * math.cos(2 * math.pi * j / MV)) * math.cos(2 * math.pi * i / MU), r * math.sin(2 * math.pi * j / MV), (R + r * math.cos(2 * math.pi * j / MV)) * math.sin(2 * math.pi * i / MU))
+        MU, MV = (192, 28) if PAINTED else (96, 18)
+        girth = (lambda i: 1 + 0.06 * math.sin(3 * 2 * math.pi * i / MU + 1.0 + ci) + 0.035 * math.sin(7 * 2 * math.pi * i / MU + 0.4)) if PAINTED else (lambda i: 1.0)
+        tv = [((R + r * girth(i) * math.cos(2 * math.pi * j / MV)) * math.cos(2 * math.pi * i / MU), r * girth(i) * math.sin(2 * math.pi * j / MV), (R + r * girth(i) * math.cos(2 * math.pi * j / MV)) * math.sin(2 * math.pi * i / MU))
               for i in range(MU) for j in range(MV)]
         tf = [(i * MV + j, ((i + 1) % MU) * MV + j, ((i + 1) % MU) * MV + (j + 1) % MV, i * MV + (j + 1) % MV) for i in range(MU) for j in range(MV)]
         coil = wc.solid(f"coil_{ci}", tv, tf)
         uv = coil.data.uv_layers.new(name="uv").data
         for pl, (i, j) in zip(coil.data.polygons, ((i, j) for i in range(MU) for j in range(MV))):
             for li, (di, dj) in zip(pl.loop_indices, ((0, 0), (1, 0), (1, 1), (0, 1))):
-                uv[li].uv = ((i + di) / MU * 6, (j + dj) / MV * 2)
+                if PAINTED:  # the tile twice round the ring; across it, the ridge of the back (the ring's outside) at the tile's top, the belly at its foot, the same on either flank
+                    uv[li].uv = ((i + di) / MU * 2, 0.8 * (1 - 2 * min((j + dj) / MV, 1 - (j + dj) / MV)))  # not the tile's top row and a half: the painter lit them pale, and only the ridge shows
+                else:
+                    uv[li].uv = ((i + di) / MU * 6, (j + dj) / MV * 2)
             pl.use_smooth = True
         coil.data.materials.append(sc_m)
         coil.visible_shadow = False
         up = lambda f, late=late: sm((f - late - 18) / 44) * (1 - sm((f - late - 96) / 44))  # it comes up, turns, and goes under again
+        where = lambda f, ci=ci, cx=cx, cy=cy, hz=hz, R=R, r=r, up=up, face=face: ((cx, cy, hz - R - r - 0.12 + (0.67 if ci == 0 else 0.5) * up(f)), (0, -(f - 1) / 24 * 0.3, math.radians(face)))
         for f in range(1, N + 1):
-            coil.location = (cx, cy, hz - R - r - 0.12 + (0.67 if ci == 0 else 0.5) * up(f))  # under: the tube's back a hand below the gold; up: a foot of it clear
-            coil.rotation_euler = (0, -(f - 1) / 24 * 0.3, math.radians(face))  # it turns about its own ring: the scales run along the arch
+            coil.location, coil.rotation_euler = where(f)  # under: the tube's back a hand below the gold; up: a foot of it clear. It turns about its own ring: the scales run along the arch
             coil.keyframe_insert("location", frame=f)
             coil.keyframe_insert("rotation_euler", frame=f)
+        if PAINTED:
+            coil.data.attributes.new("clear", "FLOAT", "POINT")
+            coils.append((coil, np.array(tv), where, lambda f, up=up: 0.1 * up(f)))
         # the heap swells over it: a soft rise in the gold's own mesh, its paint riding up with it
         mark = bpy.data.objects.new(f"swell_{ci}", None)
         S.collection.objects.link(mark)
@@ -448,6 +622,27 @@ if SHOT == "37":
                 x, y = cx + d * math.cos(a), cy + d * math.sin(a)
                 z = float(heap(np.array(x), np.array(y))) + 0.12 * up(f) * max(1 - d / 1.5, 0) + 0.03 + 0.12 * math.sin(math.pi * u)
                 place(ob, f, (x, y, z), tuple(spin * u * (1 - u)) [:2] + (yaw + spin[2] * u * 0.3,))
+    if coils:
+        from mathutils import Euler
+
+        def coil_frame(scene, *_):  # each point's height over the gold it stands in, for the coins that lie against it
+            for ob_, loc_, where_, swell_ in coils:
+                (lx, ly, lz), rot = where_(scene.frame_current)
+                w_ = loc_ @ np.array(Euler(rot, "XYZ").to_matrix()).T + np.array((lx, ly, lz))
+                ob_.data.attributes["clear"].data.foreach_set("value", (w_[:, 2] - heap(w_[:, 0], w_[:, 1]) - swell_(scene.frame_current)).astype(np.float32))
+                if KV.get("coil_debug"):
+                    from mathutils import Vector as V_
+                    gi = gold_ob.matrix_world.inverted()
+                    for dx, dy in ((0, 0), (-0.8, 0), (-1.2, 0), (0, -0.5), (-0.8, -0.5), (-1.2, -0.5), (0.8, 0)):
+                        hit, loc, _n, _i = gold_ob.ray_cast(gi @ V_((lx + dx, ly + dy, 5.0)), V_((0, 0, -1)))
+                        print("GOLD", ob_.name, dx, dy, "mesh", round((gold_ob.matrix_world @ loc).z, 3) if hit else None, "heap", round(float(heap(np.array(lx + dx), np.array(ly + dy))), 3), flush=True)
+                    mw_ = np.array(ob_.matrix_world)
+                    t_ = loc_ @ mw_[:3, :3].T + mw_[:3, 3]
+                    c_ = w_[:, 2] - heap(w_[:, 0], w_[:, 1]) - swell_(scene.frame_current)
+                    print("COIL", scene.frame_current, ob_.name, "where", np.round(np.array((lx, ly, lz)), 3), "matrix", np.round(mw_[:3, 3], 3), "diff", float(np.abs(t_ - w_).max()), "clear", float(c_.min()), float(np.percentile(c_, 50)), float(c_.max()), "z", float(w_[:, 2].min()), float(w_[:, 2].max()), "heap", float(heap(w_[:, 0], w_[:, 1]).min()), float(heap(w_[:, 0], w_[:, 1]).max()), flush=True)
+                ob_.data.update()
+
+        bpy.app.handlers.frame_change_pre.append(coil_frame)
 
 wc.paint_light()
 wc.render_setup(KV)

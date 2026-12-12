@@ -66,7 +66,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   preview and look at it before moving on: a script that runs without errors isn't proof the shot is right. Use
   Brushstroke Tools or Grease Pencil, not hand-built geometry-node trees. Strokes must follow the painting's lines, not
   blur them: give every stroke layer flow curves (`blender/brush_flow.py` for projected paintings, straight grain
-  lines for built objects; decisions 22), and stroke only what the shot's camera sees. Geometry must make sense under the paint (human interventions 22): build
+  lines for built objects; decisions 22), and stroke only what the shot's camera sees. An object that stands against the sky gets its outline brushed too: `project_paint(rim=)` adds a narrow flange to the stroked copy along the outline, so the strokes run out over the mesh's ruled edge (the tower's roof from under the eaves; production log 106). Geometry must make sense under the paint (human interventions 22): build
   bookcases, recesses, steps and the wall's foot as real shapes and give each surface its own flat-on painting
   (decisions 23). **The paint on a built set** (decisions 24, human interventions 26): render the shot's key frame from
   the built set, have the image model repaint that render with the layout kept (`config/stills.json` stage `repaint`),
@@ -127,7 +127,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   camera only (`world_common.tint_sheet`: the queue's shadows, the heading on the lectern book with `page=`); shadows run
   away from the world's one sun, which stands off the cover's left edge, 50 degrees left of the cover camera's line of
   sight (decisions 48; human interventions 43), and the set prints where it lies across the picture.
-  A built prop checks its own clearance from the walls and refuses to render inside one (the tower top's box). Things that move (cards, pours, tumbling books) are bare paint: strokes stay on surfaces at rest.
+  A built prop checks its own clearance from the walls and refuses to render inside one (the tower top's box). Things that move (cards, pours, tumbling books) are bare paint: strokes stay on surfaces at rest. What a moving thing carries is painted by the image model flat-on in its set's hand (stage `notes10`: `surf_pour_gold`, `surf_coil_scales`, `surf_book_back`) and made to fit by code (`scripts/pour_paint.py`: light and colour evened over more than a coin, repeated mirrored off the crest; `coil_paint.py`: a tile that repeats along the body; `book_back.py`), never a stipple or ruled lines made by code (human interventions 52); where it meets what it lies on it thins into single coins (`set_vault.py`: `clear`, each point's height over the gold, set every frame). To see a moving thing's outline apart from its paint: `coil_flat=1`.
   A pamphlet is built as the few sheets it is (`world_common.booklet`, `two_faced`) and held with its fore-edge to the camera.
   **Outside objects** (decisions 37; `blender/set_objects.py`): the LP bin, the turntable and the gatefold are
   rendered plainly in Eevee, without paint or strokes; their printed faces are code-made (`scripts/sleeve_art.py`,
@@ -160,7 +160,7 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   The sung line lies on a pad of paper at the foot of the frame, its page turning and bending for the next line
   (`components/Captions.tsx`, `config/look.json captions`; off in the shots that carry their own words). The margins
   (55–61, 63) set the lines as the book's text beside ink drawings from the image model, drawn on in pen order
-  (`scripts/margin_trace.py`; 59 is the series' probe, `assets/ref/probe_80s.png`). The mill (61, 63) is the one
+  (`scripts/margin_trace.py`; 59 is the series' probe, `assets/ref/probe_80s.png`; 60's swarm takes its probes from the eight drawings of `config/margins.json`, seven of them the probe from other sides). The mill (61, 63) is the one
   place a video model's frames are shown: the drawing run whole through LTX-2.3, image to video (`config/clips.json`,
   `scripts/clips.py` inside `scripts/comfy_batch.sh`, `scripts/clip_frames.py`; decisions 49). The chant's words (43–45) lie on
   shot 42's last frame. The capture (78b, 78c) is the human's recording cropped to the page (`config/capture.json`,

@@ -5,18 +5,16 @@
 paint fit repaint_vault_room_plate: background paint on the object 5.87 % of it, object paint on the background 4.06 %; the object covers 33.5 % of the picture
 /home/antiai-aiclub/Projects/chapter-one/blender/set_vault.py:221: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
-/home/antiai-aiclub/Projects/chapter-one/blender/set_vault.py:440: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+/home/antiai-aiclub/Projects/chapter-one/blender/set_vault.py:443: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   sm_.use_nodes = True
-00:06.596  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:07.791  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Info: Saved as "vault_paint.blend"
 built: 119 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:07.703  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/u71_f0011.png'
-rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/u71_f0011.png
-00:08.712  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/u71_f0034.png'
+00:09.217  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/u71_f0034.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/u71_f0034.png
-00:09.667  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/u71_f0058.png'
+00:10.384  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/u71_f0058.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/vault/u71_f0058.png
 
 Blender quit
-capped.sh: peak RSS 1208 MB
+capped.sh: peak RSS 1542 MB

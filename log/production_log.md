@@ -3056,3 +3056,63 @@ they're not all the same"; and the paint for 37, 40 and 71 (production log 108).
   their place's hash (seed main), never the one drawn just before; each is still mirrored or not by its own
   hash, so there are sixteen looks. Stills of the edit at frames 5890, 5930, 5975 and 6020:
   `review/m5/swarm_60.jpg` (`node scripts/m5_stills.mjs frames Edit 5890,5930,5975,6020 sw`).
+
+## 108. 2026-12-12 — M5 notes 3: the poured gold, the coil and the book's back carry paint from the image model; 28, 71, 37 and 40 rendered again (GPU: Blender about 10 min; peak RSS 15,851 MB)
+
+Human interventions 52: "37: the dragon needs repainting so it doesn't look CG either", "40: same for the book's
+cover", "71 and similar: the flowing gold still looks CG -- something about the texture lacking detail and
+harshness of the edge between the flow and the rest of the scene". All three were things that move, so they are
+bare paint, and their paint had been made by code (a stipple of coins, a strip of ruled scales, a board with
+ruled gilt lines). Now the image model paints each flat-on in its set's hand (production log 107, stage
+`notes10`) and code makes the picture fit.
+
+- **The takes** (three each; none has writing, a face or a logo). Picked (`config/picks.json`): `surf_coil_scales`
+  1108 (flat-on, even rows; 1109 is in perspective, 1110 pale), `surf_pour_gold` 1108 (1110 turns violet at its
+  foot), `surf_book_back` 1108 (1109 has a white margin).
+- **The gold (28, 71).** `.venv/bin/python -I scripts/pour_paint.py assets/gen/stills/surf_pour_gold/
+  surf_pour_gold_s1108.png crop=0.2,0.3,0.75,0.85` → `assets/gen/code/pour_paint.png`, sheet
+  `review/m4/pour_paint.jpg`: the part of the take that is all coins (no blue corner, no violet foot), about seven
+  coins across, its light and colour evened per channel over 260 px (more than a coin) so that it can repeat.
+  Tried first and dropped: matching the old stipple's mean and spread (washed the coins out), a percentile gain
+  per channel (shifted the hue and clipped). In `blender/set_vault.py`: the strip lies 0.7 m to a repeat
+  (`pour_scale`; the stipple 2.4), repeated mirrored, the mirror's line 0.31 off the pour's crest (on the crest
+  it showed as a seam); the pour's back is knobbly at a coin's size (`knob=0.009`, the mesh 241 × 420 to carry
+  it), so its outline is too; where it comes down to the floor or a heap it thins into single round dabs a coin
+  across (`clear`: each point's height over what it lies on, set every frame), and a sheet under its edge and
+  ahead of its nose shades what it lies on (`pour_shade=0.7`, seen by the camera only).
+  Bare tests `bash scratch/n5/tests.sh t71`, `t28` (`renders/m4/vault/u71_f….png`, `u28_f….png`; logs
+  `log/render_logs/u71.log`, `u28.log`), then `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s71 s28`
+  (58 frames each; peaks 12,071 and 11,981 MB) → `renders/m4/vault/s71_….png`, `s28_….png`,
+  `review/m4/vault_s71_move.mp4`, `vault_s28_move.mp4` and sheets.
+- **The coil (37).** `.venv/bin/python -I scripts/coil_paint.py assets/gen/stills/surf_coil_scales/
+  surf_coil_scales_s1108.png` → `assets/gen/code/scales_paint.png` (a tile 1,832 px long, its ends crossed over
+  89 px so it repeats along the body), sheet `review/m4/scales_paint.jpg`. In `set_vault.py` (`shot=37`): the
+  tile goes twice round each ring, the ridge of the back at its top, the belly at its foot, the same on either
+  flank; the body is a little uneven in girth (192 × 28 points), lit by its own slope (what faces down in violet
+  shadow, what faces up warmer) and, where it goes into the gold, coins lie against it (round gaps a coin across
+  through which the gold shows, more of them the nearer the gold; `clear=0.07`).
+  **What went wrong on the way:** the first tests showed only a thin pale strip where the old body had been.
+  Three causes, found one at a time (`coil_debug=1` prints each coil's `clear` against the gold's mesh: the
+  heights were right; `coil_dabs=0` leaves the coins out; `coil_flat=1` shows the outline in one colour):
+  the glow from the gold on the underside was strong enough ((0.5, 0.2, 0.03)) that the flank's shadow side read
+  as gold: now (0.1, 0.04, 0); `clear=0.2` cut the body into coins a hand's breadth up: now 0.07; and the tile's
+  top row and a half, which the painter lit pale, lay on the ridge, the only part the shot shows much of: the
+  body now takes the lower four fifths of the tile. Bare tests `F=50,80,110 bash scratch/n5/tests.sh t37`
+  (`scratch/n7/u37.jpg`; with `view=0,-3.4,1.5,0.9,4,1.35/0,-2.5,1.5,1.2,4,1.3 lens=24` as in production log 67),
+  then `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s37` (162 frames, peak 12,610 MB) →
+  `renders/m4/vault/s37_….png`, `review/m4/vault_s37_move.mp4` and sheet.
+- **The book's back (40).** `.venv/bin/python -I scripts/book_back.py assets/gen/stills/surf_book_back/
+  surf_book_back_s1108.png` → `assets/gen/code/book_back_paint.png` (1,201 × 1,380: the take's board cropped to
+  its edges and stretched 1.23 times across to the built board, 0.41 × 0.471), sheet
+  `review/m4/book_back_paint.jpg`: worn red leather with one painted gilt rule, no words.
+  `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s40` (`blender/set_book.py … shot=40 n=39
+  back=assets/gen/code/book_back_paint.png`; peak 15,851 MB) → `renders/m4/book/s40_….png`,
+  `review/m4/book_s40_move.mp4` and sheet. The code-made board (`scripts/covers.py`) is no longer used in 40.
+- **The machine:** Sugar Push's Blender ran beside these (two processes); each of this project's runs under
+  `scripts/capped.sh 20`, one at a time; 23 GB of RAM available during 37.
+- **Staged:** `.venv/bin/python -I scripts/m5_stage.py 28 71`, then `37 40`. The frames as they were are in
+  `archive/m5/notes3_before/vault/` and `book/`.
+- **Looked at:** the four sheets. 71 and 28: the pour is coins of the painting's size with a broken outline and
+  single coins at its foot. 37: the coil is the room's blue-violet with rust-rimmed scales, no head, coils only.
+  40: the board reads as the same hand as the open book. **Not judged by the agent:** whether they still read as
+  CG in motion is the human's call at the gate.
