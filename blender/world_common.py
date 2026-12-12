@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 import bmesh
+import os
+
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -999,7 +1001,11 @@ def project_paint(ob, img, pm, k, cams, dens=62.0, length=0.085, width=0.019, se
                 perp = -perp
             out_ = (r3 @ Vector((perp.x, perp.y, 0))).normalized()
             q = s_inv @ (mid + out_ * rim * 1.5)  # a true outline: just outside it the key camera sees past the object
-            if ob.ray_cast(o_loc, (q - o_loc).normalized())[0]:
+            blocked = ob.ray_cast(o_loc, (q - o_loc).normalized())[0]
+            if os.environ.get("RIM_DEBUG"):
+                pm_ = proj(cam_inv @ mid)
+                print(f"RIM {0.5 + pm_.x * k:.3f} {0.5 + pm_.y * k * asp:.3f} z {mid.z:.2f} out {perp.x:+.2f} {perp.y:+.2f} {'blocked' if blocked else 'flange'}", flush=True)
+            if blocked:
                 continue
             edges.append(e_)
             for v in e_.verts:

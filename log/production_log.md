@@ -3001,3 +3001,30 @@ distinct left and right channels") and 54 ("the tone arm clips its holder on the
   s78_…` (120 frames), `s78a_…` (96), `s79_…` (72), `review/m4/objects_s78_move.mp4`, `objects_s78a_move.mp4`,
   `objects_s79_move.mp4` and sheets; `scripts/m5_stage.py 78 78a 79`. 78b and 78c are the capture, over 78a's
   last frames as before.
+
+## 106. 2026-12-12 — M5 notes 3: the roof's outline brushed, not ruled; the six shots on the low key frame rendered again (GPU: Blender 12 min; peak RSS 7,771 MB)
+
+Human interventions 52: "44 and similar: see about smoothing/3D painting the edges of the tower's roof". 43 to 45 lie
+on 42's last frame, and 42 is one of six shots on the key frame from under the eaves (6, 33, 42, 53, 69, 72).
+
+- **What it was:** the strokes are on a copy of the tower's mesh and end where it ends, so the roof stood against
+  the sky with the mesh's ruled edge, while everything inside the outline was brushed.
+- **The flange** (`blender/world_common.py project_paint(rim=, rim_where=)`): the stroked copy alone gets a narrow
+  strip along every edge that is the object's outline from the key camera, standing out from it across the line of
+  sight and carrying the picture's paint there, so the strokes run out over the edge and end unevenly, as a
+  brushed edge does. An edge counts as outline if the stroked copy ends there and the key camera sees past the
+  object just outside it; `RIM_DEBUG=1` prints each candidate (579 edges above the eaves: 99 are outline, along
+  the roof's hips and far eaves and the finial; the rest are the arcade's and the fascia's inner edges). In
+  `blender/set_exterior.py` for this key frame: `rim=0.12` (metres), above the eaves only.
+- **Tried first** on one stroked frame of 42 (`STROKED=1 bash scratch/n5/tests.sh t42`): the roof's left corner
+  four times enlarged, before and after, is `review/m5/roof_edge.png`.
+- **Rendered:** `ARCH=archive/m5/notes3_before bash scratch/n5/renders.sh s42 s6 s33 s53 s69 s72` (each
+  `scripts/capped.sh 20 blender -b --python blender/set_exterior.py -- anim shot=6 paint=assets/gen/stills/
+  repaint_ext_s6/repaint_ext_s6_s1109.png q=0.85 res=960x540 spp=16` with the shot's own `n=`, `extra=` and
+  `clouds=` as in production logs 68 and 70 on; peaks 7.5 to 7.8 GB; "rim: a flange of 0.12 m along 99 outline
+  edges" in each) → `renders/m4/exterior/s<shot>_….png` (50, 76, 76, 154, 39 and 89 frames),
+  `review/m4/ext_s<shot>_move.mp4` and sheets; the frames as they were in `archive/m5/notes3_before/exterior/`.
+  One frame of each looked at (`scratch/n7/ext_rim.jpg`): the outline is brushed in all six, nothing else moved.
+  `scripts/m5_stage.py 6 33 42 43 44 45 53 69 72` (with `plates/s42_last.png`, the chant's sky).
+- **Not done:** the cover's key frame (the shots from the lawn) and the key frame of 21 keep their edges; the note
+  names 44, and there the roof is small or soft against its sky. Say if those should follow.

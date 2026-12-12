@@ -229,7 +229,8 @@ if SHOT == "6":
     tower = wc.joined("tower", tower_parts, cuts=2)
     lands = wc.relief("land", land, PM6, K6, ASP, n=int(KV.get("grid", 360)))
     front, plate = wc.layers(ROOT / PAINT, ROOT / KV.get("clean", PAINT), [tower], PM6, K6, ROOT / "assets/gen/cutouts/ext_shot6_land_plate.png", seamless=True, hiders=[lands[k_] for k_ in ("0", "1") if k_ in lands])
-    wc.project_paint(tower, front, PM6, K6, cams, *stroke_at(27.0, 3.0, 14.0, K6, 1536), 60, facing=True)
+    # rim=: the roof's outline against the sky is painted too, not the mesh's ruled edge (human interventions 52)
+    wc.project_paint(tower, front, PM6, K6, cams, *stroke_at(27.0, 3.0, 14.0, K6, 1536), 60, facing=True, rim=float(KV.get("rim", 0.12)), rim_where=lambda q: q.z > Z_EAVE - 1.0)
     # the nearest ground is left unstroked: as the camera creeps forward its corner slides in from beyond the key
     # frame's edge, where strokes find no paint and came out white
     for n_, (key, dist) in enumerate({"0": 0, "1": 26.0, "2": 61.0, "3": 250.0, "skirt": 0}.items()):
