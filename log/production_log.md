@@ -3208,3 +3208,20 @@ at an angle". How it was read and what was built: decisions 52.
   (`scratch/n8/s5seq.jpg`): the leaf peels up from its fore-edge, stands, falls with its edge trailing and lands
   as the left page is drawn; the hand stays under the edge. **Not judged by the agent:** how the turn reads in
   motion.
+
+## 111. 2026-12-12 — M5 notes 4: the nine book shots staged and the animatic rendered a fifth time (CPU; 1,483 s)
+
+- **Staged:** `.venv/bin/python -I scripts/m5_stage.py 5 19 20 35 40 64 76 77 77a` → `remotion/public/gen/shots/`
+  (65 shots staged). Check stills in the edit: `node scripts/m5_stills.mjs frames EditIds
+  805,820,2040,2110,3312,3990,6460,7620,7750,7785,7800,7900 n8` → `scratch/m5/n8_….png`, sheet
+  `scratch/n8/edit.jpg`: each book shot at its frames, the sung line's pad over 19, 35 and 40 as before.
+- **The animatic:** the fourth animatic's files moved to `archive/m5/notes4_before/animatic/`;
+  `scripts/m5_animatic.sh 6 > log/render_logs/m5_animatic.log` (16:26 to 16:51; rendered in 1,483 s at
+  concurrency 6; no Blender of this project and no ComfyUI running) → `review/m5/animatic_ids.mp4` (960 × 576,
+  9,431 frames, 392.96 s, 143.7 MB), `animatic.mp4` (960 × 540, 116.1 MB), `animatic_ids_small.mp4` (19.4 MB),
+  `animatic.jpg`. No Remotion bundle left in `/tmp`.
+- **Checked from the file** (`ffmpeg -ss <t> -i review/m5/animatic_ids_small.mp4`, nine frames,
+  `scratch/n8/an.jpg`): shots 5, 19, 35, 40, 64, 76, 77, 77a carry the new renders under their names; 78 follows
+  77a as before.
+- **Sent to the human:** `review/m4/book_s5_move.mp4`, `book_s77_move.mp4`, `book_s77a_move.mp4` and
+  `review/m4/page_fit.jpg` (single shots, at the renders' own size), then `review/m5/animatic_ids_small.mp4`.

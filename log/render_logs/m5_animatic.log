@@ -18,9 +18,8 @@ To resolve:
 - Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
 -------------
 
-rendered in 1642 s at concurrency 6
--rw-rw-r-- 1 antiai-aiclub antiai-aiclub    635808 Dec 12 11:35 review/m5/animatic.jpg
--rw-rw-r-- 1 antiai-aiclub antiai-aiclub 116023397 Dec 12 11:35 review/m5/animatic.mp4
--rw-rw-r-- 1 antiai-aiclub antiai-aiclub 143636767 Dec 12 11:34 review/m5/animatic_ids.mp4
--rw-rw-r-- 1 antiai-aiclub antiai-aiclub  19341781 Dec 12 11:35 review/m5/animatic_ids_small.mp4
-exit 0
+rendered in 1483 s at concurrency 6
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub    635395 Dec 12 16:51 review/m5/animatic.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 116137740 Dec 12 16:51 review/m5/animatic.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 143747709 Dec 12 16:51 review/m5/animatic_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  19381191 Dec 12 16:51 review/m5/animatic_ids_small.mp4
