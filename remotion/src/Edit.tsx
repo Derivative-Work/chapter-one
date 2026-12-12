@@ -1,6 +1,6 @@
 // The whole edit: every shot at its frames from timing/map.json, through the look wrapper. W and O shots are their
 // M4 moves (scripts/m5_stage.py puts them in public/gen/shots/); K shots are the code components; the capture (78b,
-// under 78c's highlight) is a labelled stand-in until the human supplies it.
+// under 78c's highlight) is the human's recording of the Suno page (config/capture.json).
 // The stamp shots of a run (config/split.json; human interventions 37, 39; decisions 45): the picture is pushed to the
 // left and holds its last frame with a slow drift, and the due-date card lies at the right; each stamp lands there
 // while the wonder it names is still on screen. The card comes in with the run's first stamp and leaves when the
@@ -13,7 +13,7 @@ import {Look, lookAt} from './components/Look';
 import {DueDateCard, SIDE} from './components/DueDateCard';
 import {Lettering} from './components/Lettering';
 import {Marginalia} from './components/Marginalia';
-import {BackCover, LinerCard1, LinerCard2, Placeholder, SourcesCard, SunoHighlight} from './components/Cards';
+import {BackCover, Capture, LinerCard1, LinerCard2, Placeholder, SourcesCard} from './components/Cards';
 import {Captions} from './components/Captions';
 
 const STAMP_SHOTS = new Set((STAMPS.stamps as any[]).map((s) => s.shot));
@@ -52,9 +52,9 @@ export const ShotBody: React.FC<{shot: any}> = ({shot}) => {
   if (shot.type === 'W' || shot.type === 'O') return <Picture id={id} />;
   if (PICTURE_OF[id]) return <Picture id={PICTURE_OF[id]} from={SHOTS[PICTURE_OF[id]].frames} held />;
   if (STAMP_SHOTS.has(id)) return <DueDateCard frame={frame} focus={id} local={local} frames={shot.frames} />;
-  if (['43', '44', '45', '46'].includes(id)) return <Lettering shot={id} local={local} />;
+  if (['43', '44', '45'].includes(id)) return <Lettering shot={id} local={local} />;
   if (MARGINS.has(id)) return <Marginalia shot={id} local={local} />;
-  if (id === '78c') return <SunoHighlight local={local} shot={shot} />;
+  if (id === '78b' || id === '78c') return <Capture shot={id} local={local} frames={shot.frames} />;
   if (id === '80') return <BackCover local={local} frames={shot.frames} />;
   if (id === '82') return <LinerCard1 local={local} />;
   if (id === '83') return <LinerCard2 local={local} />;
@@ -145,7 +145,7 @@ export const EditIds: React.FC = () => {
   const frame = useCurrentFrame();
   const s = (MAP.shots as any[]).find((x) => frame >= x.start_frame && frame < x.start_frame + x.frames) ?? MAP.shots[MAP.shots.length - 1];
   const sec = Math.floor(frame / FPS);
-  const what = PICTURE_OF[s.id] ? `K: the stamp beside shot ${PICTURE_OF[s.id]}'s picture` : s.id === '78b' || s.id === '78c' ? `${s.type}: the capture is a stand-in` : s.type;
+  const what = PICTURE_OF[s.id] ? `K: the stamp beside shot ${PICTURE_OF[s.id]}'s picture` : s.type;
   return (
     <AbsoluteFill style={{backgroundColor: '#14131a'}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden'}}><Edit /></div>

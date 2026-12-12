@@ -8,7 +8,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame, Easing} from 'remotion';
 import {H, LOOK, PAL, W, clamp, seed, MONO} from '../config';
 import {smooth} from '../rand';
 
-export type LookState = {depth: number; wear: number; grade: Record<string, number>};
+export type LookState = {depth: number; wear: number; grade: Record<string, number>; finish?: number};
 const ease = Easing.inOut(Easing.cubic);
 const pair = (v: number | number[], t: number): number => (Array.isArray(v) ? v[0] + (v[1] - v[0]) * t : v);
 const GRADE_KEYS = ['saturate', 'brightness', 'amber', 'indigo'];
@@ -23,7 +23,7 @@ export const lookAt = (id: string, f: number, frames: number): LookState => {
   if (s.grade_to) grade = mixGrade(s.grade, s.grade_to, t);
   // a relight: from the old grade to this one over the first half second
   if (s.grade_from) grade = mixGrade(s.grade_from, s.grade, ease(interpolate(f, [0, 12], [0, 1], clamp)));
-  return {depth: pair(s.depth, t), wear: pair(s.wear, t), grade};
+  return {depth: pair(s.depth, t), wear: pair(s.wear, t), grade, finish: s.finish ?? 1};
 };
 
 const P = LOOK.print;
@@ -40,7 +40,7 @@ export const Look: React.FC<{state: LookState; children: React.ReactNode}> = ({s
   const frame = useCurrentFrame();
   // its own ids: two looks can be on screen at once (a dissolve, the card beside a picture), each with its own strength
   const u = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const print = 1 + (P.inside - 1) * state.depth; // 1 on a flat object, print.inside deep in the world
+  const print = (1 + (P.inside - 1) * state.depth) * (state.finish ?? 1); // 1 on a flat object, print.inside deep in the world; none where finish is 0
   const g = state.grade;
   const mis = P.misregistration_px * print;
   const wear = state.wear;

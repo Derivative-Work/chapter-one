@@ -1,25 +1,27 @@
-// The chant in illuminated-manuscript lettering (shots 43-46). The word is the sung line from the timing map
-// (config/sleeve.json "chant_lines"), never typed here. A gilded initial in a bordered square, the rest in uncials;
-// in 46 the letters climb a spiral stair. The sky behind is a placeholder for the world's own (M4).
+// The chant in illuminated-manuscript lettering (shots 43-45). The word is the sung line from the timing map
+// (config/sleeve.json "chant_lines"), never typed here. A gilded initial in a bordered square, the rest in uncials.
+// Shot 46, the letters climbing the stair, is a rendered shot of the stair itself (blender/set_stair.py letters=46).
 import React from 'react';
-import {AbsoluteFill, interpolate, Easing} from 'remotion';
-import {H, LINES, PAL, SHOTS, SLEEVE, UNCIAL, W, clamp, seed} from '../config';
-import {hash} from '../rand';
+import {AbsoluteFill, Easing, Img, interpolate, staticFile} from 'remotion';
+import {H, LINES, PAL, SHOTS, SLEEVE, UNCIAL, W, clamp} from '../config';
 
-const SHOT_LINE: Record<string, string> = {'43': SLEEVE.chant_lines[0], '44': SLEEVE.chant_lines[1], '45': SLEEVE.chant_lines[2], '46': SLEEVE.chant_lines[3]};
+const SHOT_LINE: Record<string, string> = {'43': SLEEVE.chant_lines[0], '44': SLEEVE.chant_lines[1], '45': SLEEVE.chant_lines[2]};
 const word = (shot: string) => (LINES[SHOT_LINE[shot]].text as string).replace(/[^A-Za-z]/g, '').toUpperCase();
 const GOLD = `linear-gradient(175deg, #fff1b8 0%, ${PAL.gold} 38%, #b9822a 62%, #f6d77a 100%)`;
 const gilt: React.CSSProperties = {backgroundImage: GOLD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
   filter: 'drop-shadow(0 3px 0 #3b2208) drop-shadow(0 0 14px rgba(242,193,78,0.45))'};
 
-const Sky: React.FC = () => (
-  <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 110%, #7a4a2a 0%, ${PAL.indigo} 45%, #12112b 100%)`}}>
-    <svg width={W} height={H}>
-      {Array.from({length: 140}, (_, i) => (
-        <circle key={i} cx={hash(seed('lettering'), 0, i) * W} cy={hash(seed('lettering'), 1, i) * H * 0.8}
-          r={0.8 + hash(seed('lettering'), 2, i) * 2.2} fill="#f6e7b0" opacity={0.3 + 0.6 * hash(seed('lettering'), 3, i)} />
-      ))}
-    </svg>
+// The sky is the world's own (human interventions 43: "put these atop the painted sky instead -- the code-written one
+// doesn't match visually"): shot 42's last frame, held (scripts/m5_stage.py), drifting in slowly through the three
+// shots as one; a soft dusk behind the word seats the gilt on the paint.
+const HOLD0 = SHOTS['43'].start_frame as number;
+const HOLD1 = SHOTS['45'].end_frame as number;
+const Sky: React.FC<{frame: number}> = ({frame}) => (
+  <AbsoluteFill style={{background: '#12112b'}}>
+    <Img src={staticFile('gen/plates/s42_last.png')} style={{width: W, height: H, transformOrigin: '50% 34%',
+      transform: `scale(${interpolate(frame, [HOLD0, HOLD1], [1, 1.07], clamp)})`}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 30% at 50% 50%, rgba(16,11,44,0.66) 0%, rgba(16,11,44,0.4) 55%, rgba(16,11,44,0) 100%)',
+      opacity: interpolate(frame, [HOLD0, HOLD0 + 8], [0, 1], clamp)}} />
   </AbsoluteFill>
 );
 
@@ -44,47 +46,11 @@ const Initial: React.FC<{ch: string; size: number; p: number}> = ({ch, size, p})
 export const Lettering: React.FC<{shot: string; local: number}> = ({shot, local}) => {
   const w = word(shot);
   const frames = SHOTS[shot].frames as number;
-  const drift = interpolate(local, [0, frames], [1, 1.05], clamp);
-  if (shot === '46') {
-    // the letters spiral up the tower stair: a helix seen from the side, one letter a step
-    const n = w.length;
-    const per = Math.min(16, (frames * 0.55) / n);
-    return (
-      <AbsoluteFill>
-        <Sky />
-        <AbsoluteFill style={{transform: `scale(${drift})`}}>
-          {Array.from({length: n * 5 + 6}, (_, k) => {
-            const u = k / 5 - 0.6; // steps between the letters
-            const th = (u - (n - 1) / 2) * (2.3 / (n - 1));
-            const x = W / 2 + Math.sin(th) * 760;
-            const y = H * 0.84 - (u + 0.6) * 112;
-            const z = Math.cos(th);
-            const on = interpolate(local, [u * per, u * per + 6], [0, 1], clamp);
-            return <div key={k} style={{position: 'absolute', left: x - 46 * (0.8 + 0.2 * z), top: y + 62, width: 92 * (0.8 + 0.2 * z), height: 9,
-              background: PAL.gold, opacity: on * (0.25 + 0.3 * (z + 1) / 2), borderRadius: 2, transform: `skewX(${-Math.sin(th) * 24}deg)`}} />;
-          })}
-          {w.split('').map((ch, i) => {
-            const th = (i - (n - 1) / 2) * (2.3 / (n - 1));
-            const x = W / 2 + Math.sin(th) * 760;
-            const y = H * 0.84 - (i + 0.6) * 112;
-            const z = Math.cos(th);
-            const p = interpolate(local, [i * per, i * per + 8], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
-            const size = 170 * (0.8 + 0.2 * z);
-            return (
-              <div key={i} style={{position: 'absolute', left: x - size / 2, top: y - size / 2 - 20, width: size, height: size, opacity: Math.min(1, p * 1.5),
-                transform: `translateY(${(1 - p) * 40}px)`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                {i === 0 ? <Initial ch={ch} size={size * 1.05} p={1} /> : <div style={{fontFamily: UNCIAL, fontSize: size, lineHeight: 1, ...gilt}}>{ch}</div>}
-              </div>
-            );
-          })}
-        </AbsoluteFill>
-      </AbsoluteFill>
-    );
-  }
+  const drift = interpolate(local, [0, frames], [1, 1.03], clamp);
   const big = Math.min(190, 1500 / (w.length * 0.78));
   return (
     <AbsoluteFill>
-      <Sky />
+      <Sky frame={local + (SHOTS[shot].start_frame as number)} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', transform: `scale(${drift})`}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
           <Initial ch={w[0]} size={big * 1.9} p={interpolate(local, [0, 6], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)})} />

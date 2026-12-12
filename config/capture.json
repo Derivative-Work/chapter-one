@@ -1,0 +1,18 @@
+{
+ "_doc": "The capture of the Suno page (shots 78b and 78c; human interventions 47): the one element of the video that is not rendered. scripts/suno_capture.py cuts it for the edit and never redraws anything: 'page' is the part of the recording that is shown at all, in the recording's own pixels [x, y, w, h] (the page, without the browser's bars above it and the player's bar below it: another tab's title, the profile's initial and the line where an account's name stands are outside it); 'ends_s' is the moment of the recording that shot 78b ends on and shot 78c holds, at which both phrases of 78c are on the page at once; 78b plays the seconds before it at their own speed. 'views' are the framings, in the page's pixels [x, y, w] (16:9): wide (the whole page: the lyrics, the style prompt, the list of takes), both (the lyrics box and the styles box), styles and chorus (each phrase large enough to read). 'phrases': what 78c lights up (brief: the parts of the brief this take skipped), each with the boxes of its words in the page's pixels [x, y, w, h] and the frame of 78c it lights on.",
+ "source": "assets/capture/suno_page_recording.mov",
+ "page": [150, 255, 3156, 1776],
+ "ends_s": 19.5,
+ "views": {
+  "wide": [0, 0, 3156],
+  "both": [0, 330, 2347],
+  "styles": [0, 931, 1500],
+  "chorus": [0, 70, 1500]
+ },
+ "moves_78b": {"hold_f": 30, "to": "both"},
+ "moves_78c": [[0, "both"], [14, "styles"], [36, "styles"], [48, "chorus"], [72, "chorus"]],
+ "phrases": [
+  {"phrase": "odd time signatures", "where": "the style prompt", "boxes": [[367, 1539, 235, 28]], "at_f": 14},
+  {"phrase": "key change up a step", "where": "the final chorus tag", "boxes": [[676, 449, 192, 30], [211, 490, 44, 28]], "at_f": 48}
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_doc": "The look layer (brief, 'The look layer'): the frame, the palette, the print finish, the sleeve wear, the grades, and one entry per shot. shots.<id>.depth is the brief's 'depth value per shot': 0 = a flat printed object, 1 = deep inside the painted world; the print finish runs at full strength at 0 and at print.inside (about 20%) at 1. A two-value depth or wear [from, to] moves over the shot (eased). wear is the sleeve wear (ring wear, scuffed corners, sticker, jacket glare), for sleeve shots only. grade names an entry of grades. Structured so scripts/timing_map.py can merge shots.<id> into timing/map.json later. Read by remotion/src/components/Look.tsx. M2 placeholders: every value here is for the human's eye at the M2 gate.",
+ "_doc": "The look layer (brief, 'The look layer'): the frame, the palette, the print finish, the sleeve wear, the grades, and one entry per shot. shots.<id>.depth is the brief's 'depth value per shot': 0 = a flat printed object, 1 = deep inside the painted world; the print finish runs at full strength at 0 and at print.inside (about 20%) at 1. A two-value depth or wear [from, to] moves over the shot (eased). finish (default 1) scales the print finish, 0 for a shot that is not yet the printed sleeve; wear is the sleeve wear (ring wear, scuffed corners, sticker, jacket glare), for sleeve shots only. grade names an entry of grades. Structured so scripts/timing_map.py can merge shots.<id> into timing/map.json later. Read by remotion/src/components/Look.tsx. M2 placeholders: every value here is for the human's eye at the M2 gate.",
  "frame": {
   "width": 1920,
   "height": 1080,
@@ -89,11 +89,22 @@
   }
  },
  "captions": {
-  "font_px": 44,
-  "bottom_px": 64,
+  "font_px": 48,
+  "bottom_px": 54,
   "hold_f": 6,
   "max_width_px": 1500,
   "off_in_shots": [
+   "43",
+   "44",
+   "45",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "61",
+   "63",
    "78a",
    "78b",
    "78c",
@@ -102,46 +113,31 @@
    "82",
    "83",
    "84"
-  ]
- },
- "highlight_78c": {
-  "_doc": "The two phrases the brief lights up (brief shot 78c; decisions 14), with their boxes in frame pixels [x, y, w, h]. The boxes are placeholders: set them on the human's capture once it exists (M4).",
-  "plate": "placeholder",
-  "items": [
-   {
-    "phrase": "odd time signatures",
-    "where": "the style prompt",
-    "box": [
-     250,
-     520,
-     430,
-     52
-    ],
-    "at_f": 8
-   },
-   {
-    "phrase": "key change up a step",
-    "where": "the final chorus tag",
-    "box": [
-     1010,
-     760,
-     470,
-     52
-    ],
-    "at_f": 30
-   }
-  ]
+  ],
+  "passage_gap_f": 36,
+  "turn_f": 9,
+  "turn_lead_f": 4,
+  "in_out_f": 5,
+  "page_w_px": 1160,
+  "page_h_px": 100,
+  "page_h_split_px": 100,
+  "_doc": "the sung lines on a pad of paper at the foot of the frame, a page turned for each next line (human interventions 43; remotion/src/components/Captions.tsx). passage_gap_f: a gap between lines longer than this and the pad leaves and comes back. off_in_shots: the shots that carry their own words; the margins (55 to 61, 63) set their lines as the book's own text. turn_f: frames a page takes to turn, from turn_lead_f before the next line; bend_deg: how far the turning page's free edge leads and trails its bound edge (human interventions 46)",
+  "bend_deg": 58
  },
  "shots": {
   "1": {
    "depth": 0,
-   "wear": 1,
-   "grade": "object"
+   "wear": 0,
+   "finish": 0,
+   "grade": "object",
+   "note": "the record shop before the sleeve is the picture: no sleeve wear and no print finish (human interventions 43)"
   },
   "2": {
    "depth": 0,
-   "wear": 1,
-   "grade": "object"
+   "wear": 0,
+   "finish": 0,
+   "grade": "object",
+   "note": "the record shop before the sleeve is the picture: no sleeve wear and no print finish (human interventions 43)"
   },
   "3": {
    "depth": [
@@ -354,28 +350,28 @@
    "grade": "world"
   },
   "43": {
-   "depth": 0.6,
+   "depth": 1,
    "wear": 0,
    "grade": "world",
-   "note": "lettering over the painted sky: flat words inside the world"
+   "note": "the chant's words on the painted sky: shot 42's last frame held (human interventions 43)"
   },
   "44": {
-   "depth": 0.6,
+   "depth": 1,
    "wear": 0,
    "grade": "world",
-   "note": "lettering over the painted sky: flat words inside the world"
+   "note": "the chant's words on the painted sky: shot 42's last frame held (human interventions 43)"
   },
   "45": {
-   "depth": 0.6,
+   "depth": 1,
    "wear": 0,
    "grade": "world",
-   "note": "lettering over the painted sky: flat words inside the world"
+   "note": "the chant's words on the painted sky: shot 42's last frame held (human interventions 43)"
   },
   "46": {
-   "depth": 0.6,
+   "depth": 1,
    "wear": 0,
    "grade": "world",
-   "note": "lettering over the painted sky: flat words inside the world"
+   "note": "the letters on the stair itself, a rendered shot (human interventions 43)"
   },
   "47": {
    "depth": 1,
@@ -563,12 +559,16 @@
   "78b": {
    "depth": 0,
    "wear": 0,
-   "grade": "outro"
+   "finish": 0,
+   "grade": "object",
+   "note": "the capture, composited flat: a screen, not printed matter, so no print finish and no lamp-down grade (human interventions 47)"
   },
   "78c": {
    "depth": 0,
    "wear": 0,
-   "grade": "outro"
+   "finish": 0,
+   "grade": "object",
+   "note": "the capture, composited flat: a screen, not printed matter, so no print finish and no lamp-down grade (human interventions 47)"
   },
   "79": {
    "depth": 0,

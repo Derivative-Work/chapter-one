@@ -3,6 +3,7 @@
 any frame, without sound. A picture that a stamp lands beside (config/edl.json has no say here: the split layout,
 decisions 45) holds its last frame through the stamp's shot, so it is staged that much longer.
 The sources are the ones scripts/stringout.py shows: shots 3 and 4 are two parts of one move, shot 7 the stair's trial.
+Shot 42's last frame is kept as a still too (remotion/public/gen/plates/s42_last.png): the sky the chant's words lie on.
 Usage: .venv/bin/python -I scripts/m5_stage.py [shot id …]   (no ids: every W and O shot; a staged file newer than
 its source is kept)  ->  remotion/public/gen/shots/, timing/m5_sources.json (what each shot shows)
 """
@@ -63,6 +64,14 @@ for s in SHOTS:
                     "-frames:v", str(n), "-an", "-c:v", "libx264", "-g", "1", "-crf", "14", "-pix_fmt", "yuv420p", str(out)], check=True)
     assert frames_of(out) == n, (i, frames_of(out), n)
     print(f"s{i}.mp4  {s['frames']} frames of {src.name}" + (f" from frame {first + 1}" if first else "") + f", held to {n}")
+# The painted sky under the chant's words (shots 43-45; human interventions 43): shot 42's last frame, held.
+PLATES = ROOT / "remotion/public/gen/plates"
+PLATES.mkdir(parents=True, exist_ok=True)
+src42, _ = source(by_id["42"])
+if not want or "42" in want or not (PLATES / "s42_last.png").exists():
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src42), "-vf", f"select=eq(n\\,{by_id['42']['frames'] - 1}),scale={W}:{H}",
+                    "-frames:v", "1", "-update", "1", str(PLATES / "s42_last.png")], check=True)
+    print(f"plates/s42_last.png  frame {by_id['42']['frames']} of {src42.name}")
 missing = [i for i in index if not (OUT / f"s{i}.mp4").exists()]
 assert not missing, f"not staged: {missing}"
 (ROOT / "timing/m5_sources.json").write_text(json.dumps({"_doc": "M5: what each W and O shot of the animatic shows (scripts/m5_stage.py). staged: frames in remotion/public/gen/shots/s<id>.mp4, the last frame held past the shot's own.", "shots": index}, indent=1) + "\n")

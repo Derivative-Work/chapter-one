@@ -2,8 +2,8 @@
 // the Suno page (78c). Words come from config/liner.json and config/sleeve.json; config/sleeve.json "card_print" says
 // which liner entries each card prints. The Suno CEO's quote and his walk-back are one note and are never split.
 import React from 'react';
-import {AbsoluteFill, interpolate, Easing} from 'remotion';
-import {FPS, H, LINER, LOOK, MONO, PAL, SANS, SERIF, SLEEVE, STAMPS, TYPE, W, clamp} from '../config';
+import {AbsoluteFill, Img, OffthreadVideo, interpolate, Easing, staticFile} from 'remotion';
+import {CAPTURE, FPS, H, LINER, LOOK, MONO, PAL, SANS, SERIF, SLEEVE, STAMPS, TYPE, W, clamp} from '../config';
 
 const paper: React.CSSProperties = {background: `linear-gradient(180deg, ${PAL.paper} 0%, ${PAL.paper_shade} 100%)`, color: PAL.ink, fontFamily: SERIF};
 const ROWS: Record<string, any> = Object.fromEntries(LINER.rows.map((r: any) => [r.id, r]));
@@ -157,25 +157,51 @@ export const Placeholder: React.FC<{shot: any}> = ({shot}) => {
   );
 };
 
-/** 78c: the two phrases light up, over the capture (a labelled grey stand-in until the human supplies it). */
-export const SunoHighlight: React.FC<{local: number; shot: any}> = ({local, shot}) => {
-  const HL = LOOK.highlight_78c;
+/** 78b and 78c: the capture of the Suno page (config/capture.json; scripts/suno_capture.py): the recording's own
+ * pixels, never redrawn. 78b plays it at its own speed, the whole page first, then nearer the lyrics and the style
+ * prompt; 78c holds the frame 78b ended on and goes to each of the two phrases as it lights up. A phrase is lit by a
+ * yellow marker's stroke laid over the page; the words under it are the page's own. */
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const mixView = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * ease(Math.min(1, Math.max(0, t))));
+export const Capture: React.FC<{shot: string; local: number; frames: number}> = ({shot, local, frames}) => {
+  const V = CAPTURE.views as Record<string, number[]>;
+  const [, , pw, ph] = CAPTURE.page as number[];
+  let view = V.wide;
+  if (shot === '78b') {
+    view = mixView(V.wide, V[CAPTURE.moves_78b.to], (local - CAPTURE.moves_78b.hold_f) / (frames - 1 - CAPTURE.moves_78b.hold_f));
+  } else {
+    const keys = CAPTURE.moves_78c as [number, string][];
+    const k = Math.max(0, keys.findIndex(([f]) => f > local) - 1);
+    const [f0, v0] = keys[keys.findIndex(([f]) => f > local) < 0 ? keys.length - 1 : k];
+    const next = keys[k + 1] ?? keys[k];
+    view = keys.findIndex(([f]) => f > local) < 0 ? V[v0] : mixView(V[v0], V[next[1]], (local - f0) / Math.max(1, next[0] - f0));
+  }
+  const [vx, vy, vw] = view;
+  const s = W / vw;
   return (
-    <AbsoluteFill>
-      <Placeholder shot={{...shot, type: 'R', id: '78b/c'}} />
-      {HL.items.map((it: any) => {
-        const [x, y, w, h] = it.box;
-        const p = interpolate(local, [it.at_f, it.at_f + 7], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-        return (
-          <React.Fragment key={it.phrase}>
-            {/* stand-in for the phrase on the page; the real capture has its own */}
-            <div style={{position: 'absolute', left: x, top: y, width: w, height: h, display: 'flex', alignItems: 'center', paddingLeft: 10,
-              fontFamily: SANS, fontSize: 34, color: '#1b1b1b', whiteSpace: 'nowrap', zIndex: 2}}>{it.phrase}</div>
-            <div style={{position: 'absolute', left: x - 6, top: y - 4, width: (w + 12) * p, height: h + 8, background: 'rgba(255,226,74,0.6)', borderRadius: 4}} />
-            <div style={{position: 'absolute', left: x - 6, top: y - 4, width: w + 12, height: h + 8, boxShadow: `0 0 ${28 * p}px ${8 * p}px rgba(255,226,74,${0.55 * p})`, borderRadius: 4}} />
-          </React.Fragment>
-        );
-      })}
+    <AbsoluteFill style={{backgroundColor: '#000', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: pw, height: ph, transformOrigin: '0 0', transform: `scale(${s}) translate(${-vx}px, ${-vy}px)`}}>
+        {shot === '78b'
+          ? <OffthreadVideo src={staticFile('gen/capture/suno_78b.mp4')} muted style={{width: pw, height: ph}} />
+          : <Img src={staticFile('gen/capture/suno_78c.png')} style={{width: pw, height: ph}} />}
+        {shot === '78c' ? (CAPTURE.phrases as any[]).map((it) => {
+          const total = it.boxes.reduce((a: number, b: number[]) => a + b[2], 0);
+          let before = 0;
+          return it.boxes.map((b: number[], i: number) => {
+            const [x, y, w, h] = b;
+            const from = it.at_f + (before / total) * 9;
+            const p = interpolate(local, [from, from + (w / total) * 9], [0, 1], {...clamp, easing: Easing.out(Easing.quad)});
+            before += w;
+            return (
+              <React.Fragment key={`${it.phrase}${i}`}>
+                <div style={{position: 'absolute', left: x - 7, top: y - 5, width: (w + 14) * p, height: h + 12, background: 'rgb(255,226,74)', opacity: 0.4, borderRadius: 5}} />
+                <div style={{position: 'absolute', left: x - 7, top: y - 5, width: (w + 14) * p, height: h + 12, borderRadius: 5,
+                  boxShadow: `0 0 0 ${2.5 * Math.min(1, p * 3)}px rgba(255,226,74,0.95), 0 0 ${26 * p}px ${5 * p}px rgba(255,226,74,${0.5 * p})`}} />
+              </React.Fragment>
+            );
+          });
+        }) : null}
+      </div>
     </AbsoluteFill>
   );
 };

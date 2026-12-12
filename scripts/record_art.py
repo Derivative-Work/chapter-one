@@ -68,8 +68,8 @@ de = ImageDraw.Draw(etch)
 c = E / 2
 ring = lambda r, v, w: de.ellipse((c - r * PPM, c - r * PPM, c + r * PPM, c + r * PPM), outline=v, width=w)
 ring(0.0535, 120, 3)  # the closed groove the needle ends in
-pts = [(c + (0.0603 - (0.0603 - 0.0535) * t) * PPM * math.cos(t * 2.5 * 2 * math.pi), c - (0.0603 - (0.0603 - 0.0535) * t) * PPM * math.sin(-t * 2.5 * 2 * math.pi)) for t in np.linspace(0, 1, 1200)]
-de.line(pts, fill=90, width=3)  # the run-out groove winding in to it
+pts = [(c + (0.0603 - (0.0603 - 0.0535) * t) * PPM * math.cos(t * 2.5 * 2 * math.pi), c - (0.0603 - (0.0603 - 0.0535) * t) * PPM * math.sin(t * 2.5 * 2 * math.pi)) for t in np.linspace(0, 1, 1200)]
+de.line(pts, fill=90, width=3)  # the run-out groove winding in to it: anticlockwise on the record, as the needle goes round it, from +X at the edge of the dead wax, where the last of the music's grooves ends (scripts/record_grooves.py)
 R_TEXT = 0.0572
 
 

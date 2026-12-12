@@ -31,9 +31,14 @@ for (const [id, n] of Object.entries(SPLIT.dissolve_in)) add(`x_dissolve_${id}`,
 add('x_ids_11', 'EditIds', SND.stamp_11.frame + 8);
 add('x_ids_40', 'EditIds', S['40'].start_frame + 20);
 
-const filter = process.argv[2];
+// node scripts/m5_stills.mjs frames <composition> <frame,frame,…> [name]: those frames alone, to scratch/m5/<name>_<frame>.png
+if (process.argv[2] === 'frames') {
+  jobs.length = 0;
+  for (const f of process.argv[4].split(',')) add(`${process.argv[5] ?? 'f'}_${String(f).padStart(5, '0')}`, process.argv[3], Number(f));
+}
+const filter = process.argv[2] === 'frames' ? undefined : process.argv[2];
 const browserExecutable = path.join(os.homedir(), '.cache/puppeteer/chrome-headless-shell/linux-148.0.7778.97/chrome-headless-shell-linux64/chrome-headless-shell');
-const out = path.join(ROOT, 'review/m5/stills');
+const out = path.join(ROOT, process.argv[2] === 'frames' ? 'scratch/m5' : 'review/m5/stills');
 fs.mkdirSync(out, {recursive: true});
 const serveUrl = await bundle({entryPoint: path.join(ROOT, 'remotion/src/index.ts'), publicDir: path.join(ROOT, 'remotion/public')});
 const comps = {};
@@ -48,4 +53,4 @@ for (const j of jobs) {
   console.log(`${j.name}.png  ${j.comp} frame ${j.frame}`);
 }
 console.log(`${n} stills in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-fs.writeFileSync(path.join(out, 'stills.json'), JSON.stringify(jobs, null, 1));
+if (process.argv[2] !== 'frames') fs.writeFileSync(path.join(out, 'stills.json'), JSON.stringify(jobs, null, 1));
