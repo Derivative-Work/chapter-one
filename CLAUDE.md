@@ -166,6 +166,16 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   `scripts/clips.py` inside `scripts/comfy_batch.sh`, `scripts/clip_frames.py`; decisions 49). The chant's words (43–45) lie on
   shot 42's last frame. The capture (78b, 78c) is the human's recording cropped to the page (`config/capture.json`,
   `scripts/suno_capture.py`): the browser's and the player's bars, where an account's name stands, are not shown.
+- **The finals** (M6; decisions 53): `scripts/m6_renders.sh <job …|all>` holds the command each W and O shot was last
+  rendered with (one job a shot; until M6 they lay in scratch scripts) and renders it at 1920×1080 into
+  `renders/m6/<set>/` (`dest=m6`; samples 64; `tile=512`, without which a full-size frame's buffers take the heavy
+  shots past the cap); a stopped run is taken up with the same command. A change to a shot goes into that script.
+  `CHECK=1 scripts/m6_renders.sh …` renders one frame of each job at the animatic's size, and `scripts/m6_check.py`
+  holds it against the approved frame in `renders/m4`: the same command gives the same pixels, so after a change to a
+  set's script every shot it was not meant to change must still come out at 0.00. `scripts/m6_stage.py` stages the
+  full-size frames (`m5_stage.py` puts the animatic's back); `scripts/m6_final.sh [tag]` renders the edit →
+  `renders/final/` and a labelled half-size copy for notes → `review/m6/`; `scripts/srt.py` → `subtitles/`; the
+  vertical cut is `config/short.json` and `remotion/src/Short.tsx` (never 78a, 78b or 78c in it).
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).
 - **Sibling projects** in `~/Projects` are reference only: read them for method, never modify them.

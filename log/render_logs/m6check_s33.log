@@ -1,0 +1,24 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'0': 3123, '1': 9620, '2': 5666, '3': 53897, 'skirt': 756} hit 20 %
+paint fit ext_shot6_land_plate: background paint on the object 1.89 % of it, object paint on the background 2.95 %; the object covers 12.1 % of the picture
+tower_seen rim: a flange of 0.12 m along 99 outline edges
+tower_seen faces 9220 area 330.1 flow 435
+Warning: Tool cannot be set with an empty space
+land_1_seen faces 9620 area 1489.6 flow 385
+Warning: Tool cannot be set with an empty space
+land_2_seen faces 5666 area 10310.3 flow 225
+Warning: Tool cannot be set with an empty space
+land_3_seen faces 53897 area 165839.8 flow 626
+/home/antiai-aiclub/Projects/chapter-one/blender/set_exterior.py:277: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:20.370  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "exterior_shot6banners.blend"
+built: 28 objects, 4 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:23.987  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k33_f0038.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k33_f0038.png
+capped.sh: peak RSS 6691 MB

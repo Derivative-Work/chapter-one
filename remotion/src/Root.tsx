@@ -7,11 +7,13 @@ import {FPS, H, TOTAL_F, W} from './config';
 import {Edit, EditIds, STRIP} from './Edit';
 import {CardFull, LookDemo, LookPlate, PLATE_DEPTHS, STATES} from './LookDemo';
 import {RUNS, SplitTrial, runFrames} from './SplitTrial';
+import {SHORT_F, SHORT_H, SHORT_W, Short} from './Short';
 
 export const Root: React.FC = () => (
   <>
     <Composition id="Edit" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true}} />
     <Composition id="EditIds" component={EditIds} width={W} height={H + STRIP} fps={FPS} durationInFrames={TOTAL_F} />
+    <Composition id="Short" component={Short} width={SHORT_W} height={SHORT_H} fps={FPS} durationInFrames={SHORT_F} />
     <Composition id="LookDemo" component={LookDemo} width={W} height={H} fps={FPS} durationInFrames={STATES.length} />
     <Composition id="LookPlate" component={LookPlate} width={W} height={H} fps={FPS} durationInFrames={PLATE_DEPTHS.length} />
     <Composition id="CardFull" component={CardFull} width={W} height={H} fps={FPS} durationInFrames={1} />

@@ -112,7 +112,7 @@ const Gloss: React.FC<{frame: number}> = ({frame}) => {
   );
 };
 
-export const Edit: React.FC<{audio?: boolean}> = ({audio = true}) => {
+export const Edit: React.FC<{audio?: boolean; captions?: boolean}> = ({audio = true, captions = true}) => {
   const frame = useCurrentFrame();
   const shots = MAP.shots as any[];
   return (
@@ -132,7 +132,8 @@ export const Edit: React.FC<{audio?: boolean}> = ({audio = true}) => {
           <CardBeside run={r} />
         </Sequence>
       ))}
-      <Captions frame={frame} beside={splitOn(frame)} />
+      {/* the vertical cut (Short.tsx) sets the sung line under the picture, larger */}
+      {captions ? <Captions frame={frame} beside={splitOn(frame)} /> : null}
       <Gloss frame={frame} />
       {/* the picture goes down with the room tone over the edit's last second */}
       <AbsoluteFill style={{backgroundColor: '#000', opacity: interpolate(frame, [MAP.frames - 24, MAP.frames - 1], [0, 1], clamp)}} />

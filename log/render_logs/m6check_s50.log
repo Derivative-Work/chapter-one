@@ -1,0 +1,30 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'0': 9472, '1': 33190, '2': 13641, '3': 72613, 'skirt': 1366} hit 51 %
+paint fit ext_key0_land_plate: background paint on the object 5.89 % of it, object paint on the background 4.80 %; the object covers 31.1 % of the picture
+fg_seen faces 2775 area 3.1 flow 691
+Warning: Tool cannot be set with an empty space
+tower_seen faces 10906 area 456.5 flow 386
+Warning: Tool cannot be set with an empty space
+land_0_seen faces 9472 area 2.7 flow 149
+Warning: Tool cannot be set with an empty space
+land_1_seen faces 33190 area 899.2 flow 378
+Warning: Tool cannot be set with an empty space
+land_2_seen faces 13641 area 3696.2 flow 351
+Warning: Tool cannot be set with an empty space
+land_3_seen faces 72613 area 69469.5 flow 1231
+01:00.192  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+SUN frame 1: the horizon under the sun is at -0.726 of the picture's width, 0.432 of its height from the top
+SUN frame 153: the horizon under the sun is at -0.726 of the picture's width, 0.432 of its height from the top
+TOWER SHADOW: 40.7 m long from the foot, toward (0.77, -0.64)
+Info: Saved as "exterior_paint.blend"
+built: 156 objects, 6 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+01:07.438  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k50_f0077.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k50_f0077.png
+
+Blender quit
+capped.sh: peak RSS 14255 MB

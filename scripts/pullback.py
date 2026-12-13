@@ -6,7 +6,7 @@ flattens into the printed gatefold, and the camera lands on the due-date card.
                frames mixed where the eased place falls between two
   join         a dissolve onto the printed panel seen square on (blender/set_objects.py shot=74, whose first frames
                hold the same picture as print), then that render's move over the open sleeve to the card
-Usage: .venv/bin/python -I scripts/pullback.py [world=330] [mix=16] [objects=renders/m4/objects/s74_%04d.png] [from=<shot 73's last frame>|none] [lead=10]
+Usage: .venv/bin/python -I scripts/pullback.py [world=330] [mix=16] [objects=renders/m4/objects/s74_%04d.png] [from=<shot 73's last frame>|none] [lead=10] [src=<the Overture's frames>] [out=<folder>]
   -> renders/m4/gatefold/s74_0001...0492.png (492 frames: timing/map.json shot 74)
 """
 import json
@@ -25,8 +25,8 @@ OBJ = KV.get("objects", "renders/m4/objects/s74_%04d.png")
 # camera) and dissolves into the pull-back over its first frames (human interventions 37: "73-74: smooth this transition")
 FROM, LEAD = KV.get("from", "renders/m4/exterior/s73_0115.png"), int(KV.get("lead", 10))
 FROM = FROM if FROM != "none" and Path(FROM).exists() else None
-SRC, LAST = "renders/m4/exterior/frames/s34_%04d.png", 588
-OUT = Path("renders/m4/gatefold")
+SRC, LAST = KV.get("src", "renders/m4/exterior/frames/s34_%04d.png"), 588
+OUT = Path(KV.get("out", "renders/m4/gatefold"))
 OUT.mkdir(parents=True, exist_ok=True)
 load = lambda p: np.asarray(Image.open(p).convert("RGB")).astype(np.float32)
 n_obj = N - WORLD + MIX  # the objects render: MIX frames held square over the print, then its move

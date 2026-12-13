@@ -512,21 +512,36 @@ def on_frame(scene, *_):
         ob.data.update()
 
 
+HAND_BAND = tuple(float(v) for v in KV.get("hand_band", "0.3,0.07").split(","))  # how far the fingers lie toward the foot and toward the head of the hand's own place
+DROPS = []
+
+
 def tip(e, y, reach):
     """Where a hand under the fore-edge lies when the page is turned by e: a frame (as frame_at's) on the fore-edge
     at the row nearest y up the page, tilted so that the page is nowhere under it for `reach` in from the edge (a
     page's edge across the fingers reads as a page through a hand: human interventions 37, 39, 42). Also returns how
     little the page stands over that plane within the reach (never under it), and the tilt in degrees."""
     g = bent(e, dh0=LIFTED)[0]
-    row = g[int(np.argmin(np.abs(RG[:, -1, 1] - y)))]
+    ys = RG[:, -1, 1]
+    row = g[int(np.argmin(np.abs(ys - y)))]
     d = row[-1] - row[:-1]
     near = np.hypot(d[:, 0], d[:, 2]) <= reach
     th = float(np.arctan2(d[near, 2], d[near, 0]).max())
-    over = float((d[near, 0] * math.sin(th) - d[near, 2] * math.cos(th)).min())  # 0: it touches the plane at one point, and is over it everywhere else
+    # The hand is as wide as its four fingers, and the page is not the same height all the way up: its drawn foot
+    # dips at the outer corner, under the little finger. The plane is let down until no point of the page, on any row
+    # the fingers lie under, is under it (M6: at full size the finger's shade stood through the page's corner as a
+    # grey patch, and the finger's side through its foot).
+    rows = g[(ys >= y - HAND_BAND[0]) & (ys <= y + HAND_BAND[1])]
+    dd = row[-1][None, None] - rows
+    s_ = dd[..., 0] * math.sin(th) - dd[..., 2] * math.cos(th)  # how far each point stands over the plane
+    low = min(float(s_[np.hypot(dd[..., 0], dd[..., 2]) <= reach].min()), 0.0)
+    over = float(s_[np.hypot(dd[..., 0], dd[..., 2]) <= reach].min()) - low  # 0: it touches the plane at one point, and is over it everywhere else
     m = Matrix.Identity(4)
-    for i, v in enumerate((EX * math.cos(th) + UP * math.sin(th), EY, UP * math.cos(th) - EX * math.sin(th), P(row[-1, 0], 0, row[-1, 2]))):
+    for i, v in enumerate((EX * math.cos(th) + UP * math.sin(th), EY, UP * math.cos(th) - EX * math.sin(th),
+                           P(row[-1, 0], 0, row[-1, 2]) + (UP * math.cos(th) - EX * math.sin(th)) * low)):
         for j in range(3):
             m[j][i] = v[j]
+    DROPS.append(-low)
     return m, over, math.degrees(th)
 
 
@@ -701,7 +716,7 @@ if SHOT in ("35", "64", "76", "77", "77a"):  # the page lifts at its outer edge,
         follow(top_h, f, m @ FLAT_TIP.inverted() @ E0)
         gaps.append((over, th))
     print(f"HAND under the fore-edge: within the fingers' reach the page comes no nearer the hand's plane than {min(g_[0] for g_ in gaps) * 1000:.2f} mm (the hand lies {0.8 if UNDER else -5.0:.1f} mm under that plane); "
-          f"the edge's tilt goes from {gaps[0][1]:.1f} to {max(g_[1] for g_ in gaps):.1f} degrees", flush=True)
+          f"the edge's tilt goes from {gaps[0][1]:.1f} to {max(g_[1] for g_ in gaps):.1f} degrees; let down by up to {max(DROPS) * 1000:.1f} mm for the page's lowest row under the fingers", flush=True)
     assert min(g_[0] for g_ in gaps) > -1e-6, "the page would cross the hand"
     if UNDER and SHOT in ("35", "64"):  # the hand comes in under the edge before the page lifts
         for h_ in HAND:

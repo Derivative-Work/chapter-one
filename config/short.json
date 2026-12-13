@@ -1,0 +1,40 @@
+{
+ "_doc": "M6: the 60-second vertical cut (remotion/src/Short.tsx, composition Short, 1080x1920; brief: 'the Chapter One verse, \"No spoilers!\" and the tone arm lifting, with no Suno screen'). parts: stretches of the edit, by shot (first shot's first frame to last shot's last), played one after another with the edit's own sound; fade_f: frames the sound and picture take to change between parts. The picture is the edit as it is, pic_w wide, in the platforms' safe zone (safe: y from, to); above it the sleeve's own words (config/sleeve.json: band, album, album_subtitle) and the track's title; under it the sung line on the caption pad, pad_w wide. end: the last part's last frame held with the end lines over it. The words in 'title', 'end' and 'note' are not in the brief: for the human's eye at the M6 gate (decisions 53). No part may hold 78a (the etching names Suno), 78b or 78c.",
+ "size": [
+  1080,
+  1920
+ ],
+ "safe": [
+  140,
+  1400
+ ],
+ "pic_w": 1080,
+ "pad_w": 1000,
+ "fade_f": 4,
+ "parts": [
+  {
+   "from": "9",
+   "to": "20",
+   "what": "the Chapter One verse"
+  },
+  {
+   "from": "39",
+   "to": "41",
+   "what": "the voice in the glass, the book slammed shut: No spoilers!"
+  },
+  {
+   "from": "79",
+   "to": "79",
+   "what": "the tone arm lifts"
+  }
+ ],
+ "title": "Chapter One",
+ "end": {
+  "hold_f": 84,
+  "lines": [
+   "Chapter One",
+   "(The Torment Nexus Suite)"
+  ],
+  "note": "the whole record plays for five and a half minutes"
+ }
+}

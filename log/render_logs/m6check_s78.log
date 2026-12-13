@@ -1,0 +1,18 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_objects.py:45: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+ARM the lifted arm passes 1.5 mm over the cradle's near lip (prong -1)
+the needle is down on frame 9, 60.0 mm from the spindle, and in the closed ring from frame 112
+/home/antiai-aiclub/Projects/chapter-one/blender/set_objects.py:118: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+Info: Saved as "objects_shot78.blend"
+built: 67 objects, 0 brushstroke layers
+00:04.111  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/objects/k78_f0060.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/objects/k78_f0060.png
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+capped.sh: peak RSS 4120 MB

@@ -1,0 +1,22 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_vault_room_plate: background paint on the object 5.87 % of it, object paint on the background 4.06 %; the object covers 33.5 % of the picture
+room_seen faces 3081 area 192.3 flow 1682
+Warning: Tool cannot be set with an empty space
+gold_seen faces 8068 area 55.7 flow 828
+Warning: Tool cannot be set with an empty space
+pillars_seen faces 1294 area 32.1 flow 917
+/home/antiai-aiclub/Projects/chapter-one/blender/set_vault.py:221: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:20.381  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "vault_paint.blend"
+built: 108 objects, 3 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:24.954  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/vault/k37_f0081.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/vault/k37_f0081.png
+
+Blender quit
+capped.sh: peak RSS 9709 MB

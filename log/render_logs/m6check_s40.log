@@ -1,0 +1,25 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+PAGE right: across 1.0 to 33.5 cm from the gutter, foot -14.7 to -11.8, head 24.6 to 26.8 cm; its height 39 mm at the gutter, 59 mm on the hump (100% of the way out), 59 mm at the fore-edge (the stack's top 50 mm; 52 px of the picture to the stack's 40 mm)
+PAGE left: across 0.5 to 32.2 cm from the gutter, foot -14.6 to -12.0, head 23.4 to 25.5 cm; its height 50 mm at the gutter, 66 mm on the hump (29% of the way out), 58 mm at the fore-edge (the stack's top 50 mm; 52 px of the picture to the stack's 40 mm)
+paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 0.13 %; the object covers 22.3 % of the picture
+floor_seen faces 26 area 26.0 flow 1602
+Warning: Tool cannot be set with an empty space
+stand_seen faces 380 area 3.6 flow 515
+Warning: Tool cannot be set with an empty space
+book_seen faces 1980 area 0.4 flow 202
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:325: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:46.739  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "book_paint.blend"
+built: 22 objects, 3 brushstroke layers
+strokes frozen into meshes
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:56.287  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/book/k40_f0020.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/book/k40_f0020.png
+
+Blender quit
+capped.sh: peak RSS 15446 MB

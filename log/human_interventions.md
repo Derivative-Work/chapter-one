@@ -671,3 +671,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   * audio to follow later"
 - **Done:** see production log 110 on.
 - **Why:** M5's gate. M5 is not approved. The human will record the sounds listed after the fourth animatic later.
+
+## 56. 2026-12-12 — The fifth animatic: "This is good"; render at full resolution (human, in chat, after `review/m5/animatic_ids_small.mp4` and the book's single shots were sent)
+
+- **Said:** "This is good. I still don't have the audio for you, but you should still be able to do a full
+  resolution render in the meantime"
+- **Read as** (the agent's reading): M5's gate is passed for the picture; the non-musical sounds stay placeholders
+  until the human's recordings arrive. M6's 1080p renders start now, with the placeholder sounds in the edit; the
+  master at −14 LUFS and anything else that depends on the final sound waits for the recordings.
+- **Done:** see production log 112 on.
+- **Why:** M5's gate; the start of M6.

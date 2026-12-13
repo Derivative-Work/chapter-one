@@ -1,0 +1,36 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:113: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_stair_room_plate: background paint on the object 2.49 % of it, object paint on the background 0.35 %; the object covers 22.8 % of the picture
+room_seen faces 6845 area 30.5 flow 1322
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:277: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm.use_nodes = True
+00:50.870  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Warning: Tool cannot be set with an empty space
+SEEN founder frame 1: from 0 degrees off its back, 1.80 m away, at 144 degrees round
+SEEN founder frame 47: from -71 degrees off its back, 2.77 m away, at 244 degrees round
+SEEN founder frame 95: from -133 degrees off its back, 2.50 m away, at 344 degrees round
+SEEN engineer_0 frame 1: from 52 degrees off its back, 1.61 m away, at 107 degrees round
+SEEN engineer_0 frame 47: from -43 degrees off its back, 2.42 m away, at 202 degrees round
+SEEN engineer_0 frame 95: from -105 degrees off its back, 2.80 m away, at 302 degrees round
+SEEN engineer_1 frame 1: from 139 degrees off its back, 1.95 m away, at 67 degrees round
+SEEN engineer_1 frame 47: from -13 degrees off its back, 1.95 m away, at 162 degrees round
+SEEN engineer_1 frame 95: from -80 degrees off its back, 2.83 m away, at 262 degrees round
+SEEN engineer_2 frame 1: from -172 degrees off its back, 2.62 m away, at 27 degrees round
+SEEN engineer_2 frame 47: from 32 degrees off its back, 1.62 m away, at 122 degrees round
+SEEN engineer_2 frame 95: from -54 degrees off its back, 2.58 m away, at 222 degrees round
+SEEN engineer_3 frame 1: from -140 degrees off its back, 3.31 m away, at -13 degrees round
+SEEN engineer_3 frame 47: from 117 degrees off its back, 1.80 m away, at 82 degrees round
+SEEN engineer_3 frame 95: from -26 degrees off its back, 2.14 m away, at 182 degrees round
+Info: Saved as "stair_paint.blend"
+built: 257 objects, 2 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:56.406  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/stair/k22_f0048.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/stair/k22_f0048.png
+
+Blender quit
+capped.sh: peak RSS 12161 MB

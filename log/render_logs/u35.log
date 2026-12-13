@@ -7,18 +7,26 @@ PAGE left: across 0.5 to 32.2 cm from the gutter, foot -14.6 to -12.0, head 23.4
 paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 0.13 %; the object covers 22.3 % of the picture
 /home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:325: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
-/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:579: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:594: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m.use_nodes = True
 HAND the fingertips are under the page's edge from frame 5; the page lifts from frame 5; 9.2 cm of the fingers under it
-HAND under the fore-edge: within the fingers' reach the page comes no nearer the hand's plane than -0.00 mm (the hand lies 0.8 mm under that plane); the edge's tilt goes from 13.6 to 36.4 degrees
-00:15.318  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+HAND under the fore-edge: within the fingers' reach the page comes no nearer the hand's plane than 0.00 mm (the hand lies 0.8 mm under that plane); the edge's tilt goes from 13.6 to 36.4 degrees; let down by up to 1.4 mm for the page's lowest row under the fingers
+00:14.811  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 HAND frame 1: in the page's frame the hand's card runs from x 0.371 to 0.863 (the page's edge is at 0.353), -0.4 to -0.4 mm off it
 HAND frame 38: in the page's frame the hand's card runs from x 0.251 to 0.743 (the page's edge is at 0.353), -0.4 to -0.4 mm off it
 Info: Saved as "book_paint.blend"
 built: 14 objects, 0 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:16.130  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0038.png'
+00:15.610  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0005.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0005.png
+00:16.345  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0008.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0008.png
+00:17.092  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0012.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0012.png
+00:17.827  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0024.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0024.png
+00:18.556  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0038.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m4/book/u35_f0038.png
 
 Blender quit
-capped.sh: peak RSS 1160 MB
+capped.sh: peak RSS 1453 MB

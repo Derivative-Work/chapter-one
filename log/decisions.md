@@ -1228,3 +1228,32 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **Not done:** a page has no thickness and does not show the next page's words through it; the leaves of shot 5
   turn by themselves, as they did (no hand is in that shot); the cover's half in 40 still swings as a stiff
   board, which a board is.
+
+## 53. 2026-12-12 — M6: how the full-size renders are made, and the first cut of the vertical short (agent; human interventions 56)
+
+- **What "This is good … do a full resolution render in the meantime" was taken to mean:** M5's gate is passed for
+  the picture; M6 starts with the sounds still placeholders. What depends on the final sound (the master at
+  −14 LUFS, the short's sound) is made again when the recordings arrive.
+- **The same shots, larger; nothing re-designed.** Each W and O shot is rendered again with the command its
+  approved frames were made with, at 1920×1080. Those commands lay in scratch scripts of six rounds of notes; they
+  are now in `scripts/m6_renders.sh`, one job a shot. Before the long run each job rendered one frame at the
+  animatic's size and samples (`CHECK=1`), held against the approved frame of the same number
+  (`scripts/m6_check.py`): Cycles and Eevee give the same picture to the pixel for the same command, so any
+  difference says the command is wrong. One was (67 had been lit with `key=70`, logged only as "the same" as 65).
+- **Frames apart:** `renders/m6/<set>/s<shot>_NNNN.png` (`blender/world_common.py render(dest=)`); `renders/m4`
+  stays the animatic's. The staged shots in `remotion/public/gen/shots/` are one or the other
+  (`scripts/m5_stage.py`, `scripts/m6_stage.py`).
+- **Samples 64** for the painted sets (the animatic had 16 or 24): at full size a frame takes about 5 s either way
+  (4.6 s at 24, 4.9 s at 64), and the pictures differ by less than a grey level on average.
+- **Tiles of 512** (`tile=`): the frame's buffers at full size took shot 19 past the 22 GB cap (killed at 23.5 GB);
+  in tiles it peaks at 21,974 MB. The cap stays at 22 GB (`CLAUDE.md`).
+- **Staged from the frames** (`scripts/m6_stage.py`), not from a review move: one encode fewer; 4:4:4, BT.709.
+- **The vertical cut, a first draft for the gate** (`config/short.json`, `remotion/src/Short.tsx`, 1080×1920): the
+  brief asks for "the Chapter One verse, 'No spoilers!' and the tone arm lifting, with no Suno screen". Taken as
+  shots 9 to 20 (41.7 s), 39 to 41 (11.75 s: "the voice inside the glass outgrows you / and doesn't stay… / No
+  spoilers!") and 79 (3 s), then the arm's last frame held 3.5 s under the title: 59.9 s. 78a is left out as well
+  as 78b and 78c, since its etching names Suno. The picture is the edit as it is, with the due-date card beside it
+  where the stamps land; the sung line is on the same pad, larger, under the picture; above it the sleeve's own
+  words. **Open, for the human:** the words on the end card ("the whole record plays for five and a half minutes")
+  are not in the brief; the stamps on the card are small at this width (a layout with the card under the picture
+  would show them larger); the three stretches are joined by a four-frame fade, not on a musical join.

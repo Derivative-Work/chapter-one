@@ -1,0 +1,23 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+relief land {'1': 42116, '2': 14121, '3': 73084, 'skirt': 557} hit 50 %
+paint fit ext_key150_land_plate: background paint on the object 4.20 % of it, object paint on the background 3.62 %; the object covers 11.4 % of the picture
+tower_seen faces 10946 area 457.6 flow 683
+Warning: Tool cannot be set with an empty space
+land_1_seen faces 42116 area 969.8 flow 716
+Warning: Tool cannot be set with an empty space
+land_2_seen faces 14121 area 3997.9 flow 414
+Warning: Tool cannot be set with an empty space
+land_3_seen faces 73084 area 69694.5 flow 1197
+00:41.242  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "exterior_paint.blend"
+built: 26 objects, 4 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:48.222  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k34b_f0275.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k34b_f0275.png
+
+Blender quit
+capped.sh: peak RSS 11794 MB

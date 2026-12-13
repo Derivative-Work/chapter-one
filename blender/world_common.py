@@ -1211,6 +1211,8 @@ def render_setup(kv, w=1920, h=1080):
     S.view_settings.view_transform = "Standard"
     S.cycles.samples, S.cycles.use_denoising = int(kv.get("spp", 64)), True
     S.cycles.transparent_max_bounces, S.cycles.max_bounces = 64, 4
+    if "tile" in kv:  # tile=512: the frame is rendered in tiles of that size, which are kept on the disk until the frame is whole
+        S.cycles.use_auto_tile, S.cycles.tile_size = True, int(kv["tile"])
     prefs = bpy.context.preferences.addons["cycles"].preferences
     prefs.compute_device_type = "OPTIX"
     prefs.get_devices()
@@ -1228,6 +1230,8 @@ def render(mode, kv, out_dir, tag):
                     if n.bl_idname == "ShaderNodeBsdfPrincipled":
                         n.inputs["Roughness"].default_value = 1.0
                         n.inputs["Specular IOR Level"].default_value = 0.0
+    if "dest" in kv:  # dest=m6: the frames go to renders/m6/<set>/ and leave renders/m4, the animatic's, as it is (M6)
+        out_dir = ROOT / "renders" / kv["dest"] / out_dir.name
     out_dir.mkdir(parents=True, exist_ok=True)
     n_bs = sum(1 for o in bpy.data.objects if o.name.endswith("Brushstrokes"))
     print(f"built: {len(bpy.data.objects)} objects, {n_bs} brushstroke layers", flush=True)
@@ -1254,4 +1258,6 @@ def render(mode, kv, out_dir, tag):
         S.render.use_persistent_data = kv.get("persist", "1") == "1"  # only the camera moves: keep the scene loaded between frames
         S.frame_step = int(kv.get("step", 1))
         S.render.filepath = str(out_dir / f"{tag}_")
+        if kv.get("resume") == "1":  # a stopped move is taken up where it stopped: frames that are there are kept
+            S.render.use_overwrite = False
         bpy.ops.render.render(animation=True)

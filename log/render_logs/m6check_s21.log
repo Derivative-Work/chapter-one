@@ -1,0 +1,31 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit ext_shot21_leaf_plate: background paint on the object 0.24 % of it, object paint on the background 7.02 %; the object covers 3.8 % of the picture
+leaf_seen faces 364 area 2.9 flow 202
+Warning: Tool cannot be set with an empty space
+leaf layer leaf_seen True leaf
+leaf layer leaf_seen - Brushstrokes True leaf_seen
+leaf layer leaf_seen - Brushstrokes-FLOW True leaf_seen
+relief land {'0': 15883, '1': 9044, '2': 3191, '3': 22388, 'skirt': 390} hit 47 %
+paint fit ext_shot21_land_plate: background paint on the object 1.49 % of it, object paint on the background 0.77 %; the object covers 38.8 % of the picture
+tower_seen faces 5753 area 74.3 flow 1016
+Warning: Tool cannot be set with an empty space
+inside_seen faces 1672 area 123.4 flow 310
+Warning: Tool cannot be set with an empty space
+land_0_seen faces 15883 area 113.1 flow 799
+Warning: Tool cannot be set with an empty space
+land_1_seen faces 9044 area 1901.1 flow 222
+Warning: Tool cannot be set with an empty space
+land_2_seen faces 3191 area 11613.9 flow 122
+Warning: Tool cannot be set with an empty space
+land_3_seen faces 22388 area 117739.6 flow 346
+00:44.677  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "exterior_shot21.blend"
+built: 76 objects, 7 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:49.562  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k21_f0045.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k21_f0045.png
+capped.sh: peak RSS 9661 MB

@@ -1,0 +1,25 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_towertop_even_room_plate: background paint on the object 0.00 % of it, object paint on the background 5.30 %; the object covers 2.9 % of the picture
+paint fit repaint_towertop_even_sky_plate: background paint on the object 0.51 % of it, object paint on the background 0.06 %; the object covers 86.0 % of the picture
+room_seen faces 299723 area 122.8 flow 4184
+Warning: Tool cannot be set with an empty space
+GROUND floor: 5.4 % of the picture hidden; 36 % of that filled from around it
+GROUND parapet: 1.7 % of the picture hidden; 72 % of that filled from around it
+ground_seen faces 1978 area 56.5 flow 1771
+Warning: Tool cannot be set with an empty space
+front_seen faces 397 area 2.1 flow 353
+/home/antiai-aiclub/Projects/chapter-one/blender/set_towertop.py:326: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  sm.use_nodes = True
+01:33.685  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "towertop_paint.blend"
+built: 30 objects, 3 brushstroke layers
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+01:40.800  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/towertop/k48_f0034.png'
+rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/towertop/k48_f0034.png
+
+Blender quit
+capped.sh: peak RSS 14194 MB

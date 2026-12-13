@@ -3225,3 +3225,57 @@ at an angle". How it was read and what was built: decisions 52.
   77a as before.
 - **Sent to the human:** `review/m4/book_s5_move.mp4`, `book_s77_move.mp4`, `book_s77a_move.mp4` and
   `review/m4/page_fit.jpg` (single shots, at the renders' own size), then `review/m5/animatic_ids_small.mp4`.
+
+## 112. 2026-12-12 — M6: the render commands of all 65 W and O shots gathered and checked against the approved frames; the hand let down under the page's corner; the full-size run started (GPU: Blender, 67 check frames in 54 min; tests 10 min)
+
+Human interventions 56: "This is good. I still don't have the audio for you, but you should still be able to do a
+full resolution render in the meantime". How it was read and what was chosen: decisions 53.
+
+- **`scripts/m6_renders.sh`** (new): one job for each shot's last render command, gathered from production logs 52
+  to 110 and the scratch scripts of the six rounds of notes (`scratch/n5/renders.sh`, `n4/renders.sh`,
+  `n3/renders.sh`, `notes_batch2.sh`, `notes_batch.sh`, `lib_batch*.sh`, `mirror_batch.sh`; 24, 32, 41, 66, 68, 21,
+  67, 75 and 1 from the log alone). 70 jobs: the 65 shots, with 3 and 4 as the Overture's three phases and their
+  join, 29 as two phases and their join, 74 as the sleeve's part and the pull-back. `blender/world_common.py
+  render()`: `dest=` (the frames go to `renders/<dest>/<set>/`), `resume=1` (frames that are there are kept);
+  `render_setup()`: `tile=`. `scripts/pullback.py`: `src=`, `out=`.
+- **The check** (`CHECK=1 scripts/m6_renders.sh <67 jobs>`, 18:37 to 19:32, `log/render_logs/m6check_<job>.log`,
+  `m6check_mem.log`: lowest available RAM 14,765 MB, peak VRAM 10,335 MB; each job one stroked frame, its middle
+  one, at 960×540 and the animatic's samples → `renders/m6check/<set>/k<shot>_fNNNN.png`), then
+  `.venv/bin/python -I scripts/m6_check.py` (new) → `review/m6/check_01.jpg` to `check_09.jpg` and a line a frame:
+  **63 of 67 frames are the animatic's frame to the pixel** (mean difference 0.00). The Overture's three differ by
+  0.01 to 0.02, at the bells only (the bells' cut-out was split under its beam after the Overture was rendered:
+  production log 100; the finals take the bells as 50 and 73 show them). **67 differed** (mean 8.45, brighter all
+  over): it had been rendered with `key=70`, logged in production log 67 only as "the same" as 65; with it the
+  frame is the animatic's (0.00). Peaks of the check frames, the heaviest: 19 22,108 MB, 30 20,530, 77a 20,250.
+- **Size, samples, memory** (`log/render_logs/m6test_*.log`, `renders/m6test/book/`, `scratch/n8/rss19.log`,
+  `rss19b.log`; shot 35 frames 30, 31 and shot 19 frame 42 at 1920×1080):
+  - 24 samples 4.6 s a frame, 64 samples 4.9 s; the two pictures differ by 0.65 of a grey level on average
+    (`scratch/n8/spp.jpg`). The finals take 64.
+  - Shot 19 whole-frame: killed by `scripts/capped.sh 22` at 23,514 MB as the first frame's render began. With
+    `tile=512`: 21,974 MB, and the picture holds against the animatic's frame (`scratch/n8/q19t.jpg`).
+  - As a move, with the scene kept between frames, shot 35 peaked at 21,383 MB (19,806 for the animatic) and 19
+    was killed again at 23,497 MB. `scripts/m6_renders.sh` now starts a job that is stopped at the cap once more
+    with `persist=0` (the scene let go between frames; about 5.5 s a frame for 19 in place of 3.8). The tower
+    top's cap is 22 GB in the finals (20 for the animatic).
+- **A fault the full size showed** (it is in the animatic's frames too, a few pixels across there): in 35, frames
+  5 to 14, a grey-violet patch on the page beside the little finger and the finger's side through the page's
+  foot (`scratch/n8/s35_seq.jpg`, `s35_8.jpg`). Cause (`F=8 X="hand_shade=0" bash scratch/n5/tests.sh t35`,
+  `scratch/n8/u35_ab.jpg`): the hand's plane was laid against the page's fore-edge on the row at the hand's
+  middle only; the page's drawn foot dips at the outer corner, so there the page was under the finger and under
+  the finger's shade sheet. `blender/set_book.py tip()` now lets the plane down until no point of the page on any
+  row the fingers lie under is under it (`hand_band=0.3,0.07`; "let down by up to 1.4 mm" in 35). Bare, frames 5,
+  8, 12, 24, 38: the patch is gone (`scratch/n8/u35_fix.jpg`). Check frames again (`CHECK=1 scripts/m6_renders.sh
+  s35 s77a s5`): 35 differs at the hand only (0.06), 77a's and 5's frames are still the animatic's to the pixel.
+  The animatic's own frames of 35, 64, 76, 77 and 77a (`renders/m4`) keep the fault; the finals do not. The first
+  full-size frames of 35, with it: `archive/m6/hand_patch/`.
+- **The run:** `scripts/m6_renders.sh s35 s19 all > log/render_logs/m6_renders.out` (from 19:55; 1920×1080, 64
+  samples, tiles of 512; each job's log `log/render_logs/m6_<job>.log`, RAM, swap and VRAM every 2 s in
+  `m6_mem.log`) → `renders/m6/<set>/s<shot>_NNNN.png`, sheets `review/m6/<set>_s<shot>.jpg`. 35: 38 frames, peak
+  21,219 MB. Results: production log 113.
+- **Also made:** `scripts/m6_stage.py` and `scripts/m6_final.sh` (the full-size frames staged and the edit
+  rendered; not run yet); `scripts/srt.py` → `subtitles/chapter-one.en.srt` (59 cues, 00:00:25,122 to
+  00:05:19,890); the vertical cut's first draft, `config/short.json` and `remotion/src/Short.tsx` (composition
+  `Short`, 1,438 frames, 59.9 s; `remotion/src/Edit.tsx` takes `captions={false}`), stills of eleven frames from
+  the animatic's staged shots in `scratch/n8/short.jpg`.
+- **The machine:** Sugar Push's Blender ran beside the first checks (four processes) and has been idle since
+  about 19:30; its session waits for this project's renders to end.
