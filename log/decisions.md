@@ -1257,3 +1257,20 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   words. **Open, for the human:** the words on the end card ("the whole record plays for five and a half minutes")
   are not in the brief; the stamps on the card are small at this width (a layout with the card under the picture
   would show them larger); the three stretches are joined by a four-frame fade, not on a musical join.
+
+## 54. 2026-12-13 — M6: the thumbnail is the slam, not the card; full-size files are BT.709 (agent)
+
+- **The thumbnail** (brief: "the due-date card mid-stamp or the book slam in 40, so no real title is on it"). Since
+  the brief was written each stamp has gained a line under it that names its source, real books among them
+  ("named for the seeing stones in The Lord of the Rings"), so the card mid-stamp would put real titles on the
+  thumbnail. The slam has none: shot 40, its frame 13 (frame 3988 of the edit), the Founder's hand just down on
+  the shut book, whose cover is bare; the edit's look, without the sung line's pad (`config/thumbnail.json`,
+  `scripts/thumbnail.sh`). **For the human:** another frame of 40 (the arm coming over the open book, frame 4) is
+  a one-line change.
+- **Colour.** Remotion's own default writes the video as BT.601 and does not say so in the file. At 960×540 (the
+  animatics) players take an untagged file for BT.601 and show it right; at 1920×1080 they take it for BT.709 and
+  show it redder (measured on three frames: red up by 3 to 5 of 255, blue down by 2 to 3). The full-size files are
+  rendered with `--color-space=bt709`, which converts by BT.709 and tags the file. The first full-size render,
+  made without it, is `archive/m6/rc1_bt601/`.
+- **The hand under the page's corner** (production log 112) changes five approved shots by a few pixels (35, 64,
+  76, 77, 77a): told to the human with the first candidate.

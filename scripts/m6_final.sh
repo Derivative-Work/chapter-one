@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # M6: the edit at full size. Stages the full-size frames (scripts/m6_stage.py), renders remotion/src/Edit.tsx at
-# 1920x1080 with the edit's sound (CRF 16, AAC 320 kbit/s, as the series' finals), then the same edit at half size with
+# 1920x1080 with the edit's sound (CRF 16, AAC 320 kbit/s, as the series' finals; BT.709, tagged: left to itself Remotion
+# writes BT.601 without a tag, which a player takes for BT.709 at this size and shows too red), then the same edit at half size with
 # each shot named under the picture (EditIds: for notes; human interventions 34) and a copy of that small enough to
 # send, and a sheet of frames. CPU only; never beside a Blender or ComfyUI job of this project. An output that is
 # there is kept, so a stopped run restarts with the same command.
@@ -22,7 +23,7 @@ count() { ffprobe -v error -count_packets -select_streams v:0 -show_entries stre
 MAIN=$OUT/chapter-one_1080p_$TAG.mp4
 if [ ! -f $MAIN ]; then
   T0=$(date +%s)
-  TMPDIR="$PWD/scratch/tmp" npx remotion render Edit $OUT/part_$TAG.mp4 --crf=16 --audio-bitrate=320k --concurrency="$C" --log=error >> $LOG 2>&1
+  TMPDIR="$PWD/scratch/tmp" npx remotion render Edit $OUT/part_$TAG.mp4 --crf=16 --color-space=bt709 --audio-bitrate=320k --concurrency="$C" --log=error >> $LOG 2>&1
   N=$(count $OUT/part_$TAG.mp4); [ "$N" = "$WANT" ] || { echo "the render has $N frames, the edit has $WANT" | tee -a $LOG; exit 1; }
   ffmpeg -loglevel error -y -i $OUT/part_$TAG.mp4 -c copy -movflags +faststart $MAIN && rm $OUT/part_$TAG.mp4
   echo "== $(date -Is) $MAIN rendered in $(( $(date +%s) - T0 )) s at concurrency $C" | tee -a $LOG

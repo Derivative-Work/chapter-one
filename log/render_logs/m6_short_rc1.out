@@ -1,0 +1,23 @@
+== 2026-12-13T07:44:01-05:00 start
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-13T07:49:29-05:00 renders/final/chapter-one_vertical_rc1.mp4 rendered in 328 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 24666688 Dec 13 07:49 renders/final/chapter-one_vertical_rc1.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  2062814 Dec 13 07:49 review/m6/short_rc1_small.mp4
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p r_frame_rate=24/1 nb_frames=1438 codec_name=aac r_frame_rate=0/0 nb_frames=2811 duration=59.925000     I:         -15.6 LUFS     LRA:         4.5 LU 

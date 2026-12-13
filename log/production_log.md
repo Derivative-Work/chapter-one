@@ -3307,3 +3307,40 @@ full resolution render in the meantime". How it was read and what was chosen: de
   and 77a: "let down by up to" 1.0 to 3.1 mm in their logs).
 - `scripts/m5_stills.mjs` takes `PROPS='<json>'` (the composition's properties: `{"captions":false}`).
 - **Disk:** 17 GB free after the run (43 before).
+
+## 114. 2026-12-13 — M6: the edit at 1920×1080 (first candidate, placeholder sounds), the labelled copy, the thumbnail, the vertical cut (CPU: Remotion, 1 h 46 min twice, 27 min, 5.5 min)
+
+- **Staged:** `scripts/m6_stage.py` (inside `scripts/m6_final.sh`) → `remotion/public/gen/shots/s<id>.mp4` for all
+  65 W and O shots at 1920×1080 (H.264 4:4:4, every frame a key frame, CRF 10, BT.709 tagged; 3.1 GB),
+  `timing/m6_sources.json`. Checked before the run on shot 35 (production log 112's run): a still of the edit's
+  frame 3307 from the full-size staging against the same frame from the animatic's staging, mean colours within
+  0.9 of 255 in every channel, the full-size one sharper (`scratch/n8/col.jpg`). To put the animatic's shots
+  back: `.venv/bin/python -I scripts/m5_stage.py`.
+- **First render** (`scripts/m6_final.sh rc1`, 03:43 to 05:56; `log/render_logs/m6_final_rc1.out`,
+  `m6_final_rc1_mem.log`: lowest available RAM 11,860 MB): the edit in 6,334 s at concurrency 6, 9,431 frames,
+  392.96 s. **Fault found in checking it:** frames 700, 1500 and 3988 taken from the file and held against
+  Remotion's own stills of the same frames (`SCALE=1 node scripts/m5_stills.mjs frames Edit 3988,1500,700 fin`)
+  matched when the file was read as BT.601 (mean difference 2.2 to 2.6) and not as BT.709 (3.2 to 4.4, red 3 to 5
+  higher): the file was BT.601 without a tag (decisions 54). A nine-frame test with `--color-space=bt709`
+  (`scratch/n8/cs709.mp4`) came out tagged and right (2.42 as BT.709). The first file, its sheet and console log:
+  `archive/m6/rc1_bt601/`.
+- **Second render** (`scripts/m6_final.sh rc1` with `--color-space=bt709`, 05:58 to 07:43, 6,328 s) →
+  **`renders/final/chapter-one_1080p_rc1.mp4`** (518,833,105 bytes; H.264 yuv420p, BT.709 tagged, 1920×1080, 24
+  fps, 9,431 frames, 10.2 Mbit/s; AAC 48 kHz 317 kbit/s). The same three frames against the stills: 2.34, 2.85,
+  2.44, mean colours within 1.4. Sheet of 48 frames `review/m6/final_rc1.jpg`: looked at, every shot in place,
+  the capture only at 78b on. Loudness as it stands, with the placeholder sounds: **−14.0 LUFS integrated**, LRA
+  10.7 LU (`ebur128`); the master is made again when the human's sounds are in.
+- **The labelled copy for notes** (from the first run; 960×540, where an untagged file is shown right):
+  `review/m6/final_rc1_ids.mp4` (EditIds: shot ID, frame within the shot, edit time under the picture; 1,617 s;
+  141 MB) and `review/m6/final_rc1_ids_small.mp4` (CRF 31, 20.4 MB, sent).
+- **The thumbnail** (decisions 54): `.venv/bin/python -I scripts/m6_stage.py 40`, `scripts/thumbnail.sh` (new;
+  `config/thumbnail.json`: shot 40, its frame 13) → `renders/final/chapter-one_thumbnail.png` (1920×1080) and
+  `chapter-one_thumbnail.jpg` (1280×720, 261 kB). Looked at: the hand has five fingers, no word on the cover.
+- **The vertical cut, first draft** (`scripts/m6_short.sh rc1`, new; 328 s) →
+  **`renders/final/chapter-one_vertical_rc1.mp4`** (24.7 MB; 1080×1920, BT.709 tagged, 1,438 frames, 59.925 s;
+  −15.6 LUFS, LRA 4.5), `review/m6/short_rc1_small.mp4` (540×960, 2.1 MB, sent), `review/m6/short_rc1.jpg`.
+  Eight frames looked at (`scratch/n8/short_rc1.jpg`): the verse with its stamps, the voice in the glass, "No
+  spoilers!" on the slam, the tone arm lifting, the end card; no frame of 78a, 78b or 78c (the composition
+  refuses them). Its open points: decisions 53.
+- **Disk:** 204 GB free at the end (another project cleared space during the run). No Remotion bundle left in
+  `scratch/tmp` or `/tmp`.

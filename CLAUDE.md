@@ -169,13 +169,19 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
 - **The finals** (M6; decisions 53): `scripts/m6_renders.sh <job …|all>` holds the command each W and O shot was last
   rendered with (one job a shot; until M6 they lay in scratch scripts) and renders it at 1920×1080 into
   `renders/m6/<set>/` (`dest=m6`; samples 64; `tile=512`, without which a full-size frame's buffers take the heavy
-  shots past the cap); a stopped run is taken up with the same command. A change to a shot goes into that script.
+  shots past the cap; a job stopped at the cap runs once more with `persist=0`); a stopped run is taken up with the
+  same command. A change to a shot goes into that script. `scripts/m6_compare.py` holds every full-size frame against
+  the animatic's frame of the same number.
   `CHECK=1 scripts/m6_renders.sh …` renders one frame of each job at the animatic's size, and `scripts/m6_check.py`
   holds it against the approved frame in `renders/m4`: the same command gives the same pixels, so after a change to a
   set's script every shot it was not meant to change must still come out at 0.00. `scripts/m6_stage.py` stages the
   full-size frames (`m5_stage.py` puts the animatic's back); `scripts/m6_final.sh [tag]` renders the edit →
   `renders/final/` and a labelled half-size copy for notes → `review/m6/`; `scripts/srt.py` → `subtitles/`; the
-  vertical cut is `config/short.json` and `remotion/src/Short.tsx` (never 78a, 78b or 78c in it).
+  vertical cut is `config/short.json` and `remotion/src/Short.tsx` (never 78a, 78b or 78c in it), rendered by
+  `scripts/m6_short.sh [tag]`; the thumbnail is `config/thumbnail.json`, `scripts/thumbnail.sh` (the slam in 40: the
+  due-date card's blurbs name real books). A full-size render is written as BT.709 and tagged
+  (`--color-space=bt709`): left to itself Remotion writes BT.601 without a tag, which players take for BT.709 at
+  this size (production log 114).
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).
 - **Sibling projects** in `~/Projects` are reference only: read them for method, never modify them.

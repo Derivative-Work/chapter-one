@@ -1,0 +1,395 @@
+{
+ "_doc": "M6: what each W and O shot of the full-size edit shows (scripts/m6_stage.py). staged: frames in remotion/public/gen/shots/s<id>.mp4, the last frame held past the shot's own.",
+ "shots": {
+  "1": {
+   "source": "renders/m6/objects/s1_%04d.png",
+   "from_frame": 1,
+   "frames": 96,
+   "staged": 108
+  },
+  "2": {
+   "source": "renders/m6/objects/s2_%04d.png",
+   "from_frame": 1,
+   "frames": 96,
+   "staged": 108
+  },
+  "3": {
+   "source": "renders/m6/exterior/s34_%04d.png",
+   "from_frame": 1,
+   "frames": 397,
+   "staged": 409
+  },
+  "4": {
+   "source": "renders/m6/exterior/s34_%04d.png",
+   "from_frame": 398,
+   "frames": 191,
+   "staged": 203
+  },
+  "5": {
+   "source": "renders/m6/book/s5_%04d.png",
+   "from_frame": 1,
+   "frames": 114,
+   "staged": 126
+  },
+  "6": {
+   "source": "renders/m6/exterior/s6_%04d.png",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "7": {
+   "source": "renders/m6/stair/s7_%04d.png",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "8": {
+   "source": "renders/m6/library/s8_%04d.png",
+   "from_frame": 1,
+   "frames": 77,
+   "staged": 89
+  },
+  "9": {
+   "source": "renders/m6/library/s9_%04d.png",
+   "from_frame": 1,
+   "frames": 95,
+   "staged": 107
+  },
+  "10": {
+   "source": "renders/m6/library/s10_%04d.png",
+   "from_frame": 1,
+   "frames": 127,
+   "staged": 237
+  },
+  "12": {
+   "source": "renders/m6/library/s12_%04d.png",
+   "from_frame": 1,
+   "frames": 42,
+   "staged": 112
+  },
+  "14": {
+   "source": "renders/m6/library/s14_%04d.png",
+   "from_frame": 1,
+   "frames": 31,
+   "staged": 142
+  },
+  "16": {
+   "source": "renders/m6/library/s16_%04d.png",
+   "from_frame": 1,
+   "frames": 138,
+   "staged": 226
+  },
+  "18": {
+   "source": "renders/m6/library/s18_%04d.png",
+   "from_frame": 1,
+   "frames": 115,
+   "staged": 127
+  },
+  "19": {
+   "source": "renders/m6/book/s19_%04d.png",
+   "from_frame": 1,
+   "frames": 84,
+   "staged": 96
+  },
+  "20": {
+   "source": "renders/m6/book/s20_%04d.png",
+   "from_frame": 1,
+   "frames": 37,
+   "staged": 49
+  },
+  "21": {
+   "source": "renders/m6/exterior/s21_%04d.png",
+   "from_frame": 1,
+   "frames": 89,
+   "staged": 101
+  },
+  "22": {
+   "source": "renders/m6/stair/s22_%04d.png",
+   "from_frame": 1,
+   "frames": 95,
+   "staged": 107
+  },
+  "23": {
+   "source": "renders/m6/library/s23_%04d.png",
+   "from_frame": 1,
+   "frames": 61,
+   "staged": 73
+  },
+  "24": {
+   "source": "renders/m6/library/s24_%04d.png",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "25": {
+   "source": "renders/m6/library/s25_%04d.png",
+   "from_frame": 1,
+   "frames": 152,
+   "staged": 164
+  },
+  "26": {
+   "source": "renders/m6/library/s26_%04d.png",
+   "from_frame": 1,
+   "frames": 72,
+   "staged": 84
+  },
+  "27": {
+   "source": "renders/m6/library/s27_%04d.png",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "28": {
+   "source": "renders/m6/vault/s28_%04d.png",
+   "from_frame": 1,
+   "frames": 58,
+   "staged": 70
+  },
+  "29": {
+   "source": "renders/m6/library/s29_%04d.png",
+   "from_frame": 1,
+   "frames": 89,
+   "staged": 101
+  },
+  "30": {
+   "source": "renders/m6/library/s30_%04d.png",
+   "from_frame": 1,
+   "frames": 57,
+   "staged": 122
+  },
+  "32": {
+   "source": "renders/m6/library/s32_%04d.png",
+   "from_frame": 1,
+   "frames": 72,
+   "staged": 84
+  },
+  "33": {
+   "source": "renders/m6/exterior/s33_%04d.png",
+   "from_frame": 1,
+   "frames": 76,
+   "staged": 88
+  },
+  "34": {
+   "source": "renders/m6/library/s34_%04d.png",
+   "from_frame": 1,
+   "frames": 128,
+   "staged": 140
+  },
+  "35": {
+   "source": "renders/m6/book/s35_%04d.png",
+   "from_frame": 1,
+   "frames": 38,
+   "staged": 50
+  },
+  "36": {
+   "source": "renders/m6/library/s36_%04d.png",
+   "from_frame": 1,
+   "frames": 172,
+   "staged": 184
+  },
+  "37": {
+   "source": "renders/m6/vault/s37_%04d.png",
+   "from_frame": 1,
+   "frames": 162,
+   "staged": 174
+  },
+  "38": {
+   "source": "renders/m6/mirror/s38_%04d.png",
+   "from_frame": 1,
+   "frames": 143,
+   "staged": 155
+  },
+  "39": {
+   "source": "renders/m6/library/s39_%04d.png",
+   "from_frame": 1,
+   "frames": 184,
+   "staged": 196
+  },
+  "40": {
+   "source": "renders/m6/book/s40_%04d.png",
+   "from_frame": 1,
+   "frames": 39,
+   "staged": 51
+  },
+  "41": {
+   "source": "renders/m6/library/s41_%04d.png",
+   "from_frame": 1,
+   "frames": 59,
+   "staged": 71
+  },
+  "42": {
+   "source": "renders/m6/exterior/s42_%04d.png",
+   "from_frame": 1,
+   "frames": 50,
+   "staged": 62
+  },
+  "46": {
+   "source": "renders/m6/stair/s46_%04d.png",
+   "from_frame": 1,
+   "frames": 128,
+   "staged": 140
+  },
+  "47": {
+   "source": "renders/m6/towertop/s47_%04d.png",
+   "from_frame": 1,
+   "frames": 128,
+   "staged": 140
+  },
+  "48": {
+   "source": "renders/m6/towertop/s48_%04d.png",
+   "from_frame": 1,
+   "frames": 67,
+   "staged": 79
+  },
+  "49": {
+   "source": "renders/m6/towertop/s49_%04d.png",
+   "from_frame": 1,
+   "frames": 154,
+   "staged": 166
+  },
+  "50": {
+   "source": "renders/m6/exterior/s50_%04d.png",
+   "from_frame": 1,
+   "frames": 153,
+   "staged": 165
+  },
+  "51": {
+   "source": "renders/m6/towertop/s51_%04d.png",
+   "from_frame": 1,
+   "frames": 77,
+   "staged": 89
+  },
+  "52": {
+   "source": "renders/m6/towertop/s52_%04d.png",
+   "from_frame": 1,
+   "frames": 77,
+   "staged": 89
+  },
+  "53": {
+   "source": "renders/m6/exterior/s53_%04d.png",
+   "from_frame": 1,
+   "frames": 154,
+   "staged": 166
+  },
+  "54": {
+   "source": "renders/m6/towertop/s54_%04d.png",
+   "from_frame": 1,
+   "frames": 81,
+   "staged": 93
+  },
+  "62": {
+   "source": "renders/m6/library/s62_%04d.png",
+   "from_frame": 1,
+   "frames": 107,
+   "staged": 119
+  },
+  "64": {
+   "source": "renders/m6/book/s64_%04d.png",
+   "from_frame": 1,
+   "frames": 36,
+   "staged": 48
+  },
+  "65": {
+   "source": "renders/m6/objects/s65_%04d.png",
+   "from_frame": 1,
+   "frames": 63,
+   "staged": 75
+  },
+  "66": {
+   "source": "renders/m6/library/s66_%04d.png",
+   "from_frame": 1,
+   "frames": 33,
+   "staged": 45
+  },
+  "67": {
+   "source": "renders/m6/objects/s67_%04d.png",
+   "from_frame": 1,
+   "frames": 92,
+   "staged": 104
+  },
+  "68": {
+   "source": "renders/m6/library/s68_%04d.png",
+   "from_frame": 1,
+   "frames": 63,
+   "staged": 75
+  },
+  "69": {
+   "source": "renders/m6/exterior/s69_%04d.png",
+   "from_frame": 1,
+   "frames": 39,
+   "staged": 51
+  },
+  "70": {
+   "source": "renders/m6/library/s70_%04d.png",
+   "from_frame": 1,
+   "frames": 38,
+   "staged": 50
+  },
+  "71": {
+   "source": "renders/m6/vault/s71_%04d.png",
+   "from_frame": 1,
+   "frames": 58,
+   "staged": 70
+  },
+  "72": {
+   "source": "renders/m6/exterior/s72_%04d.png",
+   "from_frame": 1,
+   "frames": 89,
+   "staged": 101
+  },
+  "73": {
+   "source": "renders/m6/exterior/s73_%04d.png",
+   "from_frame": 1,
+   "frames": 115,
+   "staged": 127
+  },
+  "74": {
+   "source": "renders/m6/gatefold/s74_%04d.png",
+   "from_frame": 1,
+   "frames": 492,
+   "staged": 504
+  },
+  "75": {
+   "source": "renders/m6/objects/s75_%04d.png",
+   "from_frame": 1,
+   "frames": 39,
+   "staged": 51
+  },
+  "76": {
+   "source": "renders/m6/book/s76_%04d.png",
+   "from_frame": 1,
+   "frames": 65,
+   "staged": 77
+  },
+  "77": {
+   "source": "renders/m6/book/s77_%04d.png",
+   "from_frame": 1,
+   "frames": 103,
+   "staged": 115
+  },
+  "77a": {
+   "source": "renders/m6/book/s77a_%04d.png",
+   "from_frame": 1,
+   "frames": 356,
+   "staged": 368
+  },
+  "78": {
+   "source": "renders/m6/objects/s78_%04d.png",
+   "from_frame": 1,
+   "frames": 120,
+   "staged": 132
+  },
+  "78a": {
+   "source": "renders/m6/objects/s78a_%04d.png",
+   "from_frame": 1,
+   "frames": 96,
+   "staged": 108
+  },
+  "79": {
+   "source": "renders/m6/objects/s79_%04d.png",
+   "from_frame": 1,
+   "frames": 72,
+   "staged": 84
+  }
+ }
+}
