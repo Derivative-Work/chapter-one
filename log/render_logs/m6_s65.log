@@ -1,0 +1,77 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_objects.py:45: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/antiai-aiclub/Projects/chapter-one/blender/set_objects.py:118: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+Info: Saved as "objects_shot65.blend"
+built: 21 objects, 0 brushstroke layers
+00:02.198  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0001.png'
+00:02.486  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0002.png'
+00:02.770  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0003.png'
+00:03.055  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0004.png'
+00:03.341  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0005.png'
+00:03.629  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0006.png'
+00:03.912  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0007.png'
+00:04.198  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0008.png'
+00:04.535  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0009.png'
+00:04.823  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0010.png'
+00:05.134  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0011.png'
+00:05.421  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0012.png'
+00:05.724  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0013.png'
+00:06.014  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0014.png'
+00:06.311  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0015.png'
+00:06.598  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0016.png'
+00:06.894  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0017.png'
+00:07.186  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0018.png'
+00:07.480  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0019.png'
+00:07.770  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0020.png'
+00:08.066  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0021.png'
+00:08.354  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0022.png'
+00:08.643  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0023.png'
+00:08.935  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0024.png'
+00:09.227  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0025.png'
+00:09.516  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0026.png'
+00:09.804  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0027.png'
+00:10.096  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0028.png'
+00:10.388  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0029.png'
+00:10.680  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0030.png'
+00:10.969  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0031.png'
+00:11.257  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0032.png'
+00:11.547  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0033.png'
+00:11.836  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0034.png'
+00:12.125  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0035.png'
+00:12.411  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0036.png'
+00:12.701  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0037.png'
+00:12.990  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0038.png'
+00:13.285  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0039.png'
+00:13.575  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0040.png'
+00:13.862  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0041.png'
+00:14.149  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0042.png'
+00:14.436  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0043.png'
+00:14.726  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0044.png'
+00:15.015  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0045.png'
+00:15.308  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0046.png'
+00:15.599  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0047.png'
+00:15.887  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0048.png'
+00:16.177  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0049.png'
+00:16.469  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0050.png'
+00:16.756  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0051.png'
+00:17.043  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0052.png'
+00:17.330  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0053.png'
+00:17.618  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0054.png'
+00:17.910  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0055.png'
+00:18.200  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0056.png'
+00:18.489  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0057.png'
+00:18.782  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0058.png'
+00:19.070  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0059.png'
+00:19.359  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0060.png'
+00:19.647  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0061.png'
+00:19.936  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0062.png'
+00:20.224  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/objects/s65_0063.png'
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+capped.sh: peak RSS 1020 MB

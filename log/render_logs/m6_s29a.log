@@ -1,0 +1,46 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_library.py:157: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_library_room_plate: background paint on the object 0.00 % of it, object paint on the background 18.98 %; the object covers 5.4 % of the picture
+room_seen faces 31860 area 97.7 flow 2198
+Warning: Tool cannot be set with an empty space
+shelves_seen faces 46815 area 24.8 flow 124
+Warning: Tool cannot be set with an empty space
+front_seen faces 2244 area 4.4 flow 176
+00:37.553  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "library_repaint.blend"
+built: 60 objects, 3 brushstroke layers
+strokes frozen into meshes
+00:50.943  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0001.png'
+00:55.928  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0002.png'
+01:00.914  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0003.png'
+01:05.873  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0004.png'
+01:10.849  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0005.png'
+01:15.817  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0006.png'
+01:20.792  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0007.png'
+01:25.752  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0008.png'
+01:30.704  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0009.png'
+01:35.656  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0010.png'
+01:40.617  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0011.png'
+01:45.588  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0012.png'
+01:50.548  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0013.png'
+01:55.519  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0014.png'
+02:00.503  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0015.png'
+02:05.499  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0016.png'
+02:10.474  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0017.png'
+02:15.447  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0018.png'
+02:20.390  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0019.png'
+02:25.357  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0020.png'
+02:30.338  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0021.png'
+02:35.331  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0022.png'
+02:40.310  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0023.png'
+02:45.274  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0024.png'
+02:50.232  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/library/s29a_0025.png'
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+capped.sh: peak RSS 18378 MB

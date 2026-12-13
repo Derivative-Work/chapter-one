@@ -3279,3 +3279,31 @@ full resolution render in the meantime". How it was read and what was chosen: de
   the animatic's staged shots in `scratch/n8/short.jpg`.
 - **The machine:** Sugar Push's Blender ran beside the first checks (four processes) and has been idle since
   about 19:30; its session waits for this project's renders to end.
+
+## 113. 2026-12-12 to 13 — M6: all 65 W and O shots rendered at 1920×1080 (GPU: Blender, 7 h 46 min; 7,753 frames, 26 GB)
+
+- **The run:** `scripts/m6_renders.sh s35 s19 all > log/render_logs/m6_renders.out` (19:55 to 03:41; 64 samples,
+  tiles of 512; every Blender job under `scripts/capped.sh`, 22 GB or less; nothing else of this project beside
+  it) → `renders/m6/<set>/s<shot>_NNNN.png` (book, exterior, gatefold, library, mirror, objects, stair, towertop,
+  vault), a six-frame sheet a shot in `review/m6/<set>_s<shot>.jpg`, a log a job `log/render_logs/m6_<job>.log`.
+  **All 70 jobs ended with exit 0.** The joins: `exterior/s34_0001` to `0588` (shots 3 and 4, from the three
+  phases), `library/s29_0001` to `0089`, `gatefold/s74_0001` to `0492` (330 frames of the world, a join of 16, 178
+  of the sleeve).
+- **Memory** (`log/render_logs/m6_mem.log`, every 2 s): lowest available RAM 13,189 MB, peak VRAM 10,955 MB.
+  Three jobs were stopped at the cap as their first frame began and ran through on the second try, with the scene
+  let go between frames (`persist=0`): 19 (23,228 MB; then a peak of 22,041), 24 (23,031; then 17,690) and 68
+  (23,417; then 18,061); their first logs are `m6_<job>_capped.log`. The other heavy ones stayed under: 30 22,474
+  MB (54 MB under the cap), 77a 21,676, 77 21,588, 64 21,383, 35 21,219, 76 20,891, ova 20,494, 27 20,390, 49
+  20,249.
+- **Every frame held against the animatic's** (`.venv/bin/python -I scripts/m6_compare.py`, new; results in
+  `log/render_logs/m6_compare.json`, the frames furthest from their shot's median in `review/m6/compare.jpg`):
+  each full-size frame is brought down to 960×540 and its mean difference from the approved frame of the same
+  number taken. All 7,753 frames have an approved frame and none is black. The shots' means run from 0.88 (75)
+  to 2.90 (78a); within a shot no frame stands more than 1.82 over the median. The three furthest, looked at:
+  78a frame 18 (4.30: the grooves' fine lines fall differently on the two grids, the picture is the same), 77a
+  frame 10 and 77 frame 103 (3.25, 2.48: the hand, let down under the page's corner in production log 112, lies
+  some 3 pixels of the animatic's size lower; `scratch/n8/hand77.jpg`), 69 frame 2 (2.38: nothing to see). So
+  the full-size frames are the approved pictures, finer, with the one change of 112 (the hand in 35, 64, 76, 77
+  and 77a: "let down by up to" 1.0 to 3.1 mm in their logs).
+- `scripts/m5_stills.mjs` takes `PROPS='<json>'` (the composition's properties: `{"captions":false}`).
+- **Disk:** 17 GB free after the run (43 before).

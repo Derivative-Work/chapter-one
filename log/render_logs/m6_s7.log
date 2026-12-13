@@ -1,0 +1,96 @@
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:113: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  S.world.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+paint fit repaint_stair_room_plate: background paint on the object 2.49 % of it, object paint on the background 0.35 %; the object covers 22.8 % of the picture
+room_seen faces 8528 area 37.5 flow 1322
+/home/antiai-aiclub/Projects/chapter-one/blender/set_stair.py:277: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm.use_nodes = True
+00:22.008  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Warning: Tool cannot be set with an empty space
+Info: Saved as "stair_paint.blend"
+built: 10 objects, 2 brushstroke layers
+00:30.794  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0001.png'
+00:34.486  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0002.png'
+00:38.163  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0003.png'
+00:41.833  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0004.png'
+00:45.514  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0005.png'
+00:49.191  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0006.png'
+00:52.860  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0007.png'
+00:56.548  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0008.png'
+01:00.232  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0009.png'
+01:03.908  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0010.png'
+01:07.601  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0011.png'
+01:11.291  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0012.png'
+01:14.978  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0013.png'
+01:18.672  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0014.png'
+01:22.365  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0015.png'
+01:26.048  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0016.png'
+01:29.729  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0017.png'
+01:33.425  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0018.png'
+01:37.115  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0019.png'
+01:40.792  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0020.png'
+01:44.496  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0021.png'
+01:48.177  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0022.png'
+01:51.876  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0023.png'
+01:55.569  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0024.png'
+01:59.269  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0025.png'
+02:02.962  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0026.png'
+02:06.657  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0027.png'
+02:10.363  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0028.png'
+02:14.067  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0029.png'
+02:17.765  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0030.png'
+02:21.472  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0031.png'
+02:25.164  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0032.png'
+02:28.865  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0033.png'
+02:32.575  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0034.png'
+02:36.270  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0035.png'
+02:39.974  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0036.png'
+02:43.673  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0037.png'
+02:47.386  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0038.png'
+02:51.079  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0039.png'
+02:54.798  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0040.png'
+02:58.501  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0041.png'
+03:02.207  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0042.png'
+03:05.913  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0043.png'
+03:09.633  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0044.png'
+03:13.339  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0045.png'
+03:17.049  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0046.png'
+03:20.760  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0047.png'
+03:24.451  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0048.png'
+03:28.144  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0049.png'
+03:31.856  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0050.png'
+03:35.552  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0051.png'
+03:39.252  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0052.png'
+03:42.954  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0053.png'
+03:46.656  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0054.png'
+03:50.364  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0055.png'
+03:54.072  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0056.png'
+03:57.787  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0057.png'
+04:01.482  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0058.png'
+04:05.185  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0059.png'
+04:08.891  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0060.png'
+04:12.595  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0061.png'
+04:16.294  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0062.png'
+04:20.006  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0063.png'
+04:23.715  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0064.png'
+04:27.415  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0065.png'
+04:31.131  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0066.png'
+04:34.846  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0067.png'
+04:38.561  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0068.png'
+04:42.260  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0069.png'
+04:45.964  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0070.png'
+04:49.667  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0071.png'
+04:53.385  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0072.png'
+04:57.100  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0073.png'
+05:00.820  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0074.png'
+05:04.527  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0075.png'
+05:08.232  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0076.png'
+05:11.944  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/stair/s7_0077.png'
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+capped.sh: peak RSS 16804 MB

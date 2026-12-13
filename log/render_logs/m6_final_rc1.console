@@ -1,0 +1,9 @@
+== 2026-12-13T05:29:35-05:00 renders/final/chapter-one_1080p_rc1.mp4 rendered in 6334 s at concurrency 6
+== 2026-12-13T05:56:32-05:00 review/m6/final_rc1_ids.mp4 rendered in 1617 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 533476213 Dec 13 05:29 renders/final/chapter-one_1080p_rc1.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub   1237906 Dec 13 05:56 review/m6/final_rc1.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 140954666 Dec 13 05:56 review/m6/final_rc1_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  20350751 Dec 13 05:56 review/m6/final_rc1_ids_small.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_space=unknown r_frame_rate=24/1 bit_rate=10537795 codec_name=aac sample_rate=48000 r_frame_rate=0/0 bit_rate=317375 duration=392.960000 
+    I:         -14.0 LUFS     LRA:        10.7 LU 
+exit 0

@@ -1,0 +1,62 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+PAGE right: across 1.0 to 33.5 cm from the gutter, foot -14.7 to -11.8, head 24.6 to 26.8 cm; its height 39 mm at the gutter, 59 mm on the hump (100% of the way out), 59 mm at the fore-edge (the stack's top 50 mm; 52 px of the picture to the stack's 40 mm)
+PAGE left: across 0.5 to 32.2 cm from the gutter, foot -14.6 to -12.0, head 23.4 to 25.5 cm; its height 50 mm at the gutter, 66 mm on the hump (29% of the way out), 58 mm at the fore-edge (the stack's top 50 mm; 52 px of the picture to the stack's 40 mm)
+paint fit repaint_book_stand_plate: background paint on the object 0.00 % of it, object paint on the background 0.13 %; the object covers 22.3 % of the picture
+floor_seen faces 26 area 26.0 flow 1602
+Warning: Tool cannot be set with an empty space
+stand_seen faces 380 area 3.6 flow 515
+Warning: Tool cannot be set with an empty space
+book_seen faces 1980 area 0.4 flow 202
+/home/antiai-aiclub/Projects/chapter-one/blender/set_book.py:325: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:47.464  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Warning: Tool cannot be set with an empty space
+Info: Saved as "book_paint.blend"
+built: 22 objects, 3 brushstroke layers
+strokes frozen into meshes
+00:58.750  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0001.png'
+01:02.299  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0002.png'
+01:05.844  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0003.png'
+01:09.350  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0004.png'
+01:12.786  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0005.png'
+01:16.147  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0006.png'
+01:19.502  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0007.png'
+01:23.050  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0008.png'
+01:26.780  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0009.png'
+01:30.559  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0010.png'
+01:34.396  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0011.png'
+01:38.202  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0012.png'
+01:42.010  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0013.png'
+01:45.810  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0014.png'
+01:49.596  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0015.png'
+01:53.426  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0016.png'
+01:57.215  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0017.png'
+02:01.018  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0018.png'
+02:04.800  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0019.png'
+02:08.599  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0020.png'
+02:12.401  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0021.png'
+02:16.200  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0022.png'
+02:20.006  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0023.png'
+02:23.807  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0024.png'
+02:27.609  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0025.png'
+02:31.412  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0026.png'
+02:35.224  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0027.png'
+02:39.044  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0028.png'
+02:42.844  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0029.png'
+02:46.665  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0030.png'
+02:50.470  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0031.png'
+02:54.279  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0032.png'
+02:58.086  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0033.png'
+03:01.889  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0034.png'
+03:05.704  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0035.png'
+03:09.501  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0036.png'
+03:13.293  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0037.png'
+03:17.080  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0038.png'
+03:20.894  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6/book/s40_0039.png'
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+capped.sh: peak RSS 17264 MB

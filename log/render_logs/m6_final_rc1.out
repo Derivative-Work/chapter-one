@@ -1,0 +1,135 @@
+== 2026-12-13T03:42:54-05:00 start (rc1)
+Mem:            38Gi       2.8Gi        14Gi       135Mi        20Gi        35Gi
+/dev/vda2      1007G  947G   17G  99% /
+ 03:42:54 up 3 days, 17:44,  1 user,  load average: 2.18, 6.01, 7.75
+s1.mp4  96 frames of renders/m6/objects/s1_%04d.png, held to 108
+s2.mp4  96 frames of renders/m6/objects/s2_%04d.png, held to 108
+s3.mp4  397 frames of renders/m6/exterior/s34_%04d.png, held to 409
+s4.mp4  191 frames of renders/m6/exterior/s34_%04d.png from frame 398, held to 203
+s5.mp4  114 frames of renders/m6/book/s5_%04d.png, held to 126
+s6.mp4  76 frames of renders/m6/exterior/s6_%04d.png, held to 88
+s7.mp4  76 frames of renders/m6/stair/s7_%04d.png, held to 88
+s8.mp4  77 frames of renders/m6/library/s8_%04d.png, held to 89
+s9.mp4  95 frames of renders/m6/library/s9_%04d.png, held to 107
+s10.mp4  127 frames of renders/m6/library/s10_%04d.png, held to 237
+s12.mp4  42 frames of renders/m6/library/s12_%04d.png, held to 112
+s14.mp4  31 frames of renders/m6/library/s14_%04d.png, held to 142
+s16.mp4  138 frames of renders/m6/library/s16_%04d.png, held to 226
+s18.mp4  115 frames of renders/m6/library/s18_%04d.png, held to 127
+s19.mp4  84 frames of renders/m6/book/s19_%04d.png, held to 96
+s20.mp4  37 frames of renders/m6/book/s20_%04d.png, held to 49
+s21.mp4  89 frames of renders/m6/exterior/s21_%04d.png, held to 101
+s22.mp4  95 frames of renders/m6/stair/s22_%04d.png, held to 107
+s23.mp4  61 frames of renders/m6/library/s23_%04d.png, held to 73
+s24.mp4  76 frames of renders/m6/library/s24_%04d.png, held to 88
+s25.mp4  152 frames of renders/m6/library/s25_%04d.png, held to 164
+s26.mp4  72 frames of renders/m6/library/s26_%04d.png, held to 84
+s27.mp4  76 frames of renders/m6/library/s27_%04d.png, held to 88
+s28.mp4  58 frames of renders/m6/vault/s28_%04d.png, held to 70
+s29.mp4  89 frames of renders/m6/library/s29_%04d.png, held to 101
+s30.mp4  57 frames of renders/m6/library/s30_%04d.png, held to 122
+s32.mp4  72 frames of renders/m6/library/s32_%04d.png, held to 84
+s33.mp4  76 frames of renders/m6/exterior/s33_%04d.png, held to 88
+s34.mp4  128 frames of renders/m6/library/s34_%04d.png, held to 140
+s36.mp4  172 frames of renders/m6/library/s36_%04d.png, held to 184
+s37.mp4  162 frames of renders/m6/vault/s37_%04d.png, held to 174
+s38.mp4  143 frames of renders/m6/mirror/s38_%04d.png, held to 155
+s39.mp4  184 frames of renders/m6/library/s39_%04d.png, held to 196
+s41.mp4  59 frames of renders/m6/library/s41_%04d.png, held to 71
+s42.mp4  50 frames of renders/m6/exterior/s42_%04d.png, held to 62
+s46.mp4  128 frames of renders/m6/stair/s46_%04d.png, held to 140
+s47.mp4  128 frames of renders/m6/towertop/s47_%04d.png, held to 140
+s48.mp4  67 frames of renders/m6/towertop/s48_%04d.png, held to 79
+s49.mp4  154 frames of renders/m6/towertop/s49_%04d.png, held to 166
+s50.mp4  153 frames of renders/m6/exterior/s50_%04d.png, held to 165
+s51.mp4  77 frames of renders/m6/towertop/s51_%04d.png, held to 89
+s52.mp4  77 frames of renders/m6/towertop/s52_%04d.png, held to 89
+s53.mp4  154 frames of renders/m6/exterior/s53_%04d.png, held to 166
+s54.mp4  81 frames of renders/m6/towertop/s54_%04d.png, held to 93
+s62.mp4  107 frames of renders/m6/library/s62_%04d.png, held to 119
+s64.mp4  36 frames of renders/m6/book/s64_%04d.png, held to 48
+s65.mp4  63 frames of renders/m6/objects/s65_%04d.png, held to 75
+s66.mp4  33 frames of renders/m6/library/s66_%04d.png, held to 45
+s67.mp4  92 frames of renders/m6/objects/s67_%04d.png, held to 104
+s68.mp4  63 frames of renders/m6/library/s68_%04d.png, held to 75
+s69.mp4  39 frames of renders/m6/exterior/s69_%04d.png, held to 51
+s70.mp4  38 frames of renders/m6/library/s70_%04d.png, held to 50
+s71.mp4  58 frames of renders/m6/vault/s71_%04d.png, held to 70
+s72.mp4  89 frames of renders/m6/exterior/s72_%04d.png, held to 101
+s73.mp4  115 frames of renders/m6/exterior/s73_%04d.png, held to 127
+s74.mp4  492 frames of renders/m6/gatefold/s74_%04d.png, held to 504
+s75.mp4  39 frames of renders/m6/objects/s75_%04d.png, held to 51
+s76.mp4  65 frames of renders/m6/book/s76_%04d.png, held to 77
+s77.mp4  103 frames of renders/m6/book/s77_%04d.png, held to 115
+s77a.mp4  356 frames of renders/m6/book/s77a_%04d.png, held to 368
+s78.mp4  120 frames of renders/m6/objects/s78_%04d.png, held to 132
+s78a.mp4  96 frames of renders/m6/objects/s78a_%04d.png, held to 108
+s79.mp4  72 frames of renders/m6/objects/s79_%04d.png, held to 84
+plates/s42_last.png  frame 50 of renders/m6/exterior/s42_%04d.png
+65 shots staged at 1920x1080 in remotion/public/gen/shots
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-13T05:29:35-05:00 renders/final/chapter-one_1080p_rc1.mp4 rendered in 6334 s at concurrency 6
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-13T05:56:32-05:00 review/m6/final_rc1_ids.mp4 rendered in 1617 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 533476213 Dec 13 05:29 renders/final/chapter-one_1080p_rc1.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub   1237906 Dec 13 05:56 review/m6/final_rc1.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 140954666 Dec 13 05:56 review/m6/final_rc1_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  20350751 Dec 13 05:56 review/m6/final_rc1_ids_small.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_space=unknown r_frame_rate=24/1 bit_rate=10537795 codec_name=aac sample_rate=48000 r_frame_rate=0/0 bit_rate=317375 duration=392.960000     I:         -14.0 LUFS     LRA:        10.7 LU == 2026-12-13T05:58:18-05:00 start (rc1)
+Mem:            38Gi       2.8Gi        26Gi       138Mi       9.2Gi        35Gi
+/dev/vda2      1007G  950G   14G  99% /
+ 05:58:18 up 3 days, 19:59,  1 user,  load average: 5.36, 11.75, 14.00
+plates/s42_last.png  frame 50 of renders/m6/exterior/s42_%04d.png
+65 shots staged at 1920x1080 in remotion/public/gen/shots
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+

@@ -41,13 +41,14 @@ const browserExecutable = path.join(os.homedir(), '.cache/puppeteer/chrome-headl
 const out = path.join(ROOT, process.argv[2] === 'frames' ? 'scratch/m5' : 'review/m5/stills');
 fs.mkdirSync(out, {recursive: true});
 const serveUrl = await bundle({entryPoint: path.join(ROOT, 'remotion/src/index.ts'), publicDir: path.join(ROOT, 'remotion/public')});
+const inputProps = JSON.parse(process.env.PROPS ?? '{}');  // PROPS='{"captions":false}': the edit without the sung line's pad (the thumbnail)
 const comps = {};
 const t0 = Date.now();
 let n = 0;
 for (const j of jobs) {
   if (filter && !j.name.includes(filter)) continue;
-  comps[j.comp] ??= await selectComposition({serveUrl, id: j.comp, browserExecutable, chromiumOptions: {gl: 'swangle'}});
-  await renderStill({composition: comps[j.comp], serveUrl, frame: j.frame, output: path.join(out, `${j.name}.png`), browserExecutable,
+  comps[j.comp] ??= await selectComposition({serveUrl, id: j.comp, browserExecutable, chromiumOptions: {gl: 'swangle'}, inputProps});
+  await renderStill({composition: comps[j.comp], serveUrl, inputProps, frame: j.frame, output: path.join(out, `${j.name}.png`), browserExecutable,
     chromiumOptions: {gl: 'swangle'}, overwrite: true, scale: Number(process.env.SCALE ?? 0.5)});
   n++;
   console.log(`${j.name}.png  ${j.comp} frame ${j.frame}`);

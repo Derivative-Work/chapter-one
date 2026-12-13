@@ -1,2 +1,76 @@
 s35 exit 0 capped.sh: peak RSS 21219 MB 19:59:12
 s19: stopped at the cap (0 frames in); again with persist=0
+s19 exit 0 capped.sh: peak RSS 22041 MB 20:10:28
+s1 exit 0 capped.sh: peak RSS 1105 MB 20:11:03
+s2 exit 0 capped.sh: peak RSS 1104 MB 20:11:38
+ova exit 0 capped.sh: peak RSS 20494 MB 20:25:23
+ovb exit 0 capped.sh: peak RSS 16580 MB 20:42:57
+ovc exit 0 capped.sh: peak RSS 18376 MB 20:58:39
+ovjoin exit 0 joined 1 to 588 as renders/m6/exterior/s34_NNNN.png
+s5 exit 0 capped.sh: peak RSS 19375 MB 21:12:47
+s6 exit 0 capped.sh: peak RSS 8973 MB 21:17:38
+s7 exit 0 capped.sh: peak RSS 16804 MB 21:22:52
+s8 exit 0 capped.sh: peak RSS 17526 MB 21:28:57
+s9 exit 0 capped.sh: peak RSS 16188 MB 21:35:13
+s10 exit 0 capped.sh: peak RSS 18307 MB 21:46:32
+s12 exit 0 capped.sh: peak RSS 18312 MB 21:50:37
+s14 exit 0 capped.sh: peak RSS 18490 MB 21:53:52
+s16 exit 0 capped.sh: peak RSS 18416 MB 22:06:00
+s18 exit 0 capped.sh: peak RSS 18388 MB 22:13:28
+s19: all of frames 1 to 84 are there, skipped
+s20 exit 0 capped.sh: peak RSS 19557 MB 22:17:00
+s21 exit 0 capped.sh: peak RSS 13758 MB 22:23:17
+s22 exit 0 capped.sh: peak RSS 18077 MB 22:31:54
+s23 exit 0 capped.sh: peak RSS 17852 MB 22:36:06
+s24: stopped at the cap (0 frames in); again with persist=0
+s24 exit 0 capped.sh: peak RSS 17690 MB 22:50:12
+s25 exit 0 capped.sh: peak RSS 18568 MB 23:03:12
+s26 exit 0 capped.sh: peak RSS 18603 MB 23:09:21
+s27 exit 0 capped.sh: peak RSS 20390 MB 23:16:12
+s28 exit 0 capped.sh: peak RSS 13382 MB 23:20:06
+s29a exit 0 capped.sh: peak RSS 18378 MB 23:22:58
+s29b exit 0 capped.sh: peak RSS 19529 MB 23:29:10
+s29join exit 0 joined 1 to 89 as renders/m6/library/s29_NNNN.png
+s30 exit 0 capped.sh: peak RSS 22474 MB 23:35:14
+s32 exit 0 capped.sh: peak RSS 18077 MB 23:40:02
+s33 exit 0 capped.sh: peak RSS 8863 MB 23:44:53
+s34 exit 0 capped.sh: peak RSS 17554 MB 23:52:58
+s35: all of frames 1 to 38 are there, skipped
+s36 exit 0 capped.sh: peak RSS 16977 MB 00:07:09
+s37 exit 0 capped.sh: peak RSS 13995 MB 00:17:19
+s38 exit 0 capped.sh: peak RSS 9494 MB 00:23:56
+s39 exit 0 capped.sh: peak RSS 17548 MB 00:39:16
+s40 exit 0 capped.sh: peak RSS 17264 MB 00:42:38
+s41 exit 0 capped.sh: peak RSS 18265 MB 00:47:56
+s42 exit 0 capped.sh: peak RSS 8751 MB 00:51:16
+s46 exit 0 capped.sh: peak RSS 8614 MB 00:59:01
+s47 exit 0 capped.sh: peak RSS 18742 MB 01:06:45
+s48 exit 0 capped.sh: peak RSS 18984 MB 01:12:37
+s49 exit 0 capped.sh: peak RSS 20249 MB 01:20:39
+s50 exit 0 capped.sh: peak RSS 19517 MB 01:33:17
+s51 exit 0 capped.sh: peak RSS 18692 MB 01:38:34
+s52 exit 0 capped.sh: peak RSS 19280 MB 01:44:57
+s53 exit 0 capped.sh: peak RSS 8835 MB 01:54:17
+s54 exit 0 capped.sh: peak RSS 18704 MB 01:59:01
+s62 exit 0 capped.sh: peak RSS 17698 MB 02:08:17
+s64 exit 0 capped.sh: peak RSS 21383 MB 02:11:59
+s65 exit 0 capped.sh: peak RSS 1020 MB 02:12:20
+s66 exit 0 capped.sh: peak RSS 17877 MB 02:18:26
+s67 exit 0 capped.sh: peak RSS 1026 MB 02:18:55
+s68: stopped at the cap (0 frames in); again with persist=0
+s68 exit 0 capped.sh: peak RSS 18061 MB 02:30:43
+s69 exit 0 capped.sh: peak RSS 9265 MB 02:33:34
+s70 exit 0 capped.sh: peak RSS 17629 MB 02:37:10
+s71 exit 0 capped.sh: peak RSS 13470 MB 02:41:01
+s72 exit 0 capped.sh: peak RSS 9268 MB 02:46:57
+s73 exit 0 capped.sh: peak RSS 18908 MB 02:55:47
+s74obj exit 0 capped.sh: peak RSS 991 MB 02:56:41
+s74 exit 0 shot 74: 492 frames -> renders/m6/gatefold/s74_0001...; world part 330 frames, join 16, objects render 178 frames
+s75 exit 0 capped.sh: peak RSS 990 MB 03:01:28
+s76 exit 0 capped.sh: peak RSS 20891 MB 03:07:04
+s77 exit 0 capped.sh: peak RSS 21588 MB 03:15:07
+s77a exit 0 capped.sh: peak RSS 21676 MB 03:39:58
+s78 exit 0 capped.sh: peak RSS 3996 MB 03:40:38
+s78a exit 0 capped.sh: peak RSS 4644 MB 03:41:11
+s79 exit 0 capped.sh: peak RSS 4368 MB 03:41:36
+renders done 03:41:37
