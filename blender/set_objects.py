@@ -685,7 +685,7 @@ if SHOT in ("65", "67", "74", "75"):
         sheets = {n_: sheet(n_, G / f"{n_}.png", L[n_]["x0"], L[n_]["x1"], L[n_]["top"], L[n_]["bottom"], y_, parent=lid) for n_, y_ in order}
         figs = []
         cast = [("founder", "fig_founder_arms_bare", 0.085, 0.0, 0.03, lid)] + [(f"engineer_{k}", "fig_engineer_shout_bare", 0.07, x_k, 0.02, lid) for k, x_k in enumerate((-0.09, -0.048, 0.048, 0.09))]
-        cast += [("author", KV.get("author", "fig_author"), 0.06, -0.125, -0.05, None)]
+        cast += [("author", KV.get("author", "fig_author_bare"), 0.06, -0.125, -0.05, None)]
         for nm, pic, tall, x_, y_, par in cast:
             img = bpy.data.images.load(str(CUT / f"{pic}.png"), check_existing=True)
             ob = sheet(nm, CUT / f"{pic}.png", 0, 1, 0, 1, y_, parent=par, size=tall, raise_=0.0)

@@ -6,8 +6,8 @@
   "duration": 329.96
  },
  "fps": 24,
- "duration": 392.9583,
- "frames": 9431,
+ "duration": 410.9583,
+ "frames": 9863,
  "segments": [
   {
    "id": "preroll",
@@ -34,9 +34,9 @@
    "type": "silence",
    "edit_start": 337.96,
    "why": "the run-out groove and the closing bookend: added sounds only",
-   "dur": 54.9983,
+   "dur": 72.9983,
    "to_end_of_shot": "85",
-   "edit_end": 392.9583
+   "edit_end": 410.9583
   }
  ],
  "dropped": [],
@@ -118,8 +118,8 @@
    "start": 361.9583,
    "start_frame": 8687,
    "first_shot": "81",
-   "end": 392.9583,
-   "end_frame": 9431,
+   "end": 410.9583,
+   "end_frame": 9863,
    "last_shot": "85"
   }
  ],
@@ -1905,17 +1905,17 @@
    "section": "Closing bookend",
    "type": "K",
    "start_frame": 8783,
-   "end_frame": 9071,
-   "frames": 288,
+   "end_frame": 9119,
+   "frames": 336,
    "start": 365.9583,
-   "end": 377.9583,
-   "dur": 12.0,
+   "end": 379.9583,
+   "dur": 14.0,
    "song_start": null,
    "song_end": null,
    "brief_time": "7:19–7:31",
    "cut_on": "Dissolve",
    "cut": {
-    "dur_s": 12.0
+    "dur_s": 14.0
    },
    "shot": "Liner notes, card 1: each image with its real case and tier.",
    "insert": false
@@ -1924,31 +1924,51 @@
    "id": "83",
    "section": "Closing bookend",
    "type": "K",
-   "start_frame": 9071,
-   "end_frame": 9311,
-   "frames": 240,
-   "start": 377.9583,
-   "end": 387.9583,
-   "dur": 10.0,
+   "start_frame": 9119,
+   "end_frame": 9407,
+   "frames": 288,
+   "start": 379.9583,
+   "end": 391.9583,
+   "dur": 12.0,
    "song_start": null,
    "song_end": null,
    "brief_time": "7:31–7:41",
    "cut_on": "Hard cut",
    "cut": {
-    "dur_s": 10.0
+    "dur_s": 12.0
    },
-   "shot": "Liner notes, card 2: the meme credit, the other side, the disclosure, the music credit (Suno), the Suno CEO's quote with his walk-back, and the review line.",
+   "shot": "Liner notes, card 2: the record itself (Suno) and the lyric itself (Claude and Anthropic) with their tiers, and the Suno CEO's quote with his walk-back.",
    "insert": false
+  },
+  {
+   "id": "83a",
+   "section": "Closing bookend",
+   "type": "K",
+   "start_frame": 9407,
+   "end_frame": 9743,
+   "frames": 336,
+   "start": 391.9583,
+   "end": 405.9583,
+   "dur": 14.0,
+   "song_start": null,
+   "song_end": null,
+   "brief_time": "",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 14.0
+   },
+   "shot": "Liner notes, card 3: the meme credit, the other side, the disclosure and the review line. Not in the brief's shot list: card 2 split in two after M7 (human interventions 62, 63).",
+   "insert": true
   },
   {
    "id": "85",
    "section": "Closing bookend",
    "type": "K",
-   "start_frame": 9311,
-   "end_frame": 9431,
+   "start_frame": 9743,
+   "end_frame": 9863,
    "frames": 120,
-   "start": 387.9583,
-   "end": 392.9583,
+   "start": 405.9583,
+   "end": 410.9583,
    "dur": 5.0,
    "song_start": null,
    "song_end": null,
@@ -2122,7 +2142,7 @@
    "id": "room_tone_close",
    "source": "room_tone",
    "edit_start": 357.9583,
-   "dur": 35.0,
+   "dur": 53.0,
    "frame": 8591,
    "in_shot": "80",
    "gain_db": 0,

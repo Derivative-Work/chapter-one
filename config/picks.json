@@ -1,5 +1,5 @@
 {
- "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/. The walk poses (<fig>_walk<n>, replaced by <fig>_stride<k> and <fig>_climb<k>: production log 60) are the agent's picks, open to the human. The props of stage props2 (prop_bell, prop_banner, prop_scaffold, prop_crane, prop_conveyor, prop_box) and the bin's painted sleeves are the agent's picks too, open to the human (decisions 38). The margins' drawings (margin_*) and shot 77a's pencil drawing (page_two_drawing) are the agent's picks, open to the human (production log 95).",
+ "_doc": "The takes the human picked (human interventions). stills: item -> file stem in assets/gen/stills/<item>/. The walk poses (<fig>_walk<n>, replaced by <fig>_stride<k> and <fig>_climb<k>: production log 60) are the agent's picks, open to the human. The props of stage props2 (prop_bell, prop_banner, prop_scaffold, prop_crane, prop_conveyor, prop_box) and the bin's painted sleeves are the agent's picks too, open to the human (decisions 38). The margins' drawings (margin_*) and shot 77a's pencil drawing (page_two_drawing) are the agent's picks, open to the human (production log 95). The in-between views of the Author's turn in shot 8 (fig_author_back34, fig_author_front34, and fig_author_front_b, which is a second take of fig_author_front34: production log 124) are the agent's picks, open to the human.",
  "stills": {
   "concept_cover": "concept_cover_v3_s1110",
   "set_valley": "set_valley_s1109",
@@ -160,6 +160,9 @@
   "margin_60_probe_peer": "margin_60_probe_peer_s1108",
   "surf_coil_scales": "surf_coil_scales_s1108",
   "surf_pour_gold": "surf_pour_gold_s1108",
-  "surf_book_back": "surf_book_back_s1108"
+  "surf_book_back": "surf_book_back_s1108",
+  "fig_author_back34": "fig_author_back34_s1108",
+  "fig_author_front34": "fig_author_front34_s1108",
+  "fig_author_front_b": "fig_author_front34_s1111"
  }
 }

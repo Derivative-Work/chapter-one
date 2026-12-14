@@ -241,9 +241,9 @@ OLD = ROOT / "archive/m6/sfx_v1"  # the placeholders of scripts/sfx_synth.py tha
 
 
 def old_file(name):
-    """The sound a set of takes is heard against: the slam is still the edit's own, the others were archived."""
-    return ROOT / "audio/sfx/book_slam.wav" if name == "book_slam" else OLD / f"{name}.wav"
-PICKED = {"sleeve_flick": ("b", 5), "stamp_thump": ("b", 6), "page_turn": ("c", 1)}  # take, how many (human interventions 59)
+    """The sound a set of takes is heard against: the placeholder each took the place of."""
+    return OLD / f"{name}.wav"
+PICKED = {"sleeve_flick": ("b", 5), "stamp_thump": ("b", 6), "page_turn": ("c", 1), "book_slam": ("c", 1)}  # take, how many (human interventions 59; the slam: 65)
 
 
 def final():

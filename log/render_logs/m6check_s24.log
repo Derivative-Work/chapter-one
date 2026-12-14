@@ -10,14 +10,14 @@ Warning: Tool cannot be set with an empty space
 shelves_seen faces 46141 area 24.4 flow 124
 Warning: Tool cannot be set with an empty space
 front_seen faces 2130 area 4.0 flow 177
-00:40.275  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:37.947  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
 the shout's words fall on frames [1, 25]
 Info: Saved as "library_repaint.blend"
 built: 31 objects, 3 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:47.886  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/library/k24_f0038.png'
+00:45.150  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/library/k24_f0038.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/library/k24_f0038.png
 
 Blender quit
-capped.sh: peak RSS 16051 MB
+capped.sh: peak RSS 17097 MB

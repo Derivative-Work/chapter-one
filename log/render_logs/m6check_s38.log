@@ -4,13 +4,13 @@
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
 paint fit repaint_mirror_window_plate: background paint on the object 0.06 % of it, object paint on the background 0.03 %; the object covers 98.1 % of the picture
 hall_seen faces 54392 area 300.0 flow 856
-00:15.077  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:14.530  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
 Info: Saved as "mirror_paint.blend"
 built: 25 objects, 1 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:18.757  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/mirror/k38_f0072.png'
+00:18.045  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/mirror/k38_f0072.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/mirror/k38_f0072.png
 
 Blender quit
-capped.sh: peak RSS 5838 MB
+capped.sh: peak RSS 6306 MB

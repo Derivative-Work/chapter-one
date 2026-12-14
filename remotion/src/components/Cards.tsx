@@ -77,24 +77,52 @@ export const LinerCard1: React.FC<{local: number}> = ({local}) => {
   );
 };
 
+/** A liner card's notes: a bold label, then its words. `at` is the first note's place in the card's fade-in order. */
+const Notes: React.FC<{notes: any[]; local: number; at?: number}> = ({notes, local, at = 0}) => (
+  <>
+    {notes.map((n: any, i: number) => {
+      const src = NOTES[n.label];
+      const text: string = n.omit ? src.text.replace(n.omit, '') : src.text;
+      return (
+        <div key={i} style={{fontSize: 37, lineHeight: 1.3, marginBottom: 26, opacity: fadeIn(local, 4 + (at + i) * 8), paddingLeft: 40, textIndent: -40}}>
+          <span style={{fontWeight: 700}}>{n.print_label ?? n.label}:</span> {text}
+        </div>
+      );
+    })}
+  </>
+);
+
+/** Card 2 (after M7): the record itself and the lyric itself as card 1's rows are, each with its tier, and the note under them. */
 export const LinerCard2: React.FC<{local: number}> = ({local}) => {
   const C = SLEEVE.card_print['83'];
+  const cols = '330px 1fr 270px';
   return (
-    <AbsoluteFill style={{...paper, padding: '0 130px', justifyContent: 'center'}}>
-      {C.notes.map((n: any, i: number) => {
-        const src = n.row ? ROWS[n.row] : NOTES[n.label];
-        const label: string = n.row ? src[n.label_from] : n.print_label ?? n.label;
-        let text: string = n.row ? src.case : src.text;
-        if (n.omit) text = text.replace(n.omit, '');
+    <AbsoluteFill style={{...paper, padding: '0 100px', justifyContent: 'center'}}>
+      <Rule w={3} />
+      {C.rows.map((id: string, i: number) => {
+        const r = ROWS[id];
         return (
-          <div key={i} style={{fontSize: 37, lineHeight: 1.3, marginBottom: 26, opacity: fadeIn(local, 4 + i * 8), paddingLeft: 40, textIndent: -40}}>
-            <span style={{fontWeight: 700}}>{label}:</span> {text}
+          <div key={id} style={{opacity: fadeIn(local, 4 + i * 10)}}>
+            <div style={{display: 'grid', gridTemplateColumns: cols, columnGap: 44, padding: '30px 0 28px', alignItems: 'start'}}>
+              <div style={{fontSize: 38, fontWeight: 700, lineHeight: 1.2}}>{r[C.columns.image]}</div>
+              <div style={{fontSize: 34, lineHeight: 1.28}}>{r[C.columns.case]}</div>
+              <div style={{fontFamily: TYPE, fontSize: 28, letterSpacing: 1.5, textTransform: 'uppercase', color: PAL.stamp_red, paddingTop: 8}}>{r[C.columns.tier]}</div>
+            </div>
+            <Rule w={1} />
           </div>
         );
       })}
+      <div style={{padding: '34px 30px 0'}}><Notes notes={C.notes} local={local} at={3} /></div>
     </AbsoluteFill>
   );
 };
+
+/** Card 3 (shot 83a, after M7): the meme, the other side, the disclosure, the review. */
+export const LinerCard3: React.FC<{local: number}> = ({local}) => (
+  <AbsoluteFill style={{...paper, padding: '0 130px', justifyContent: 'center'}}>
+    <Notes notes={SLEEVE.card_print['83a'].notes} local={local} />
+  </AbsoluteFill>
+);
 
 /** (For the video's description: shot 84, the sources card, is cut, human interventions 48.) The links in groups, in the order the liner notes cite them: a row or a note with its links, each link once.
  * The label is the stamp's first word, the row's image (the record itself) or the note's printed label. */
@@ -111,7 +139,7 @@ export const linkGroups = (): {label: string; urls: string[]}[] => {
     add(st ? st.text[0].replace(/"/g, '') : r.image, r.sources);
   }
   for (const n of LINER.notes) {
-    const pr = SLEEVE.card_print['83'].notes.find((x: any) => x.label === n.label);
+    const pr = [...SLEEVE.card_print['83'].notes, ...SLEEVE.card_print['83a'].notes].find((x: any) => x.label === n.label);
     add((pr && pr.print_label) || n.label, n.sources);
   }
   return out;

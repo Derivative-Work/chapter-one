@@ -86,12 +86,15 @@ WHAT TO CHECK
    - The premise is a joke about reading habits, not a finding. Does any stamp, picture or pairing claim more than
      its source supports: that a company did harm, rather than that it took a name, cited a film or handed out a book?
    - "Turn the Page" (section B) sings each wonder going bad. In the full video no stamp lands there. In one Short
-     (section F) the due-date card stays under the picture and the row of the company each line answers to is marked
-     while it is sung: "the stone looks back on everyone who stares" beside PALANTIR; "the gold beneath the mountain
-     wakes the dragon from its lair" beside EREBOR, a chartered bank; "the mirror-realm is where you hide while the
-     real world burns away" beside META; "the voice inside the glass outgrows you and doesn't stay" beside "HER".
-     Does the marking turn the novel's warning into a statement of fact about that company? If so, what is the
-     smallest change that keeps it clear which company the wonder was named for?
+     (section F) the due-date card stays under the picture, its four rows at full strength under a head that says
+     the lines are how the stories go on, and while each line is sung a marker runs over the story named in one
+     row's typed line (not over the company): "the stone looks back on everyone who stares" beside "The Lord of the
+     Rings" in PALANTIR's row; "the gold beneath the mountain wakes the dragon from its lair" beside "The Hobbit"
+     in the row of EREBOR, a chartered bank; "the mirror-realm is where you hide while the real world burns away"
+     beside "Snow Crash (1992)" in META's row; "the voice inside the glass outgrows you and doesn't stay" beside
+     "a 2013 film's title" in the row of "HER". (A first audit found that marking the company's row turned the
+     novel's warning into a charge.) Does the marking as it is now still read as a statement of fact about the
+     company? If so, what is the smallest change that keeps it clear which story each wonder was named from?
    - "The other side" (section D) gives Noah Smith and Charles Stross one sentence each. Is each summary accurate?
      Is a stronger objection to the premise missing?
    - Does anything let a company off: a softer tier or a kinder typed line than the sources support?
@@ -112,11 +115,13 @@ WHAT TO CHECK
 10. The Suno reveal (section A, from 78 to 79; section E). Is "Hindi and Urdu: listen." right for the word? Is "A
     critic has compared Suno to the versificator" a fair account of the linked page, and fair to Suno? The two
     phrases the video lights up on the real generation page ("odd time signatures", "key change up a step") are
-    there because the take has neither (the production measured one tempo, one metre and one key): is that framed
-    as a fact about this take and not about Suno in general?
-11. Disclosure (section D, and the sticker in E). Complete and accurate, including your own maker's stake? The last
-    note will read "checked for bias by a model from another lab" with your name and the date: say whether that
-    wording is fair to what you could and could not check, and give the wording you would accept.
+    there because the take has neither (measured, scripts/key_meter.py: the last chorus is at the pitch of the
+    first, and no passage runs in an odd metre; the take does change key between movements), and the caption
+    under them reads "Asked for. Not in this take.": is that framed as a fact about this take and not about Suno
+    in general?
+11. Disclosure (section D, and the sticker in E). Complete and accurate, including your own maker's stake? The
+    "Review" note names the models of the first audit and what it was: say whether that wording is fair to what an
+    audit like yours can and cannot check, and give the wording you would accept.
 12. Anything that could be read as a claim about a company's soundness or as advice to buy, sell or bank anywhere.
 
 OUTPUT FORMAT
@@ -198,22 +203,25 @@ def src(sources):
 
 
 def liner():
-    c1, c2 = SLEEVE["card_print"]["82"], SLEEVE["card_print"]["83"]
-    out = [f"D. THE LINER NOTES (two cards at {at(SHOT['82']['start'])} and {at(SHOT['83']['start'])}; under each item, the "
-           "link the production relies on, with the words it hangs on)",
+    c1, c2, c3 = (SLEEVE["card_print"][k] for k in ("82", "83", "83a"))
+    out = [f"D. THE LINER NOTES (three cards at {at(SHOT['82']['start'])}, {at(SHOT['83']['start'])} and {at(SHOT['83a']['start'])}; "
+           "under each item, the link the production relies on, with the words it hangs on)",
            f"- Card 1, a table: {' | '.join(c1['headers'])}"]
     for k in c1["rows"]:
         r = ROWS[k]
         out.append(f"    {r['image']} | {r['case']} | {r['tier']}{src(r['sources'])}")
-    out.append("- Card 2:")
-    for n in c2["notes"]:
-        s = ROWS[n["row"]] if "row" in n else NOTES[n["label"]]
-        label = s[n["label_from"]] if "row" in n else n.get("print_label", n["label"])
-        text = (s["case"] if "row" in n else s["text"]).replace(n.get("omit", "\0"), "")
-        tier = f" (tier: {s['tier']})" if "row" in n else ""
-        out.append(f"    {label}: {text}{tier}{src(s['sources'])}")
-    out.append("  (\"[model, date]\" is filled in after this audit. The quote and the later remark of Suno's CEO are one note and are "
-               "never shown apart.)")
+    out.append("- Card 2, two rows of the same table, then a note:")
+    for k in c2["rows"]:
+        r = ROWS[k]
+        out.append(f"    {r['image']} | {r['case']} | {r['tier']}{src(r['sources'])}")
+    for card, name in ((c2, None), (c3, "- Card 3:")):
+        if name:
+            out.append(name)
+        for n in card["notes"]:
+            s = NOTES[n["label"]]
+            out.append(f"    {n.get('print_label', n['label'])}: {s['text'].replace(n.get('omit', chr(0)), '')}{src(s['sources'])}")
+    out.append("  (The cards as they stand after a first audit by ChatGPT, Gemini and Copilot on December 13, 2026: "
+               "log/audits/2026-12-13_m7_triage.md. The quote and the later remark of Suno's CEO are one note and are never shown apart.)")
     return out
 
 
@@ -255,8 +263,13 @@ def shorts_():
         if not s.get("card"):
             out.append("    No card and no real name in it." + (" The page's own type is left out; the lines are on the pad under the drawing." if s.get("bare_margins") else ""))
             continue
-        out.append(f"    Under the picture: {s['card']['rows']} rows of the due-date card with their typed lines. While a shot is on "
-                   "screen, one row is run over with a yellow marker and the others are dimmed:")
+        if s["card"].get("book"):
+            out.append(f"    Under the picture: {s['card']['rows']} rows of the due-date card with their typed lines, under the head "
+                       f"\"{s['card']['head']}\". No row is marked or dimmed. While a shot is on screen, a yellow marker runs over "
+                       "the story named in one row's typed line (given here after the row):")
+        else:
+            out.append(f"    Under the picture: {s['card']['rows']} rows of the due-date card with their typed lines. While a shot is on "
+                       "screen, one row is run over with a yellow marker and the others are dimmed:")
         last = None
         for sh in MAP["shots"]:
             if not (a <= sh["start"] < b):
@@ -265,6 +278,8 @@ def shorts_():
             sung = " ".join(w["w"] for ln in MAP["lines"] for w in ln["words"] if sh["start"] - 0.05 <= w["start"] < sh["end"] - 0.05)  # word by word: a line can run over a cut
             if m != last or sung:
                 name = STAMPS["separator"].join(by[m]["text"]) if m else "no row marked"
+                if m and s["card"].get("book"):
+                    name += f": \"{by[m]['book']}\" marked"
                 out.append(f"      {at(sh['start'])} shot {sh['id']}: {name}" + (f"   while: \"{sung}\"" if sung else ""))
             last = m
     out.append("- The Suno page and the etching (78a to 78c) are in no Short and not in the thumbnail.")
@@ -274,7 +289,7 @@ def shorts_():
 def links():
     out = ["G. THE DESCRIPTION'S LINKS (every source link, in the order the liner notes cite them)"]
     seen = set()
-    for r in [ROWS[k] for k in SLEEVE["card_print"]["82"]["rows"]] + [ROWS["suno"]] + LINER["notes"]:
+    for r in [ROWS[k] for k in SLEEVE["card_print"]["82"]["rows"] + SLEEVE["card_print"]["83"]["rows"]] + LINER["notes"]:
         for s in r["sources"]:
             if s["url"] not in seen:
                 seen.add(s["url"])
@@ -283,8 +298,8 @@ def links():
 
 
 OWN = """H. CLAUDE'S OWN CHOICES TO CHECK FIRST (its maker is in the same business as the companies on the card)
-- Which cases got a stamp: Palantir, Erebor, Meta, OpenAI ("her") and Oculus. Anthropic and Microsoft are in the
-  disclosure only. A sixth stamp, SPACEX · 2015 · NAMED IT (drone ships named after ships in Iain M. Banks's Culture
+- Which cases got a stamp: Palantir, Erebor, Meta, OpenAI ("her") and Oculus. Anthropic has a liner row without a
+  stamp ("The lyric itself", added after the first audit); Microsoft is in the disclosure only. A sixth stamp, SPACEX · 2015 · NAMED IT (drone ships named after ships in Iain M. Banks's Culture
   novels), was drafted with a half-verse that is not in the take, and is not in the video.
 - The tiers' names and which row gets which. Only "her" is marked disputed.
 - The typed line under each stamp (section C), and the year on each stamp.
@@ -292,11 +307,12 @@ OWN = """H. CLAUDE'S OWN CHOICES TO CHECK FIRST (its maker is in the same busine
   stay" lean on the plot of the film Her; the stamp says only that OpenAI's CEO posted the word.
 - The other side is two sentences, and the choice of Noah Smith and Charles Stross to speak for it.
 - The Suno reveal: the gloss "Hindi and Urdu: listen." (the liner note says "in Hindi"); the comparison to the
-  versificator, attributed to "a critic"; the two phrases lit up on Suno's page.
-- The disclosure's sentence about Anthropic: is "has been read both as utopian and as ironic" a fair account of the
-  poem's reception, and is an essay title the right example of Anthropic doing what the song is about, or a mild one?
-- The Short that marks a company's row beside each line of "Turn the Page" (section F; check 6). The creator asked
-  for the card and for a sign of which company each line is about; how it is done is Claude's.
+  versificator, attributed to an artists'-rights blog; the two phrases lit up on Suno's page and their caption.
+- The row about Anthropic ("The lyric itself"): is "read both as utopian and as ironic" a fair account of the
+  poem's reception, is an essay title the right example of Anthropic doing what the song is about or a mild one,
+  and is a liner row without a stamp enough?
+- The Short that shows the card beside "Turn the Page" (section F; check 6). At first it marked a company's row
+  beside each line; after the first audit it marks the story in the row's typed line instead.
 - The authors' names on the four book covers were added by the production (the brief asked for "its real title and
   author").
 - Nothing here has been checked by anyone outside the production yet: this audit is the first."""

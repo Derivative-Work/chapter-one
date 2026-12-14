@@ -47,8 +47,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   song time + 8 s** (`config/edl.json`). `timing/map.json` (`scripts/timing_map.py`) is the one timing source: shots,
   lines, words, chimes, added sounds and the grid in edit seconds and 24 fps frames. The lyrics as sung are confirmed;
   the bar lines are estimates. The non-musical sounds are made in code (`scripts/sfx_synth.py`, decisions 6); the
-  browsing, the stamp and the page turn are noise alone, without a pitch, a take of its own for each time one falls
-  (`scripts/sfx_broadband.py final`; picked by the human, human interventions 59). The edit's sound
+  browsing, the stamp, the page turn and the book slam are noise alone, without a pitch, a take of its own for each
+  time one falls (`scripts/sfx_broadband.py final`; picked by the human, human interventions 59, 65). The edit's sound
   (`scripts/audio_edit.py`) is the master: −14.0 LUFS by one gain, no limiter.
 - **Licence:** like the rest of the series, MIT code (`LICENSE`) and CC BY-NC-SA 4.0 video and assets
   (`LICENSE-media.md`), confirmed by the human (human interventions 8).
@@ -61,10 +61,10 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   A cut sent to the human for notes names each shot under the picture: shot ID, frame within the shot, edit time
   (`scripts/stringout.py ids`; human interventions 34). One shot's move for review: `scripts/review_move.sh <set> <shot> <tag>`.
 - **Seeds:** every random process, in Blender and in Remotion, reads its seed from `config/seeds.json`; main 1108.
-- **Shot IDs** (1–85, 78a–78c, and the insert 77a for the take's coda; 84, the sources card, is retired and 85 is the
-  series' end card: human interventions 48) never change: inserts take a letter suffix,
+- **Shot IDs** (1–85, 78a–78c, the insert 77a for the take's coda and 83a, the third liner card: human interventions
+  62; 84, the sources card, is retired and 85 is the series' end card: human interventions 48) never change: inserts take a letter suffix,
   removals retire their ID. Types: W the painted world (59: 46, the chant's letters on the stair, is rendered, human
-  interventions 43), O outside objects rendered plainly (6), K code in Remotion (22), R the capture (1).
+  interventions 43), O outside objects rendered plainly (6), K code in Remotion (23), R the capture (1).
 - **Driving Blender:** headless `bpy` scripts in `blender/` (Blender 5.2). After every change to a set, render a
   preview and look at it before moving on: a script that runs without errors isn't proof the shot is right. Use
   Brushstroke Tools or Grease Pencil, not hand-built geometry-node trees. Strokes must follow the painting's lines, not
@@ -104,8 +104,15 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   (`scripts/walk_collage.py`, `scripts/m4_walk.sh`; gaits `stride` and, for the stair, `climb` and the sixteen-pose `climbx`, `WALK_N=16`); asked in words or
   with a pose guide, the image model repaints the take's own pose. A figure the camera sees from more than one side has a set of cards for each
   (decisions 45: the stair's `angles=1`; `scripts/climb_views.py`: from behind the take's own legs moved by code, from
-  three-quarters behind collages repainted), the same poses in each, and the set shows the side the camera is on. A cut-out's paper rim comes off with
-  `scripts/derim.py`; a card seen from close keeps its picture's own soft edge (`wc.CARD_COVER`). **Level of
+  three-quarters behind collages repainted), the same poses in each, and the set shows the side the camera is on. A cut-out's rim comes off before a set uses it
+  (the `_bare` picture; `scripts/cutout_edges.py` lists every cut-out's light rim): a wide painted paper border with
+  `scripts/derim.py`, which follows its colour inwards, and the few pixels of old ground round a clean cut with
+  `scripts/trim_rim.py`, which takes the same off all round and keeps the canvas (derim bites into pale skin: never
+  on a hand). A card keeps its picture's own soft edge (`wc.CARD_COVER`, `cover=1` on every job with a card seen
+  large: a mesh cut cell by cell at the outline shows in steps at full size; human interventions 64, decisions 56);
+  an object whose mesh splits the room's paint (the library's lamp) is cut finer instead (`lamp_n=735`). A figure
+  that turns does it in poses a few frames apart, each a view of its own from the image model (shot 8: six cards,
+  `turn=`; human interventions 66). **Level of
   detail** (decisions 41; human interventions 35): where a close shot enlarges a wide painting behind sharp cards,
   render the painting bare from the close camera, have it repainted at that size (stage `notes2`) and project it
   from there (`set_library.py key_view= paint= plate_name= sl= sw=`), after giving it the wide painting's broad
@@ -168,7 +175,11 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   place a video model's frames are shown: the drawing run whole through LTX-2.3, image to video (`config/clips.json`,
   `scripts/clips.py` inside `scripts/comfy_batch.sh`, `scripts/clip_frames.py`; decisions 49). The chant's words (43–45) lie on
   shot 42's last frame. The capture (78b, 78c) is the human's recording cropped to the page (`config/capture.json`,
-  `scripts/suno_capture.py`): the browser's and the player's bars, where an account's name stands, are not shown.
+  `scripts/suno_capture.py`): the browser's and the player's bars, where an account's name stands, are not shown;
+  under 78c's two lit phrases a caption says they were asked for and are not in this take (`config/sleeve.json
+  caption_78c`; measured by `scripts/key_meter.py`). The liner notes are three cards (82, 83, 83a:
+  `config/sleeve.json card_print`, `components/Cards.tsx`): the table, its last two rows with the note on Suno's
+  CEO, and the other notes.
 - **The finals** (M6; decisions 53): `scripts/m6_renders.sh <job …|all>` holds the command each W and O shot was last
   rendered with (one job a shot; until M6 they lay in scratch scripts) and renders it at 1920×1080 into
   `renders/m6/<set>/` (`dest=m6`; samples 64; `tile=512`, without which a full-size frame's buffers take the heavy
@@ -183,8 +194,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   the rendered picture with `ffmpeg -c:v copy` (production log 116); `scripts/srt.py` → `subtitles/`; the
   vertical cuts are four Shorts, each one unbroken stretch of the edit (`config/shorts.json`,
   `remotion/src/Shorts.tsx`, compositions `Short-<id>`; decisions 55; never 78a, 78b or 78c in one): the picture
-  enlarged per shot (`views`), the card's rows under it with the company's row marked where the Short has a `card`,
-  the sung line on the pad; rendered by `scripts/m6_shorts.sh [tag]` (a labelled half-size copy for notes and the
+  enlarged per shot (`views`), the card's rows under it where the Short has a `card`, the story named in a row's typed line marked while its
+  line is sung (`book`, each stamp's `book` in `config/stamps.json`: never the company's row, which reads as a
+  charge; human interventions 62), the sung line on the pad, the series' foot line (`foot_note`); rendered by `scripts/m6_shorts.sh [tag]` (a labelled half-size copy for notes and the
   full-size file of each); the thumbnail is `config/thumbnail.json`, `scripts/thumbnail.sh` (the slam in 40: the
   due-date card's blurbs name real books). A full-size render is written as BT.709 and tagged
   (`--color-space=bt709`): left to itself Remotion writes BT.601 without a tag, which players take for BT.709 at
@@ -192,7 +204,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
 - **The audit** (M7): `scripts/audit_prompt.py` writes `docs/audit_prompt.md` from the files the video is made from
   (the shots, the lyric with its stamps, the card, the liner notes with their links, the Shorts, Claude's own choices
   to check first); run it again after any change to them. The human pastes it into another lab's model; the answer
-  goes verbatim into `log/audits/`, and any finding Claude rejects goes to the human.
+  goes verbatim into `log/audits/`, and any finding Claude rejects goes to the human. The first audit (ChatGPT,
+  Gemini, Copilot; 2026-12-13) is triaged in `log/audits/2026-12-13_m7_triage.md`, the human's rulings in human
+  interventions 62; a change to a stamp or a liner row is put to the human in its exact words before any render.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).
 - **Sibling projects** in `~/Projects` are reference only: read them for method, never modify them.

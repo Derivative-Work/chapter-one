@@ -1321,3 +1321,54 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   is the edit's sound as it now is (production log 116).
 - **Each Short sent for notes names its shots** under the safe zone (`ids`; human interventions 34); the full-size
   files do not.
+
+## 56. 2026-12-13 — M7: what the first audit changed; the cut-outs' edges; the slam (agent; human interventions 61 to 65)
+
+- **The audit's changes are the human's rulings** (human interventions 62, on `log/audits/2026-12-13_m7_triage.md`),
+  and their words were approved before any render (human interventions 63). In the video:
+  - **The due-date card:** OCULUS's year is 2016 (the report's year; 2015 was the year of an earlier remark, now a
+    source in the liner row and not on the card); the typed lines of EREBOR, META and "HER" say what was named or
+    posted and no more. META keeps NAMED IT (the human, against one auditor's must-fix). The gatefold's printed card
+    (shots 74, 75) is made again from the same rows.
+  - **The liner notes are three cards** (82, 83 and the new 83a; 14, 12 and 14 s: 18 s more, after the music): the
+    table of five cases; its last two rows, "The record itself" and the new "The lyric itself" (Anthropic: a row
+    without a stamp, tier "Cited it"), with the note on Suno's CEO, whose two remarks are never apart; then the meme,
+    the other side, the disclosure and the review. The review line names the three models, the date and their makers'
+    stakes, and says "Not a certification."
+  - **78c's caption** "Asked for. Not in this take." stands under the two lit phrases, so the lighting reads as a
+    fact about this take. The take was measured for it (`scripts/key_meter.py`, production log 120): no step up, no
+    odd metre found; it does change key between movements, so "one key", which the audit prompt had said, is gone.
+  - **The "turn" Short** marks the story named in a row's typed line, not the company's row, under the head "Next,
+    in the stories the names came from:"; no row is dimmed. Every Short's foot line is the series' "AI-generated
+    satire. Not investment advice."
+- **The brief's "Liner notes" section is now behind `config/liner.json`.** The brief is the human's document and
+  the agent does not edit it (decisions 49, on shot 84); the rows and notes as approved are in
+  `config/liner.json`, and `docs/audit_prompt.md` section D prints them with their links.
+- **Not done by the agent:** the Axios page of 2021 that replaces the dead link under "Stephenson says he had no
+  involvement" could not be opened by the agent's fetcher (nor could the WEF, Billboard and NPR pages; NPR's text
+  was read in a republication). The human is asked to open them before release.
+- **The cut-outs' edges** (human interventions 64: "a white part from the background under them, and even worse,
+  the cutout is pixelated"). Checked at full size, every shot with a card (`scripts/cutout_edges.py`; crops in
+  `scratch/n9/`). Two faults, each with its own cause:
+  - **Steps:** a card's mesh was cut cell by cell at the picture's outline (180 cells across a figure, 60 in some
+    calls), and a figure that fills a third of a 1920-pixel frame shows the cells. `wc.CARD_COVER` (decisions 41),
+    until now on in the stair, the book and three library shots, is on in every job with a card that is seen large
+    (`cover=1`: the library's 8, 9, 18, 34, 68, 70, 27; the tower top's 47, 48, 52, 54; the door, 21; the bells, 73;
+    the mirror, 38): the mesh covers the picture and the picture's own soft alpha is the edge. `set_library.py` set
+    it after the lectern's figure was made, so `fig=` never had it: moved up. **Not for the lamp:** the room's paint
+    is split by what each object's mesh covers, and a mesh wider than the lamp draws a ring in the ceiling round it;
+    the lamp's card is cut a cell to a pixel of its picture instead (`lamp_n=735`), which shows no steps.
+  - **A pale rim:** five figure pictures and the lamp still had two to four pixels of the old ground round them
+    (`fig_author` about ten). `scripts/derim.py`, which follows the rim's colour inwards, bit into the Founder's
+    fingers (pale skin is of the rim's colour): rejected (`archive/m6/cutout_edges/trials/`). `scripts/trim_rim.py`
+    (new) takes the same few pixels off all round, takes out the old ground shut in between fingers and chain
+    links, and keeps the canvas, so no card moves: `fig_author_profile_bare` (4 px), `fig_founder_stage_bare` (3),
+    `fig_founder_reach_bare` (4, and the white between the fingers), `fig_founder_bare` (3), `surf_lamp_bare` (2).
+    `fig_author_bare` is derim's (its rim is wide and its hand was not touched), set back on the old canvas.
+  - **Left as it is:** the white ellipse under the figures on the tower top is the spotlight's pool (the painted floor's own, where the spotlight falls: decisions 34),
+    not a cut-out's ground. The queue (50) and the Founder on the balcony (33) are under 50 pixels tall and show
+    neither fault. A faint pale ring in the ceiling round the lamp, clearest in shot 70, is in the room's paint (the
+    clean plate's trace of the lamp), not the card's edge: it was there before and is not mended in this round.
+- **The Author's turn in shot 8** (human interventions 66: "needs more frames to smooth out the rotation a bit"):
+  three cards become five, with a three-quarter view from behind and one from the front between them (stage
+  `notes11`, the image model, from the same two references as the profile and the back view).

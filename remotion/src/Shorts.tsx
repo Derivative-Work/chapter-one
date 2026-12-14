@@ -119,7 +119,7 @@ export const Short: React.FC<{id: string; ids?: boolean}> = ({id, ids = false}) 
       </div>
       {s.card ? (
         <div style={{position: 'absolute', left: (SHORT_W - CARD_W) / 2, top: cardTop, width: CARD_W, height: cardH}}>
-          <CardRows frame={ef} w={CARD_W} rowH={ROW_H} n={s.card.rows} top={rowTop} mark={mark} on={markOn} />
+          <CardRows frame={ef} w={CARD_W} rowH={ROW_H} n={s.card.rows} top={rowTop} mark={mark} on={markOn} book={!!s.card.book} head={s.card.head} />
         </div>
       ) : null}
       {/* the sung line: the edit's pad, larger */}
@@ -130,7 +130,7 @@ export const Short: React.FC<{id: string; ids?: boolean}> = ({id, ids = false}) 
         </div>
       </div>
       <div style={{position: 'absolute', left: 0, top: padTop + PAD_H + 10, width: SHORT_W, height: FOOT_H, display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontFamily: SERIF, fontSize: 25, fontStyle: 'italic', color: PAL.paper, opacity: 0.72, whiteSpace: 'nowrap'}}>{`${C.foot} · ${SLEEVE.sticker.lines[0]}`}</div>
+        fontFamily: SERIF, fontSize: 25, fontStyle: 'italic', color: PAL.paper, opacity: 0.72, whiteSpace: 'nowrap'}}>{`${C.foot} · ${C.foot_note}`}</div>
       {ids ? (
         <div style={{position: 'absolute', left: 0, top: SAFE_BOTTOM + 60, width: SHORT_W, textAlign: 'center', fontFamily: "'Courier Prime', monospace", fontSize: 40, color: '#f0e8d0', whiteSpace: 'pre'}}>
           {`SHOT ${shot.id}   frame ${String(ef - shot.start_frame + 1).padStart(3, ' ')} of ${shot.frames}   ${Math.floor(sec / 60)}m${String(sec % 60).padStart(2, '0')}s`}

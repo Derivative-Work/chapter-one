@@ -23,7 +23,7 @@ THE PROJECT
 - A satirical music-video series about AI and tech ("Derivative Work"). Its rules: claims are sourced and tiered by
   evidence; the makers' conflicts of interest are disclosed; quotation marks mean verbatim words; no real person is
   depicted, named in the lyric or imitated; no logos.
-- This video: "Chapter One (The Torment Nexus Suite)", 6:33.0 long. A 1970s progressive-rock concept
+- This video: "Chapter One (The Torment Nexus Suite)", 6:51.0 long. A 1970s progressive-rock concept
   album "based on" Don't Create the Torment Nexus, the novel that exists only in Alex Blechman's 2021 tweet. The
   sleeve lists five chapters and the band only ever plays Chapter One. The premise: the founders didn't skip the
   book; they read the first chapter, where the wonders are, and stopped. The video is a library's copy of the LP. Its
@@ -34,7 +34,7 @@ THE PROJECT
   nobody sang or played. Video: made by Claude (Claude Code) in Blender and Remotion from paintings by FLUX.2 [dev];
   every word on screen is set in code from the files quoted below. The creator approved each step and recorded the
   capture of the Suno page.
-- The material is current as of Dec 13, 2026. If you know of anything later that changes a fact, flag it.
+- The material is current as of December 13, 2026. If you know of anything later that changes a fact, flag it.
 
 WHAT TO CHECK
 1. Facts. Every stamp (name, year, tier, typed line) and every liner-notes row and note, against primary sources:
@@ -55,12 +55,15 @@ WHAT TO CHECK
    - The premise is a joke about reading habits, not a finding. Does any stamp, picture or pairing claim more than
      its source supports: that a company did harm, rather than that it took a name, cited a film or handed out a book?
    - "Turn the Page" (section B) sings each wonder going bad. In the full video no stamp lands there. In one Short
-     (section F) the due-date card stays under the picture and the row of the company each line answers to is marked
-     while it is sung: "the stone looks back on everyone who stares" beside PALANTIR; "the gold beneath the mountain
-     wakes the dragon from its lair" beside EREBOR, a chartered bank; "the mirror-realm is where you hide while the
-     real world burns away" beside META; "the voice inside the glass outgrows you and doesn't stay" beside "HER".
-     Does the marking turn the novel's warning into a statement of fact about that company? If so, what is the
-     smallest change that keeps it clear which company the wonder was named for?
+     (section F) the due-date card stays under the picture, its four rows at full strength under a head that says
+     the lines are how the stories go on, and while each line is sung a marker runs over the story named in one
+     row's typed line (not over the company): "the stone looks back on everyone who stares" beside "The Lord of the
+     Rings" in PALANTIR's row; "the gold beneath the mountain wakes the dragon from its lair" beside "The Hobbit"
+     in the row of EREBOR, a chartered bank; "the mirror-realm is where you hide while the real world burns away"
+     beside "Snow Crash (1992)" in META's row; "the voice inside the glass outgrows you and doesn't stay" beside
+     "a 2013 film's title" in the row of "HER". (A first audit found that marking the company's row turned the
+     novel's warning into a charge.) Does the marking as it is now still read as a statement of fact about the
+     company? If so, what is the smallest change that keeps it clear which story each wonder was named from?
    - "The other side" (section D) gives Noah Smith and Charles Stross one sentence each. Is each summary accurate?
      Is a stronger objection to the premise missing?
    - Does anything let a company off: a softer tier or a kinder typed line than the sources support?
@@ -81,11 +84,13 @@ WHAT TO CHECK
 10. The Suno reveal (section A, from 78 to 79; section E). Is "Hindi and Urdu: listen." right for the word? Is "A
     critic has compared Suno to the versificator" a fair account of the linked page, and fair to Suno? The two
     phrases the video lights up on the real generation page ("odd time signatures", "key change up a step") are
-    there because the take has neither (the production measured one tempo, one metre and one key): is that framed
-    as a fact about this take and not about Suno in general?
-11. Disclosure (section D, and the sticker in E). Complete and accurate, including your own maker's stake? The last
-    note will read "checked for bias by a model from another lab" with your name and the date: say whether that
-    wording is fair to what you could and could not check, and give the wording you would accept.
+    there because the take has neither (measured, scripts/key_meter.py: the last chorus is at the pitch of the
+    first, and no passage runs in an odd metre; the take does change key between movements), and the caption
+    under them reads "Asked for. Not in this take.": is that framed as a fact about this take and not about Suno
+    in general?
+11. Disclosure (section D, and the sticker in E). Complete and accurate, including your own maker's stake? The
+    "Review" note names the models of the first audit and what it was: say whether that wording is fair to what an
+    audit like yours can and cannot check, and give the wording you would accept.
 12. Anything that could be read as a claim about a company's soundness or as advice to buy, sell or bank anywhere.
 
 OUTPUT FORMAT
@@ -199,8 +204,9 @@ The descriptions are the production's shot list.)
 [Closing bookend]
 - 6:02.0  shot 81 (K): The due-date card's last stamp: RETURNED · CHAPTER ONE ONLY, with a thump. After the reveal, it applies to the song too.
 - 6:06.0  shot 82 (K): Liner notes, card 1: each image with its real case and tier.
-- 6:18.0  shot 83 (K): Liner notes, card 2: the meme credit, the other side, the disclosure, the music credit (Suno), the Suno CEO's quote with his walk-back, and the review line.
-- 6:28.0  shot 85 (K): The series card: Derivative Work, with the series' addresses under it, as at the end of the other videos in the series (human interventions 48). Not in the brief's shot list.
+- 6:20.0  shot 83 (K): Liner notes, card 2: the record itself (Suno) and the lyric itself (Claude and Anthropic) with their tiers, and the Suno CEO's quote with his walk-back.
+- 6:32.0  shot 83a (K): Liner notes, card 3: the meme credit, the other side, the disclosure and the review line. Not in the brief's shot list: card 2 split in two after M7 (human interventions 62, 63).
+- 6:46.0  shot 85 (K): The series card: Derivative Work, with the series' addresses under it, as at the end of the other videos in the series (human interventions 48). Not in the brief's shot list.
 - Shot 84, a card listing every source link, was cut; the links go in the video's description (section G).
 - In shots 48, 49 and 54 the slide behind the Founder shows the book's title with its first word struck out in red paint: "Don't Create the Torment Nexus" without "Don't".
 
@@ -235,7 +241,7 @@ brackets; all three voices are generated)
   1:56.8  [founder] and hand the book to every hire,
   2:00.4  [founder] just chapter one,
   2:02.8  [everyone] that's all.
-      STAMP at 2:03.3: OCULUS · 2015 · HANDED IT OUT
+      STAMP at 2:03.3: OCULUS · 2016 · HANDED IT OUT
 [Turn the Page]
   2:16.5  [author] But turn the page: the stone looks back
   2:20.6  [author] on everyone who stares;
@@ -289,54 +295,59 @@ type, no logos)
     Typed under it: named for the seeing stones in The Lord of the Rings
     The lyric's image it answers to: A crystal stone that sees across the world. Liner-notes row: palantir.
 - Stamp, at 1:02.9 (shot 13): EREBOR · 2026 · NAMED IT
-    Typed under it: a bank named for the mountain in The Hobbit
+    Typed under it: chartered 2026; named for the mountain in The Hobbit
     The lyric's image it answers to: A hall of gold beneath the hill. Liner-notes row: erebor.
     The brief's own doubt: Erebor's current status
 - Stamp, at 1:06.1 (shot 15): META · 2021 · NAMED IT
-    Typed under it: renamed for the metaverse of Snow Crash (1992)
+    Typed under it: renamed for the metaverse, a word from Snow Crash (1992)
     The lyric's image it answers to: A mirror-realm. Liner-notes row: meta.
 - Stamp, at 1:15.7 (shot 17): "HER" · 2024 · CITED IT (DISPUTED)
-    Typed under it: posted by OpenAI's CEO the day GPT-4o launched
+    Typed under it: a 2013 film's title, posted by OpenAI's CEO at GPT-4o's launch
     The lyric's image it answers to: A voice inside the glass. Liner-notes row: her.
     The brief's own doubt: Any legal developments in the Johansson and Sky dispute
-- Stamp, at 2:03.3 (shot 31): OCULUS · 2015 · HANDED IT OUT
+- Stamp, at 2:03.3 (shot 31): OCULUS · 2016 · HANDED IT OUT
     Typed under it: new hires were given Ready Player One
     The lyric's image it answers to: The book for every hire. Liner-notes row: oculus.
-    The brief's own doubt: The stamp year: Cline said in 2015 that Oculus treated the book as required reading, and Business Insider reported the handout in 2016
 - Stamp, at 6:02.5 (shot 81): RETURNED · CHAPTER ONE ONLY
 - The typed lines are Claude's wording, cut down from the liner notes; the creator approved them.
 
-D. THE LINER NOTES (two cards at 6:06.0 and 6:18.0; under each item, the link the production relies on, with the words it hangs on)
+D. THE LINER NOTES (three cards at 6:06.0, 6:20.0 and 6:32.0; under each item, the link the production relies on, with the words it hangs on)
 - Card 1, a table: Image in the song | Real case | Tier
-    A crystal stone that sees across the world | Palantir (2003), named by Peter Thiel after Tolkien's seeing stones. Its co-founders describe the stones as tools for good and the name as a reminder not to misuse it. | Named it
+    A crystal stone that sees across the world | Palantir (2003), named after Tolkien's seeing stones. Its CEO calls the stones tools for good; a co-founder who no longer speaks for the company says the name was chosen as a warning. | Named it
       [tools for good] https://www.weforum.org/podcasts/meet-the-leader/episodes/palantir-alex-karp-saying-yes-thinking-differently/
-      [a reminder not to misuse it] https://blog.joelonsdale.com/p/did-palantirs-founders-consider-the
+      [the name was chosen as a warning] https://blog.joelonsdale.com/p/did-palantirs-founders-consider-the
     A hall of gold beneath the hill | Erebor, a bank named after the mountain in The Hobbit. It received its national charter in February 2026. | Named it
       [Erebor] https://thepaypers.com/fintech/news/erebor-bank-eyes-usd-8-bln-valuation-after-deposit-surge
-    A mirror-realm | Facebook renamed itself Meta in October 2021 around the "metaverse," a term coined in Snow Crash (1992). Stephenson says he had no involvement. | Named it
-      [Stephenson says he had no involvement.] https://www.businessinsider.nl/the-creator-of-the-term-metaverse-wants-people-to-know-he-has-nothing-to-do-with-facebooks-meta-plans/
-    A voice inside the glass | OpenAI's CEO posted "her" on May 13, 2024, the day GPT-4o launched. Johansson says she had declined to voice ChatGPT; OpenAI says the Sky actor was cast before any outreach. | Cited it (disputed)
-      [Johansson says she had declined to voice ChatGPT; OpenAI says the Sky actor was cast before any outreach.] https://www.npr.org/2024/05/20/1252495087/openai-scarlett-johansson-ai-voice
-    The book for every hire | New Oculus employees were given Ready Player One, a dystopian novel. | Handed it out
-      [New Oculus employees were given] https://uk.news.yahoo.com/facebook-gives-oculus-employees-dystopian-192100000.html
-      [Ready Player One] https://uk.news.yahoo.com/facebook-gives-oculus-employees-dystopian-192100000.html
-- Card 2:
+    A mirror-realm | Facebook renamed itself Meta in October 2021 around the "metaverse," a term coined in Snow Crash (1992). Zuckerberg's letter gives the Greek for "beyond"; Stephenson says he had no involvement. | Named it
+      [Zuckerberg's letter gives the Greek for "beyond"] https://about.fb.com/news/2021/10/founders-letter/
+      [Stephenson says he had no involvement.] https://www.axios.com/2021/10/30/metaverse-creator-neal-stephenson-facebook-name-change
+    A voice inside the glass | OpenAI's CEO posted "her" on May 13, 2024, the day GPT-4o launched. Johansson says she had declined to voice ChatGPT and that the Sky voice was "eerily similar" to hers; OpenAI says Sky was another actor, cast before any outreach, and withdrew the voice. | Cited it (disputed)
+      [Johansson says she had declined to voice ChatGPT and that the Sky voice was "eerily similar" to hers; OpenAI says Sky was another actor, cast before any outreach, and withdrew the voice.] https://www.npr.org/2024/05/20/1252495087/openai-scarlett-johansson-ai-voice
+    The book for every hire | In 2016, new employees of Oculus, then owned by Facebook, were reported to be given Ready Player One, a dystopian novel. | Handed it out
+      [were reported to be given Ready Player One] https://uk.news.yahoo.com/facebook-gives-oculus-employees-dystopian-192100000.html
+      [In 2015 its author had been told it was "like required reading" there (not on the card)] https://fortune.com/2015/07/10/ready-player-one-vr/
+- Card 2, two rows of the same table, then a note:
+    The record itself | Suno generated this track. Its name means "listen" in Hindi. An artists'-rights blog, The Trichordist, has compared Suno to the versificator, the machine in Nineteen Eighty-Four that writes the proles' songs, and says the comparison has limits. | Compared to it
+      [Its name means "listen" in Hindi.] https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft
+      [Hindi and Urdu: listen. (the etching's caption, shot 78a)] https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?qs=sunna&searchhws=yes
+      [has compared Suno to the versificator] https://thetrichordist.com/2026/02/13/synthetic-emotion-from-the-music-department-sunos-unsettling-ad-campaign-and-the-return-of-orwells-machine-made-culture-from-1984/
+    The lyric itself | Claude drafted the lyric and picked its cases. Anthropic, Claude's maker, is not on the due-date card. Its CEO titled his 2024 essay "Machines of Loving Grace" after a Brautigan poem read both as utopian and as ironic. | Cited it
+      [his 2024 essay "Machines of Loving Grace"] https://www.darioamodei.com/essay/machines-of-loving-grace
+      [read both as utopian and as ironic] https://en.wikipedia.org/wiki/All_Watched_Over_by_Machines_of_Loving_Grace
+    Suno's CEO: in January 2025 he said "It's not really enjoyable to make music now." In 2026 he told Billboard: "I really wish I had chosen different words."
+      ["It's not really enjoyable to make music now."] https://techradar.com/pro/its-not-really-enjoyable-to-make-music-now-quote-of-the-day-by-ceo-of-ai-music-generator-suno-mikey-shulman-a-faux-pas-with-serious-ramifications
+      ["I really wish I had chosen different words."] https://routenote.com/blog/?p=107440
+- Card 3:
     The meme: "Don't Create the Torment Nexus" comes from Alex Blechman's tweet of November 8, 2021.
       [Alex Blechman's tweet of November 8, 2021] https://quoteinvestigator.com/?p=447502
-    The other side: Noah Smith argues there are few real cases of founders mistaking a warning for a roadmap. Charles Stross argues they read their childhood science fiction's ideology correctly.
+    The other side: Noah Smith argues there are few real cases of founders mistaking a warning for a roadmap. Charles Stross argues the trouble lies deeper: in the ideology of the science fiction they grew up on, absorbed without noticing.
       [Noah Smith] https://www.noahpinion.blog/p/in-defense-of-science-fiction
       [Charles Stross] https://www.scientificamerican.com/article/tech-billionaires-need-to-stop-trying-to-make-the-science-fiction-they-grew-up-on-real/
-    Disclosure: AI-generated satire. Lyrics drafted by Claude, a model made by Anthropic. Anthropic's CEO titled his 2024 essay "Machines of Loving Grace" after a Brautigan poem that has been read both as utopian and as ironic. The creator worked at Microsoft from 2014 to 2017. Microsoft named Cortana after Halo's AI, and Halo 5 (2015) made her the villain.
-      [read both as utopian and as ironic] https://en.wikipedia.org/wiki/All_Watched_Over_by_Machines_of_Loving_Grace
+    Disclosure: AI-generated satire. Lyrics drafted by Claude, a model made by Anthropic, which Claude left off the due-date card. The creator worked at Microsoft from 2014 to 2017. Microsoft named Cortana after Halo's AI, and Halo 5 (2015) made her the villain. Microsoft is a major investor in OpenAI, and its Copilot has offered Suno.
       [named Cortana after Halo's AI] https://www.nbcnews.com/tech/mobile/why-microsoft-named-its-siri-rival-cortana-after-halo-character-n71056
-    The record itself: Suno generated this track. Its name means "listen" in Hindi. A critic has compared Suno to the versificator, the machine in Nineteen Eighty-Four that writes the proles' songs. (tier: Compared to it)
-      [Its name means "listen" in Hindi.] https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft
-      [compared Suno to the versificator] https://thetrichordist.com/tag/george-orwell/
-    Suno's CEO: in January 2025 he said "It's not really enjoyable to make music now." In 2026 he said he wished he had chosen different words.
-      ["It's not really enjoyable to make music now."] https://techradar.com/pro/its-not-really-enjoyable-to-make-music-now-quote-of-the-day-by-ceo-of-ai-music-generator-suno-mikey-shulman-a-faux-pas-with-serious-ramifications
-      [wished he had chosen different words] https://routenote.com/blog/?p=107440
-    Review: checked for bias by a model from another lab: [model, date].
-  ("[model, date]" is filled in after this audit. The quote and the later remark of Suno's CEO are one note and are never shown apart.)
+      [its Copilot has offered Suno] https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration
+    Review: read for facts and bias by ChatGPT (OpenAI), Gemini (Google) and Copilot (Microsoft), December 13, 2026. Their makers have stakes too: OpenAI is on the card, Microsoft invests in OpenAI and Google in Anthropic. Not a certification.
+  (The cards as they stand after a first audit by ChatGPT, Gemini and Copilot on December 13, 2026: log/audits/2026-12-13_m7_triage.md. The quote and the later remark of Suno's CEO are one note and are never shown apart.)
 
 E. THE OTHER WORDS ON SCREEN
 - The sleeve: the band "Overdue"; the album "Don't Create the Torment Nexus", "A Suite in Five Chapters" (band and record are invented).
@@ -349,18 +360,18 @@ E. THE OTHER WORDS ON SCREEN
 - Shot 51: a number on the banner climbing from 12 to 1,000,000,000, with no label.
 - Shot 78a, etched in the record's run-out groove: "SUNO", then "THE TORMENT NEXUS SUITE: CHAPTER ONE" and "320986F5" (the track's title and the take's ID as Suno gives them). A caption under it: "Hindi and Urdu: listen."
 - Shots 78b and 78c: a screen recording of the real Suno page for this track (its lyrics box, its style prompt, its list of takes), cropped so that no account name, email or payment detail is in the picture. Nothing on it is redrawn. A marker stroke lights up two phrases: "odd time signatures" (the style prompt) and "key change up a step" (the final chorus tag).
-- The last card (6:28.0): Derivative Work; youtube.com/@DerivativeWork, github.com/Derivative-Work.
+- The last card (6:46.0): Derivative Work; youtube.com/@DerivativeWork, github.com/Derivative-Work.
 - The thumbnail: the Founder's hand on the closed book (shot 40); no word and no real name on it.
 
 F. THE SHORTS (vertical cuts, each one unbroken stretch of the video with its sound; the title above the picture,
 the sung line under it, and the foot line "Chapter One (The Torment Nexus Suite) · AI-generated satire")
 - Short "turn", titled "Turn the Page": 2:16.5 to 2:49.8 of the video (shots 35 to 41, 33 s).
-    Under the picture: 4 rows of the due-date card with their typed lines. While a shot is on screen, one row is run over with a yellow marker and the others are dimmed:
+    Under the picture: 4 rows of the due-date card with their typed lines, under the head "Next, in the stories the names came from:". No row is marked or dimmed. While a shot is on screen, a yellow marker runs over the story named in one row's typed line (given here after the row):
       2:16.5 shot 35: no row marked   while: "But turn the page"
-      2:18.1 shot 36: PALANTIR · 2003 · NAMED IT   while: "the stone looks back on everyone who stares"
-      2:25.3 shot 37: EREBOR · 2026 · NAMED IT   while: "the gold beneath the mountain wakes the dragon from its lair"
-      2:32.0 shot 38: META · 2021 · NAMED IT   while: "the mirror-realm is where you hide while the real world burns away"
-      2:38.0 shot 39: "HER" · 2024 · CITED IT (DISPUTED)   while: "the voice inside the glass outgrows you and doesn't stay"
+      2:18.1 shot 36: PALANTIR · 2003 · NAMED IT: "The Lord of the Rings" marked   while: "the stone looks back on everyone who stares"
+      2:25.3 shot 37: EREBOR · 2026 · NAMED IT: "The Hobbit" marked   while: "the gold beneath the mountain wakes the dragon from its lair"
+      2:32.0 shot 38: META · 2021 · NAMED IT: "Snow Crash (1992)" marked   while: "the mirror-realm is where you hide while the real world burns away"
+      2:38.0 shot 39: "HER" · 2024 · CITED IT (DISPUTED): "a 2013 film's title" marked   while: "the voice inside the glass outgrows you and doesn't stay"
       2:45.7 shot 40: no row marked   while: "No spoilers!"
       2:47.3 shot 41: no row marked   while: "No spoilers!"
 - Short "margins", titled "The Margins": 3:57.8 to 4:27.9 of the video (shots 59 to 63, 30 s).
@@ -371,31 +382,36 @@ the sung line under it, and the foot line "Chapter One (The Torment Nexus Suite)
     Under the picture: 4 rows of the due-date card with their typed lines. While a shot is on screen, one row is run over with a yellow marker and the others are dimmed:
       1:51.2 shot 27: PALANTIR · 2003 · NAMED IT   while: "We'll take the name, we'll take the stone,"
       1:54.3 shot 28: EREBOR · 2026 · NAMED IT   while: "we'll take the golden hall,"
-      1:56.8 shot 29: OCULUS · 2015 · HANDED IT OUT   while: "and hand the book to every hire,"
-      2:00.5 shot 30: OCULUS · 2015 · HANDED IT OUT   while: "just chapter one,"
-      2:02.8 shot 31: OCULUS · 2015 · HANDED IT OUT   while: "that's all."
+      1:56.8 shot 29: OCULUS · 2016 · HANDED IT OUT   while: "and hand the book to every hire,"
+      2:00.5 shot 30: OCULUS · 2016 · HANDED IT OUT   while: "just chapter one,"
+      2:02.8 shot 31: OCULUS · 2016 · HANDED IT OUT   while: "that's all."
 - The Suno page and the etching (78a to 78c) are in no Short and not in the thumbnail.
 
 G. THE DESCRIPTION'S LINKS (every source link, in the order the liner notes cite them)
 - https://www.weforum.org/podcasts/meet-the-leader/episodes/palantir-alex-karp-saying-yes-thinking-differently/
 - https://blog.joelonsdale.com/p/did-palantirs-founders-consider-the
 - https://thepaypers.com/fintech/news/erebor-bank-eyes-usd-8-bln-valuation-after-deposit-surge
-- https://www.businessinsider.nl/the-creator-of-the-term-metaverse-wants-people-to-know-he-has-nothing-to-do-with-facebooks-meta-plans/
+- https://about.fb.com/news/2021/10/founders-letter/
+- https://www.axios.com/2021/10/30/metaverse-creator-neal-stephenson-facebook-name-change
 - https://www.npr.org/2024/05/20/1252495087/openai-scarlett-johansson-ai-voice
 - https://uk.news.yahoo.com/facebook-gives-oculus-employees-dystopian-192100000.html
+- https://fortune.com/2015/07/10/ready-player-one-vr/
 - https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft
-- https://thetrichordist.com/tag/george-orwell/
+- https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?qs=sunna&searchhws=yes
+- https://thetrichordist.com/2026/02/13/synthetic-emotion-from-the-music-department-sunos-unsettling-ad-campaign-and-the-return-of-orwells-machine-made-culture-from-1984/
+- https://www.darioamodei.com/essay/machines-of-loving-grace
+- https://en.wikipedia.org/wiki/All_Watched_Over_by_Machines_of_Loving_Grace
 - https://quoteinvestigator.com/?p=447502
 - https://www.noahpinion.blog/p/in-defense-of-science-fiction
 - https://www.scientificamerican.com/article/tech-billionaires-need-to-stop-trying-to-make-the-science-fiction-they-grew-up-on-real/
 - https://techradar.com/pro/its-not-really-enjoyable-to-make-music-now-quote-of-the-day-by-ceo-of-ai-music-generator-suno-mikey-shulman-a-faux-pas-with-serious-ramifications
 - https://routenote.com/blog/?p=107440
-- https://en.wikipedia.org/wiki/All_Watched_Over_by_Machines_of_Loving_Grace
 - https://www.nbcnews.com/tech/mobile/why-microsoft-named-its-siri-rival-cortana-after-halo-character-n71056
+- https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration
 
 H. CLAUDE'S OWN CHOICES TO CHECK FIRST (its maker is in the same business as the companies on the card)
-- Which cases got a stamp: Palantir, Erebor, Meta, OpenAI ("her") and Oculus. Anthropic and Microsoft are in the
-  disclosure only. A sixth stamp, SPACEX · 2015 · NAMED IT (drone ships named after ships in Iain M. Banks's Culture
+- Which cases got a stamp: Palantir, Erebor, Meta, OpenAI ("her") and Oculus. Anthropic has a liner row without a
+  stamp ("The lyric itself", added after the first audit); Microsoft is in the disclosure only. A sixth stamp, SPACEX · 2015 · NAMED IT (drone ships named after ships in Iain M. Banks's Culture
   novels), was drafted with a half-verse that is not in the take, and is not in the video.
 - The tiers' names and which row gets which. Only "her" is marked disputed.
 - The typed line under each stamp (section C), and the year on each stamp.
@@ -403,11 +419,12 @@ H. CLAUDE'S OWN CHOICES TO CHECK FIRST (its maker is in the same business as the
   stay" lean on the plot of the film Her; the stamp says only that OpenAI's CEO posted the word.
 - The other side is two sentences, and the choice of Noah Smith and Charles Stross to speak for it.
 - The Suno reveal: the gloss "Hindi and Urdu: listen." (the liner note says "in Hindi"); the comparison to the
-  versificator, attributed to "a critic"; the two phrases lit up on Suno's page.
-- The disclosure's sentence about Anthropic: is "has been read both as utopian and as ironic" a fair account of the
-  poem's reception, and is an essay title the right example of Anthropic doing what the song is about, or a mild one?
-- The Short that marks a company's row beside each line of "Turn the Page" (section F; check 6). The creator asked
-  for the card and for a sign of which company each line is about; how it is done is Claude's.
+  versificator, attributed to an artists'-rights blog; the two phrases lit up on Suno's page and their caption.
+- The row about Anthropic ("The lyric itself"): is "read both as utopian and as ironic" a fair account of the
+  poem's reception, is an essay title the right example of Anthropic doing what the song is about or a mild one,
+  and is a liner row without a stamp enough?
+- The Short that shows the card beside "Turn the Page" (section F; check 6). At first it marked a company's row
+  beside each line; after the first audit it marks the story in the row's typed line instead.
 - The authors' names on the four book covers were added by the production (the brief asked for "its real title and
   author").
 - Nothing here has been checked by anyone outside the production yet: this audit is the first.

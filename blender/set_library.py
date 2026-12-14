@@ -28,7 +28,7 @@ SURF = {"surf_stone_wall": 1109, "surf_floor": 1109, "surf_ceiling": 1109, "surf
 SURF.update({k: int(v) for k, v in (x.split(":") for x in KV.get("surf", "").split(",") if x)})
 img = {k: wc.load(wc.still(k, f"{k}_s{s}")) for k, s in SURF.items()}
 img["surf_bookcase"] = wc.load(ROOT / "assets/gen/cutouts/surf_bookcase_crop.png")  # surf_bookcase_s1109
-lamp_img = wc.load(ROOT / "assets/gen/cutouts/surf_lamp.png")  # surf_lamp_s1108
+lamp_img = wc.load(ROOT / f"assets/gen/cutouts/{KV.get('lamp_pic', 'surf_lamp')}.png")  # surf_lamp_s1108; lamp_pic=surf_lamp_bare: its rim trimmed (scripts/trim_rim.py), with lamp_n=735
 BAY_W, BAY_H, BAY_D = 1.3, 2.35, 0.38  # the painted bookcase's proportions
 OPENINGS = [(0.15, 0.265), (0.305, 0.425), (0.47, 0.59), (0.635, 0.755), (0.79, 0.905)]  # the painted rows of books, from the top
 SHELF_D, RIM_D = 0.11, 0.14  # how far the books sit back; how far the frame stands off the body
@@ -179,7 +179,11 @@ cam.name = "cam"
 
 # ---- the lamp: a cut-out card hanging from the ceiling, turning on its chain to face the camera ----
 lamp_mat = wc.image_mat("lamp_card", lamp_img, alpha=True, emit=1.2)
-lamp_card, lamp_h = wc.cutout_card("lamp_card", lamp_img, 0.8, lamp_mat, n=200)
+# lamp_n: the cells across its card. The card is cut to its outline (the room's paint is split by what each object's
+# mesh covers, so a mesh wider than the lamp shows as a ring in the ceiling round it); seen large (shot 70) 200 cells
+# across show as steps, and a cell to a pixel of the picture (735) does not
+lamp_card, lamp_h = wc.cutout_card("lamp_card", lamp_img, 0.8, lamp_mat, n=int(KV.get("lamp_n", 200)))
+wc.CARD_COVER = KV.get("cover", "0") == "1"  # cover=1: every figure's card keeps its picture's own soft edge (wc.cutout_card); the lamp's card, made above, is cut to its outline as it was
 lamp_card.location, lamp_card.rotation_euler = (0, 0, HC - lamp_h), (math.radians(90), 0, 0)
 lt = lamp_card.constraints.new("LOCKED_TRACK")
 lt.target, lt.track_axis, lt.lock_axis = cam, "TRACK_Z", "LOCK_Y"
@@ -334,7 +338,6 @@ if PAINT:
             ob.keyframe_insert("location", frame=f)
 
     CARDS = []
-    wc.CARD_COVER = KV.get("cover", "0") == "1"  # cover=1: a card seen close keeps its picture's own soft edge (wc.cutout_card)
     for i, spec in enumerate(t for t in KV.get("cards", "").split("/") if t):  # more cards: <cut-out>,x,y,z,height[,sway degrees[,rise metres,from frame,to frame]]
         nm, *v = spec.split(",")
         ob = wc.figure(f"card_{i}", ROOT / f"assets/gen/cutouts/{nm}.png", float(v[3]), tuple(float(t) for t in v[:3]), START[0], n=int(KV.get("card_n", 180)))  # card_n: a finer outline for a close-up

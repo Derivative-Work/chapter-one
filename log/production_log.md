@@ -3507,3 +3507,77 @@ full resolution render in the meantime". How it was read and what was chosen: de
 - **Audition:** `review/m6/sounds_slam.mp4` (57 s; sent): the slam as it is and each take, alone twice, then in
   the edit at shot 40 (edit 163.5 to 170.5 s; the slam at 165.67 s, −5 dB). The edit's file is not changed.
 - **Not heard by the agent.**
+
+## 122. 2026-12-13 — M6: the book slam is take C; the edit's sound made again, 18 s longer (CPU, seconds)
+
+- **Why:** human interventions 65 ("listened to the slams: use C"); the third liner card (human interventions 62, 63)
+  makes the edit 410.96 s.
+- **Done:** `scripts/sfx_broadband.py`: `PICKED["book_slam"] = ("c", 1)`; `.venv/bin/python -I scripts/sfx_broadband.py final`
+  -> `audio/sfx/book_slam.wav` (identical to `audio/sfx/trial/book_slam_c.wav`), `timing/sfx.json`. The swept-sine
+  slam went to `archive/m6/sfx_v1/book_slam.wav`, with the others it was made with.
+- **Then:** `.venv/bin/python -I scripts/timing_map.py` (9,863 frames: 82 at frame 8783 for 14 s, 83 at 9119 for 12 s,
+  83a at 9407 for 14 s, 85 at 9743), `.venv/bin/python -I scripts/audio_edit.py nofallback` ->
+  `edit/audio/chapter-one-edit-nofallback.wav` (410.96 s; −14.0 LUFS by one gain, LRA 10.1 LU, no limiter),
+  `scripts/m2_stage_public.py`. The sound of the second candidate: `archive/m6/cutout_edges/chapter-one-edit-nofallback_rc2.wav`.
+  The slam is where it was (shot 40, edit 165.67 s, −5 dB).
+- **Not heard by the agent.**
+
+## 123. 2026-12-13 — M7: the audit's approved changes built into the configs and the edit (CPU, seconds)
+
+- **Why:** human interventions 62 (the rulings) and 63 (the words approved); decisions 56.
+- **Configs:** `config/stamps.json` (OCULUS 2016; the typed lines of EREBOR, META and "HER"; each stamp's `book`, the
+  story its typed line names), `config/liner.json` (the rows and notes as approved; the new row `lyric`; the dead
+  Business Insider link replaced), `config/sleeve.json` (`card_print` 83 and 83a, `caption_78c`), `config/shots.json`
+  (82 for 14 s, 83 for 12 s, the new 83a for 14 s), `config/split.json` (83a dissolves in), `config/shorts.json`
+  (`foot_note`; the "turn" Short's `book` and `head`).
+- **Code:** `remotion/src/components/Cards.tsx` (`LinerCard2` with its two rows and a note, the new `LinerCard3`, a
+  `Notes` block shared by both), `DueDateCard.tsx` (`CardRows`: with `book` the marker runs over the story in the
+  typed line and no row is dimmed; `head` in place of DATE DUE), `Shorts.tsx` (both passed on; the foot line),
+  `Edit.tsx` (83a; `Skipped`, 78c's caption). `npx tsc --noEmit`: clean.
+- **Timing:** `.venv/bin/python -I scripts/timing_map.py` -> `timing/map.json`: 9,863 frames (410.96 s).
+- **The gatefold's printed card** (shots 65, 67, 74, 75), made again from the same rows:
+  `TMPDIR=$PWD/scratch/tmp npx remotion still remotion/src/index.ts CardFull assets/gen/code/gatefold/card_full.png`,
+  `.venv/bin/python -I scripts/gatefold_art.py` (only `card_full.png` and `inner_near.png` changed; the art before:
+  `archive/m6/cutout_edges/gatefold_v1/`). Looked at: the five rows fit, OCULUS reads 2016.
+- **The audit prompt:** `scripts/audit_prompt.py` now prints three cards, the Short's marking as it is, the row
+  about Anthropic, and what was measured of the take (it had said "one key", which is wrong: production log 120);
+  `.venv/bin/python -I scripts/audit_prompt.py "December 13, 2026"` -> `docs/audit_prompt.md` (39,474 characters).
+- **The upload notes:** `scripts/metadata.py` (new) -> `METADATA.md` (title, description of 4,356 characters,
+  chapters from the timing map's sections, tags, settings, the four Shorts) and `docs/sources.md` (the liner notes'
+  20 links, each with the words it is relied on for).
+
+## 124. 2026-12-13 — M6: the cut-outs' edges; six poses for the Author's turn; 19 shots rendered again (GPU: ComfyUI 15 min, Blender; see below)
+
+- **Why:** human interventions 64 and 66; decisions 56.
+- **The check:** `.venv/bin/python -I scripts/cutout_edges.py` (new: every cut-out's light rim and edge), and
+  full-size crops of every shot with a card (`scratch/n9/`). Found: steps along the outline wherever a card is seen
+  large and its set did not use `wc.CARD_COVER`; a pale rim on five figure pictures and the lamp.
+- **The rims:** `scripts/trim_rim.py` (new) -> `assets/gen/cutouts/fig_author_profile_bare.png` (`trim=4`),
+  `fig_founder_stage_bare` (`trim=3`), `fig_founder_reach_bare` (`trim=4 white=40`), `fig_founder_bare` (`trim=3`),
+  `surf_lamp_bare` (`trim=2 white=6 keep=250,880,500,1134`), `fig_author_bare`
+  (`seat=archive/m6/cutout_edges/trials/fig_author_bare_cropped.png`, which is
+  `scripts/derim.py assets/gen/cutouts/fig_author.png fig_author_bare reach=40 grey=34 floor=115`). Rejected, in
+  `archive/m6/cutout_edges/trials/`: derim's `fig_founder_reach_bare` (the fingers bitten) and three gentler
+  settings of it (ragged), derim's profile and stage pictures.
+- **The sets:** `cover=1` in `set_exterior.py`, `set_towertop.py` (not with a stroked card) and `set_mirror.py`;
+  `set_library.py` sets it before the lectern's figure is made; `lamp_pic=`, `lamp_n=`; `set_objects.py` takes
+  `fig_author_bare` for the pop-up Author. `scripts/m6_renders.sh`: the jobs of the 14 shots below changed;
+  `CHECK=1 FRAMES=<n,…>` renders chosen frames of one job.
+- **Unchanged shots hold:** `CHECK=1 scripts/m6_renders.sh s24 s30 s62 …`, `scripts/m6_check.py`: 24, 30 and 62 (and
+  every job not touched) at 0.00 against the approved frames; the changed ones differ by 0.03 to 0.94 on the 0–255
+  scale, along the figures' outlines (`scratch/n9/ab_*.png`, looked at). The check frames before:
+  `archive/m6/cutout_edges/m6check_before/`. A first run failed on three jobs: the new option was named `lamp=`,
+  which is the lamp's strength; renamed `lamp_pic=`.
+- **The Author's turn (shot 8):** `scripts/comfy_batch.sh n9_figures '.venv/bin/python -I scripts/stills.py --stage notes11'`
+  (`log/render_logs/n9_figures.out`, 23:06–23:21; 8 takes at 103–110 s; lowest available RAM 32.2 GB, peak swap
+  2.5 GB, peak VRAM 31.1 GB; 36.4 GB available after the stop) -> `assets/gen/stills/fig_author_back34/` (4),
+  `fig_author_front34/` (4); prompts in `log/prompts/stills/`. **Picked by the agent, open to the human**
+  (`config/picks.json`): `fig_author_back34_s1108`, `fig_author_front34_s1108`, and `fig_author_front34_s1111` as a
+  sixth pose (`fig_author_front_b`: from the front, hands together, before the hand goes out). **Rejected:**
+  `fig_author_back34_s1109` and `fig_author_front34_s1109` (the reference picture's own pose on textured paper),
+  `fig_author_back34_s1110` and `_s1111` (holding an open book, which no other card has). `fig_author_front34_s1110`
+  is spare. Cut out: `.venv/bin/python -I scripts/cutouts.py assets/gen/stills/<item>/<pick>.png <name> 46 soft=1`,
+  `scripts/trim_rim.py … <name>_bare trim=3`. The turn:
+  `turn=fig_author_back34_bare:36,fig_author_profile_bare:40,fig_author_front34_bare:44,fig_author_front_b_bare:48,fig_author_bare:52`
+  (a pose every four frames; the profile at 40 and the front view at 52 as before). One frame of each pose:
+  `CHECK=1 FRAMES=34,37,41,45,49,53,60 scripts/m6_renders.sh s8` (looked at: `scratch/n9/turn_frames.jpg`).

@@ -6,10 +6,6 @@
    "dur_s": 3.0,
    "peak_dbfs": -9.0
   },
-  "book_slam": {
-   "dur_s": 0.8,
-   "peak_dbfs": -3.0
-  },
   "needle_drop": {
    "dur_s": 1.2,
    "peak_dbfs": -8.0
@@ -84,6 +80,11 @@
   "page_turn": {
    "dur_s": 0.55,
    "peak_dbfs": -18.0,
+   "made_by": "scripts/sfx_broadband.py, take c"
+  },
+  "book_slam": {
+   "dur_s": 0.8,
+   "peak_dbfs": -3.0,
    "made_by": "scripts/sfx_broadband.py, take c"
   }
  }

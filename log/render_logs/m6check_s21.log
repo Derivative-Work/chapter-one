@@ -21,11 +21,11 @@ Warning: Tool cannot be set with an empty space
 land_2_seen faces 3191 area 11613.9 flow 122
 Warning: Tool cannot be set with an empty space
 land_3_seen faces 22388 area 117739.6 flow 346
-00:44.677  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:41.073  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
 Warning: Tool cannot be set with an empty space
 Info: Saved as "exterior_shot21.blend"
 built: 76 objects, 7 brushstroke layers
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
-00:49.562  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k21_f0045.png'
+00:45.704  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k21_f0045.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/exterior/k21_f0045.png
-capped.sh: peak RSS 9661 MB
+capped.sh: peak RSS 9687 MB

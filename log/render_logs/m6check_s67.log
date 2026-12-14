@@ -8,9 +8,9 @@
 [INFO ] mpfb.init ..............................: MPFB initialization has finished.
 Info: Saved as "objects_shot67.blend"
 built: 21 objects, 0 brushstroke layers
-00:01.905  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/objects/k67_f0046.png'
+00:01.963  render           | Saved: '/home/antiai-aiclub/Projects/chapter-one/renders/m6check/objects/k67_f0046.png'
 rendered /home/antiai-aiclub/Projects/chapter-one/renders/m6check/objects/k67_f0046.png
 Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
 
 Blender quit
-capped.sh: peak RSS 764 MB
+capped.sh: peak RSS 767 MB

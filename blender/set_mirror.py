@@ -23,6 +23,7 @@ import world_common as wc  # noqa: E402
 from world_common import ROOT, Vector, bpy  # noqa: E402
 
 MODE, KV = wc.args()
+wc.CARD_COVER = KV.get("cover", "0") == "1"  # cover=1: every card keeps its picture's own soft edge (wc.cutout_card; human interventions 64: an outline cut cell by cell shows in steps at full size)
 Q = float(KV.get("q", 1.0))
 PAINT, PLATE = KV.get("paint"), MODE == "plate"
 S = wc.start("m4_mirror", frames=int(KV.get("n", 120)), strokes=False)

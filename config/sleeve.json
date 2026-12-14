@@ -101,6 +101,40 @@
    ]
   },
   "83": {
+   "rows": [
+    "suno",
+    "lyric"
+   ],
+   "columns": {
+    "image": "image",
+    "case": "case",
+    "tier": "tier"
+   },
+   "headers": [
+    "",
+    "",
+    "Tier"
+   ],
+   "notes": [
+    {
+     "label": "Suno's CEO (card 2)",
+     "print_label": "Suno's CEO",
+     "omit": " Always show the two together."
+    }
+   ],
+   "_doc": "Card 2 (after M7): the record itself and the lyric itself as rows with their tiers, as card 1's, and under them the CEO's quote with his walk-back."
+  },
+  "84": {
+   "all_links": true,
+   "_doc": "One group of links at a time, at a fast reader's pace (human interventions 11): a group is a row or note with its links; its label is the stamp's first word, the row's image or the note's label. Shot 84's length in config/shots.json is the sum: groups x first_link_s + further links x more_link_s + hold_end_s.",
+   "pace": {
+    "first_link_s": 1.5,
+    "more_link_s": 0.8,
+    "hold_end_s": 1.5
+   },
+   "_retired": "shot 84 is cut (human interventions 48); the links go in the video's description"
+  },
+  "83a": {
    "notes": [
     {
      "label": "The meme"
@@ -112,29 +146,10 @@
      "label": "Disclosure"
     },
     {
-     "row": "suno",
-     "label_from": "image"
-    },
-    {
-     "label": "Suno's CEO (card 2)",
-     "print_label": "Suno's CEO",
-     "omit": " Always show the two together."
-    },
-    {
      "label": "Review"
     }
    ],
-   "_doc": "The suno row ('The record itself') is printed here as the brief's 'music credit (Suno)', beside the CEO's quote and walk-back, instead of on card 1."
-  },
-  "84": {
-   "all_links": true,
-   "_doc": "One group of links at a time, at a fast reader's pace (human interventions 11): a group is a row or note with its links; its label is the stamp's first word, the row's image or the note's label. Shot 84's length in config/shots.json is the sum: groups x first_link_s + further links x more_link_s + hold_end_s.",
-   "pace": {
-    "first_link_s": 1.5,
-    "more_link_s": 0.8,
-    "hold_end_s": 1.5
-   },
-   "_retired": "shot 84 is cut (human interventions 48); the links go in the video's description"
+   "_doc": "Card 3 (after M7: Gemini 11, card 2 could not be read in its ten seconds)."
   }
  },
  "card_heading": {
@@ -172,5 +187,7 @@
    "directed by",
    "Derivative Work"
   ]
- }
+ },
+ "caption_78c": "Asked for. Not in this take.",
+ "_caption_78c": "Under the two lit phrases of the Suno page (M7: Gemini 7). Measured on the take: no step up in the last chorus, no odd metre found (scripts/key_meter.py, production log 120)."
 }

@@ -770,3 +770,22 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   stamps' year and typed lines, the three liner cards, 78c's caption, the Shorts' marking, head and foot line, 18
   more seconds). Before the render, broadband takes of the book slam are made and auditioned, as the browsing, the
   page turn and the stamp were (human interventions 58, 59).
+
+## 64. 2026-12-13 — Check the cut-outs' edges before the render (human, in chat)
+
+- **Said:** "before you do, also check the cutouts' edges -- I'm noticing that a few of them have a white part from
+  the background under them, and even worse, the cutout is pixelated"
+- **So:** before the render, every cut-out in the picture is checked at full size for a light rim left from its
+  background and for an edge or a picture coarser than the frame shows it.
+
+## 65. 2026-12-13 — The book slam: take C (human, in chat)
+
+- **Said:** "listened to the slams: use C"
+- **So:** take c of `scripts/sfx_broadband.py slam` ("a great tome: slower, lower, pages flutter") becomes the
+  edit's book slam.
+
+## 66. 2026-12-13 — The Author's turn at the opening needs more frames (human, in chat)
+
+- **Said:** "also at the opening the author needs more frames to smooth out the rotation a bit"
+- **So:** in shot 8 the Author turns from the lectern to the camera in three cards (from behind, in profile at frame
+  40, from the front at frame 52). The turn gets poses in between, so that it does not jump from one view to the next.

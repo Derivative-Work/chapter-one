@@ -514,3 +514,11 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | surf_book_back (refs: repaint_book) | 1108 | 1024×1408 | `assets/gen/stills/surf_book_back/surf_book_back_s1108.png` | 73.1 | 2026-12-12T10:36:40-05:00 |
 | surf_book_back (refs: repaint_book) | 1109 | 1024×1408 | `assets/gen/stills/surf_book_back/surf_book_back_s1109.png` | 70.1 | 2026-12-12T10:37:50-05:00 |
 | surf_book_back (refs: repaint_book) | 1110 | 1024×1408 | `assets/gen/stills/surf_book_back/surf_book_back_s1110.png` | 70.1 | 2026-12-12T10:39:00-05:00 |
+| fig_author_back34 (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1108 | 1024×1536 | `assets/gen/stills/fig_author_back34/fig_author_back34_s1108.png` | 110.2 | 2026-12-13T23:08:12-05:00 |
+| fig_author_back34 (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1109 | 1024×1536 | `assets/gen/stills/fig_author_back34/fig_author_back34_s1109.png` | 103.3 | 2026-12-13T23:09:55-05:00 |
+| fig_author_back34 (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1110 | 1024×1536 | `assets/gen/stills/fig_author_back34/fig_author_back34_s1110.png` | 104.1 | 2026-12-13T23:11:39-05:00 |
+| fig_author_back34 (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1111 | 1024×1536 | `assets/gen/stills/fig_author_back34/fig_author_back34_s1111.png` | 103.4 | 2026-12-13T23:13:23-05:00 |
+| fig_author_front34 (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1108 | 1024×1536 | `assets/gen/stills/fig_author_front34/fig_author_front34_s1108.png` | 107.2 | 2026-12-13T23:15:10-05:00 |
+| fig_author_front34 (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1109 | 1024×1536 | `assets/gen/stills/fig_author_front34/fig_author_front34_s1109.png` | 104.1 | 2026-12-13T23:16:54-05:00 |
+| fig_author_front34 (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1110 | 1024×1536 | `assets/gen/stills/fig_author_front34/fig_author_front34_s1110.png` | 104.1 | 2026-12-13T23:18:38-05:00 |
+| fig_author_front34 (refs: concept_cover, assets/gen/stills/fig_author/fig_author_s1109.png) | 1111 | 1024×1536 | `assets/gen/stills/fig_author_front34/fig_author_front34_s1111.png` | 103.4 | 2026-12-13T23:20:21-05:00 |

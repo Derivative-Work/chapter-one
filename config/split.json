@@ -6,7 +6,7 @@
  ],
  "move_f": 9,
  "drift_per_f": 0.00022,
- "dissolve_in": {"78b": 12, "83": 12},
+ "dissolve_in": {"78b": 12, "83": 12, "83a": 12},
  "_dissolve_in": "frames over which a shot comes in over the one before it, from its cut on (brief: the etching dissolves into the page; liner card 1 dissolves into card 2)",
  "gloss_78a": {"from_f": 22, "to_f": 58, "in_f": 6},
  "_gloss_78a": "the caption that glosses the etching's first word (config/sleeve.json etching_78a.caption): the frames of shot 78a between which the word is in the picture (the move reaches it near frame 30 and has passed it by frame 66)"

@@ -1020,7 +1020,7 @@
    "shot": "Liner notes, card 1: each image with its real case and tier.",
    "cut_on": "Dissolve",
    "cut": {
-    "dur_s": 12.0
+    "dur_s": 14.0
    }
   },
   {
@@ -1028,10 +1028,21 @@
    "section": "Closing bookend",
    "type": "K",
    "brief_time": "7:31–7:41",
-   "shot": "Liner notes, card 2: the meme credit, the other side, the disclosure, the music credit (Suno), the Suno CEO's quote with his walk-back, and the review line.",
+   "shot": "Liner notes, card 2: the record itself (Suno) and the lyric itself (Claude and Anthropic) with their tiers, and the Suno CEO's quote with his walk-back.",
    "cut_on": "Hard cut",
    "cut": {
-    "dur_s": 10.0
+    "dur_s": 12.0
+   }
+  },
+  {
+   "id": "83a",
+   "section": "Closing bookend",
+   "type": "K",
+   "brief_time": "",
+   "shot": "Liner notes, card 3: the meme credit, the other side, the disclosure and the review line. Not in the brief's shot list: card 2 split in two after M7 (human interventions 62, 63).",
+   "cut_on": "Hard cut",
+   "cut": {
+    "dur_s": 14.0
    }
   },
   {

@@ -8,7 +8,8 @@
 #   SPP: samples for the painted sets (the animatic had 16 or 24; at full size 64 costs 0.3 s a frame more than 24)
 #   CHECK=1: no move; one stroked frame of each job, its middle one, at the animatic's size and samples
 #            (960x540; 16 or 24) -> renders/m6check/<set>/k<shot>_fNNNN.png, to hold against the animatic's own frame
-#            of the same number before the long render (scripts/m6_check.py)
+#            of the same number before the long render (scripts/m6_check.py); FRAMES=<n,…> with it: those frames
+#            of one job instead of its middle one (a turn's poses, shot 8)
 #   jobs: s1 s2 ova ovb ovc ovjoin (shots 3 and 4) s5 s6 s7 s8 s9 s10 s12 s14 s16 s18 s19 s20 s21 s22 s23 s24 s25 s26
 #         s27 s28 s29a s29b s29join s30 s32 s33 s34 s35 s36 s37 s38 s39 s40 s41 s42 s46 s47 s48 s49 s50 s51 s52 s53
 #         s54 s62 s64 s65 s66 s67 s68 s69 s70 s71 s72 s73 s74obj s74 s75 s76 s77 s77a s78 s78a s79
@@ -25,7 +26,7 @@ L=log/render_logs; D=renders/$OUT; mkdir -p "$L" review/m6
 g=assets/gen/stills; c=assets/gen/cutouts
 frames_of() { .venv/bin/python -I -c "import json,sys; print(next(x for x in json.load(open('timing/map.json'))['shots'] if str(x['id'])==sys.argv[1])['frames'])" "$1"; }
 # mode <first> <last>: the words that make a job a move or, with CHECK, one still of its middle frame
-mode() { if [ -n "$CHECK" ]; then echo "still frames=$(( ($1 + $2) / 2 ))"; else echo "anim resume=1"; fi; }
+mode() { if [ -n "$CHECK" ]; then echo "still frames=${FRAMES:-$(( ($1 + $2) / 2 ))}"; else echo "anim resume=1"; fi; }
 # have <set> <tag> <first> <last>: are all the frames there?
 have() { local f; for f in $(seq "$3" "$4"); do [ -f "$D/$1/${2}_$(printf %04d "$f").png" ] || return 1; done; return 0; }
 sheet() { # <set> <tag> <first> <last> <name>: six frames across the move
@@ -101,25 +102,25 @@ ovjoin) [ -n "$CHECK" ] && continue
 s6|s33|s42|s53|s69|s72) k=${j#s}; n=$(frames_of $k)
   case $k in 6) x="";; 33) x="n=76 extra=banners clouds=3";; 42) x="n=50 extra=stars clouds=0 star_dist=36";; 53) x="n=154 extra=build clouds=5 crane_order=assets/gen/code/crane_grow_order.png";; 69) x="n=39 extra=gold clouds=3";; 72) x="n=89 extra=books look=paperback";; esac
   job $j exterior $P$k 1 $n $EX20 $(mode 1 $n) $B6 $x tag=$P$k;;
-s21) job s21 exterior ${P}21 1 89 $EX20 $(mode 1 89) shot=21 paint=$g/repaint_door_open/repaint_door_open_s1110.png leaf=$g/repaint_door_shut/repaint_door_shut_s1108.png q=0.85 $X spp=$s16 tag=${P}21;;
+s21) job s21 exterior ${P}21 1 89 $EX20 $(mode 1 89) shot=21 paint=$g/repaint_door_open/repaint_door_open_s1110.png leaf=$g/repaint_door_shut/repaint_door_shut_s1108.png q=0.85 $X spp=$s16 tag=${P}21 cover=1;;
 s50) job s50 exterior ${P}50 1 153 $EX $(mode 1 153) $CA q=0.85 sub=100,170,153 $X spp=$s16 queue=60 swing=4.5 bends=4 heading=24 run=40 hide=fg grow_fg=16 mirror=0.006 under=0.05,0.05,0.02 bell=prop_bell bell_swing=0 tag=${P}50;;
-s73) job s73 exterior ${P}73 1 115 $EX $(mode 1 115) key=370 paint=$c/repaint_ext_c_nobell.png clean=renders/m4/exterior/srcC_tower_f0370.png q=0.85 $X spp=$s16 sub=560,588,115 lens=60 bell=prop_bell lens_to=37,58,115 bell_rest=34 tag=${P}73;;
+s73) job s73 exterior ${P}73 1 115 $EX $(mode 1 115) key=370 paint=$c/repaint_ext_c_nobell.png clean=renders/m4/exterior/srcC_tower_f0370.png q=0.85 $X spp=$s16 sub=560,588,115 lens=60 bell=prop_bell lens_to=37,58,115 bell_rest=34 tag=${P}73 cover=1;;
 # --- the stair
 s7) job s7 stair ${P}7 1 76 $ST $(mode 1 76) $STA tag=${P}7;;
 s22) job s22 stair ${P}22 1 95 $ST $(mode 1 95) $STA tag=${P}22 march=22 n=95 climb=90,98 lens=15 r_fig=1.05 gait=climbx angles=1 near=0.3;;
 s46) job s46 stair ${P}46 1 128 $ST $(mode 1 128) $X spp=$s24 out=1 paint=$g/repaint_stair_s46/repaint_stair_s46_s1110.png letters=46 n=128 tag=${P}46;;
 # --- the library on its wide key frame
-s8) job s8 library ${P}8 1 77 $LB $(mode 1 77) $LBA bake=1 tag=${P}8 n=77 window=1 view=0,-2.5,1.75,0,0,2.0/0,-1.95,1.75,0,0.2,1.92 fig=fig_author_back_bare turn=fig_author_profile:40,fig_author:52 $PW;;
-s9) job s9 library ${P}9 1 95 $LB $(mode 1 95) $LBA bake=1 tag=${P}9 n=95 shot=9 fig=fig_author view=0,-1.95,1.75,0,0.2,1.92/0.4,-1.7,1.75,0,0.2,1.9 lens=18 $PW;;
-s18) job s18 library ${P}18 1 115 $LB $(mode 1 115) $LBA bake=1 tag=${P}18 n=115 shot=18 close=1 fig=fig_author $PW;;
+s8) job s8 library ${P}8 1 77 $LB $(mode 1 77) $LBA bake=1 tag=${P}8 n=77 window=1 view=0,-2.5,1.75,0,0,2.0/0,-1.95,1.75,0,0.2,1.92 fig=fig_author_back_bare turn=fig_author_back34_bare:36,fig_author_profile_bare:40,fig_author_front34_bare:44,fig_author_front_b_bare:48,fig_author_bare:52 $PW cover=1 lamp_pic=surf_lamp_bare lamp_n=735;;
+s9) job s9 library ${P}9 1 95 $LB $(mode 1 95) $LBA bake=1 tag=${P}9 n=95 shot=9 fig=fig_author_bare view=0,-1.95,1.75,0,0.2,1.92/0.4,-1.7,1.75,0,0.2,1.9 lens=18 $PW cover=1 lamp_pic=surf_lamp_bare lamp_n=735;;
+s18) job s18 library ${P}18 1 115 $LB $(mode 1 115) $LBA bake=1 tag=${P}18 n=115 shot=18 close=1 fig=fig_author_bare $PW cover=1;;
 s24) job s24 library ${P}24 1 76 $LB $(mode 1 76) $LBA tag=${P}24 n=76 shot=24 cast=24 $PW;;
 s26) job s26 library ${P}26 1 72 $LB $(mode 1 72) $LBA bake=1 tag=${P}26 n=72 shot=26 close=1 cast=24 page=assets/gen/code/page_chapter_one.png $PW;;
 s32) job s32 library ${P}32 1 72 $LB $(mode 1 72) $LBA bake=1 tag=${P}32 n=72 cast=32 close=1 lens=24 aim_z=1.72 $PW;;
-s34) job s34 library ${P}34 1 128 $LB $(mode 1 128) $LBA bake=1 tag=${P}34 n=128 rev=1 fig=fig_author_profile fig_x=0.75 fig_y=0.0 $PW;;
+s34) job s34 library ${P}34 1 128 $LB $(mode 1 128) $LBA bake=1 tag=${P}34 n=128 rev=1 fig=fig_author_profile_bare fig_x=0.75 fig_y=0.0 $PW cover=1 lamp_pic=surf_lamp_bare lamp_n=735;;
 s41) job s41 library ${P}41 1 59 $LB $(mode 1 59) $LBA bake=1 tag=${P}41 n=59 shot=41 cast=24 close=1 lens=24 aim_z=1.72 $PW;;
 s66) job s66 library ${P}66 1 33 $LB $(mode 1 33) $LBA tag=${P}66 n=33 shot=66 cast=24 persist=0 $PW;;
-s68) job s68 library ${P}68 1 63 $LB $(mode 1 63) $LBA tag=${P}68 n=63 shot=68 cast=24 fig=fig_founder_stage fig_h=1.95 fig_x=1.0 fig_y=0.45 $PW;;
-s70) job s70 library ${P}70 1 38 $LB $(mode 1 38) $LBA bake=1 tag=${P}70 n=38 shot=70 fig=fig_founder_arms_bare fig_x=-0.4 fig_y=-0.75 fig_h=2.25 cards=popup_orb,-0.46,-0.76,2.1,0.24 glow=-0.46,-0.8,2.22,0.7,0.45 glow_to=0.9,1,30 glow_rgb=1.0,0.85,0.55 view=-0.15,-2.5,1.7,-0.3,0,1.95/-0.2,-2.2,1.7,-0.3,0,2.0 lens=24 $PW;;
+s68) job s68 library ${P}68 1 63 $LB $(mode 1 63) $LBA tag=${P}68 n=63 shot=68 cast=24 fig=fig_founder_stage_bare fig_h=1.95 fig_x=1.0 fig_y=0.45 $PW cover=1 lamp_pic=surf_lamp_bare lamp_n=735;;
+s70) job s70 library ${P}70 1 38 $LB $(mode 1 38) $LBA bake=1 tag=${P}70 n=38 shot=70 fig=fig_founder_arms_bare fig_x=-0.4 fig_y=-0.75 fig_h=2.25 cards=popup_orb,-0.46,-0.76,2.1,0.24 glow=-0.46,-0.8,2.22,0.7,0.45 glow_to=0.9,1,30 glow_rgb=1.0,0.85,0.55 view=-0.15,-2.5,1.7,-0.3,0,1.95/-0.2,-2.2,1.7,-0.3,0,2.0 lens=24 $PW cover=1 lamp_pic=surf_lamp_bare lamp_n=735;;
 # 29: wide while the books come down, then in on the row (its own key frame), cut between frames 25 and 26
 s29a) job s29a library ${P}29a 1 25 $LB $(mode 1 25) $LBA bake=1 tag=${P}29a n=89 shot=29 $HIRES card_n=240 $PATH29 range=1,25 $PW;;
 s29b) job s29b library ${P}29b 26 89 $LB $(mode 26 89) $LBA bake=1 tag=${P}29b n=89 shot=29 $HIRES card_n=480 $PATH29 range=26,89 key_view=0.1,-2.4,1.75,-1.45,1.3,1.1,55 sl=0.55 sw=0.55 plate_name=repaint_library_row_plate paint=$c/repaint_library_row_matched.png;;
@@ -133,7 +134,7 @@ s14) job s14 library ${P}14 1 31 $LB $(mode 1 31) $LBA bake=1 tag=${P}14 n=31 sh
 s16) job s16 library ${P}16 1 138 $LB $(mode 1 138) $LBA bake=1 tag=${P}16 n=138 shot=16 cards=popup_glass,0.0,0.0,0.79,0.42,0,0.438,8,60 glow=0.0,-0.05,1.008,0.28,0.0 glow_rise=0.438,8,60 glow_to=0.22,36,70 glow_rgb=1.0,0.8,0.45 $V $PC;;
 s23) job s23 library ${P}23 1 61 $LB $(mode 1 61) $LBA bake=1 tag=${P}23 n=61 shot=23 cards=fig_founder_bust_bare,-0.28,0.36,1.12,0.66/popup_crystal_tight,0.12,0.0,1.228,0.36 glow=0.12,-0.06,1.478,0.4,0.32 glow_rgb=1.0,0.82,0.5 view=0.05,-1.7,1.62,-0.08,0.2,1.52/0.02,-1.35,1.6,-0.08,0.2,1.52 lens=45 $PC;;
 s25) job s25 library ${P}25 1 152 $LB $(mode 1 152) $LBA bake=1 tag=${P}25 n=152 shot=25 cards=popup_crystal_tight,-0.33,0.0,1.228,0.26/popup_gold_hall_bare,-0.11,0.0,1.228,0.2/popup_mirror_bare,0.11,0.0,1.228,0.26/popup_glass,0.33,0.0,1.228,0.26/prop_box_tag,-0.33,0.0,1.228,0.17/prop_box_tag,-0.11,0.0,1.228,0.17/prop_box_tag,0.11,0.0,1.228,0.17/prop_box_tag,0.33,0.0,1.228,0.17 pop=0:14:22:fold/1:33:41:fold/2:52:60:fold/3:70:78:fold/4:20:30/5:39:49/6:58:68/7:76:86 pop_hide=1 slide=4:0.03:99:117/5:0.01:99:117/6:-0.01:99:117/7:-0.03:99:117 view=0.05,-1.75,1.65,0.0,0.1,1.42/0.03,-1.45,1.62,0.0,0.1,1.42 lens=45 $PC;;
-s27) job s27 library ${P}27 1 76 $LB $(mode 1 76) $LBA bake=1 tag=${P}27 n=76 shot=27 card_n=480 cards=popup_plinth,0.073,0.0,1.225,0.136/fig_founder_reach,0.77,0.03,0.62,1.37,0,0.42,20,60/popup_orb,0.073,-0.01,1.3535,0.2025,0,0.42,20,60 glow=0.073,-0.06,1.455,0.4,0.32 glow_rise=0.42,20,60 glow_rgb=1.0,0.82,0.5 view=0.3,-1.6,1.6,0.45,0.1,1.42/0.3,-1.5,1.7,0.45,0.1,1.75 lens=40 $PC;;
+s27) job s27 library ${P}27 1 76 $LB $(mode 1 76) $LBA bake=1 tag=${P}27 n=76 shot=27 card_n=480 cards=popup_plinth,0.073,0.0,1.225,0.136/fig_founder_reach_bare,0.77,0.03,0.62,1.37,0,0.42,20,60/popup_orb,0.073,-0.01,1.3535,0.2025,0,0.42,20,60 glow=0.073,-0.06,1.455,0.4,0.32 glow_rise=0.42,20,60 glow_rgb=1.0,0.82,0.5 view=0.3,-1.6,1.6,0.45,0.1,1.42/0.3,-1.5,1.7,0.45,0.1,1.75 lens=40 $PC cover=1;;
 s36) job s36 library ${P}36 1 172 $LB $(mode 1 172) $LBA bake=1 tag=${P}36 n=172 shot=36 cards=popup_plinth,0.0,0.0,1.225,0.136/popup_orb,0.0,-0.01,1.3535,0.2025/popup_orb_windows,0.0,-0.014,1.3535,0.2025 fill=2:8:150 glow=0.0,0.03,1.455,0.5,0.25 glow_to=0.7,8,160 glow_rgb=1.0,0.82,0.5 view=0.03,-1.3,1.62,0.0,0.0,1.44/0.02,-0.58,1.56,0.0,0.0,1.455 lens=45 $PC;;
 s39) job s39 library ${P}39 1 184 $LB $(mode 1 184) $LBA bake=1 tag=${P}39 n=184 shot=39 cards=popup_glass_empty,0.0,0.0,1.228,0.42/popup_voice,-0.005,-0.01,1.3776,0.1374,0,0.9,16,150 dim=0:70:170:0.3 glow=-0.005,-0.05,1.446,0.28,0.22 glow_rise=0.9,16,150 glow_rgb=1.0,0.8,0.45 view=0.03,-1.45,1.62,0.0,0.1,1.42/0.03,-1.3,1.62,0.0,0.1,1.44 lens=45 $PC;;
 s30) job s30 library ${P}30 1 57 $LB $(mode 1 57) $LBA bake=1 tag=${P}30 n=57 shot=30 cards=fig_hire_tight2,1.5,0.6,0,1.45 card_n=480 cover=1 books=3,0,-30,-10 book_turn=24 open=0,10,42 view=1.1,-1.0,1.25,1.26,0.6,1.08/1.15,-0.7,1.2,1.26,0.6,1.08 lens=50 key_view=1.08,-1.1,1.26,1.26,0.6,1.08,42 sl=0.45 sw=0.45 plate_name=repaint_library_s30s_plate paint=$c/repaint_library_s30_straight.png;;
@@ -145,14 +146,14 @@ s77a) job s77a book ${P}77a 1 356 $BK $(mode 1 356) $BKA tag=${P}77a shot=77a n=
 # --- the vault, the mirror hall
 s28|s71) k=${j#s}; job $j vault $P$k 1 58 $VA $(mode 1 58) $VAA tag=$P$k shot=$k n=58;;
 s37) job s37 vault ${P}37 1 162 $VA $(mode 1 162) $VAA tag=${P}37 shot=37 n=162 view=0,-3.4,1.5,0.9,4,1.35/0,-2.5,1.5,1.2,4,1.3 lens=24;;
-s38) job s38 mirror ${P}38 1 143 scripts/capped.sh 20 blender -b --python blender/set_mirror.py -- $(mode 1 143) paint=$g/repaint_mirror/repaint_mirror_s1108.png q=0.85 $X spp=$s24 tag=${P}38 n=143 cards=fig_hire_bare,-1.7,-2.5,1.75/fig_hire_bare,1.6,-0.5,1.75,1/fig_hire_bare,-1.5,2.2,1.75/fig_engineer_salute_bare,1.3,3.6,1.8/fig_hire_bare,-1.2,5.6,1.75,1/fig_hire_bare,1.8,6.2,1.75,1;;
+s38) job s38 mirror ${P}38 1 143 scripts/capped.sh 20 blender -b --python blender/set_mirror.py -- $(mode 1 143) paint=$g/repaint_mirror/repaint_mirror_s1108.png q=0.85 $X spp=$s24 tag=${P}38 n=143 cards=fig_hire_bare,-1.7,-2.5,1.75/fig_hire_bare,1.6,-0.5,1.75,1/fig_hire_bare,-1.5,2.2,1.75/fig_engineer_salute_bare,1.3,3.6,1.8/fig_hire_bare,-1.2,5.6,1.75,1/fig_hire_bare,1.8,6.2,1.75,1 cover=1;;
 # --- the tower top
-s47) job s47 towertop ${P}47 1 128 $TT $(mode 1 128) $TTA n=128 push=0.5 fig=fig_founder_stage fig_h=1.95 fig_x=0.6 slide_seq=assets/gen/code/slide_47seq tag=${P}47;;
-s48) job s48 towertop ${P}48 1 67 $TT $(mode 1 67) $TTA n=67 push=0.15 cast=48 sway=0 $S48 tag=${P}48;;
+s47) job s47 towertop ${P}47 1 128 $TT $(mode 1 128) $TTA n=128 push=0.5 fig=fig_founder_stage_bare fig_h=1.95 fig_x=0.6 slide_seq=assets/gen/code/slide_47seq tag=${P}47 cover=1;;
+s48) job s48 towertop ${P}48 1 67 $TT $(mode 1 67) $TTA n=67 push=0.15 cast=48 sway=0 $S48 tag=${P}48 cover=1;;
 s49) job s49 towertop ${P}49 1 154 $TT $(mode 1 154) $TTA n=154 push=0.3 fig=prop_synth_paint fig_h=1.75 fig_strokes=0.3 $S48 tag=${P}49;;
 s51) job s51 towertop ${P}51 1 77 $TT $(mode 1 77) $TTA n=77 push=0.5 slide_seq=assets/gen/code/counter_51 tag=${P}51;;
-s52) job s52 towertop ${P}52 1 77 $TT $(mode 1 77) $TTA n=77 push=0.07 fig=prop_conveyor fig_h=1.1 fig_x=-0.7 fig_y=-0.2 belt=popup_orb orb_h=0.42 box3d=1 shot=52 slide=assets/gen/code/counter_51/counter_0077.png tag=${P}52;;
-s54) job s54 towertop ${P}54 1 81 $TT $(mode 1 81) $TTA n=81 fig=fig_founder_arms_bare $S48 tag=${P}54;;
+s52) job s52 towertop ${P}52 1 77 $TT $(mode 1 77) $TTA n=77 push=0.07 fig=prop_conveyor fig_h=1.1 fig_x=-0.7 fig_y=-0.2 belt=popup_orb orb_h=0.42 box3d=1 shot=52 slide=assets/gen/code/counter_51/counter_0077.png tag=${P}52 cover=1;;
+s54) job s54 towertop ${P}54 1 81 $TT $(mode 1 81) $TTA n=81 fig=fig_founder_arms_bare $S48 tag=${P}54 cover=1;;
 *) echo "no job $j";;
 esac; done
 echo "renders done $(date +%T)"

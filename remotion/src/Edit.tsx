@@ -7,13 +7,13 @@
 // shot after the run begins. The last stamp (81) is the card alone.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {FPS, H, LOOK, MAP, SERIF, SHOTS, SLEEVE, SPLIT, STAMPS, W, clamp, smooth} from './config';
+import {CAPTURE, FPS, H, LOOK, MAP, SERIF, SHOTS, SLEEVE, SPLIT, STAMPS, W, clamp, smooth} from './config';
 import {Fonts} from './Fonts';
 import {Look, lookAt} from './components/Look';
 import {DueDateCard, SIDE} from './components/DueDateCard';
 import {Lettering} from './components/Lettering';
 import {Marginalia} from './components/Marginalia';
-import {BackCover, Capture, LinerCard1, LinerCard2, Placeholder, SeriesCard} from './components/Cards';
+import {BackCover, Capture, LinerCard1, LinerCard2, LinerCard3, Placeholder, SeriesCard} from './components/Cards';
 import {Captions} from './components/Captions';
 
 const STAMP_SHOTS = new Set((STAMPS.stamps as any[]).map((s) => s.shot));
@@ -58,6 +58,7 @@ export const ShotBody: React.FC<{shot: any}> = ({shot}) => {
   if (id === '80') return <BackCover local={local} frames={shot.frames} />;
   if (id === '82') return <LinerCard1 local={local} />;
   if (id === '83') return <LinerCard2 local={local} />;
+  if (id === '83a') return <LinerCard3 local={local} />;
   if (id === '85') return <SeriesCard local={local} />;
   return <Placeholder shot={shot} />;
 };
@@ -112,6 +113,22 @@ const Gloss: React.FC<{frame: number}> = ({frame}) => {
   );
 };
 
+/** 78c: what the two lit phrases mean (config/sleeve.json caption_78c; M7: Gemini 7), in the gloss's type, from the
+ * first phrase's lighting to the shot's end. */
+const Skipped: React.FC<{frame: number}> = ({frame}) => {
+  const s = SHOTS['78c'];
+  const local = frame - s.start_frame;
+  const from = Math.min(...(CAPTURE.phrases as any[]).map((p) => p.at_f as number));
+  if (local < from || local >= s.frames) return null;
+  const C = LOOK.captions;
+  return (
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: C.bottom_px, opacity: interpolate(local, [from, from + 6], [0, 1], clamp)}}>
+      <div style={{fontFamily: SERIF, fontSize: C.font_px, color: '#fff8e8', fontStyle: 'italic', textAlign: 'center',
+        textShadow: '0 0 6px rgba(0,0,0,0.95), 0 2px 3px rgba(0,0,0,0.9), 0 0 22px rgba(0,0,0,0.7)'}}>{SLEEVE.caption_78c}</div>
+    </AbsoluteFill>
+  );
+};
+
 /** split: the stamp shots' split layout (off in the vertical cuts, which lay the card under the picture: Shorts.tsx). */
 export const Edit: React.FC<{audio?: boolean; captions?: boolean; split?: boolean}> = ({audio = true, captions = true, split = true}) => {
   const frame = useCurrentFrame();
@@ -136,6 +153,7 @@ export const Edit: React.FC<{audio?: boolean; captions?: boolean; split?: boolea
       {/* the vertical cuts (Shorts.tsx) set the sung line under the picture, larger */}
       {captions ? <Captions frame={frame} beside={splitOn(frame)} /> : null}
       <Gloss frame={frame} />
+      <Skipped frame={frame} />
       {/* the picture goes down with the room tone over the edit's last second */}
       <AbsoluteFill style={{backgroundColor: '#000', opacity: interpolate(frame, [MAP.frames - 24, MAP.frames - 1], [0, 1], clamp)}} />
       {audio ? <Audio src={staticFile('gen/edit.wav')} /> : null}

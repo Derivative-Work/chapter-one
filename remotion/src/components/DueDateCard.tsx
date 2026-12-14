@@ -53,8 +53,10 @@ const Stamp: React.FC<{i: number; age: number}> = ({i, age}) => {
 /** The card's rows for a vertical cut (config/shorts.json; human interventions 58: "the card on the same screen, along
  * with some sort of indicator which company is being discussed"), in the cut's own pixels: `n` rows from row `top` (the
  * card slides when `top` changes), each stamp there from its own frame of the edit and its typed line with it. The row
- * of the stamp `mark` (a stamp's shot) is run over with a marker, `on` of the way in, and the other rows stand back. */
-export const CardRows: React.FC<{frame: number; w: number; rowH: number; n: number; top: number; mark: string | null; on: number}> = ({frame, w, rowH, n, top, mark, on}) => {
+ * of the stamp `mark` (a stamp's shot) is run over with a marker, `on` of the way in, and the other rows stand back.
+ * With `book` (the Short "turn", after M7: human interventions 62) no row is marked and none stands back: the marker
+ * runs over the story named in the row's typed line (config/stamps.json book), and `head` stands in the card's head. */
+export const CardRows: React.FC<{frame: number; w: number; rowH: number; n: number; top: number; mark: string | null; on: number; book?: boolean; head?: string}> = ({frame, w, rowH, n, top, mark, on, book = false, head}) => {
   const HEAD_H = 40;
   const rows = ALL.filter((s) => s.tier !== null);
   const landing = rows.find((s) => frame - stampFrame(s.shot) >= -5 && frame - stampFrame(s.shot) <= 14);
@@ -75,7 +77,9 @@ export const CardRows: React.FC<{frame: number; w: number; rowH: number; n: numb
           </filter>
         </defs>
       </svg>
-      <div style={{...printed, position: 'absolute', left: 0, width: w, top: 9, textAlign: 'center'}}>{HEAD.labels.date_due}</div>
+      {head
+        ? <div style={{...typed, position: 'absolute', left: 0, width: w, top: 5, textAlign: 'center', fontSize: 25, opacity: 0.9}}>{head}</div>
+        : <div style={{...printed, position: 'absolute', left: 0, width: w, top: 9, textAlign: 'center'}}>{HEAD.labels.date_due}</div>}
       <div style={{position: 'absolute', left: 0, top: HEAD_H, width: w, height: n * rowH, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: w, transform: `translateY(${-top * rowH}px)`}}>
           {Array.from({length: ROWS + 1}, (_, r) => (
@@ -85,12 +89,13 @@ export const CardRows: React.FC<{frame: number; w: number; rowH: number; n: numb
           <div style={{position: 'absolute', left: w - 30, top: 0, height: rowH * ROWS, borderLeft: '1.5px solid #5f7fa3', opacity: 0.45}} />
           {rows.map((s, i) => {
             const marked = mark === s.shot;
+            const cut = book && marked && s.book ? s.blurb.indexOf(s.book) : -1;
             const a = frame - stampFrame(s.shot);
             const hit = interpolate(a, [0, 3], [1.14, 1], {...clamp, easing: Easing.out(Easing.cubic)});
             const typedOn = interpolate(frame, [SHOTS[s.shot].start_frame, SHOTS[s.shot].start_frame + 5], [0, 1], clamp);
             return (
-              <div key={s.shot} style={{position: 'absolute', left: 0, top: rowH * i, width: w, height: rowH, opacity: mark && !marked ? 1 - 0.62 * on : 1}}>
-                {marked ? <div style={{position: 'absolute', left: 44, right: 44, top: 7, height: rowH - 13, background: PAL.marker ?? '#ffdc3c', opacity: 0.62 * on,
+              <div key={s.shot} style={{position: 'absolute', left: 0, top: rowH * i, width: w, height: rowH, opacity: mark && !marked && !book ? 1 - 0.62 * on : 1}}>
+                {marked && !book ? <div style={{position: 'absolute', left: 44, right: 44, top: 7, height: rowH - 13, background: PAL.marker ?? '#ffdc3c', opacity: 0.62 * on,
                   borderRadius: '9px 14px 11px 16px', transform: 'rotate(-0.35deg)', mixBlendMode: 'multiply'}} /> : null}
                 {a >= 0 ? (
                   <div style={{position: 'absolute', left: 0, width: w, top: rowH * 0.36, height: 0, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
@@ -99,7 +104,10 @@ export const CardRows: React.FC<{frame: number; w: number; rowH: number; n: numb
                       opacity: 0.96, fontWeight: 700, WebkitTextStroke: '0.6px currentColor', mixBlendMode: 'multiply'}}>{s.text.join(STAMPS.separator)}</div>
                   </div>
                 ) : null}
-                {s.blurb && typedOn > 0 ? <div style={{...typed, position: 'absolute', left: 0, width: w, top: rowH * 0.62, textAlign: 'center', fontSize: 26, opacity: 0.88 * typedOn}}>{s.blurb}</div> : null}
+                {s.blurb && typedOn > 0 ? <div style={{...typed, position: 'absolute', left: 0, width: w, top: rowH * 0.62, textAlign: 'center', fontSize: 26, opacity: 0.88 * typedOn}}>
+                  {cut < 0 ? s.blurb : <>{s.blurb.slice(0, cut)}<span style={{background: `rgba(255,220,60,${0.85 * on})`, borderRadius: '5px 8px 6px 9px', padding: '3px 7px', margin: '0 -7px',
+                    boxShadow: `0 0 0 ${1.5 * on}px rgba(255,220,60,${0.85 * on})`}}>{s.book}</span>{s.blurb.slice(cut + s.book.length)}</>}
+                </div> : null}
               </div>
             );
           })}

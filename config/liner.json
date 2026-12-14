@@ -1,15 +1,16 @@
 {
- "_doc": "The liner notes (shots 82-84), verbatim from the brief (rev 67, Liner notes): each image in the song with its real case and evidence tier, the notes under the table, and every source link the brief gives. text is what the cards print; sources are the brief's links for that row (shot 84 lists every link). Nothing here is checked yet: M7 fact-checks every row against its page and runs the cross-lab audit; the brief's 'Facts to verify' are in verify. The Suno CEO's quote never appears without his walk-back (brief, Done when).",
+ "_doc": "The liner notes (shots 82-84), verbatim from the brief (rev 67, Liner notes): each image in the song with its real case and evidence tier, the notes under the table, and every source link the brief gives. text is what the cards print; sources are the brief's links for that row (shot 84 lists every link). Nothing here is checked yet: M7 fact-checks every row against its page and runs the cross-lab audit; the brief's 'Facts to verify' are in verify. The Suno CEO's quote never appears without his walk-back (brief, Done when). After M7 (log/audits/2026-12-13_m7_triage.md; human interventions 62, 63): the rows and notes are reworded against their pages, the row 'The lyric itself' is added, and card 2 is two cards (83, 83a).",
  "cards": {
   "82": "each image with its real case and tier",
-  "83": "the meme credit, the other side, the disclosure, the music credit (Suno), the Suno CEO's quote with his walk-back, and the review line",
-  "84": "a sources card listing every link"
+  "83": "the record itself (Suno) and the lyric itself (Claude, Anthropic), each with its tier, and the Suno CEO's quote with his walk-back",
+  "83a": "the meme credit, the other side, the disclosure and the review line",
+  "84": "a sources card listing every link (retired: human interventions 48)"
  },
  "rows": [
   {
    "id": "palantir",
    "image": "A crystal stone that sees across the world",
-   "case": "Palantir (2003), named by Peter Thiel after Tolkien's seeing stones. Its co-founders describe the stones as tools for good and the name as a reminder not to misuse it.",
+   "case": "Palantir (2003), named after Tolkien's seeing stones. Its CEO calls the stones tools for good; a co-founder who no longer speaks for the company says the name was chosen as a warning.",
    "tier": "Named it",
    "sources": [
     {
@@ -17,7 +18,7 @@
      "url": "https://www.weforum.org/podcasts/meet-the-leader/episodes/palantir-alex-karp-saying-yes-thinking-differently/"
     },
     {
-     "text": "a reminder not to misuse it",
+     "text": "the name was chosen as a warning",
      "url": "https://blog.joelonsdale.com/p/did-palantirs-founders-consider-the"
     }
    ]
@@ -37,23 +38,28 @@
   {
    "id": "meta",
    "image": "A mirror-realm",
-   "case": "Facebook renamed itself Meta in October 2021 around the \"metaverse,\" a term coined in Snow Crash (1992). Stephenson says he had no involvement.",
+   "case": "Facebook renamed itself Meta in October 2021 around the \"metaverse,\" a term coined in Snow Crash (1992). Zuckerberg's letter gives the Greek for \"beyond\"; Stephenson says he had no involvement.",
    "tier": "Named it",
    "sources": [
     {
+     "text": "Zuckerberg's letter gives the Greek for \"beyond\"",
+     "url": "https://about.fb.com/news/2021/10/founders-letter/"
+    },
+    {
      "text": "Stephenson says he had no involvement.",
-     "url": "https://www.businessinsider.nl/the-creator-of-the-term-metaverse-wants-people-to-know-he-has-nothing-to-do-with-facebooks-meta-plans/"
+     "url": "https://www.axios.com/2021/10/30/metaverse-creator-neal-stephenson-facebook-name-change",
+     "_note": "in place of the Business Insider Netherlands page, which no longer opens (production log 119). Not opened by the agent (refused): for the human to click."
     }
    ]
   },
   {
    "id": "her",
    "image": "A voice inside the glass",
-   "case": "OpenAI's CEO posted \"her\" on May 13, 2024, the day GPT-4o launched. Johansson says she had declined to voice ChatGPT; OpenAI says the Sky actor was cast before any outreach.",
+   "case": "OpenAI's CEO posted \"her\" on May 13, 2024, the day GPT-4o launched. Johansson says she had declined to voice ChatGPT and that the Sky voice was \"eerily similar\" to hers; OpenAI says Sky was another actor, cast before any outreach, and withdrew the voice.",
    "tier": "Cited it (disputed)",
    "sources": [
     {
-     "text": "Johansson says she had declined to voice ChatGPT; OpenAI says the Sky actor was cast before any outreach.",
+     "text": "Johansson says she had declined to voice ChatGPT and that the Sky voice was \"eerily similar\" to hers; OpenAI says Sky was another actor, cast before any outreach, and withdrew the voice.",
      "url": "https://www.npr.org/2024/05/20/1252495087/openai-scarlett-johansson-ai-voice"
     }
    ]
@@ -61,16 +67,16 @@
   {
    "id": "oculus",
    "image": "The book for every hire",
-   "case": "New Oculus employees were given Ready Player One, a dystopian novel.",
+   "case": "In 2016, new employees of Oculus, then owned by Facebook, were reported to be given Ready Player One, a dystopian novel.",
    "tier": "Handed it out",
    "sources": [
     {
-     "text": "New Oculus employees were given ",
+     "text": "were reported to be given Ready Player One",
      "url": "https://uk.news.yahoo.com/facebook-gives-oculus-employees-dystopian-192100000.html"
     },
     {
-     "text": "Ready Player One",
-     "url": "https://uk.news.yahoo.com/facebook-gives-oculus-employees-dystopian-192100000.html"
+     "text": "In 2015 its author had been told it was \"like required reading\" there (not on the card)",
+     "url": "https://fortune.com/2015/07/10/ready-player-one-vr/"
     }
    ]
   },
@@ -91,7 +97,7 @@
   {
    "id": "suno",
    "image": "The record itself",
-   "case": "Suno generated this track. Its name means \"listen\" in Hindi. A critic has compared Suno to the versificator, the machine in Nineteen Eighty-Four that writes the proles' songs.",
+   "case": "Suno generated this track. Its name means \"listen\" in Hindi. An artists'-rights blog, The Trichordist, has compared Suno to the versificator, the machine in Nineteen Eighty-Four that writes the proles' songs, and says the comparison has limits.",
    "tier": "Compared to it",
    "sources": [
     {
@@ -99,10 +105,31 @@
      "url": "https://www.axios.com/2023/12/20/suno-gen-ai-music-microsoft"
     },
     {
-     "text": "compared Suno to the versificator",
-     "url": "https://thetrichordist.com/tag/george-orwell/"
+     "text": "Hindi and Urdu: listen. (the etching's caption, shot 78a)",
+     "url": "https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?qs=sunna&searchhws=yes"
+    },
+    {
+     "text": "has compared Suno to the versificator",
+     "url": "https://thetrichordist.com/2026/02/13/synthetic-emotion-from-the-music-department-sunos-unsettling-ad-campaign-and-the-return-of-orwells-machine-made-culture-from-1984/"
     }
    ]
+  },
+  {
+   "id": "lyric",
+   "image": "The lyric itself",
+   "case": "Claude drafted the lyric and picked its cases. Anthropic, Claude's maker, is not on the due-date card. Its CEO titled his 2024 essay \"Machines of Loving Grace\" after a Brautigan poem read both as utopian and as ironic.",
+   "tier": "Cited it",
+   "sources": [
+    {
+     "text": "his 2024 essay \"Machines of Loving Grace\"",
+     "url": "https://www.darioamodei.com/essay/machines-of-loving-grace"
+    },
+    {
+     "text": "read both as utopian and as ironic",
+     "url": "https://en.wikipedia.org/wiki/All_Watched_Over_by_Machines_of_Loving_Grace"
+    }
+   ],
+   "why": "M7: all three auditors found that the disclosure let Claude's maker off; the human ruled for a liner row (human interventions 62). The song is recorded, so there is no stamp."
   }
  ],
  "notes": [
@@ -118,7 +145,7 @@
   },
   {
    "label": "The other side",
-   "text": "Noah Smith argues there are few real cases of founders mistaking a warning for a roadmap. Charles Stross argues they read their childhood science fiction's ideology correctly.",
+   "text": "Noah Smith argues there are few real cases of founders mistaking a warning for a roadmap. Charles Stross argues the trouble lies deeper: in the ideology of the science fiction they grew up on, absorbed without noticing.",
    "sources": [
     {
      "text": "Noah Smith",
@@ -132,43 +159,39 @@
   },
   {
    "label": "Suno's CEO (card 2)",
-   "text": "in January 2025 he said \"It's not really enjoyable to make music now.\" In 2026 he said he wished he had chosen different words. Always show the two together.",
+   "text": "in January 2025 he said \"It's not really enjoyable to make music now.\" In 2026 he told Billboard: \"I really wish I had chosen different words.\" Always show the two together.",
    "sources": [
     {
      "text": "\"It's not really enjoyable to make music now.\"",
      "url": "https://techradar.com/pro/its-not-really-enjoyable-to-make-music-now-quote-of-the-day-by-ceo-of-ai-music-generator-suno-mikey-shulman-a-faux-pas-with-serious-ramifications"
     },
     {
-     "text": "wished he had chosen different words",
+     "text": "\"I really wish I had chosen different words.\"",
      "url": "https://routenote.com/blog/?p=107440"
     }
    ]
   },
   {
    "label": "Disclosure",
-   "text": "AI-generated satire. Lyrics drafted by Claude, a model made by Anthropic. Anthropic's CEO titled his 2024 essay \"Machines of Loving Grace\" after a Brautigan poem that has been read both as utopian and as ironic. The creator worked at Microsoft from 2014 to 2017. Microsoft named Cortana after Halo's AI, and Halo 5 (2015) made her the villain.",
+   "text": "AI-generated satire. Lyrics drafted by Claude, a model made by Anthropic, which Claude left off the due-date card. The creator worked at Microsoft from 2014 to 2017. Microsoft named Cortana after Halo's AI, and Halo 5 (2015) made her the villain. Microsoft is a major investor in OpenAI, and its Copilot has offered Suno.",
    "sources": [
-    {
-     "text": "read both as utopian and as ironic",
-     "url": "https://en.wikipedia.org/wiki/All_Watched_Over_by_Machines_of_Loving_Grace"
-    },
     {
      "text": "named Cortana after Halo's AI",
      "url": "https://www.nbcnews.com/tech/mobile/why-microsoft-named-its-siri-rival-cortana-after-halo-character-n71056"
+    },
+    {
+     "text": "its Copilot has offered Suno",
+     "url": "https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration"
     }
    ]
   },
   {
    "label": "Review",
-   "text": "checked for bias by a model from another lab: [model, date].",
+   "text": "read for facts and bias by ChatGPT (OpenAI), Gemini (Google) and Copilot (Microsoft), December 13, 2026. Their makers have stakes too: OpenAI is on the card, Microsoft invests in OpenAI and Google in Anthropic. Not a certification.",
    "sources": []
   }
  ],
  "verify": [
-  "Erebor's current status",
-  "Any legal developments in the Johansson and Sky dispute",
-  "The Oculus stamp year: Cline said in 2015 that Oculus treated the book as required reading, and Business Insider reported the handout in 2016",
-  "The tweet date: Quote Investigator gives both November 8 and November 28, but the tweet's timestamp says November 8",
-  "Credit Blechman, and consider asking him first"
+  "Checked at M7: log/audits/2026-12-13_m7_triage.md. Not opened by the agent: the World Economic Forum page, both Axios pages, NPR's own page, Billboard's interview."
  ]
 }

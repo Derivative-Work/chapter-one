@@ -1,0 +1,11 @@
+=== 23:06:21 .venv/bin/python -I scripts/stills.py --stage notes11
+fig_author_back34 seed 1108: assets/gen/stills/fig_author_back34/fig_author_back34_s1108.png (110.2 s)
+fig_author_back34 seed 1109: assets/gen/stills/fig_author_back34/fig_author_back34_s1109.png (103.3 s)
+fig_author_back34 seed 1110: assets/gen/stills/fig_author_back34/fig_author_back34_s1110.png (104.1 s)
+fig_author_back34 seed 1111: assets/gen/stills/fig_author_back34/fig_author_back34_s1111.png (103.4 s)
+fig_author_front34 seed 1108: assets/gen/stills/fig_author_front34/fig_author_front34_s1108.png (107.2 s)
+fig_author_front34 seed 1109: assets/gen/stills/fig_author_front34/fig_author_front34_s1109.png (104.1 s)
+fig_author_front34 seed 1110: assets/gen/stills/fig_author_front34/fig_author_front34_s1110.png (104.1 s)
+fig_author_front34 seed 1111: assets/gen/stills/fig_author_front34/fig_author_front34_s1111.png (103.4 s)
+Memory: lowest available 32.2 GB, peak swap 2.5 GB, peak VRAM 31.1 GB
+After stop: 36411 MB available
