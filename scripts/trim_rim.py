@@ -54,6 +54,13 @@ if "seat" in kv:
     out = np.zeros_like(a)
     out[dy:dy + h, dx:dx + w] = b
     print(f"seated at x {dx}, y {dy} (difference {e:.3f})")
+    holes, n = ndimage.label(out[..., 3] <= 128)  # pin-holes derim left inside the figure: the cut-out's own pixels again
+    size = ndimage.sum(out[..., 3] <= 128, holes, range(1, n + 1))
+    for i in np.where(size < 60)[0]:
+        ys, xs = np.where(holes == i + 1)
+        print(f"hole of {int(size[i])} px at x {xs.min()}-{xs.max()}, y {ys.min()}-{ys.max()} filled from the cut-out")
+        m_ = ndimage.binary_dilation(holes == i + 1, iterations=2)
+        out[m_] = a[m_]
 else:
     solid = al > 128
     if "white" in kv:

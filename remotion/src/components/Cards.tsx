@@ -53,10 +53,12 @@ export const BackCover: React.FC<{local: number; frames: number}> = ({local, fra
 
 export const LinerCard1: React.FC<{local: number}> = ({local}) => {
   const C = SLEEVE.card_print['82'];
-  const cols = '440px 1fr 270px';
+  // five rows, the longest of five lines at the old measure: narrower margins and columns, a little less type and
+  // air than the cards had with shorter rows (M7), so the table stands clear of the frame's top and foot
+  const cols = '400px 1fr 250px';
   return (
-    <AbsoluteFill style={{...paper, padding: '0 100px', justifyContent: 'center'}}>
-      <div style={{display: 'grid', gridTemplateColumns: cols, columnGap: 44, fontSize: 25, letterSpacing: 4, textTransform: 'uppercase', fontWeight: 700, paddingBottom: 14}}>
+    <AbsoluteFill style={{...paper, padding: '0 80px', justifyContent: 'center'}}>
+      <div style={{display: 'grid', gridTemplateColumns: cols, columnGap: 36, fontSize: 25, letterSpacing: 4, textTransform: 'uppercase', fontWeight: 700, paddingBottom: 14}}>
         {C.headers.map((h: string) => <div key={h}>{h}</div>)}
       </div>
       <Rule w={3} />
@@ -64,9 +66,9 @@ export const LinerCard1: React.FC<{local: number}> = ({local}) => {
         const r = ROWS[id];
         return (
           <div key={id} style={{opacity: fadeIn(local, 4 + i * 10)}}>
-            <div style={{display: 'grid', gridTemplateColumns: cols, columnGap: 44, padding: '30px 0 28px', alignItems: 'start'}}>
-              <div style={{fontSize: 38, fontWeight: 700, lineHeight: 1.2}}>{r[C.columns.image]}</div>
-              <div style={{fontSize: 34, lineHeight: 1.28}}>{r[C.columns.case]}</div>
+            <div style={{display: 'grid', gridTemplateColumns: cols, columnGap: 36, padding: '22px 0 20px', alignItems: 'start'}}>
+              <div style={{fontSize: 36, fontWeight: 700, lineHeight: 1.2}}>{r[C.columns.image]}</div>
+              <div style={{fontSize: 32, lineHeight: 1.28}}>{r[C.columns.case]}</div>
               <div style={{fontFamily: TYPE, fontSize: 28, letterSpacing: 1.5, textTransform: 'uppercase', color: PAL.stamp_red, paddingTop: 8}}>{r[C.columns.tier]}</div>
             </div>
             <Rule w={1} />
@@ -104,8 +106,8 @@ export const LinerCard2: React.FC<{local: number}> = ({local}) => {
         return (
           <div key={id} style={{opacity: fadeIn(local, 4 + i * 10)}}>
             <div style={{display: 'grid', gridTemplateColumns: cols, columnGap: 44, padding: '30px 0 28px', alignItems: 'start'}}>
-              <div style={{fontSize: 38, fontWeight: 700, lineHeight: 1.2}}>{r[C.columns.image]}</div>
-              <div style={{fontSize: 34, lineHeight: 1.28}}>{r[C.columns.case]}</div>
+              <div style={{fontSize: 36, fontWeight: 700, lineHeight: 1.2}}>{r[C.columns.image]}</div>
+              <div style={{fontSize: 32, lineHeight: 1.28}}>{r[C.columns.case]}</div>
               <div style={{fontFamily: TYPE, fontSize: 28, letterSpacing: 1.5, textTransform: 'uppercase', color: PAL.stamp_red, paddingTop: 8}}>{r[C.columns.tier]}</div>
             </div>
             <Rule w={1} />

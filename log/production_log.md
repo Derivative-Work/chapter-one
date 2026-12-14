@@ -3546,7 +3546,7 @@ full resolution render in the meantime". How it was read and what was chosen: de
   chapters from the timing map's sections, tags, settings, the four Shorts) and `docs/sources.md` (the liner notes'
   20 links, each with the words it is relied on for).
 
-## 124. 2026-12-13 — M6: the cut-outs' edges; six poses for the Author's turn; 19 shots rendered again (GPU: ComfyUI 15 min, Blender; see below)
+## 124. 2026-12-13 — M6: the cut-outs' edges; six poses for the Author's turn; 19 shots rendered again (GPU: ComfyUI 15 min, Blender 1 h 48 min; see 125)
 
 - **Why:** human interventions 64 and 66; decisions 56.
 - **The check:** `.venv/bin/python -I scripts/cutout_edges.py` (new: every cut-out's light rim and edge), and
@@ -3581,3 +3581,43 @@ full resolution render in the meantime". How it was read and what was chosen: de
   `turn=fig_author_back34_bare:36,fig_author_profile_bare:40,fig_author_front34_bare:44,fig_author_front_b_bare:48,fig_author_bare:52`
   (a pose every four frames; the profile at 40 and the front view at 52 as before). One frame of each pose:
   `CHECK=1 FRAMES=34,37,41,45,49,53,60 scripts/m6_renders.sh s8` (looked at: `scratch/n9/turn_frames.jpg`).
+
+## 125. 2026-12-14 — M6: the 19 shots at full size; the Author's picture mended; the first liner card made to fit (GPU: Blender 2 h 05 min in all; CPU: seconds)
+
+- **The renders.** `scripts/m6_renders.sh s70 s27 s8 s9 s18 s34 s68 s47 s48 s52 s54 s21 s73 s38 s65 s67 s74obj s75 s74`
+  (`log/render_logs/m6_renders_n9.out`, per job `m6_<job>.log`, memory `m6_mem.log`), 2026-12-13 23:30 to
+  2026-12-14 01:17, one job at a time under `scripts/capped.sh 22`: every job exit 0; peak RSS 20.4 GB (s27), the
+  library's others 17.2 to 19.0 GB, the tower top's 18.8 to 19.0 GB, s21 13.6 GB, s73 19.0 GB, s38 9.5 GB, the
+  gatefold's objects 1.0 GB. s68 stopped at the cap with no frame written and ran again with `persist=0`, as the
+  script provides (peak 18.7 GB). Frames counted against the old ones (`archive/m6/cutout_edges/frames/`): every
+  shot has as many as before (library 592, tower top 353, exterior 204, mirror 143, objects 372, gatefold 492).
+- **Looked at, at true size, old beside new** (`scripts/edges_sheet.py` -> `review/m6/cutout_edges.jpg`,
+  `review/m6/turn_s8.jpg`): shots 9, 18, 27, 34, 68, 70, 47, 48, 52, 54, 21, 73, 38, 65, 67, 75: the steps along
+  the outlines are gone, and the pale rims (the Author in 9, 18, 34, 67; the Founder's arm in 27; the Founder in 47,
+  54, 68) with them; the turn in shot 8 changes pose at frames 36, 40, 44, 48 and 52.
+- **A first pass stopped and started again.** The batch was stopped after s70 to try a wider hole in the ceiling's
+  paint behind the lamp (`lamp_wide=`, `layers(wide=)`): one test frame showed no change, the pale line beside the
+  lamp being in the picked painting of the room itself (decisions 56, corrected), so the option was taken out again
+  and its plates put in `archive/m6/cutout_edges/trials/`; s70's frames, rendered with the settings that stand, were
+  kept.
+- **The Author's picture mended.** At true size shots 9 and 18 showed white flecks at the cuff and the fingertips:
+  three shut-in patches of the old paper (8 to 34 px) and two pin-holes `scripts/derim.py` had cut inside the hand.
+  `scripts/trim_rim.py` with `seat=` now fills such holes (under 60 px) from the cut-out, and the picture was made
+  again: `.venv/bin/python -I scripts/trim_rim.py assets/gen/cutouts/fig_author.png fig_author_seated
+  seat=archive/m6/cutout_edges/trials/fig_author_bare_cropped.png`, then `… fig_author_seated.png fig_author_bare
+  trim=1 white=4` (five patches of 6 to 34 px taken out; 0.7% of the cut-out off). The frames rendered with the
+  first picture (shots 9, 18 and frames 52 to 77 of shot 8: 236) are in `archive/m6/cutout_edges/frames_author_v1/`,
+  the first picture in `trials/fig_author_bare_seated_v1.png`; `scripts/m6_renders.sh s8 s9 s18`
+  (`log/render_logs/m6_renders_n9b.out`, 01:17 to 01:35; peaks 18.8, 17.4, 18.7 GB). The gatefold's pop-up (65, 67,
+  74) was rendered after the mend and has it.
+- **The first liner card** (shot 82) ran off the frame's top and foot with the approved, longer rows (check still
+  of frame 8983 at full size). `remotion/src/components/Cards.tsx`: its margins 80 px, columns 400 px, 1fr, 250 px,
+  36 px apart, rows' padding 22 and 20 px; on both table cards the image column 36 px and the case column 32 px
+  (they were 38 and 34). No word changed; `npx tsc --noEmit` clean. Check stills
+  (`SCALE=1 TMPDIR="$PWD/scratch/tmp" node scripts/m5_stills.mjs frames Edit 1386,1850,2990,8500,8730,8983,9300,9620,9800 rc3chk`,
+  and `Short-turn 20,120,300,450,600,760`, `Short-oath 350`, `Short-reprise 230`; looked at): the card's typed
+  lines, OCULUS 2016, 78c's caption, the three liner cards inside the frame, the "turn" Short's head and its marker
+  on the story in each typed line, the foot line on every Short.
+- `scripts/m6_stage.py`: 65 shots staged at 1920x1080. `scripts/srt.py`: 59 cues, unchanged (the sung part did not
+  move).
+

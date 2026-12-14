@@ -1356,7 +1356,7 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
     (`cover=1`: the library's 8, 9, 18, 34, 68, 70, 27; the tower top's 47, 48, 52, 54; the door, 21; the bells, 73;
     the mirror, 38): the mesh covers the picture and the picture's own soft alpha is the edge. `set_library.py` set
     it after the lectern's figure was made, so `fig=` never had it: moved up. **Not for the lamp:** the room's paint
-    is split by what each object's mesh covers, and a mesh wider than the lamp draws a ring in the ceiling round it;
+    is split by what each object's mesh covers, and a mesh wider than the lamp carries a rim of the ceiling's paint round with it;
     the lamp's card is cut a cell to a pixel of its picture instead (`lamp_n=735`), which shows no steps.
   - **A pale rim:** five figure pictures and the lamp still had two to four pixels of the old ground round them
     (`fig_author` about ten). `scripts/derim.py`, which follows the rim's colour inwards, bit into the Founder's
@@ -1367,8 +1367,22 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
     `fig_author_bare` is derim's (its rim is wide and its hand was not touched), set back on the old canvas.
   - **Left as it is:** the white ellipse under the figures on the tower top is the spotlight's pool (the painted floor's own, where the spotlight falls: decisions 34),
     not a cut-out's ground. The queue (50) and the Founder on the balcony (33) are under 50 pixels tall and show
-    neither fault. A faint pale ring in the ceiling round the lamp, clearest in shot 70, is in the room's paint (the
-    clean plate's trace of the lamp), not the card's edge: it was there before and is not mended in this round.
+    neither fault. A faint pale line beside the lamp, clearest in shot 70, is not the card's edge: the picked painting of the
+    room has it (the image model drew a pale line a little off the lamp's right side), and it lies on the lamp's
+    card where the card is wider than the painted lamp. A wider hole in the ceiling's paint behind the lamp
+    (`layers(wide=)`, tried: `archive/m6/cutout_edges/trials/repaint_library_room_plate_lw*.png`) does not touch
+    it. It was there in every candidate; mending it means fitting the lamp's card to the painted lamp, which is
+    not done in this round and is put to the human.
+- **Flecks in the Author's cleaned picture** (found at true size in the first full-size frames of shots 9 and 18,
+  not on the half-size check frames): shut-in patches of the old paper at the cuff and two pin-holes derim had cut
+  in the hand. Mended in the picture by code (`scripts/trim_rim.py`: `seat=` fills the holes from the cut-out,
+  `white=4` takes the patches out) and the three shots rendered again (production log 125). Rule kept from it: a
+  cleaned picture is looked at on a dark ground at its full size before a render.
 - **The Author's turn in shot 8** (human interventions 66: "needs more frames to smooth out the rotation a bit"):
-  three cards become five, with a three-quarter view from behind and one from the front between them (stage
-  `notes11`, the image model, from the same two references as the profile and the back view).
+  three cards become six: a three-quarter view from behind and one from the front between them, and a second
+  take of the front view, hands together, before the hand goes out (stage `notes11`, the image model, from the
+  same two references as the profile and the back view; the takes picked by the agent, open to the human).
+- **The first liner card's layout** (production log 125): the approved rows are longer than the rows the card was
+  laid out for, and the table ran off the frame. The words are the human's (human interventions 63) and were not
+  cut to fit: the margins, the columns and the type were (the case column 34 to 32 px on both table cards, so the
+  two cards match).

@@ -108,7 +108,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   (the `_bare` picture; `scripts/cutout_edges.py` lists every cut-out's light rim): a wide painted paper border with
   `scripts/derim.py`, which follows its colour inwards, and the few pixels of old ground round a clean cut with
   `scripts/trim_rim.py`, which takes the same off all round and keeps the canvas (derim bites into pale skin: never
-  on a hand). A card keeps its picture's own soft edge (`wc.CARD_COVER`, `cover=1` on every job with a card seen
+  on a hand; `seat=` puts a derimmed picture back on its canvas and fills the pin-holes derim cut). Look at a cleaned
+  picture on a dark ground at its full size before a render: flecks of the old paper show there, not on a sheet
+  (`white=`; old beside new at true size: `scripts/edges_sheet.py`). A card keeps its picture's own soft edge (`wc.CARD_COVER`, `cover=1` on every job with a card seen
   large: a mesh cut cell by cell at the outline shows in steps at full size; human interventions 64, decisions 56);
   an object whose mesh splits the room's paint (the library's lamp) is cut finer instead (`lamp_n=735`). A figure
   that turns does it in poses a few frames apart, each a view of its own from the image model (shot 8: six cards,

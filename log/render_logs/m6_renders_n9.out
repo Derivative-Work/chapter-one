@@ -1,0 +1,22 @@
+s70 exit 0 capped.sh: peak RSS 18783 MB 23:33:18
+s70: all of frames 1 to 38 are there, skipped
+s27 exit 0 capped.sh: peak RSS 20431 MB 23:42:54
+s8 exit 0 capped.sh: peak RSS 18803 MB 23:49:51
+s9 exit 0 capped.sh: peak RSS 17219 MB 23:56:13
+s18 exit 0 capped.sh: peak RSS 18979 MB 00:03:44
+s34 exit 0 capped.sh: peak RSS 18606 MB 00:12:01
+s68: stopped at the cap (0 frames in); again with persist=0
+s68 exit 0 capped.sh: peak RSS 18710 MB 00:24:42
+s47 exit 0 capped.sh: peak RSS 18800 MB 00:32:28
+s48 exit 0 capped.sh: peak RSS 19010 MB 00:38:22
+s52 exit 0 capped.sh: peak RSS 18826 MB 00:44:45
+s54 exit 0 capped.sh: peak RSS 18831 MB 00:49:31
+s21 exit 0 capped.sh: peak RSS 13623 MB 00:55:50
+s73 exit 0 capped.sh: peak RSS 18964 MB 01:04:42
+s38 exit 0 capped.sh: peak RSS 9452 MB 01:11:20
+s65 exit 0 capped.sh: peak RSS 1015 MB 01:11:42
+s67 exit 0 capped.sh: peak RSS 1014 MB 01:12:11
+s74obj exit 0 capped.sh: peak RSS 989 MB 01:13:06
+s75 exit 0 capped.sh: peak RSS 996 MB 01:13:19
+s74 exit 0 shot 74: 492 frames -> renders/m6/gatefold/s74_0001...; world part 330 frames, join 16, objects render 178 frames
+renders done 01:17:53
