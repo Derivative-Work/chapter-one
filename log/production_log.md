@@ -3777,3 +3777,17 @@ full resolution render in the meantime". How it was read and what was chosen: de
   the three tars are the same; `chapter-one_thumbnail.jpg`, `.png` and `SHA256SUMS` differ, as they should. The
   draft still holds A and the earlier notes: uploading the three files and the notes again waits for the human's
   word.
+
+## 132. 2026-12-14 — The video's link goes in
+
+- **Why:** human interventions 72.
+- **Changed:** `README.md` ("Watch it on YouTube", "Where it stands", the count of interventions),
+  `docs/release_notes.md` ("Watch"), `docs/plan.md` (Release, step 3), `scripts/metadata.py` (`VIDEO`, in each
+  Short's description in place of the placeholder; "Before uploading" says the video is up and scheduled).
+- **Run:** `.venv/bin/python -I scripts/metadata.py rc3` → `METADATA.md`: description 4,356 characters, 9
+  chapters, 20 links, 4 Shorts, 72 interventions. The link stands in the four Shorts' descriptions; no
+  placeholder is left.
+- **Not fetched:** the YouTube page (scheduled, not public; nothing in the repository depends on reading it).
+- **To note for the human:** the description in `METADATA.md` counts 72 interventions; the one pasted at upload
+  has the count of the hour it was copied (67 until production log 131, then 71).
+- **Not done:** no push; the draft release on GitHub still has the first thumbnail and the notes without the link.

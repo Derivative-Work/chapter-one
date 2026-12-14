@@ -27,8 +27,9 @@ In order, each the human's to do or to ask for:
 1. Open the five links the agent could not (`METADATA.md`, "Before uploading").
 2. Done 2026-12-14 (human interventions 68; production log 128): `main` pushed, the release created as a draft
    by `scripts/release.sh --create`, every file's checksum on GitHub matching `SHA256SUMS`.
-3. Upload the video and the Shorts from `METADATA.md`; give the agent the link, which goes into `README.md`,
-   `docs/release_notes.md` and the Shorts' descriptions.
+3. Done for the main video 2026-12-14 (human interventions 72; production log 132): uploaded and scheduled,
+   https://www.youtube.com/watch?v=sgghTE6Lx50; the human reads the sources again before it goes live (step 1). The link is in `README.md`,
+   `docs/release_notes.md` and the Shorts' descriptions in `METADATA.md`. The Shorts are uploaded from there.
 4. Make the repository public, then publish the draft release; set the video as the repository's website.
 
 ## The take against the brief (M1)

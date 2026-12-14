@@ -17,12 +17,12 @@ Halo's AI, is a major investor in OpenAI, and its Copilot has offered Suno. The 
 ChatGPT (OpenAI), Gemini (Google) and Copilot (Microsoft), whose makers have stakes too; every finding Claude didn't
 take up went to the human. That reading is not a certification.
 
-**Watch it on YouTube:** not uploaded yet; the link goes here.
+**Watch it on YouTube:** https://www.youtube.com/watch?v=sgghTE6Lx50
 
 This repository is the production record. Claude Code produces the video. A human approves each milestone, made the
 Suno generation and the screen capture of its page, picks the takes and the sounds, and ran the audits in the other
 labs' apps. Every human action is logged in the human's words in
-[`log/human_interventions.md`](log/human_interventions.md) (67 so far).
+[`log/human_interventions.md`](log/human_interventions.md) (72 so far).
 
 **The production log and decisions are written by the agent and are a record of the work, not a statement of fact
 about any company or person:** where they discuss a fact, the liner notes and their sources
@@ -33,15 +33,17 @@ about any company or person:** where they discuss a fact, the liner notes and th
 - **Done:**
   - **M1–M5:** timing, the wrapper and the look, the paintings, the sets and every shot's move, and the animatic.
   - **The finals (M6):** every shot at 1920×1080 and the third candidate of the edit, 6:51.0 at 24 fps, with four
-    vertical Shorts, the captions and the thumbnail. The human approved it on Dec 14 (human interventions 67).
+    vertical Shorts, the captions and the thumbnail. The human approved it on Dec 14 (human interventions 67) and
+    picked the thumbnail (human interventions 69 to 71).
   - **The audit (M7):** three audits, from ChatGPT, Gemini and Copilot, verbatim in [`log/audits/`](log/audits/)
     with Claude's triage against the sources; the human ruled on the open findings and approved the changed words
     (human interventions 62, 63).
 - **The release:** v1.0, built by [`scripts/release.sh`](scripts/release.sh), is a draft on GitHub (production log
   127, 128).
-- **Open, the human's:** opening the five cited pages the agent's fetcher was refused by (listed in
-  [`METADATA.md`](METADATA.md)); the upload, from `METADATA.md`; making this repository public and publishing the
-  release.
+- **The upload:** the video is on YouTube, scheduled by the human (human interventions 72).
+- **Open, the human's:** reading the sources again before the video goes live, the five cited pages the agent's
+  fetcher was refused by among them (listed in [`METADATA.md`](METADATA.md)); the Shorts, from `METADATA.md`;
+  making this repository public and publishing the release.
 
 ## How it was made
 

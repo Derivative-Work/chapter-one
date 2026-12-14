@@ -2,7 +2,7 @@ An AI-made 1970s prog-rock concept album "based on" *Don't Create the Torment Ne
 
 AI-generated satire. Not investment advice. Every link the card and the liner notes rely on is in [docs/sources.md](https://github.com/Derivative-Work/chapter-one/blob/main/docs/sources.md). Who has a stake: Claude, Anthropic's model, drafted the lyrics, picked the cases and made the video through Claude Code, and Anthropic is one of the companies this genre of criticism is about; it is not on the due-date card, and the liner notes say so. The creator worked at Microsoft from 2014 to 2017. The video was read for facts and bias by ChatGPT (OpenAI), Gemini (Google) and Copilot (Microsoft), whose makers have stakes too; the audits and what was done about each finding are in [log/audits/](https://github.com/Derivative-Work/chapter-one/tree/main/log/audits). Not a certification.
 
-**Watch:** the link is added here once the video is up.
+**Watch:** https://www.youtube.com/watch?v=sgghTE6Lx50
 
 ## Files
 

@@ -838,3 +838,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   word added) is the upload's thumbnail in place of A, the bare slam: `config/thumbnail.json` `pick`,
   `renders/final/chapter-one_thumbnail.jpg`, `.png`, the staged release and `METADATA.md` (production log 131;
   decisions 59). The draft release on GitHub still holds A's two files until the human says to upload them again.
+
+## 72. 2026-12-14 — The video is uploaded and scheduled; its link (human, in chat)
+
+- **Said:** "video URL (scheduled, will re-read sources before it goes live) https://www.youtube.com/watch?v=sgghTE6Lx50"
+- **So:** the link goes into `README.md`, `docs/release_notes.md` and the four Shorts' descriptions in
+  `METADATA.md` (production log 132). The human opens the sources again before the video goes live, the five pages
+  the agent's fetcher was refused among them (`METADATA.md`, "Before uploading"). Not answered yet: the agent's
+  question of human interventions 71's turn, whether to push `main` and put the new thumbnail and notes on the
+  draft release; neither is done.
