@@ -847,3 +847,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   the agent's fetcher was refused among them (`METADATA.md`, "Before uploading"). Not answered yet: the agent's
   question of human interventions 71's turn, whether to push `main` and put the new thumbnail and notes on the
   draft release; neither is done.
+
+## 73. 2026-12-14 — Push, and the draft release brought up to date (human, in chat)
+
+- **Asked** (the agent): "Shall I push `main` to the private GitHub repository and replace the draft release's two
+  thumbnail files, its `SHA256SUMS` and its notes with the new ones?"
+- **Said:** "yes, push and update the release"
+- **So:** `main` is pushed and the draft release v1.0 gets G3's two thumbnail files, the new `SHA256SUMS` and the
+  notes with the video's link (production log 133). It stays a draft; the repository stays private.
