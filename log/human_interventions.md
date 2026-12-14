@@ -737,3 +737,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   the configs is changed in answer to them; the files are not yet copied into `log/audits/` and no triage is
   written: both wait for the human's word.
 - **Why:** M7.
+
+## 61. 2026-12-13 — "do the audit triage" (human, in chat)
+
+- **Said:** "do the audit triage"
+- **Done by the agent:** the three audits filed verbatim (`log/audits/2026-12-13_m7_chatgpt.md`, `_gemini.md`,
+  `_copilot.md`), their findings checked against the pages and sorted in `log/audits/2026-12-13_m7_triage.md`
+  (production log 119). The triage proposes; nothing in the video is changed. Seven matters are put to the human
+  (A to G), and six findings Claude would not take up are listed for the human to confirm.
+- **Why:** M7; "any audit finding Claude rejects goes to the human".

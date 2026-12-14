@@ -3449,3 +3449,21 @@ full resolution render in the meantime". How it was read and what was chosen: de
   "that's all.", the pad plain on frame 1, nothing outside y 140 to 1400 but the notes' label, no frame of 78a,
   78b or 78c (the composition refuses them).
 - **Not heard by the agent:** the 2-frame rise and the fades.
+
+## 119. 2026-12-13 — M7: the three audits filed and triaged; the findings checked against their pages (no render)
+
+- **Filed verbatim:** `cp -p ~/Downloads/chapter-one-<chatgpt|gemini|copilot>-audit.md
+  log/audits/2026-12-13_m7_<name>.md` (`cmp`: identical). The audits answer `docs/audit_prompt.md` of production log
+  117; Gemini watched the labelled review copy, ChatGPT the video, Copilot neither.
+- **Checked by the agent** (fetch agents and web searches; public pages only, nothing of the project sent): Meta's
+  founder's letter; Fortune 2015 and Yahoo/Business Insider 2016 on Oculus; Lonsdale's post; The Paypers and Banking
+  Dive on Erebor; NPR's report as republished by GPB; Quote Investigator; Noah Smith; Charles Stross; The
+  Trichordist's post of Feb 13, 2026 (its own address found from the tag page); TechRadar, RouteNote and Digital
+  Music News on Suno's CEO; Wikipedia on Brautigan's poem and on Palantir; NBC on Cortana. Not opened: the World
+  Economic Forum page, Axios (both pages), NPR's own page, Billboard, Quartz, the regulator's record; the Business
+  Insider Netherlands link in the liner notes now redirects to a front page (dead).
+- **Looked at in the video:** frame 2903 (shot 30: the "stray letter" is the inside page's heading), frame 8400
+  (78b: another song's takes are readable in the capture), frames 6600, 7540, 7570, 8600 (where the printed card
+  shows).
+- **Output:** `log/audits/2026-12-13_m7_triage.md`: 14 changes proposed, 7 matters for the human, 6 findings not
+  taken up for the human to confirm, 2 that are not faults in the release file, and the stake check. No change made.
