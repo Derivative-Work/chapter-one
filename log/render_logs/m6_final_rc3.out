@@ -1,0 +1,49 @@
+== 2026-12-14T01:37:32-05:00 start (rc3)
+Mem:            38Gi       3.1Gi        10Gi        50Mi        25Gi        35Gi
+/dev/vda2      1007G  805G  159G  84% /
+ 01:37:32 up 4 days, 15:38,  1 user,  load average: 3.51, 8.24, 8.84
+plates/s42_last.png  frame 50 of renders/m6/exterior/s42_%04d.png
+65 shots staged at 1920x1080 in remotion/public/gen/shots
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-14T03:26:30-05:00 renders/final/chapter-one_1080p_rc3.mp4 rendered in 6533 s at concurrency 6
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-14T03:54:18-05:00 review/m6/final_rc3_ids.mp4 rendered in 1668 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 523865740 Dec 14 03:26 renders/final/chapter-one_1080p_rc3.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub   1207717 Dec 14 03:54 review/m6/final_rc3.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 142758063 Dec 14 03:54 review/m6/final_rc3_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  20965726 Dec 14 03:54 review/m6/final_rc3_ids_small.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_space=bt709 r_frame_rate=24/1 bit_rate=9875006 codec_name=aac sample_rate=48000 r_frame_rate=0/0 bit_rate=317375 duration=410.965000     I:         -14.0 LUFS     LRA:        10.1 LU 

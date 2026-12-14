@@ -1,0 +1,24 @@
+== 2026-12-14T03:26:30-05:00 renders/final/chapter-one_1080p_rc3.mp4 rendered in 6533 s at concurrency 6
+== 2026-12-14T03:54:18-05:00 review/m6/final_rc3_ids.mp4 rendered in 1668 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 523865740 Dec 14 03:26 renders/final/chapter-one_1080p_rc3.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub   1207717 Dec 14 03:54 review/m6/final_rc3.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 142758063 Dec 14 03:54 review/m6/final_rc3_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  20965726 Dec 14 03:54 review/m6/final_rc3_ids_small.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_space=bt709 r_frame_rate=24/1 bit_rate=9875006 codec_name=aac sample_rate=48000 r_frame_rate=0/0 bit_rate=317375 duration=410.965000 
+    I:         -14.0 LUFS     LRA:        10.1 LU 
+final exit 0
+== 2026-12-14T03:54:43-05:00 start: turn margins reprise oath (concurrency 4; 35 GB available)
+== 2026-12-14T03:59:46-05:00 turn in 303 s: renders/final/chapter-one_short_turn_rc3.mp4 17928444 review/m6/short_turn_rc3_ids.mp4 2146403 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=809 codec_name=aac nb_frames=1583 duration=33.728000 
+    I:         -14.5 LUFS     LRA:         2.6 LU 
+== 2026-12-14T04:02:37-05:00 margins in 171 s: renders/final/chapter-one_short_margins_rc3.mp4 24451036 review/m6/short_margins_rc3_ids.mp4 2763609 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=723 codec_name=aac nb_frames=1415 duration=30.144000 
+    I:         -13.4 LUFS     LRA:         7.8 LU 
+== 2026-12-14T04:08:02-05:00 reprise in 325 s: renders/final/chapter-one_short_reprise_rc3.mp4 25457826 review/m6/short_reprise_rc3_ids.mp4 2697585 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=590 codec_name=aac nb_frames=1155 duration=24.597000 
+    I:         -11.8 LUFS     LRA:         2.1 LU 
+== 2026-12-14T04:10:30-05:00 oath in 148 s: renders/final/chapter-one_short_oath_rc3.mp4 10268704 review/m6/short_oath_rc3_ids.mp4 1187395 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=405 codec_name=aac nb_frames=794 duration=16.896000 
+    I:         -14.7 LUFS     LRA:         1.1 LU 
+== 2026-12-14T04:10:30-05:00 done
+shorts exit 0

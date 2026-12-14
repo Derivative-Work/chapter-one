@@ -3621,3 +3621,30 @@ full resolution render in the meantime". How it was read and what was chosen: de
 - `scripts/m6_stage.py`: 65 shots staged at 1920x1080. `scripts/srt.py`: 59 cues, unchanged (the sung part did not
   move).
 
+## 126. 2026-12-14 — M6: the third candidate: the edit at full size and the four Shorts (CPU: 2 h 17 min and 16 min)
+
+- **Command:** `scripts/m6_final.sh rc3`, then `scripts/m6_shorts.sh rc3` (`log/render_logs/m6_final_rc3.out`,
+  `m6_final_rc3_run.out`, `m6_final_rc3_mem.log`, `m6_shorts_rc3.out`), 01:37 to 04:10; nothing else of this
+  project running; lowest available RAM 11.9 GB, peak swap 2.6 GB; the bundles in `scratch/tmp` cleared.
+- **The edit:** `renders/final/chapter-one_1080p_rc3.mp4`: 9,863 frames, 410.965 s, 1920x1080, 24 fps, H.264 CRF 16
+  (9.9 Mbit/s), BT.709 tagged, AAC 317 kbit/s, 523.9 MB, −14.0 LUFS, LRA 10.1; rendered in 6,533 s at concurrency 6.
+  The labelled half-size copy for notes (each shot named under the picture): `review/m6/final_rc3_ids.mp4`
+  (142.8 MB, 1,668 s), `final_rc3_ids_small.mp4` (21.0 MB), sheet `review/m6/final_rc3.jpg`.
+- **The Shorts** (1080x1920, BT.709 tagged; concurrency 4):
+
+  | Short | Shots | Frames | File | Size | Loudness |
+  |---|---|---|---|---|---|
+  | turn | 35–41 | 809 (33.7 s) | `renders/final/chapter-one_short_turn_rc3.mp4` | 17.9 MB | −14.5 LUFS |
+  | margins | 59–63 | 723 (30.1 s) | `renders/final/chapter-one_short_margins_rc3.mp4` | 24.5 MB | −13.4 LUFS |
+  | reprise | 65–73 | 590 (24.6 s) | `renders/final/chapter-one_short_reprise_rc3.mp4` | 25.5 MB | −11.8 LUFS |
+  | oath | 27–32 | 405 (16.9 s) | `renders/final/chapter-one_short_oath_rc3.mp4` | 10.3 MB | −14.7 LUFS |
+
+  Labelled half-size copies: `review/m6/short_<id>_rc3_ids.mp4`; sheets `review/m6/short_<id>_rc3.jpg`.
+- **Looked at:** six frames taken out of the finished file (`scratch/n9/fin/sheet.jpg`: shots 8, 34, 57, 72, 82,
+  83a): the turn's pose, the Author's clean outline, the liner cards inside the frame; the check stills of
+  production log 125 for the card, 78c and the Shorts.
+- **The second candidate** went to `archive/m6/rc2/` (the edit, the four Shorts, their labelled copies and sheets,
+  and the labelled copy of the edit, which kept the name `final_rc1`).
+- `.venv/bin/python -I scripts/metadata.py rc3` -> `METADATA.md` (description 4,356 characters, 9 chapters),
+  `docs/sources.md` (20 links). `scripts/manifest.sh`.
+
