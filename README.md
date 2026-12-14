@@ -22,7 +22,7 @@ take up went to the human. That reading is not a certification.
 This repository is the production record. Claude Code produces the video. A human approves each milestone, made the
 Suno generation and the screen capture of its page, picks the takes and the sounds, and ran the audits in the other
 labs' apps. Every human action is logged in the human's words in
-[`log/human_interventions.md`](log/human_interventions.md) (74 so far).
+[`log/human_interventions.md`](log/human_interventions.md) (75 so far).
 
 **The production log and decisions are written by the agent and are a record of the work, not a statement of fact
 about any company or person:** where they discuss a fact, the liner notes and their sources

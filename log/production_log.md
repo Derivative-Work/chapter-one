@@ -3816,3 +3816,10 @@ full resolution render in the meantime". How it was read and what was chosen: de
   otherwise as it was). `scripts/audit_prompt.py` run as well: `verify` is not in the prompt, only its date
   changed, so `docs/audit_prompt.md` is kept as the auditors were given it.
 - **Not done:** no push (the last push was asked for production log 133's work alone).
+
+## 135. 2026-12-14 — main pushed
+
+- **Why:** human interventions 75.
+- **Pushed:** `git push origin main`: production log 134's commit and this entry's. `README.md` and `METADATA.md`
+  (`scripts/metadata.py rc3`) count 75 interventions. The draft release is as production log 133 left it; the
+  repository is still private.

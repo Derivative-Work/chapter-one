@@ -863,3 +863,9 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   liner notes link, the five pages the agent's fetcher was refused by among them (the World Economic Forum page,
   both Axios pages, NPR's own page, Billboard's interview). No stamp, liner row or note changes. Recorded in
   `config/liner.json` `verify`, `METADATA.md` and `README.md` (production log 134).
+
+## 75. 2026-12-14 — Push (human, in chat)
+
+- **Asked** (the agent): "Shall I push this commit to `main` on the private GitHub repository?"
+- **Said:** "yes, push"
+- **So:** `main` is pushed with the record of the human's reading of the sources (production log 135).
