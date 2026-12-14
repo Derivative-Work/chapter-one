@@ -1,5 +1,5 @@
 {
- "_doc": "The louder thumbnail options (human interventions 69: 'more thumbnail candidates, clickbait-adjacent, like the others ... could use some text, maybe NO SPOILERS'), beside config/thumbnail.json's bare frame (A). Each is one frame of the edit with the look and without the sung line's pad, cropped, with words set by scripts/thumbnail_bait.py: no word is painted. Every line is a lyric ('No spoilers!', sung at the slam in 40 and at the shout in 68) or what the video shows (the slide strikes out one word of the book's title; the band plays one chapter of five). No company, real book, real person or logo; never a frame of 78a, 78b or 78c; no frame with the due-date card (its blurbs name real books) or the handed-out books (29, 30, 72: real titles). 'frame': the edit's frame; or 'still', a frame of a shot rendered again for the thumbnail alone and put under that shot's look ('shot', 'frame_in_shot': G, H and J are shot 47 with the slide's strike already drawn and the Founder, the book's cover and the slide's line all in view, human interventions 69; scripts/thumbnail_bait.py says how). I is skipped: it reads as a 1. 'crop': [centre x, centre y, zoom] of the 1920x1080 still. 'grade': brightness, contrast, saturation. 'marks', in 1920x1080 pixels of the cropped picture, drawn in order: 'type' (loud type: lines of [text, colour] runs, 'size' one or per line, anchor x y, 'align', 'rot'), 'stamp' (a rubber stamp: 'lines', centre, 'size', 'rot', 'ink' a name from config/look.json, optional 'paper': 1, a slip of paper under it), 'ring' (centre, radii, 'rot'), 'arrow' (from, to, 'bend'). The stamp's wear reads config/seeds.json 'thumbnails'.",
+ "_doc": "The louder thumbnail options (human interventions 69: 'more thumbnail candidates, clickbait-adjacent, like the others ... could use some text, maybe NO SPOILERS'), beside config/thumbnail.json's bare frame (A). Each is one frame of the edit with the look and without the sung line's pad, cropped, with words set by scripts/thumbnail_bait.py: no word is painted. Every line is a lyric ('No spoilers!', sung at the slam in 40 and at the shout in 68) or what the video shows (the slide strikes out one word of the book's title; the band plays one chapter of five). No company, real book, real person or logo; never a frame of 78a, 78b or 78c; no frame with the due-date card (its blurbs name real books) or the handed-out books (29, 30, 72: real titles). 'frame': the edit's frame; or 'still', a frame of a shot rendered again for the thumbnail alone and put under that shot's look ('shot', 'frame_in_shot'; scripts/thumbnail_bait.py says how). G1 to G4 are shot 47 with the slide's strike already drawn, no word added (human interventions 70: the struck title and the slide's line carry it on their own, as close as they go without crowding): the Founder 0.60 m from the pool's middle as in the shot (G1), then 0.35, 0.20 and 0.05 m, each cropped as tight as its three things allow. H and J, the same picture with words added, fell away (archive/m6/thumbnail_round1/). I is skipped: it reads as a 1. 'crop': [centre x, centre y, zoom] of the 1920x1080 still. 'grade': brightness, contrast, saturation. 'marks', in 1920x1080 pixels of the cropped picture, drawn in order: 'type' (loud type: lines of [text, colour] runs, 'size' one or per line, anchor x y, 'align', 'rot'), 'stamp' (a rubber stamp: 'lines', centre, 'size', 'rot', 'ink' a name from config/look.json, optional 'paper': 1, a slip of paper under it), 'ring' (centre, radii, 'rot'), 'arrow' (from, to, 'bend'). The stamp's wear reads config/seeds.json 'thumbnails'.",
  "jpg_size": [1280, 720],
  "colours": {"white": "#fffdf4", "yellow": "#ffd43a", "red": "#e0271f", "dark": "#14101c", "paper": "#f1e6c6"},
  "thumbs": {
@@ -51,32 +51,33 @@
     {"kind": "type", "lines": [[["NO ", "yellow"], ["SPOILERS!", "white"]]], "size": [215], "x": 900, "y": 330, "align": "center", "rot": -2, "lead": 0.9}
    ]
   },
-  "G": {
-   "name": "classic",
-   "still": "t47_f0100", "shot": "47", "frame_in_shot": 100,
-   "crop": [965, 590, 1.55],
+  "G1": {
+   "name": "classic_x60",
+   "still": "t47x60_f0100", "shot": "47", "frame_in_shot": 100,
+   "crop": [975, 530, 1.9],
    "grade": [1.0, 1.05, 1.08],
    "marks": []
   },
-  "H": {
-   "name": "classic_no_spoilers",
-   "still": "t47_f0100", "shot": "47", "frame_in_shot": 100,
-   "crop": [940, 540, 1.2],
+  "G2": {
+   "name": "classic_x35",
+   "still": "t47x35_f0100", "shot": "47", "frame_in_shot": 100,
+   "crop": [915, 545, 2.12],
    "grade": [1.0, 1.05, 1.08],
-   "marks": [
-    {"kind": "type", "lines": [[["NO ", "yellow"], ["SPOILERS", "white"]]], "size": [170], "x": 960, "y": 105, "align": "center", "rot": -1.5, "lead": 0.9}
-   ]
+   "marks": []
   },
-  "J": {
-   "name": "classic_one_word",
-   "still": "t47_f0100", "shot": "47", "frame_in_shot": 100,
-   "crop": [940, 540, 1.2],
+  "G3": {
+   "name": "classic_x20",
+   "still": "t47x20_f0100", "shot": "47", "frame_in_shot": 100,
+   "crop": [888, 545, 2.2],
    "grade": [1.0, 1.05, 1.08],
-   "marks": [
-    {"kind": "ring", "x": 612, "y": 427, "rx": 128, "ry": 41, "rot": -2},
-    {"kind": "type", "lines": [[["THEY CROSSED OUT ", "white"], ["ONE WORD", "yellow"]]], "size": [116], "x": 960, "y": 100, "align": "center", "rot": -1, "lead": 0.9},
-    {"kind": "arrow", "from": [330, 200], "to": [476, 392], "bend": 0.28}
-   ]
+   "marks": []
+  },
+  "G4": {
+   "name": "classic_x05",
+   "still": "t47x05_f0100", "shot": "47", "frame_in_shot": 100,
+   "crop": [862, 545, 2.3],
+   "grade": [1.0, 1.05, 1.08],
+   "marks": []
   }
  }
 }

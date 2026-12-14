@@ -7,21 +7,23 @@ The frames are clean stills of the edit at full size, without the sung line's pa
     node scripts/m5_stills.mjs frames Edit <frame,...> tb        -> scratch/m5/tb_<frame>.png
 (the shots staged at full size: scripts/m6_stage.py). `frames` prints that list.
 
-A 'still' is a frame of a shot rendered again for the thumbnail alone. G, H and J are shot 47 (the Founder beside the
+A 'still' is a frame of a shot rendered again for the thumbnail alone. G1 to G4 are shot 47 (the Founder beside the
 slide) with the slide's strike already drawn (its last picture, as slide= in place of slide_seq=), so that the struck
-word, the book's cover, the slide's line and the Founder are in view together, which no frame of the shot has. On the
-CPU, as another project had the card (device=cpu, blender/world_common.py):
-  c=assets/gen/cutouts; scripts/capped.sh 22 blender -b --python blender/set_towertop.py -- still frames=70,100 \
-    paint=$c/repaint_towertop_even.png clean=$c/repaint_towertop_even_clean.png plate_name=repaint_towertop_even \
-    q=0.85 res=1920x1080 dest=thumbnails tile=512 spp=64 n=128 push=0.5 fig=fig_founder_stage_bare fig_h=1.95 \
-    fig_x=0.6 slide=assets/gen/code/slide_47seq/slide_0128.png tag=t47 cover=1 device=cpu
-    -> renders/thumbnails/towertop/t47_f0070.png, t47_f0100.png   (log/render_logs/thumb_t47.log)
-then each under the look shot 47 has at that frame (composition LookStill):
-  cp renders/thumbnails/towertop/t47_f0100.png remotion/public/gen/thumb/
-  PROPS='{"src":"gen/thumb/t47_f0100.png","shot":"47","local":99}' SCALE=1 TMPDIR="$PWD/scratch/tmp" \
-    node scripts/m5_stills.mjs frames LookStill 0 tbx && cp scratch/m5/tbx_00000.png scratch/m5/tb_t47_f0100.png
+word, the book's cover, the slide's line and the Founder are in view together, which no frame of the shot has; at
+3840x2160, so that a tight crop still has the thumbnail's pixels; the Founder nearer the slide with each (fig_x=).
+On the CPU, as another project had the card (device=cpu, blender/world_common.py), four minutes each:
+  c=assets/gen/cutouts; for x in 60 35 20 05; do scripts/capped.sh 22 blender -b --python blender/set_towertop.py -- \
+    still frames=100 paint=$c/repaint_towertop_even.png clean=$c/repaint_towertop_even_clean.png \
+    plate_name=repaint_towertop_even q=0.85 res=3840x2160 dest=thumbnails tile=512 spp=64 n=128 push=0.5 \
+    fig=fig_founder_stage_bare fig_h=1.95 fig_x=0.$x slide=assets/gen/code/slide_47seq/slide_0128.png \
+    tag=t47x$x cover=1 device=cpu; done
+    -> renders/thumbnails/towertop/t47x<x>_f0100.png   (log/render_logs/thumb_t47_x<x>.log, thumb_t47_close.log)
+then each under the look shot 47 has at that frame (composition LookStill; SCALE=2 keeps the still's size):
+  cp renders/thumbnails/towertop/t47x20_f0100.png remotion/public/gen/thumb/
+  PROPS='{"src":"gen/thumb/t47x20_f0100.png","shot":"47","local":99}' SCALE=2 TMPDIR="$PWD/scratch/tmp" \
+    node scripts/m5_stills.mjs frames LookStill 0 tbx && cp scratch/m5/tbx_00000.png scratch/m5/tb_t47x20_f0100.png
 
-Usage: .venv/bin/python -I scripts/thumbnail_bait.py [frames] [--only B,C] [--stills scratch/m5]
+Usage: .venv/bin/python -I scripts/thumbnail_bait.py [frames] [--only B,C --board <name>.jpg] [--stills scratch/m5]
   -> renders/thumbnails/chapter-one_thumbnail_<X>_<name>.png (1920x1080) and .jpg (1280x720),
      review/m6/thumbnail_options.jpg (every option, A included, and each at the size of a phone's feed)
 """
@@ -205,12 +207,15 @@ def build(key, t, stills):
     if not src.exists():
         raise SystemExit(f"{src} is missing: see `frames`")
     im = Image.open(src).convert("RGB")
-    assert im.size == (W, H), f"{src} is {im.size}: the stills are rendered with SCALE=1"
+    k = im.width / W   # a reshot still may be larger than the frame (3840x2160, for a tight crop); the crop is in the frame's pixels
+    assert im.size == (round(W * k), round(H * k)) and k >= 1, f"{src} is {im.size}: the stills are 16:9, SCALE=1 or more"
     cx, cy, z = t["crop"]
     w, h = W / z, H / z
     box = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]
     assert box[0] >= 0 and box[1] >= 0 and box[2] <= W and box[3] <= H, f"{key}: the crop leaves the frame: {box}"
-    im = im.resize((W * SS, H * SS), Image.LANCZOS, box=box)
+    if w * k < CFG["jpg_size"][0]:
+        print(f"{key}: the crop is {w * k:.0f} px of the still across, less than the thumbnail's {CFG['jpg_size'][0]}")
+    im = im.resize((W * SS, H * SS), Image.LANCZOS, box=[v * k for v in box])
     b, c, s = t.get("grade", [1, 1, 1])
     for enh, v in ((ImageEnhance.Brightness, b), (ImageEnhance.Contrast, c), (ImageEnhance.Color, s)):
         im = enh(im).enhance(v)
@@ -238,10 +243,10 @@ def build(key, t, stills):
     return small
 
 
-def board(made):
+def board(made, name, with_a):
     """Every option at a size to judge, and under it each as small as a phone's feed shows it."""
     a = Image.open(ROOT / "renders/final/chapter-one_thumbnail.jpg").convert("RGB")
-    items = [("A (the one in use)", a)] + [(k, im) for k, im in made]
+    items = ([("A (the one in use)", a)] if with_a else []) + [(k, im) for k, im in made]
     cw, ch, gap, cols = 960, 540, 28, 2
     rows = math.ceil(len(items) / cols)
     sw, sh = 246, 138
@@ -260,8 +265,8 @@ def board(made):
     for i, (k, im) in enumerate(items):
         x, yy = gap + (i % per) * (sw + 20), y + 40 + (i // per) * (sh + 50)
         sheet.paste(im.resize((sw, sh), Image.LANCZOS), (x, yy))
-        d.text((x, yy + sh + 4), k[0], font=small_lab, fill="#e8e4da")
-    out = ROOT / "review/m6/thumbnail_options.jpg"
+        d.text((x, yy + sh + 4), k.split(" ")[0], font=small_lab, fill="#e8e4da")
+    out = ROOT / "review/m6" / name
     sheet.save(out, quality=90)
     print(f"-> {out.relative_to(ROOT)}  {sheet.size}")
 
@@ -271,6 +276,7 @@ def main():
     ap.add_argument("what", nargs="?", default="build", choices=["build", "frames"])
     ap.add_argument("--only")
     ap.add_argument("--stills", default="scratch/m5")
+    ap.add_argument("--board", default="thumbnail_options.jpg", help="the sheet's name in review/m6; with --only, give it a name of its own")
     a = ap.parse_args()
     thumbs = CFG["thumbs"]
     if a.what == "frames":
@@ -278,7 +284,7 @@ def main():
         return
     keys = a.only.split(",") if a.only else list(thumbs)
     made = [(k, build(k, thumbs[k], ROOT / a.stills)) for k in keys]
-    board(made)
+    board(made, a.board, with_a=not a.only)
 
 
 if __name__ == "__main__":

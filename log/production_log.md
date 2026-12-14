@@ -3729,3 +3729,24 @@ full resolution render in the meantime". How it was read and what was chosen: de
   the shout: all mended. An option on shot 54 (the Founder's back, arms raised, hiding the slide's line) was dropped
   for the reshoot before anything was sent: its pictures and the first board are in `archive/m6/thumbnail_drafts/`.
 - **Sent:** the board and B, G, H at full size.
+
+## 130. 2026-12-14 — The thumbnail on shot 47, without added words, four steps closer
+
+- **Why:** human interventions 70.
+- **Rendered** (the other project still had the card: 25.7 GB, 99 %; on the CPU): shot 47's frame 100 with the
+  slide's last picture, at 3840×2160, the Founder 0.60 (as in the shot), 0.35, 0.20 and 0.05 m from the pool's
+  middle: `scratch/n10/reshoot2.sh`, its command in full in `scripts/thumbnail_bait.py` →
+  `renders/thumbnails/towertop/t47x{60,35,20,05}_f0100.png`. Every job exit 0, four minutes each, peak RSS 9,161 to
+  13,328 MB. Logs: `log/render_logs/thumb_t47_close.log`, `thumb_t47_x<x>.log`.
+- **Under the look:** `LookStill` with `SCALE=2`, which keeps the still's size → `scratch/m5/tb_t47x<x>_f0100.png`.
+- **Built:** `.venv/bin/python -I scripts/thumbnail_bait.py --only G1,G2,G3,G4 --board thumbnail_options_G.jpg` →
+  `renders/thumbnails/chapter-one_thumbnail_G<n>_classic_x<x>.png`, `.jpg`; `review/m6/thumbnail_options_G.jpg`.
+  The script now takes a still larger than the frame (the crop stays in the frame's pixels, and it says when a
+  crop has fewer pixels than the thumbnail), `--board` names the sheet, and a board of `--only` leaves A off.
+  Crops: 1.9, 2.12, 2.2 and 2.3 times, each from the banner's rod to above the Founder's hand on the hip, so the
+  frame cuts no hand. The tightest takes 835 px of the frame, 1,670 of the still, over the thumbnail's 1,280.
+- **Looked at:** the board. In all four the title reads at a phone's size. At 0.05 m the hood stands against the
+  end of "CLASSIC" without touching it: that is the limit; nearer, the hood covers the line.
+- **Moved:** G, H and J of the first round (the same picture, wider, two of them with words) to
+  `archive/m6/thumbnail_round1/`; H and J are out of `config/thumbnails.json`.
+- **Sent:** the board, G3 and G4 at full size.

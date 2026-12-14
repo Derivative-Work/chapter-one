@@ -1424,6 +1424,12 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   camera pushes in, so the frames with the strike have lost the Founder's legs and the frames with the whole
   Founder have no strike; the still has the last slide from the start. On the CPU its noise is not the card's,
   which no one can see in a still.
+- **Amended the same day (human interventions 70):** on shot 47 the slide's own words carry the thumbnail, so
+  no word is added there (H and J fall away). "As close as they go without crowding" is read as both the frame
+  and the three things in it: the Founder steps nearer the slide (a card moved along the floor, as the story
+  could have placed it; nothing of the slide or the cover is changed) and the crop closes on the cover, the line
+  and the Founder's hood and hand. Four steps are shown, G1 to G4; the agent's pick is G3 (0.20 m), where the
+  hand lies under the line and the hood stands clear of it.
 - **Open, the human's:** which one. Until a pick, `config/thumbnail.json` (A), the release's files and
   `METADATA.md` stay as they are; a pick replaces the staged thumbnail and, as the draft release holds A, means
   the draft's two thumbnail files are uploaded again (asked for when it comes to it).

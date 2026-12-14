@@ -1,0 +1,9 @@
+== fig_x=0.60 11:47:07
+x60 exit 0 capped.sh: peak RSS 9161 MB 11:51:11
+== fig_x=0.35 11:51:11
+x35 exit 0 capped.sh: peak RSS 13328 MB 11:55:06
+== fig_x=0.20 11:55:06
+x20 exit 0 capped.sh: peak RSS 12578 MB 11:58:38
+== fig_x=0.05 11:58:38
+x05 exit 0 capped.sh: peak RSS 13135 MB 12:02:02
+renders done

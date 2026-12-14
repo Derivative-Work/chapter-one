@@ -202,7 +202,8 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   full-size file of each); the thumbnail is `config/thumbnail.json`, `scripts/thumbnail.sh` (the slam in 40: the
   due-date card's blurbs name real books). Louder options with words (human interventions 69; decisions 58): `config/thumbnails.json`,
   `scripts/thumbnail_bait.py` → `renders/thumbnails/`, `review/m6/thumbnail_options.jpg`; a shot rendered again for a
-  thumbnail alone goes under its look with the composition `LookStill`; `device=cpu` on any set's command keeps a
+  thumbnail alone (shot 47 without added words, the Founder nearer the slide: human interventions 70) goes under its
+  look with the composition `LookStill`; `device=cpu` on any set's command keeps a
   render off the card when another project has it. A full-size render is written as BT.709 and tagged
   (`--color-space=bt709`): left to itself Remotion writes BT.601 without a tag, which players take for BT.709 at
   this size (production log 114).

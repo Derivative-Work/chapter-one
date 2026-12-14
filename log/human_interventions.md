@@ -821,3 +821,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   the shout in the library ("NO SPOILERS!"); G, H, J shot 47 rendered again on the CPU with the strike already
   drawn, so the struck title, the slide's line and the Founder are in view together (production log 129; decisions
   58). The pick is the human's; the upload's thumbnail stays A until then.
+
+## 70. 2026-12-14 — The slide's own words carry the thumbnail: closer (human, in chat)
+
+- **Said** (of the options on shot 47: G, H, J): "For that thumbnail, the text on it with the strikethrough carry
+  the message on their own - just see how close you can get them with out it overcrowding"
+- **So:** no words are added to that picture (G's way; H and J fall away). The struck title, the slide's line and
+  the Founder are brought as close together and as large in the frame as they go: shot 47 rendered again for the
+  thumbnail at 3840×2160 with the Founder stepped nearer the slide, cropped tight (production log 130).
