@@ -1,0 +1,68 @@
+{
+ "_doc": "Broadband takes of three placeholder sounds (scripts/sfx_broadband.py): trials, not in the edit.",
+ "takes": {
+  "stamp_thump_a": {
+   "what": "rubber on card: a dull knock, a small click",
+   "dur_s": 0.45,
+   "flatness": 0.006,
+   "strongest_hz": 74,
+   "share_near_it": 0.106
+  },
+  "stamp_thump_b": {
+   "what": "a self-inking stamp: clack, knock, spring",
+   "dur_s": 0.45,
+   "flatness": 0.234,
+   "strongest_hz": 95,
+   "share_near_it": 0.078
+  },
+  "stamp_thump_c": {
+   "what": "a heavy pad: lower and longer, hardly a click",
+   "dur_s": 0.45,
+   "flatness": 0.002,
+   "strongest_hz": 64,
+   "share_near_it": 0.191
+  },
+  "sleeve_flick_a": {
+   "what": "a slide and a flap of card",
+   "dur_s": 0.3,
+   "flatness": 0.249,
+   "strongest_hz": 245,
+   "share_near_it": 0.066
+  },
+  "sleeve_flick_b": {
+   "what": "the same in a plastic outer sleeve",
+   "dur_s": 0.3,
+   "flatness": 0.362,
+   "strongest_hz": 171,
+   "share_near_it": 0.036
+  },
+  "sleeve_flick_c": {
+   "what": "a heavier row: duller, lower",
+   "dur_s": 0.3,
+   "flatness": 0.034,
+   "strongest_hz": 114,
+   "share_near_it": 0.17
+  },
+  "page_turn_a": {
+   "what": "light paper: a rustle and a soft landing",
+   "dur_s": 0.55,
+   "flatness": 0.556,
+   "strongest_hz": 1818,
+   "share_near_it": 0.058
+  },
+  "page_turn_b": {
+   "what": "stiff old paper: more crackle",
+   "dur_s": 0.55,
+   "flatness": 0.553,
+   "strongest_hz": 2675,
+   "share_near_it": 0.067
+  },
+  "page_turn_c": {
+   "what": "a slow slide, then the page lands",
+   "dur_s": 0.55,
+   "flatness": 0.528,
+   "strongest_hz": 1648,
+   "share_near_it": 0.054
+  }
+ }
+}

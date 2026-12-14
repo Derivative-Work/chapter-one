@@ -3344,3 +3344,24 @@ full resolution render in the meantime". How it was read and what was chosen: de
   refuses them). Its open points: decisions 53.
 - **Disk:** 204 GB free at the end (another project cleared space during the run). No Remotion bundle left in
   `scratch/tmp` or `/tmp`.
+
+## 115. 2026-12-13 — M6: the browsing, page-turn and stamp sounds as broadband takes, for the ear (CPU, seconds)
+
+- **Why:** human interventions 58: "the browsing, page turn, and stamp sounds: all of them are too tonal. Give me
+  examples of them more broadband and they'll probably be fine."
+- **What was tonal:** `scripts/sfx_synth.py` makes the stamp a swept sine at 72 Hz under a narrow band of noise (98.9%
+  of its energy within a third of an octave of 73 Hz), the sleeve the same at 140 Hz (39.2% near 141 Hz), and the
+  page noise through a band-pass under a smooth swell (nothing under 1 kHz, 13.3% near 4 kHz).
+- **Command:** `.venv/bin/python -I scripts/sfx_broadband.py audition` (new). Each sound is noise alone, shaped by
+  first-order slopes (nothing resonates), struck or broken into grains: three takes of each →
+  `audio/sfx/trial/<stamp_thump|sleeve_flick|page_turn>_<a|b|c>.wav` (48 kHz mono, 24-bit, each at its placeholder's
+  peak level; seeds from `config/seeds.json` `sfx`), measures in `timing/sfx_trial.json`. Energy by octave: the
+  stamp's takes lie within 12 dB from 31 Hz to 2 kHz (a, b), the sleeve's within 6 dB from 250 Hz to 8 kHz (a), the
+  page's rise gently from 250 Hz to 16 kHz; no take has more than 19% of its energy near its strongest frequency
+  (the stamp's heavy take c; 4 to 11% otherwise).
+- **The audition:** `review/m6/sounds_broadband.mp4` (101.2 s, 2.4 MB, sent): for each sound the placeholder and
+  the takes alone, twice each, then each in the edit where it falls (shot 2's browsing before the music, the first
+  stamp in shot 11, the page in shot 35), a label on screen. A take is swapped in by taking the placeholder out of
+  `edit/audio/chapter-one-edit-nofallback.wav` and laying the take in at the same times and gains.
+- **Not changed:** `audio/sfx/*.wav`, the edit's sound and every render. Not heard by the agent: the levels are the
+  placeholders' peaks, and the human's ear decides.
