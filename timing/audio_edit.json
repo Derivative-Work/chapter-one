@@ -5,13 +5,13 @@
   "dur_s": 392.958,
   "before_gain": {
    "lufs_i": -16.0,
-   "lra": 10.7,
+   "lra": 10.1,
    "true_peak_dbtp": -3.2
   },
   "gain_db": 2.0,
   "after_gain": {
    "lufs_i": -14.0,
-   "lra": 10.7,
+   "lra": 10.1,
    "true_peak_dbtp": -1.2
   }
  },

@@ -115,13 +115,16 @@ def main():
         "tone_arm_click": norm(arm, -10),
         "room_tone": norm(room, -38),
     }
-    meta = {"_doc": "Placeholder post sounds synthesised by scripts/sfx_synth.py (seed config/seeds.json sfx).",
-            "chime_hz": a.chime_hz, "files": {}}
+    for name in ("stamp_thump", "sleeve_flick", "page_turn"):  # made by scripts/sfx_broadband.py since M6 (human interventions 58, 59)
+        sounds.pop(name)
+    p = ROOT / "timing/sfx.json"
+    meta = json.load(open(p)) if p.exists() else {"files": {}}
+    meta["chime_hz"] = a.chime_hz
     for name, y in sounds.items():
         sf.write(str(out / f"{name}.wav"), y.astype("float32"), SR, subtype="PCM_24")
         meta["files"][name] = {"dur_s": round(len(y) / SR, 3), "peak_dbfs": round(float(20 * np.log10(np.abs(y).max())), 1)}
         print(f"{name:16s} {len(y) / SR:6.2f} s  peak {meta['files'][name]['peak_dbfs']:6.1f} dBFS")
-    json.dump(meta, open(ROOT / "timing/sfx.json", "w"), indent=1)
+    json.dump(meta, open(p, "w"), indent=1)
 
 
 if __name__ == "__main__":

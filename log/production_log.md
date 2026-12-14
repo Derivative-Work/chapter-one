@@ -3365,3 +3365,28 @@ full resolution render in the meantime". How it was read and what was chosen: de
   `edit/audio/chapter-one-edit-nofallback.wav` and laying the take in at the same times and gains.
 - **Not changed:** `audio/sfx/*.wav`, the edit's sound and every render. Not heard by the agent: the levels are the
   placeholders' peaks, and the human's ear decides.
+
+## 116. 2026-12-13 — M6: the picked sounds in the edit; the master at −14 LUFS; the full-size video with the new sound (CPU, under a minute)
+
+- **Why:** human interventions 59: the bin's take B and the stamp's take B, "a few more takes" of each so they do
+  not repeat, the page turn's take C.
+- **The takes:** `.venv/bin/python -I scripts/sfx_broadband.py final` (new mode) → `audio/sfx/sleeve_flick_1..5.wav`,
+  `stamp_thump_1..6.wav`, `page_turn.wav`, lengths and peaks in `timing/sfx.json`. One file for each time a sound
+  falls: the first of each is the take that was heard, to the sample; the others are the same recipe from other
+  seeds, with the clack-to-knock gap, the lengths and the parts' levels up to 15–30% apart and the whole up to 1.5 dB
+  lower. `config/edl.json` names them (the five flicks of shot 2; the stamps of 11, 13, 15, 17, 31 and 81).
+  `scripts/sfx_synth.py` no longer writes these three. The old placeholders, the edit's old sound and its
+  `audio_edit.json`: `archive/m6/sfx_v1/`.
+- **The timing map:** `.venv/bin/python -I scripts/timing_map.py`: only the sounds' file names differ from before
+  (times, lengths, shots and lines identical: compared key by key).
+- **The edit's sound, which is the master:** `.venv/bin/python -I scripts/audio_edit.py nofallback` →
+  `edit/audio/chapter-one-edit-nofallback.wav`: −16.0 LUFS before its one gain of +2.0 dB, then **−14.0 LUFS
+  integrated, LRA 10.1 LU, true peak −1.2 dBTP** (the brief's −14; no limiter was needed). Staged:
+  `.venv/bin/python -I scripts/m2_stage_public.py`.
+- **The full-size video:** the picture is unchanged, so it was not rendered again:
+  `ffmpeg -i renders/final/chapter-one_1080p_rc1.mp4 -i edit/audio/chapter-one-edit-nofallback.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -movflags +faststart renders/final/chapter-one_1080p_rc2.mp4`
+  → **`renders/final/chapter-one_1080p_rc2.mp4`** (518,397,219 bytes; 9,431 frames, BT.709 tagged; AAC 309
+  kbit/s; −14.0 LUFS, LRA 10.1). Frames 700 and 3988 decoded from both files: identical. rc1 (the old sounds):
+  `archive/m6/rc1/`.
+- **Not heard by the agent.** The other code-made sounds (the slam, the needle, the crackle, the arm's click, the
+  room tone) are as they were.

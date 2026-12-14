@@ -12,7 +12,13 @@ With `audition`: review/m6/sounds_broadband.mp4: for each sound, the placeholder
 each), then each of them in the edit where it falls (the browsing in shot 2, the first stamp in shot 11, the page in
 shot 35), a label on screen throughout. The edit's file is not changed: a take is swapped in by taking the
 placeholder out of the edit's sound and laying the take in at the same times and gains.
-Usage: .venv/bin/python -I scripts/sfx_broadband.py [audition]
+
+With `final` (human interventions 59: "bin: B (but make a few more takes of this so it doesn't sound repetitive)",
+"stamp: B (also make more takes)", "page turn: C"): the picked takes become the edit's sounds -> audio/sfx/
+sleeve_flick_1..5.wav, stamp_thump_1..6.wav (one for each time the sound falls in the edit; the first is the take
+that was heard, the others are the same recipe from other seeds, their times, lengths and levels a little apart) and
+page_turn.wav, with their lengths in timing/sfx.json. The old placeholders lie in archive/m6/sfx_v1/.
+Usage: .venv/bin/python -I scripts/sfx_broadband.py [audition] [final]
 """
 import json
 import subprocess
@@ -51,8 +57,9 @@ def shape(x, lo=None, hi=None, tilt=0.0):
 
 
 class Maker:
-    def __init__(self, name, take):
-        self.rng = np.random.default_rng([SEED, sorted(TAKES).index(name), "abc".index(take)])
+    def __init__(self, name, take, var=0):
+        self.var = var  # 0: the take as it was heard; more: the same recipe from another seed, a little apart
+        self.rng = np.random.default_rng([SEED, sorted(TAKES).index(name), "abc".index(take)] + ([var] if var else []))
         self.n = int(DUR[name] * SR)
         self.y = np.zeros(self.n)
 
@@ -84,26 +91,34 @@ class Maker:
             self.hit(a + u * (b - a) * 0.98, self.rng.uniform(*tau), lo, hi,
                      amp=amp * self.rng.uniform(0.15, 1.0) ** 2 * (0.4 + 0.6 * (1 - abs(u - peak))))
 
+    def j(self, x, by=0.15):
+        """x, or in a further take x moved by up to `by` of itself."""
+        return x * (1 + self.rng.uniform(-by, by)) if self.var else x
+
     def out(self, name):
         k = int(0.004 * SR)
         self.y[-k:] *= np.linspace(1, 0, k)
-        return self.y / np.abs(self.y).max() * 10 ** (PEAK[name] / 20)
+        level = PEAK[name] - (self.rng.uniform(0, 1.5) if self.var else 0)
+        return self.y / np.abs(self.y).max() * 10 ** (level / 20)
 
 
-def stamp_thump(take):
-    m = Maker("stamp_thump", take)
+def stamp_thump(take, var=0):
+    m = Maker("stamp_thump", take, var)
+    j = m.j
     if take == "a":
         m.hit(0, 0.030, 50, 400, -3, 1.0)
         m.hit(0, 0.012, 200, 4000, -3, 0.7)
         m.hit(0, 0.003, 1500, 14000, 0, 0.35)
         m.hit(0.004, 0.080, 80, 1200, -6, 0.12)
     elif take == "b":
-        m.hit(0, 0.004, 800, 12000, 0, 0.45)
-        m.hit(0.018, 0.028, 55, 450, -3, 1.0)
-        m.hit(0.018, 0.011, 250, 5000, -3, 0.7)
-        m.hit(0.018, 0.0025, 2000, 14000, 0, 0.3)
-        m.hit(0.21, 0.006, 600, 9000, -1.5, 0.16)
-        m.hit(0.225, 0.015, 150, 2500, -3, 0.08)
+        m.hit(0, j(0.004), 800, 12000, 0, j(0.45, 0.25))
+        d = j(0.018, 0.25)                                    # the frame's clack, then the rubber on the card
+        m.hit(d, j(0.028), 55, 450, -3, 1.0)
+        m.hit(d, j(0.011), 250, 5000, -3, j(0.7, 0.2))
+        m.hit(d, j(0.0025), 2000, 14000, 0, j(0.3, 0.3))
+        up = j(0.21, 0.12)                                    # the spring lets it up
+        m.hit(up, 0.006, 600, 9000, -1.5, j(0.16, 0.3))
+        m.hit(up + 0.015 if m.var else 0.225, 0.015, 150, 2500, -3, j(0.08, 0.3))  # 0.225: to the sample, the take as heard
     else:
         m.hit(0, 0.055, 35, 250, -3, 1.0)
         m.hit(0, 0.020, 120, 2500, -4.5, 0.5)
@@ -112,16 +127,17 @@ def stamp_thump(take):
     return m.out("stamp_thump")
 
 
-def sleeve_flick(take):
-    m = Maker("sleeve_flick", take)
-    slap = 0.055
+def sleeve_flick(take, var=0):
+    m = Maker("sleeve_flick", take, var)
+    j = m.j
+    slap = j(0.055, 0.2)
     if take in "ab":
-        m.swell(0, slap + 0.005, 1200, 12000, -1.5, 0.22, peak=0.9, power=2.0)
-        m.hit(slap, 0.018, 150, 9000, -3, 1.0)
-        m.hit(slap + 0.036, 0.010, 250, 7000, -3, 0.28)
+        m.swell(0, slap + 0.005, 1200, 12000, -1.5, j(0.22, 0.3), peak=0.9, power=2.0)
+        m.hit(slap, j(0.018), 150, j(9000, 0.2), -3, 1.0)
+        m.hit(slap + j(0.036, 0.25), 0.010, 250, 7000, -3, j(0.28, 0.4))
         if take == "b":
-            m.grains(0.01, 0.2, 45, 3000, 16000, 0.5, tau=(0.0003, 0.002), peak=0.3)
-            m.swell(slap, 0.24, 2500, 14000, 0, 0.06, peak=0.1, rough=0.8)
+            m.grains(0.01, 0.2, int(j(45, 0.25)), 3000, 16000, j(0.5, 0.25), tau=(0.0003, 0.002), peak=j(0.3, 0.3))
+            m.swell(slap, 0.24, 2500, 14000, 0, j(0.06, 0.3), peak=0.1, rough=0.8)
     else:
         m.swell(0, slap + 0.005, 700, 7000, -3, 0.15, peak=0.9, power=2.0)
         m.hit(slap, 0.030, 90, 3500, -4.5, 1.0)
@@ -175,6 +191,31 @@ def slate(path, head, line, sub, font):
     im.save(path)
 
 
+OLD = ROOT / "archive/m6/sfx_v1"  # the placeholders of scripts/sfx_synth.py that these took the place of
+PICKED = {"sleeve_flick": ("b", 5), "stamp_thump": ("b", 6), "page_turn": ("c", 1)}  # take, how many (human interventions 59)
+
+
+def final():
+    """The picked takes as the edit's sounds: one file for each time a sound falls (config/edl.json names them)."""
+    out = ROOT / "audio/sfx"
+    p = ROOT / "timing/sfx.json"
+    meta = json.load(open(p))
+    for name in PICKED:
+        meta["files"].pop(name, None)
+    for name, (take, n) in PICKED.items():
+        for v in range(n):
+            key = name if n == 1 else f"{name}_{v + 1}"
+            y = MAKE[name](take, v) if n > 1 else MAKE[name](take)
+            sf.write(str(out / f"{key}.wav"), y.astype("float32"), SR, subtype="PCM_24")
+            fl, top, share = flatness(y)
+            meta["files"][key] = {"dur_s": round(len(y) / SR, 3), "peak_dbfs": round(float(20 * np.log10(np.abs(y).max())), 1),
+                                  "made_by": f"scripts/sfx_broadband.py, take {take}" + (f", variant {v}" if v else "")}
+            print(f"audio/sfx/{key}.wav  peak {meta['files'][key]['peak_dbfs']:6.1f} dBFS  flatness {fl:.3f}  strongest near {top:.0f} Hz ({share * 100:.1f}%)")
+    meta["_doc"] = ("Lengths and peaks of the added sounds. Made in code: scripts/sfx_synth.py (seed config/seeds.json sfx), "
+                    "and scripts/sfx_broadband.py final for the browsing, the stamp and the page turn (human interventions 59).")
+    json.dump(meta, open(p, "w"), indent=1)
+
+
 def audition(sounds):
     m = json.load(open(ROOT / "timing/map.json"))
     gain = 10 ** (json.load(open(ROOT / "timing/audio_edit.json"))["nofallback"]["gain_db"] / 20)
@@ -193,7 +234,7 @@ def audition(sounds):
 
     quiet = lambda s: np.zeros((int(s * SR), 2))  # noqa: E731
     for name in ("sleeve_flick", "stamp_thump", "page_turn"):
-        old, _ = sf.read(str(ROOT / f"audio/sfx/{name}.wav"), dtype="float64")
+        old, _ = sf.read(str(OLD / f"{name}.wav"), dtype="float64")
         takes = {"now": old, **sounds[name]}
         words = {"now": "as it is in the edit now", **TAKES[name]}
         for k, y in takes.items():
@@ -234,7 +275,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     sounds, meta = {}, {}
     for name in TAKES:
-        old, _ = sf.read(str(ROOT / f"audio/sfx/{name}.wav"), dtype="float64")
+        old, _ = sf.read(str(OLD / f"{name}.wav"), dtype="float64")
         fl, top, share = flatness(old)
         print(f"{name:13s} now  flatness {fl:.3f}  strongest at {top:6.0f} Hz holding {share * 100:4.1f}% of the energy")
         sounds[name] = {}
@@ -249,7 +290,9 @@ def main():
     json.dump({"_doc": "Broadband takes of three placeholder sounds (scripts/sfx_broadband.py): trials, not in the edit.",
                "takes": meta}, open(ROOT / "timing/sfx_trial.json", "w"), indent=1)
     if "audition" in sys.argv[1:]:
-        audition(sounds)
+        audition(sounds)  # against the edit's sound as it was before the takes went in (production log 115)
+    if "final" in sys.argv[1:]:
+        final()
 
 
 if __name__ == "__main__":

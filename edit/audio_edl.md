@@ -34,23 +34,23 @@ Placeholders made in code (`scripts/sfx_synth.py`) until sources are approved; a
 | Sound | Source | Edit time | Frame | Length (s) | In shot | Song time | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `room_tone_open` | room_tone | 0:00.00 | 0 | 10.00 | 1 | — |  |
-| `sleeve_flick_1` | sleeve_flick | 0:04.40 | 106 | 0.30 | 2 | — |  |
-| `sleeve_flick_2` | sleeve_flick | 0:04.95 | 119 | 0.30 | 2 | — |  |
-| `sleeve_flick_3` | sleeve_flick | 0:05.45 | 131 | 0.30 | 2 | — |  |
-| `sleeve_flick_4` | sleeve_flick | 0:05.90 | 142 | 0.30 | 2 | — |  |
-| `sleeve_flick_5` | sleeve_flick | 0:06.30 | 151 | 0.30 | 2 | — |  |
-| `stamp_11` | stamp_thump | 0:56.48 | 1356 | 0.45 | 11 | 48.483 |  |
-| `stamp_13` | stamp_thump | 1:02.89 | 1509 | 0.45 | 13 | 54.892 |  |
-| `stamp_15` | stamp_thump | 1:06.07 | 1586 | 0.45 | 15 | 58.073 |  |
-| `stamp_17` | stamp_thump | 1:15.69 | 1816 | 0.45 | 17 | 67.686 |  |
-| `stamp_31` | stamp_thump | 2:03.31 | 2959 | 0.45 | 31 | 115.31 |  |
+| `sleeve_flick_1` | sleeve_flick_1 | 0:04.40 | 106 | 0.30 | 2 | — |  |
+| `sleeve_flick_2` | sleeve_flick_2 | 0:04.95 | 119 | 0.30 | 2 | — |  |
+| `sleeve_flick_3` | sleeve_flick_3 | 0:05.45 | 131 | 0.30 | 2 | — |  |
+| `sleeve_flick_4` | sleeve_flick_4 | 0:05.90 | 142 | 0.30 | 2 | — |  |
+| `sleeve_flick_5` | sleeve_flick_5 | 0:06.30 | 151 | 0.30 | 2 | — |  |
+| `stamp_11` | stamp_thump_1 | 0:56.48 | 1356 | 0.45 | 11 | 48.483 |  |
+| `stamp_13` | stamp_thump_2 | 1:02.89 | 1509 | 0.45 | 13 | 54.892 |  |
+| `stamp_15` | stamp_thump_3 | 1:06.07 | 1586 | 0.45 | 15 | 58.073 |  |
+| `stamp_17` | stamp_thump_4 | 1:15.69 | 1816 | 0.45 | 17 | 67.686 |  |
+| `stamp_31` | stamp_thump_5 | 2:03.31 | 2959 | 0.45 | 31 | 115.31 |  |
 | `page_turn_35` | page_turn | 2:16.54 | 3277 | 0.55 | 35 | 128.542 |  |
 | `book_slam` | book_slam | 2:45.67 | 3976 | 0.80 | 40 | 157.667 | on the Founder's 'No spoilers!' |
 | `needle_drop` | needle_drop | 5:37.96 | 8111 | 1.20 | 78 | 329.958 |  |
 | `crackle` | crackle_loop | 5:38.21 | 8117 | 18.25 | 78 | — |  |
 | `tone_arm` | tone_arm_click | 5:56.46 | 8555 | 0.90 | 79 | — |  |
 | `room_tone_close` | room_tone | 5:57.96 | 8591 | 35.00 | 80 | — |  |
-| `stamp_81` | stamp_thump | 6:02.46 | 8699 | 0.45 | 81 | — |  |
+| `stamp_81` | stamp_thump_6 | 6:02.46 | 8699 | 0.45 | 81 | — |  |
 
 ## Shots
 

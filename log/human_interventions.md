@@ -714,3 +714,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   is M7's, for the human to paste into another lab's model.
 - **Done:** see production log 115 on.
 - **Why:** M6's gate; the start of M7.
+
+## 59. 2026-12-13 — The sounds picked (human, in chat, after `review/m6/sounds_broadband.mp4` was sent)
+
+- **Said:** "sounds
+  * bin: B (but make a few more takes of this so it doesn't sound repetitive)
+  * stamp: B (also make more takes)
+  * page turn: C"
+- **Read as** (the agent's reading): these three code-made sounds are approved as the video's own, with the earlier
+  "in context most of them sound okay" for the rest; no recordings are coming, so the master at −14 LUFS can be made.
+- **Done:** see production log 116.
+- **Why:** M6's gate.

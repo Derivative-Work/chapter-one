@@ -1,26 +1,14 @@
 {
- "_doc": "Placeholder post sounds synthesised by scripts/sfx_synth.py (seed config/seeds.json sfx).",
+ "_doc": "Lengths and peaks of the added sounds. Made in code: scripts/sfx_synth.py (seed config/seeds.json sfx), and scripts/sfx_broadband.py final for the browsing, the stamp and the page turn (human interventions 59).",
  "chime_hz": 2349.32,
  "files": {
   "chime": {
    "dur_s": 3.0,
    "peak_dbfs": -9.0
   },
-  "stamp_thump": {
-   "dur_s": 0.45,
-   "peak_dbfs": -6.0
-  },
   "book_slam": {
    "dur_s": 0.8,
    "peak_dbfs": -3.0
-  },
-  "page_turn": {
-   "dur_s": 0.55,
-   "peak_dbfs": -18.0
-  },
-  "sleeve_flick": {
-   "dur_s": 0.3,
-   "peak_dbfs": -14.0
   },
   "needle_drop": {
    "dur_s": 1.2,
@@ -37,6 +25,66 @@
   "room_tone": {
    "dur_s": 11.0,
    "peak_dbfs": -38.0
+  },
+  "sleeve_flick_1": {
+   "dur_s": 0.3,
+   "peak_dbfs": -14.0,
+   "made_by": "scripts/sfx_broadband.py, take b"
+  },
+  "sleeve_flick_2": {
+   "dur_s": 0.3,
+   "peak_dbfs": -15.0,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 1"
+  },
+  "sleeve_flick_3": {
+   "dur_s": 0.3,
+   "peak_dbfs": -15.1,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 2"
+  },
+  "sleeve_flick_4": {
+   "dur_s": 0.3,
+   "peak_dbfs": -14.5,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 3"
+  },
+  "sleeve_flick_5": {
+   "dur_s": 0.3,
+   "peak_dbfs": -14.7,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 4"
+  },
+  "stamp_thump_1": {
+   "dur_s": 0.45,
+   "peak_dbfs": -6.0,
+   "made_by": "scripts/sfx_broadband.py, take b"
+  },
+  "stamp_thump_2": {
+   "dur_s": 0.45,
+   "peak_dbfs": -6.6,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 1"
+  },
+  "stamp_thump_3": {
+   "dur_s": 0.45,
+   "peak_dbfs": -7.0,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 2"
+  },
+  "stamp_thump_4": {
+   "dur_s": 0.45,
+   "peak_dbfs": -6.2,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 3"
+  },
+  "stamp_thump_5": {
+   "dur_s": 0.45,
+   "peak_dbfs": -6.3,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 4"
+  },
+  "stamp_thump_6": {
+   "dur_s": 0.45,
+   "peak_dbfs": -6.8,
+   "made_by": "scripts/sfx_broadband.py, take b, variant 5"
+  },
+  "page_turn": {
+   "dur_s": 0.55,
+   "peak_dbfs": -18.0,
+   "made_by": "scripts/sfx_broadband.py, take c"
   }
  }
 }

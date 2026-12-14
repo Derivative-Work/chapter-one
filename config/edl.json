@@ -1,5 +1,5 @@
 {
- "_doc": "The audio edit list (brief, Audio; revised at the M1 gate, human interventions 5): how the take becomes the video's soundtrack. Edit time runs from the first frame of shot 1. The music is the whole take, uncut and never stretched, after 8 s of pre-roll. The chime is the take's own tubular bell (bell: three notes of its run of bells before 'Chapter One.', from the percussion stem), laid onto Suno's export at the song times in bells (scripts/premix.py) and post-filtered with it (scripts/postfilter.sh): masters are those post-filtered premixes. sounds are the non-musical sounds added after the post-filter, each at an anchor (a shot's start + offset_s, or the first bar or half-bar line in a stamp shot); they are placeholders made in code until the human supplies or approves sources (scripts/sfx_synth.py, decisions 6). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
+ "_doc": "The audio edit list (brief, Audio; revised at the M1 gate, human interventions 5): how the take becomes the video's soundtrack. Edit time runs from the first frame of shot 1. The music is the whole take, uncut and never stretched, after 8 s of pre-roll. The chime is the take's own tubular bell (bell: three notes of its run of bells before 'Chapter One.', from the percussion stem), laid onto Suno's export at the song times in bells (scripts/premix.py) and post-filtered with it (scripts/postfilter.sh): masters are those post-filtered premixes. sounds are the non-musical sounds added after the post-filter, each at an anchor (a shot's start + offset_s, or the first bar or half-bar line in a stamp shot); all are made in code (scripts/sfx_synth.py, decisions 6); the browsing, the stamp and the page turn are the broadband takes the human picked (scripts/sfx_broadband.py final; human interventions 58, 59), a take of its own for each time the sound falls. Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
  "take": "audio/song/chapter-one-suno.wav",
  "masters": {
   "nofallback": "audio/mix/chapter-one-premix-m6f10k-nofallback.wav",
@@ -45,7 +45,7 @@
   },
   {
    "id": "sleeve_flick_1",
-   "file": "sleeve_flick",
+   "file": "sleeve_flick_1",
    "at": {
     "shot": "2",
     "offset_s": 0.4
@@ -53,7 +53,7 @@
   },
   {
    "id": "sleeve_flick_2",
-   "file": "sleeve_flick",
+   "file": "sleeve_flick_2",
    "at": {
     "shot": "2",
     "offset_s": 0.95
@@ -62,7 +62,7 @@
   },
   {
    "id": "sleeve_flick_3",
-   "file": "sleeve_flick",
+   "file": "sleeve_flick_3",
    "at": {
     "shot": "2",
     "offset_s": 1.45
@@ -70,7 +70,7 @@
   },
   {
    "id": "sleeve_flick_4",
-   "file": "sleeve_flick",
+   "file": "sleeve_flick_4",
    "at": {
     "shot": "2",
     "offset_s": 1.9
@@ -79,7 +79,7 @@
   },
   {
    "id": "sleeve_flick_5",
-   "file": "sleeve_flick",
+   "file": "sleeve_flick_5",
    "at": {
     "shot": "2",
     "offset_s": 2.3
@@ -87,7 +87,7 @@
   },
   {
    "id": "stamp_11",
-   "file": "stamp_thump",
+   "file": "stamp_thump_1",
    "at": {
     "beat_after_shot": "11"
    },
@@ -95,7 +95,7 @@
   },
   {
    "id": "stamp_13",
-   "file": "stamp_thump",
+   "file": "stamp_thump_2",
    "at": {
     "beat_after_shot": "13"
    },
@@ -103,7 +103,7 @@
   },
   {
    "id": "stamp_15",
-   "file": "stamp_thump",
+   "file": "stamp_thump_3",
    "at": {
     "beat_after_shot": "15"
    },
@@ -111,7 +111,7 @@
   },
   {
    "id": "stamp_17",
-   "file": "stamp_thump",
+   "file": "stamp_thump_4",
    "at": {
     "beat_after_shot": "17"
    },
@@ -119,7 +119,7 @@
   },
   {
    "id": "stamp_31",
-   "file": "stamp_thump",
+   "file": "stamp_thump_5",
    "at": {
     "beat_after_shot": "31"
    },
@@ -184,7 +184,7 @@
   },
   {
    "id": "stamp_81",
-   "file": "stamp_thump",
+   "file": "stamp_thump_6",
    "at": {
     "shot": "81",
     "offset_s": 0.5
