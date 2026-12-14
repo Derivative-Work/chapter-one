@@ -1213,13 +1213,18 @@ def render_setup(kv, w=1920, h=1080):
     S.cycles.transparent_max_bounces, S.cycles.max_bounces = 64, 4
     if "tile" in kv:  # tile=512: the frame is rendered in tiles of that size, which are kept on the disk until the frame is whole
         S.cycles.use_auto_tile, S.cycles.tile_size = True, int(kv["tile"])
+    S.cycles.seed = SEED
+    if kv.get("device") == "cpu":  # device=cpu: nothing of the frame on the graphics card, the denoiser included (another
+        S.cycles.device = "CPU"    # project has the card: human interventions 69); slower, and not the same noise
+        S.cycles.denoiser, S.cycles.denoising_use_gpu = "OPENIMAGEDENOISE", False
+        print("rendering on the CPU", flush=True)
+        return
     prefs = bpy.context.preferences.addons["cycles"].preferences
     prefs.compute_device_type = "OPTIX"
     prefs.get_devices()
     for d in prefs.devices:
         d.use = d.type == "OPTIX"
     S.cycles.device = "GPU"
-    S.cycles.seed = SEED
 
 
 def render(mode, kv, out_dir, tag):

@@ -3700,3 +3700,32 @@ full resolution render in the meantime". How it was read and what was chosen: de
 - **The human's:** opening the five links, the upload, making the repository public, publishing the draft. Until
   it is published its address is a draft's (`…/releases/tag/untagged-…`).
 
+
+## 129. 2026-12-14 — Thumbnail options with words; shot 47 rendered again for three of them, on the CPU
+
+- **Why:** human interventions 69.
+- **The frames:** clean stills of the edit at full size, without the sung line's pad:
+  `PROPS='{"captions":false,"audio":false}' SCALE=1 TMPDIR="$PWD/scratch/tmp" node scripts/m5_stills.mjs frames Edit
+  3300,6690,… tb` → `scratch/m5/tb_<frame>.png` (the slam's, 3988, is `renders/final/chapter-one_thumbnail.png`).
+- **The reshoot** (the other project's ComfyUI held 25.8 GB of the card at 84 %; this ran on the CPU as told):
+  `scripts/capped.sh 22 blender -b --python blender/set_towertop.py -- still frames=70,100 paint=… clean=…
+  plate_name=repaint_towertop_even q=0.85 res=1920x1080 dest=thumbnails tile=512 spp=64 n=128 push=0.5
+  fig=fig_founder_stage_bare fig_h=1.95 fig_x=0.6 slide=assets/gen/code/slide_47seq/slide_0128.png tag=t47 cover=1
+  device=cpu` (shot 47's own command with the slide's last picture in place of the sequence; in full in
+  `scripts/thumbnail_bait.py`) → `renders/thumbnails/towertop/t47_f0070.png`, `t47_f0100.png`. Exit 0, peak RSS
+  14,606 MB, about four minutes for the two (the set built, then 41 s for the second frame). Log: `log/render_logs/thumb_t47.log`. `device=cpu` is new in
+  `blender/world_common.py render_setup` (Cycles and its denoiser off the card; without it nothing changes).
+- **Under the look:** a new composition `LookStill` (`remotion/src/LookDemo.tsx`) puts a picture under the look its
+  shot has at a frame: `PROPS='{"src":"gen/thumb/t47_f0100.png","shot":"47","local":99}' … m5_stills.mjs frames
+  LookStill 0 tbx` → `scratch/m5/tb_t47_f0100.png`. `npx tsc --noEmit` clean.
+- **The options:** `.venv/bin/python -I scripts/thumbnail_bait.py` → `renders/thumbnails/chapter-one_thumbnail_<X>_<name>.png`
+  (1920×1080) and `.jpg` (1280×720, 228 to 267 KB), and the board `review/m6/thumbnail_options.jpg` (each also at
+  246 px wide, as a phone's feed shows it). B `no_spoilers`, C `stamp`, D `the_ending` (shot 40, frame 13); E
+  `stopped_here` (shot 35, edit frame 3300); F `shout` (shot 68, edit frame 6690); G `classic`, H
+  `classic_no_spoilers`, J `classic_one_word` (shot 47, frame 100, reshot). Frame 70 of the reshoot (the Founder
+  head to foot) is rendered and not used: the figures come out too small in a feed.
+- **Looked at:** the board twice. First round: the stamp's slip was narrower than its words, its wear ate the
+  letters at phone size, a ring lay over the line under the struck word, the Founder was cut by the frame's edge in
+  the shout: all mended. An option on shot 54 (the Founder's back, arms raised, hiding the slide's line) was dropped
+  for the reshoot before anything was sent: its pictures and the first board are in `archive/m6/thumbnail_drafts/`.
+- **Sent:** the board and B, G, H at full size.

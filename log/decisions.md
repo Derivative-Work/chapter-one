@@ -1406,3 +1406,24 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   before release"; the audits' flags are resolved by the human's rulings, and these five are the one check the
   agent could not make itself. The release is staged with that said in the README, the plan and `METADATA.md`.
 
+
+## 58. 2026-12-14 — The thumbnail options: what they may say and show
+
+- **Words:** every line is a lyric or what the video shows. "No spoilers!" is sung at the slam (40) and at the
+  shout (68). "They stopped here" and "1 of 5": the sleeve lists five chapters and the band plays one. "They
+  crossed out one word": the slide in 47 strikes "Don't" from the book's title. "How does it end?" is the
+  question the lyric refuses. No option names a company, a real book or a person, and none says anyone did harm.
+- **Pictures:** never 78a, 78b or 78c (the script refuses them); no frame with the due-date card (its blurbs
+  name real books) and none with the handed-out books (29, 30, 72: real titles), so the tumbling books over the
+  tower were left out though they would have made a loud picture.
+- **Type:** the loud options take the series' thumbnail hand (heavy sans, white with one yellow word, a red ring
+  or arrow) in Inter Black, which the project already carries; the stamps are the video's own (Special Elite, the
+  due-date card's red), on a slip of the card's paper. Set by code from `config/thumbnails.json`; the wear's seed
+  is in `config/seeds.json`.
+- **The reshoot is a thumbnail's alone:** shot 47 in the edit is unchanged. In the shot the strike is drawn as the
+  camera pushes in, so the frames with the strike have lost the Founder's legs and the frames with the whole
+  Founder have no strike; the still has the last slide from the start. On the CPU its noise is not the card's,
+  which no one can see in a still.
+- **Open, the human's:** which one. Until a pick, `config/thumbnail.json` (A), the release's files and
+  `METADATA.md` stay as they are; a pick replaces the staged thumbnail and, as the draft release holds A, means
+  the draft's two thumbnail files are uploaded again (asked for when it comes to it).

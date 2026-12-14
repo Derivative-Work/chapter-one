@@ -807,3 +807,17 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Said:** "yes go ahead"
 - **So:** `main` is pushed to `origin` (private) and `scripts/release.sh --create` makes release v1.0 as a draft.
   Making the repository public and publishing the release stay with the human.
+
+## 69. 2026-12-14 — More thumbnail options, with words (human, in chat)
+
+- **Said:** "Give me some more thumbnail candidates -- "clickbait-adjacent", like the others. The current one is fine
+  but could use some text, maybe "NO SPOILERS"?"
+- **Said, while the first were being made:** "off the top of my head: "Don't Create the Torment Nexus" with
+  "INSPIRED BY A CLASSIC" along with the founder next to it seems viable, but it needs to be reshot slightly so that
+  they are all visible at once"
+- **Said:** "(note that another project is saturating the GPU, so if you need to re-render, do it on the CPU)"
+- **So:** eight options beside the one in use (A), `config/thumbnails.json`, `scripts/thumbnail_bait.py`,
+  `review/m6/thumbnail_options.jpg`: B, C, D on the slam with "NO SPOILERS"; E the page ("THEY STOPPED HERE"); F
+  the shout in the library ("NO SPOILERS!"); G, H, J shot 47 rendered again on the CPU with the strike already
+  drawn, so the struck title, the slide's line and the Founder are in view together (production log 129; decisions
+  58). The pick is the human's; the upload's thumbnail stays A until then.

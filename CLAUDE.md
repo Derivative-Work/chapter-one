@@ -200,7 +200,10 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   line is sung (`book`, each stamp's `book` in `config/stamps.json`: never the company's row, which reads as a
   charge; human interventions 62), the sung line on the pad, the series' foot line (`foot_note`); rendered by `scripts/m6_shorts.sh [tag]` (a labelled half-size copy for notes and the
   full-size file of each); the thumbnail is `config/thumbnail.json`, `scripts/thumbnail.sh` (the slam in 40: the
-  due-date card's blurbs name real books). A full-size render is written as BT.709 and tagged
+  due-date card's blurbs name real books). Louder options with words (human interventions 69; decisions 58): `config/thumbnails.json`,
+  `scripts/thumbnail_bait.py` → `renders/thumbnails/`, `review/m6/thumbnail_options.jpg`; a shot rendered again for a
+  thumbnail alone goes under its look with the composition `LookStill`; `device=cpu` on any set's command keeps a
+  render off the card when another project has it. A full-size render is written as BT.709 and tagged
   (`--color-space=bt709`): left to itself Remotion writes BT.601 without a tag, which players take for BT.709 at
   this size (production log 114).
 - **The audit** (M7): `scripts/audit_prompt.py` writes `docs/audit_prompt.md` from the files the video is made from

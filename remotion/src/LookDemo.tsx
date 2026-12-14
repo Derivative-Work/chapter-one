@@ -5,7 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {H, LOOK, PAL, SHOTS, W, seed} from './config';
 import {Fonts} from './Fonts';
-import {Look} from './components/Look';
+import {Look, lookAt} from './components/Look';
 import {DueDateCard} from './components/DueDateCard';
 import {hash} from './rand';
 
@@ -66,3 +66,11 @@ export const CardFull: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** A still rendered for a thumbnail alone (a shot reshot: scripts/thumbnail_bait.py) under the look its shot has at that
+ *  frame in the edit. Props: src, a picture under public/ (gen/thumb/…); shot; local, the frame within the shot. */
+export const LookStill: React.FC<{src?: string; shot?: string; local?: number}> = ({src, shot = '47', local = 0}) => (
+  <Look state={lookAt(shot, local, SHOTS[shot].frames)}>
+    {src ? <Img src={staticFile(src)} style={{width: W, height: H}} /> : null}
+  </Look>
+);

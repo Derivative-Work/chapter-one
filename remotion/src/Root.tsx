@@ -6,7 +6,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {FPS, H, TOTAL_F, W} from './config';
 import {Edit, EditIds, STRIP} from './Edit';
-import {CardFull, LookDemo, LookPlate, PLATE_DEPTHS, STATES} from './LookDemo';
+import {CardFull, LookDemo, LookPlate, LookStill, PLATE_DEPTHS, STATES} from './LookDemo';
 import {RUNS, SplitTrial, runFrames} from './SplitTrial';
 import {SHORTS, SHORT_H, SHORT_W, Short} from './Shorts';
 
@@ -20,6 +20,7 @@ export const Root: React.FC = () => (
     <Composition id="LookDemo" component={LookDemo} width={W} height={H} fps={FPS} durationInFrames={STATES.length} />
     <Composition id="LookPlate" component={LookPlate} width={W} height={H} fps={FPS} durationInFrames={PLATE_DEPTHS.length} />
     <Composition id="CardFull" component={CardFull} width={W} height={H} fps={FPS} durationInFrames={1} />
+    <Composition id="LookStill" component={LookStill} width={W} height={H} fps={FPS} durationInFrames={1} defaultProps={{}} />
     {Object.keys(RUNS).map((r) => (
       <Composition key={r} id={`SplitTrial-${r}`} component={SplitTrial} width={W} height={H} fps={FPS} durationInFrames={runFrames(r)} defaultProps={{run: r}} />
     ))}
