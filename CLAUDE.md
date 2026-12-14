@@ -199,10 +199,11 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   enlarged per shot (`views`), the card's rows under it where the Short has a `card`, the story named in a row's typed line marked while its
   line is sung (`book`, each stamp's `book` in `config/stamps.json`: never the company's row, which reads as a
   charge; human interventions 62), the sung line on the pad, the series' foot line (`foot_note`); rendered by `scripts/m6_shorts.sh [tag]` (a labelled half-size copy for notes and the
-  full-size file of each); the thumbnail is `config/thumbnail.json`, `scripts/thumbnail.sh` (the slam in 40: the
-  due-date card's blurbs name real books). Louder options with words (human interventions 69; decisions 58): `config/thumbnails.json`,
-  `scripts/thumbnail_bait.py` → `renders/thumbnails/`, `review/m6/thumbnail_options.jpg`; a shot rendered again for a
-  thumbnail alone (shot 47 without added words, the Founder nearer the slide: human interventions 70) goes under its
+  full-size file of each); the thumbnail is `config/thumbnail.json` `pick`, put in place by `scripts/thumbnail.sh`: G3 of the options (human
+  interventions 71; decisions 59), shot 47 rendered again for the thumbnail alone, without added words, the slide's strike drawn and
+  the Founder nearer the slide (human interventions 70). The options (human interventions 69; decisions 58): `config/thumbnails.json`,
+  `scripts/thumbnail_bait.py` → `renders/thumbnails/`, `review/m6/thumbnail_options.jpg`; A is the bare frame, the slam in 40
+  (the due-date card's blurbs name real books, so never the card); a shot rendered again for a thumbnail goes under its
   look with the composition `LookStill`; `device=cpu` on any set's command keeps a
   render off the card when another project has it. A full-size render is written as BT.709 and tagged
   (`--color-space=bt709`): left to itself Remotion writes BT.601 without a tag, which players take for BT.709 at
@@ -216,7 +217,9 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
 - **The release** (human interventions 67; decisions 57): `scripts/release.sh` stages v1.0 in `release/` from the
   approved candidate (`RC=` in the script) and checks every file in its tars against the manifest;
   `scripts/release.sh --create` makes the draft on GitHub, only when the human asks, as with any push. The human's
-  screen recording (`assets/capture/`) goes into no tar. `docs/release_notes.md` and the README's "Where it stands"
+  screen recording (`assets/capture/`) goes into no tar. A tar carries its files' times: a set rendered again writes its
+  plates anew (the same bytes, a new time), and `takes.tar` then differs from the uploaded one until the times are put
+  back (production log 131). `docs/release_notes.md` and the README's "Where it stands"
   are written by hand; `METADATA.md` by `scripts/metadata.py`. The order of what is left is in `docs/plan.md`, Release.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).

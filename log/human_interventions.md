@@ -829,3 +829,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **So:** no words are added to that picture (G's way; H and J fall away). The struck title, the slide's line and
   the Founder are brought as close together and as large in the frame as they go: shot 47 rendered again for the
   thumbnail at 3840×2160 with the Founder stepped nearer the slide, cropped tight (production log 130).
+
+## 71. 2026-12-14 — The thumbnail is G3 (human, in chat)
+
+- **Asked** (the agent, of the four closer versions on shot 47): "Which of G1 to G4 should become the thumbnail?"
+- **Said:** "yes let's go with G3"
+- **So:** G3 (the Founder 0.20 m from the pool's middle, the hand under the slide's line, the hood clear of it; no
+  word added) is the upload's thumbnail in place of A, the bare slam: `config/thumbnail.json` `pick`,
+  `renders/final/chapter-one_thumbnail.jpg`, `.png`, the staged release and `METADATA.md` (production log 131;
+  decisions 59). The draft release on GitHub still holds A's two files until the human says to upload them again.

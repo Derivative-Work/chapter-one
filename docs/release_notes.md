@@ -14,7 +14,7 @@ AI-generated satire. Not investment advice. Every link the card and the liner no
 | `chapter-one_short_reprise.mp4` | Short 3, "Chapter One", 24.6 s: the Grand Reprise's sung part |
 | `chapter-one_short_oath.mp4` | Short 4, "The Founders' Oath", 16.9 s: "We'll take the name, we'll take the stone…" to "that's all.", the last stamp landing on the last line |
 | `chapter-one.en.srt` | English captions for the video: the lyrics as sung |
-| `chapter-one_thumbnail.jpg`, `.png` | The thumbnail, the book slam of shot 40: the 1280×720 JPEG for the upload and the 1920×1080 PNG it is made from |
+| `chapter-one_thumbnail.jpg`, `.png` | The thumbnail, the Founder beside the slide of shot 47 with the title's first word struck, rendered again for it: the 1280×720 JPEG for the upload and the 1920×1080 PNG it is made from |
 | `inputs-suno.tar` | Suno's audio, which can't be regenerated: the take ("The Torment Nexus Suite: Chapter One") as downloaded and its twelve Suno Studio stems (13 files) |
 | `inputs-mix.tar` | The master, which is the video's music, and what it was made from: the take with three of its own bells added as a chime at two spots, before the post-filter (music-deslop) and after it with and without the fallback; the take post-filtered alone; and the non-musical sounds, made in code, as the creator picked them (23 files) |
 | `takes.tar` | Every generated still, cut-out, pose, clip and code-made piece, used or not: the FLUX.2 [dev] paintings and repaints, the figures' cut-outs and walk poses, the LTX-2.3 clips of the mill, and the printed faces, grooves and lettering made by scripts (1,547 files) |

@@ -1433,3 +1433,18 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
 - **Open, the human's:** which one. Until a pick, `config/thumbnail.json` (A), the release's files and
   `METADATA.md` stay as they are; a pick replaces the staged thumbnail and, as the draft release holds A, means
   the draft's two thumbnail files are uploaded again (asked for when it comes to it).
+
+## 59. 2026-12-14 — The thumbnail is not one of the brief's two frames (human interventions 71)
+
+- **The brief** names two: "the due-date card mid-stamp or the book slam in 40, so no real title is on it". A was
+  the slam. The human's pick, G3, is shot 47's slide.
+- **Its reason holds:** the title on the cover and the slide is the fictional novel's; the picture has no real
+  book, company, person or logo, no due-date card, and nothing of 78a to 78c. The slide's line is the video's own
+  (shot 47), and the strike is what the shot does to the title.
+- **It is not a frame of the video:** the still has the strike from the start and the Founder 0.40 m nearer the
+  slide than the shot has them (decisions 58). The thumbnail shows what the shot shows, in one picture; shot 47 is
+  unchanged.
+- **A is kept** as an option (`renders/thumbnails/chapter-one_thumbnail_A_slam.png`, `.jpg`;
+  `scripts/thumbnail.sh bare` renders it again). `config/thumbnail.json` `pick` says which is in use, and
+  `scripts/thumbnail.sh` copies it to `renders/final/`, from where the release is staged.
+- **The brief is not edited** (it is the human's document).

@@ -143,7 +143,9 @@ run it again after any change to them. The human uploads.
 ## Main video (16:9, 1920×1080, 24 fps)
 
 **File:** `renders/final/chapter-one_1080p_{TAG}.mp4` ({dur(MAP['duration'])}). Captions: `subtitles/chapter-one.en.srt`.
-Thumbnail: `renders/final/chapter-one_thumbnail.jpg` (the book slam in shot 40; never a frame of the Suno page).
+Thumbnail: `renders/final/chapter-one_thumbnail.jpg` (shot 47 rendered again for the thumbnail:
+the slide with the struck title and its line, the Founder beside it; human interventions 71; never a frame of the Suno
+page).
 
 ### Title
 

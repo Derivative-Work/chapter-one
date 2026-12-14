@@ -15,7 +15,7 @@ run it again after any change to them. The human uploads.
 - **Make the repository public.** The description links https://github.com/Derivative-Work/chapter-one, which is private.
 - **After the upload:** the video's link goes into `README.md` ("Watch it on YouTube"), `docs/release_notes.md`
   ("Watch") and each Short's description; then the release v1.0 is published (`docs/plan.md`, Release).
-- **Intervention count:** 67 when this file was written (`grep -c '^## ' log/human_interventions.md`); run the
+- **Intervention count:** 71 when this file was written (`grep -c '^## ' log/human_interventions.md`); run the
   script again before upload.
 - **Altered content:** the description's first line, the sleeve's sticker and the Shorts' foot line say
   "AI-generated satire"; set YouTube's altered-content label as below.
@@ -25,7 +25,9 @@ run it again after any change to them. The human uploads.
 ## Main video (16:9, 1920×1080, 24 fps)
 
 **File:** `renders/final/chapter-one_1080p_rc3.mp4` (6:51.0). Captions: `subtitles/chapter-one.en.srt`.
-Thumbnail: `renders/final/chapter-one_thumbnail.jpg` (the book slam in shot 40; never a frame of the Suno page).
+Thumbnail: `renders/final/chapter-one_thumbnail.jpg` (shot 47 rendered again for the thumbnail:
+the slide with the struck title and its line, the Founder beside it; human interventions 71; never a frame of the Suno
+page).
 
 ### Title
 
@@ -51,7 +53,7 @@ The video is a library's copy of the LP. Every stamp on its due-date card is a d
 WHO HAS A STAKE
 Lyrics drafted by Claude, a model made by Anthropic, which Claude left off the due-date card. Anthropic's CEO titled his 2024 essay "Machines of Loving Grace" after a Brautigan poem read both as utopian and as ironic. The creator worked at Microsoft from 2014 to 2017. Microsoft named Cortana after Halo's AI, and Halo 5 (2015) made her the villain. Microsoft is a major investor in OpenAI, and its Copilot has offered Suno.
 Review: read for facts and bias by ChatGPT (OpenAI), Gemini (Google) and Copilot (Microsoft), December 13, 2026. Their makers have stakes too: OpenAI is on the card, Microsoft invests in OpenAI and Google in Anthropic. Not a certification.
-The video was made by Claude Code. The creator made the Suno generation, picked the takes, gave notes at every milestone and ran the audits; all 67 interventions are logged, with every prompt:
+The video was made by Claude Code. The creator made the Suno generation, picked the takes, gave notes at every milestone and ran the audits; all 71 interventions are logged, with every prompt:
 https://github.com/Derivative-Work/chapter-one
 
 CHAPTERS

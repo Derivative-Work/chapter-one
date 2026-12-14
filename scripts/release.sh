@@ -45,7 +45,9 @@ done
 cp "subtitles/$P.en.srt" "$R/$P.en.srt"
 cp "renders/final/${P}_thumbnail.jpg" "renders/final/${P}_thumbnail.png" "$R/"
 FILES+=("$P.en.srt" "${P}_thumbnail.jpg" "${P}_thumbnail.png")
-# Sorted, without the local user and group, so the same files give the same tar.
+# Sorted, without the local user and group, so the same files give the same tar. A tar carries its files' times:
+# a set rendered again writes its plates anew, the same bytes with a new time, and takes.tar then comes out with
+# another checksum than the uploaded one. Put the times back as the release's tar has them (production log 131).
 TAR=(tar --sort=name --owner=0 --group=0 --numeric-owner)
 "${TAR[@]}" -cf "$R/inputs-suno.tar" audio/song/chapter-one-suno.wav audio/stems/suno
 "${TAR[@]}" --exclude=audio/sfx/trial -cf "$R/inputs-mix.tar" audio/mix audio/song/chapter-one-deslopped-nofallback.wav audio/sfx

@@ -3750,3 +3750,30 @@ full resolution render in the meantime". How it was read and what was chosen: de
 - **Moved:** G, H and J of the first round (the same picture, wider, two of them with words) to
   `archive/m6/thumbnail_round1/`; H and J are out of `config/thumbnails.json`.
 - **Sent:** the board, G3 and G4 at full size.
+
+## 131. 2026-12-14 — G3 becomes the upload's thumbnail; the release staged again
+
+- **Why:** human interventions 71; decisions 59.
+- **The pick:** `config/thumbnail.json` gets `pick: "G3"`. `scripts/thumbnail.sh` now copies the pick from
+  `renders/thumbnails/` to `renders/final/chapter-one_thumbnail.png` (1920×1080) and `.jpg` (1280×720), checking
+  both sizes; `scripts/thumbnail.sh bare` renders A, the bare slam, again. A's two files were copied first to
+  `renders/thumbnails/chapter-one_thumbnail_A_slam.png`, `.jpg` (nothing is lost; the options' board reads A from
+  there). Run: `scripts/thumbnail.sh` → "the thumbnail is G3_classic_x20"; the two files in `renders/final/` have
+  G3's checksums (jpg `2a6adaab…`, png `2cc63177…`).
+- **Looked at:** `renders/final/chapter-one_thumbnail.jpg` at full size: the cover with "Don't" struck, "INSPIRED
+  BY A CLASSIC", the Founder's hood and hand; no real title, no card, nothing of 78a to 78c.
+- **Words:** `scripts/metadata.py rc3` → `METADATA.md` (the thumbnail's line; 71 interventions);
+  `docs/release_notes.md` (the thumbnail's row); `CLAUDE.md`.
+- **Staged:** `scripts/manifest.sh` (38,361 files), then `scripts/release.sh` (no `--create`) → `release/`.
+- **Found:** `takes.tar` came out with another checksum than the draft's on GitHub, at the same size. The
+  thumbnail's renders (production log 129, 130) ran the tower top's set, which writes its nine plates
+  (`assets/gen/cutouts/repaint_towertop_even_{ground,ground_from,room_plate*,sky_keep,sky_plate*}.png`) on every
+  run: the same bytes (the manifest's lines for them did not change), a new time, and a tar carries times.
+  **Mended:** the nine files' times read from the draft's own `takes.tar` (512 bytes at each file's header, by
+  byte range: `gh api -H "Accept: application/octet-stream" -H "Range: bytes=<offset>-<offset+511>"
+  repos/{owner}/{repo}/releases/assets/<id>`, the offsets from the local tar, each header's name checked) and put
+  back with `touch -d`; `scripts/release.sh` again → `takes.tar` `c311bd09…`, the draft's.
+- **Held against the draft** (`gh release view v1.0 --json assets`): the video, the four Shorts, the captions and
+  the three tars are the same; `chapter-one_thumbnail.jpg`, `.png` and `SHA256SUMS` differ, as they should. The
+  draft still holds A and the earlier notes: uploading the three files and the notes again waits for the human's
+  word.

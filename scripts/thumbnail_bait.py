@@ -245,8 +245,8 @@ def build(key, t, stills):
 
 def board(made, name, with_a):
     """Every option at a size to judge, and under it each as small as a phone's feed shows it."""
-    a = Image.open(ROOT / "renders/final/chapter-one_thumbnail.jpg").convert("RGB")
-    items = ([("A (the one in use)", a)] if with_a else []) + [(k, im) for k, im in made]
+    a = Image.open(ROOT / "renders/thumbnails/chapter-one_thumbnail_A_slam.jpg").convert("RGB")   # the bare frame: scripts/thumbnail.sh bare
+    items = ([("A (the bare frame)", a)] if with_a else []) + [(k, im) for k, im in made]
     cw, ch, gap, cols = 960, 540, 28, 2
     rows = math.ceil(len(items) / cols)
     sw, sh = 246, 138
