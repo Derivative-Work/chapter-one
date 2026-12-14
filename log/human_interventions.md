@@ -681,3 +681,36 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   master at −14 LUFS and anything else that depends on the final sound waits for the recordings.
 - **Done:** see production log 112 on.
 - **Why:** M5's gate; the start of M6.
+
+## 57. 2026-12-13 — Other options for the vertical cut (human, in chat, after the first full-size candidate and `review/m6/short_rc1_small.mp4` were sent)
+
+- **Said:** "suggest some other options for vertical cuts -- the others have performed better when their scope is
+  limited and they get to the point right away"
+- **Done:** five single-stretch options offered in chat, each one unbroken passage of the song with the music from
+  its first frame: 1 "But turn the page…" to "No spoilers!" (shots 35–41, 33 s); 2 "The monster in my final
+  chapter…" to "We called it a roadmap." (59–63, 30 s); 3 the Grand Reprise's sung part (65–73, 25 s); 4 "We'll take
+  the name…" to "that's all." (27–32, 17 s); 5 "Scala! Available today. Inspired by a classic." (46–47, 11 s). With
+  them: no end card, a bigger picture, a one-line header, the due-date card under the picture where a stamp lands.
+- **Why:** M6's gate. "The others" are the series' earlier videos, whose Shorts are each one short stretch.
+
+## 58. 2026-12-13 — Which Shorts; the sounds; the audit prompt (human, in chat, in answer to the options)
+
+- **Said:** "On the shorts:
+  * 1 is good but out of context it's ambiguous. It will need the card on the same screen, along with some sort of
+  indicator which company is being discussed.
+  * 2 is good
+  * 3 is good
+  * 4 is good
+  * I'm okay with the real book titles appearing on the shorts
+
+  On the audio: in context most of them sound okay. My main complaint is particularly with the browsing, page turn,
+  and stamp sounds: all of them are too tonal. Give me examples of them more broadband and they'll probably be fine.
+
+  Also give me the audit prompt"
+- **Read as** (the agent's reading): four Shorts are to be made, options 1 to 4, in place of the brief's one
+  60-second cut (decisions 55); in option 1 the due-date card is on screen throughout and the row of the company a
+  line is about is marked as the line is sung. The human will not record sounds after all if broadband versions of
+  the three named placeholders pass: examples of each are asked for, not yet a change to the edit. The audit prompt
+  is M7's, for the human to paste into another lab's model.
+- **Done:** see production log 115 on.
+- **Why:** M6's gate; the start of M7.
