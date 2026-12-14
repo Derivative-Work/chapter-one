@@ -1,5 +1,5 @@
 {
- "_doc": "Broadband takes of three placeholder sounds (scripts/sfx_broadband.py): trials, not in the edit.",
+ "_doc": "Broadband takes of the placeholder sounds (scripts/sfx_broadband.py): trials, not in the edit.",
  "takes": {
   "stamp_thump_a": {
    "what": "rubber on card: a dull knock, a small click",
@@ -63,6 +63,34 @@
    "flatness": 0.528,
    "strongest_hz": 1648,
    "share_near_it": 0.054
+  },
+  "book_slam_a": {
+   "what": "boards slap, a deep knock",
+   "dur_s": 0.8,
+   "flatness": 0.023,
+   "strongest_hz": 66,
+   "share_near_it": 0.128
+  },
+  "book_slam_b": {
+   "what": "the same, and the lectern's wood answers",
+   "dur_s": 0.8,
+   "flatness": 0.036,
+   "strongest_hz": 62,
+   "share_near_it": 0.182
+  },
+  "book_slam_c": {
+   "what": "a great tome: slower, lower, pages flutter",
+   "dur_s": 0.8,
+   "flatness": 0.02,
+   "strongest_hz": 108,
+   "share_near_it": 0.165
+  },
+  "book_slam_d": {
+   "what": "dry and sharp: more crack than thud",
+   "dur_s": 0.8,
+   "flatness": 0.091,
+   "strongest_hz": 97,
+   "share_near_it": 0.224
   }
  }
 }

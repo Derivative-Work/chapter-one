@@ -3490,3 +3490,20 @@ full resolution render in the meantime". How it was read and what was chosen: de
   October 2024, and its first footnote links the poem; Microsoft's partnership with Suno in Copilot was announced
   December 19, 2023 (TechCrunch, Thurrott); the Business Insider page on Stephenson is not reachable at its .nl,
   .in or .com addresses from here.
+
+## 121. 2026-12-13 — M6: broadband takes of the book slam, with an audition (CPU, seconds)
+
+- **Why:** human interventions 63. The slam of `scripts/sfx_synth.py` is a swept sine under a band of noise: 58% of
+  its energy lies within a third of an octave of 60 Hz.
+- **Made:** `scripts/sfx_broadband.py slam`: four takes, noise alone, struck and shaped by first-order slopes as the
+  other sounds are (air ahead of the falling cover, the boards' crack, the slap, the weight, what it lies on):
+  a "boards slap, a deep knock", b "the same, and the lectern's wood answers", c "a great tome: slower, lower,
+  pages flutter", d "dry and sharp: more crack than thud" -> `audio/sfx/trial/book_slam_<a..d>.wav` (0.8 s, peak
+  −3 dBFS as the slam now), `timing/sfx_trial.json`. Share of the energy near the strongest frequency: 13%, 18%,
+  17%, 22%.
+- **The picked sounds are untouched:** each sound's place in its seed is now written down (`ORDER`) instead of read
+  off the sorted names, which a fourth name would have renumbered; all twelve picked files still come out of the
+  script to the 24-bit sample.
+- **Audition:** `review/m6/sounds_slam.mp4` (57 s; sent): the slam as it is and each take, alone twice, then in
+  the edit at shot 40 (edit 163.5 to 170.5 s; the slam at 165.67 s, −5 dB). The edit's file is not changed.
+- **Not heard by the agent.**

@@ -761,3 +761,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   asked first. The triage's fourteen proposed changes and its six findings not taken up are accepted ("The rest make
   sense").
 - **Gate:** nothing is rendered until the human approves the change summary and the exact words.
+
+## 63. 2026-12-13 — The words approved; the book slam is too tonal as well (human, in chat)
+
+- **Said:** "These are good. Before the render: I'm also noticing that the sound from the book slam is also too
+  tonal; give me more options for that as well"
+- **So:** the change summary and the exact words put to the human after human interventions 62 are approved (the
+  stamps' year and typed lines, the three liner cards, 78c's caption, the Shorts' marking, head and foot line, 18
+  more seconds). Before the render, broadband takes of the book slam are made and auditioned, as the browsing, the
+  page turn and the stamp were (human interventions 58, 59).

@@ -18,7 +18,11 @@ With `final` (human interventions 59: "bin: B (but make a few more takes of this
 sleeve_flick_1..5.wav, stamp_thump_1..6.wav (one for each time the sound falls in the edit; the first is the take
 that was heard, the others are the same recipe from other seeds, their times, lengths and levels a little apart) and
 page_turn.wav, with their lengths in timing/sfx.json. The old placeholders lie in archive/m6/sfx_v1/.
-Usage: .venv/bin/python -I scripts/sfx_broadband.py [audition] [final]
+
+With `slam` (human interventions 63: "the sound from the book slam is also too tonal; give me more options for that
+as well"): four takes of the book slam of shot 40, made the same way -> audio/sfx/trial/book_slam_<a..d>.wav, and
+review/m6/sounds_slam.mp4: the slam as it is and each take, alone and in the edit where it falls.
+Usage: .venv/bin/python -I scripts/sfx_broadband.py [audition] [final] [slam]
 """
 import json
 import subprocess
@@ -31,8 +35,9 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[1]
 SR = 48000
 SEED = json.load(open(ROOT / "config/seeds.json"))["sfx"]
-PEAK = {"stamp_thump": -6.0, "sleeve_flick": -14.0, "page_turn": -18.0}  # the placeholders' own (timing/sfx.json)
-DUR = {"stamp_thump": 0.45, "sleeve_flick": 0.3, "page_turn": 0.55}
+PEAK = {"stamp_thump": -6.0, "sleeve_flick": -14.0, "page_turn": -18.0, "book_slam": -3.0}  # the placeholders' own (timing/sfx.json)
+DUR = {"stamp_thump": 0.45, "sleeve_flick": 0.3, "page_turn": 0.55, "book_slam": 0.8}
+ORDER = {"page_turn": 0, "sleeve_flick": 1, "stamp_thump": 2, "book_slam": 3}  # each sound's place in its seed: never renumbered
 TAKES = {
     "stamp_thump": {"a": "rubber on card: a dull knock, a small click", "b": "a self-inking stamp: clack, knock, spring",
                     "c": "a heavy pad: lower and longer, hardly a click"},
@@ -40,6 +45,10 @@ TAKES = {
                      "c": "a heavier row: duller, lower"},
     "page_turn": {"a": "light paper: a rustle and a soft landing", "b": "stiff old paper: more crackle",
                   "c": "a slow slide, then the page lands"},
+    "book_slam": {"a": "boards slap, a deep knock",
+                  "b": "the same, and the lectern's wood answers",
+                  "c": "a great tome: slower, lower, pages flutter",
+                  "d": "dry and sharp: more crack than thud"},
 }
 
 
@@ -59,7 +68,7 @@ def shape(x, lo=None, hi=None, tilt=0.0):
 class Maker:
     def __init__(self, name, take, var=0):
         self.var = var  # 0: the take as it was heard; more: the same recipe from another seed, a little apart
-        self.rng = np.random.default_rng([SEED, sorted(TAKES).index(name), "abc".index(take)] + ([var] if var else []))
+        self.rng = np.random.default_rng([SEED, ORDER[name], "abcd".index(take)] + ([var] if var else []))
         self.n = int(DUR[name] * SR)
         self.y = np.zeros(self.n)
 
@@ -163,10 +172,47 @@ def page_turn(take):
     return m.out("page_turn")
 
 
-MAKE = {"stamp_thump": stamp_thump, "sleeve_flick": sleeve_flick, "page_turn": page_turn}
-SHOWN = {"stamp_thump": "The stamp", "sleeve_flick": "Browsing the bin", "page_turn": "The page turn"}
+def book_slam(take):
+    """A book shut hard: the cover's fall pushes air ahead of it, the boards meet with a crack, the block of pages
+    takes the weight as a knock, and what it lies on answers. All of it noise that dies away; nothing rings."""
+    m = Maker("book_slam", take)
+    at = 0.075                                                  # the cover falls for this long before it lands
+    if take in "ab":
+        m.swell(0, at + 0.004, 300, 6000, -3, 0.20, peak=0.95, power=2.5)   # air ahead of the cover
+        m.hit(at, 0.0025, 1500, 14000, 0, 0.55)                 # the boards' crack
+        m.hit(at, 0.014, 250, 5000, -3, 0.9)                    # the slap
+        m.hit(at, 0.050, 35, 300, -3, 1.0, attack=0.001)        # the weight
+        m.hit(at + 0.006, 0.120, 50, 600, -6, 0.22)             # its tail
+        if take == "b":
+            m.hit(at + 0.022, 0.035, 90, 1200, -4.5, 0.5, attack=0.002)     # the lectern's wood
+            m.hit(at + 0.060, 0.060, 60, 500, -6, 0.25, attack=0.004)
+            m.swell(at, 0.55, 1500, 12000, -1.5, 0.05, peak=0.08, rough=0.5)  # air and dust
+    elif take == "c":
+        at = 0.14
+        m.swell(0, at + 0.004, 200, 4000, -3, 0.22, peak=0.95, power=2.0)
+        m.grains(0.0, at, 26, 1500, 12000, 0.20, tau=(0.0004, 0.003), peak=0.8)  # pages as the cover comes over
+        m.hit(at, 0.004, 900, 9000, -1.5, 0.35)
+        m.hit(at, 0.022, 180, 3500, -4.5, 0.8)
+        m.hit(at, 0.075, 28, 220, -3, 1.0, attack=0.0015)
+        m.hit(at + 0.008, 0.160, 40, 450, -6, 0.25)
+        m.hit(at + 0.045, 0.050, 70, 900, -4.5, 0.35, attack=0.003)         # the pages settle
+        m.grains(at + 0.01, at + 0.20, 18, 1200, 9000, 0.12, tau=(0.0005, 0.004), peak=0.15)
+        m.swell(at, 0.75, 1000, 9000, -3, 0.04, peak=0.08, rough=0.5)
+    else:
+        at = 0.05
+        m.swell(0, at + 0.003, 600, 9000, -1.5, 0.15, peak=0.95, power=3.0)
+        m.hit(at, 0.0018, 2000, 16000, 0, 0.9)
+        m.hit(at, 0.009, 400, 8000, -3, 1.0)
+        m.hit(at, 0.030, 60, 500, -3, 0.7, attack=0.0008)
+        m.hit(at + 0.004, 0.070, 80, 900, -6, 0.15)
+        m.hit(at + 0.028, 0.004, 1200, 10000, -1.5, 0.18)       # the cover's edge bounces once
+    return m.out("book_slam")
+
+
+MAKE = {"stamp_thump": stamp_thump, "sleeve_flick": sleeve_flick, "page_turn": page_turn, "book_slam": book_slam}
+SHOWN = {"stamp_thump": "The stamp", "sleeve_flick": "Browsing the bin", "page_turn": "The page turn", "book_slam": "The book slam"}
 CONTEXT = {"sleeve_flick": (3.4, 8.2, "shot 2, before the music"), "stamp_thump": (53.5, 58.5, "shot 11, the first stamp"),
-           "page_turn": (134.5, 139.0, "shot 35")}
+           "page_turn": (134.5, 139.0, "shot 35"), "book_slam": (163.5, 170.5, "shot 40")}
 
 
 def flatness(y):
@@ -192,6 +238,11 @@ def slate(path, head, line, sub, font):
 
 
 OLD = ROOT / "archive/m6/sfx_v1"  # the placeholders of scripts/sfx_synth.py that these took the place of
+
+
+def old_file(name):
+    """The sound a set of takes is heard against: the slam is still the edit's own, the others were archived."""
+    return ROOT / "audio/sfx/book_slam.wav" if name == "book_slam" else OLD / f"{name}.wav"
 PICKED = {"sleeve_flick": ("b", 5), "stamp_thump": ("b", 6), "page_turn": ("c", 1)}  # take, how many (human interventions 59)
 
 
@@ -216,7 +267,7 @@ def final():
     json.dump(meta, open(p, "w"), indent=1)
 
 
-def audition(sounds):
+def audition(sounds, names=("sleeve_flick", "stamp_thump", "page_turn"), out_name="sounds_broadband"):
     m = json.load(open(ROOT / "timing/map.json"))
     gain = 10 ** (json.load(open(ROOT / "timing/audio_edit.json"))["nofallback"]["gain_db"] / 20)
     edit, sr = sf.read(str(ROOT / "edit/audio/chapter-one-edit-nofallback.wav"), dtype="float64", always_2d=True)
@@ -233,8 +284,8 @@ def audition(sounds):
         shots.append((p, len(x) / SR))
 
     quiet = lambda s: np.zeros((int(s * SR), 2))  # noqa: E731
-    for name in ("sleeve_flick", "stamp_thump", "page_turn"):
-        old, _ = sf.read(str(OLD / f"{name}.wav"), dtype="float64")
+    for name in names:
+        old, _ = sf.read(str(old_file(name)), dtype="float64")
         takes = {"now": old, **sounds[name]}
         words = {"now": "as it is in the edit now", **TAKES[name]}
         for k, y in takes.items():
@@ -259,7 +310,7 @@ def audition(sounds):
     sf.write(str(wav), np.concatenate(parts), SR, subtype="PCM_24")
     lst = tmp / "slates.txt"
     lst.write_text("".join(f"file '{p}'\nduration {d:.6f}\n" for p, d in shots) + f"file '{shots[-1][0]}'\n")
-    out = ROOT / "review/m6/sounds_broadband.mp4"
+    out = ROOT / f"review/m6/{out_name}.mp4"
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-i", str(wav), "-vf", "fps=12,format=yuv420p", "-c:v", "libx264", "-crf", "28", "-c:a", "aac",
                     "-b:a", "256k", "-shortest", str(out)], check=True)
@@ -274,8 +325,9 @@ def main():
     out = ROOT / "audio/sfx/trial"
     out.mkdir(parents=True, exist_ok=True)
     sounds, meta = {}, {}
-    for name in TAKES:
-        old, _ = sf.read(str(OLD / f"{name}.wav"), dtype="float64")
+    slam = "slam" in sys.argv[1:]
+    for name in (["book_slam"] if slam else [n for n in TAKES if n != "book_slam"]):
+        old, _ = sf.read(str(old_file(name)), dtype="float64")
         fl, top, share = flatness(old)
         print(f"{name:13s} now  flatness {fl:.3f}  strongest at {top:6.0f} Hz holding {share * 100:4.1f}% of the energy")
         sounds[name] = {}
@@ -287,8 +339,13 @@ def main():
             meta[f"{name}_{take}"] = {"what": what, "dur_s": round(len(y) / SR, 3), "flatness": round(fl, 3),
                                       "strongest_hz": round(top), "share_near_it": round(share, 3)}
             print(f"{name:13s} {take}    flatness {fl:.3f}  strongest at {top:6.0f} Hz holding {share * 100:4.1f}%  ({what})")
-    json.dump({"_doc": "Broadband takes of three placeholder sounds (scripts/sfx_broadband.py): trials, not in the edit.",
-               "takes": meta}, open(ROOT / "timing/sfx_trial.json", "w"), indent=1)
+    tp = ROOT / "timing/sfx_trial.json"
+    kept = json.load(open(tp))["takes"] if tp.exists() else {}
+    json.dump({"_doc": "Broadband takes of the placeholder sounds (scripts/sfx_broadband.py): trials, not in the edit.",
+               "takes": {**kept, **meta}}, open(tp, "w"), indent=1)
+    if slam:
+        audition(sounds, ("book_slam",), "sounds_slam")
+        return
     if "audition" in sys.argv[1:]:
         audition(sounds)  # against the edit's sound as it was before the takes went in (production log 115)
     if "final" in sys.argv[1:]:
