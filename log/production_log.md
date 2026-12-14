@@ -3791,3 +3791,17 @@ full resolution render in the meantime". How it was read and what was chosen: de
 - **To note for the human:** the description in `METADATA.md` counts 72 interventions; the one pasted at upload
   has the count of the hour it was copied (67 until production log 131, then 71).
 - **Not done:** no push; the draft release on GitHub still has the first thumbnail and the notes without the link.
+
+## 133. 2026-12-14 — main pushed; the draft release brought up to date
+
+- **Why:** human interventions 73.
+- **Before the push:** the five commits' changes read for private details: none but the local paths in five new
+  render logs, left as in the 563 files already pushed (production log 127).
+- **Pushed:** `git push origin main` → `21345e2..7a86e01`.
+- **The draft:** `gh release upload v1.0 release/chapter-one_thumbnail.jpg release/chapter-one_thumbnail.png
+  release/SHA256SUMS --clobber`; `gh release edit v1.0 --notes-file docs/release_notes.md`.
+- **Checked** (`gh release view v1.0 --json isDraft,assets,body`): still a draft; 12 files, each one's checksum on
+  GitHub the same as its file in `release/`, and those match `SHA256SUMS`; the notes carry the video's link. The
+  repository is still private.
+- **Left, the human's** (`docs/plan.md`, Release): reading the sources again before the video goes live; the
+  Shorts; making the repository public; publishing the release; the video as the repository's website.
