@@ -855,3 +855,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Said:** "yes, push and update the release"
 - **So:** `main` is pushed and the draft release v1.0 gets G3's two thumbnail files, the new `SHA256SUMS` and the
   notes with the video's link (production log 133). It stays a draft; the repository stays private.
+
+## 74. 2026-12-14 — The linked sources read: they check out (human, in chat)
+
+- **Said:** "okay I went through the linked sources, it all checks out"
+- **So:** the release's first step is done (`docs/plan.md`): the human has read the sources the card and the
+  liner notes link, the five pages the agent's fetcher was refused by among them (the World Economic Forum page,
+  both Axios pages, NPR's own page, Billboard's interview). No stamp, liner row or note changes. Recorded in
+  `config/liner.json` `verify`, `METADATA.md` and `README.md` (production log 134).

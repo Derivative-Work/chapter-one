@@ -8,7 +8,8 @@ run it again after any change to them. The human uploads.
 - **The M6 gate is passed** (the full-size picture, the thumbnail, the subtitles, the Shorts: human interventions
   67). The upload files are also staged under their release names in `release/` (`scripts/release.sh`):
   `chapter-one_1080p.mp4`, `chapter-one_short_<id>.mp4`, `chapter-one.en.srt`, `chapter-one_thumbnail.jpg`.
-- **Open the links the agent could not.** Its fetcher was refused by the World Economic Forum page (Palantir, "tools
+- **The linked sources are read by the human** (2026-12-14, human interventions 74: "it all checks out"), the five
+  the agent could not open among them: its fetcher was refused by the World Economic Forum page (Palantir, "tools
   for good"), both Axios pages (Stephenson and Meta, 2021; Suno's name, 2023), NPR's own page (read in a
   republication) and Billboard (the CEO's later remark, cited through RouteNote). `config/liner.json` `verify` lists
   them; `log/audits/2026-12-13_m7_triage.md` has what each is relied on for.
@@ -16,7 +17,7 @@ run it again after any change to them. The human uploads.
 - **The main video is uploaded and scheduled** (human interventions 72): https://www.youtube.com/watch?v=sgghTE6Lx50. The link is in `README.md`
   ("Watch it on YouTube"), `docs/release_notes.md` ("Watch") and each Short's description below. The release v1.0
   is published once the repository is public (`docs/plan.md`, Release).
-- **Intervention count:** 73 when this file was written (`grep -c '^## ' log/human_interventions.md`); run the
+- **Intervention count:** 74 when this file was written (`grep -c '^## ' log/human_interventions.md`); run the
   script again before upload.
 - **Altered content:** the description's first line, the sleeve's sticker and the Shorts' foot line say
   "AI-generated satire"; set YouTube's altered-content label as below.
@@ -54,7 +55,7 @@ The video is a library's copy of the LP. Every stamp on its due-date card is a d
 WHO HAS A STAKE
 Lyrics drafted by Claude, a model made by Anthropic, which Claude left off the due-date card. Anthropic's CEO titled his 2024 essay "Machines of Loving Grace" after a Brautigan poem read both as utopian and as ironic. The creator worked at Microsoft from 2014 to 2017. Microsoft named Cortana after Halo's AI, and Halo 5 (2015) made her the villain. Microsoft is a major investor in OpenAI, and its Copilot has offered Suno.
 Review: read for facts and bias by ChatGPT (OpenAI), Gemini (Google) and Copilot (Microsoft), December 13, 2026. Their makers have stakes too: OpenAI is on the card, Microsoft invests in OpenAI and Google in Anthropic. Not a certification.
-The video was made by Claude Code. The creator made the Suno generation, picked the takes, gave notes at every milestone and ran the audits; all 73 interventions are logged, with every prompt:
+The video was made by Claude Code. The creator made the Suno generation, picked the takes, gave notes at every milestone and ran the audits; all 74 interventions are logged, with every prompt:
 https://github.com/Derivative-Work/chapter-one
 
 CHAPTERS

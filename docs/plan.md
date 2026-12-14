@@ -24,7 +24,8 @@ in the history; the Suno page's check sheet shows the cropped page only; the hum
 
 In order, each the human's to do or to ask for:
 
-1. Open the five links the agent could not (`METADATA.md`, "Before uploading").
+1. Done 2026-12-14 (human interventions 74): the human read the linked sources, the five the agent could not open
+   (`METADATA.md`, "Before uploading") among them: "it all checks out".
 2. Done 2026-12-14 (human interventions 68; production log 128): `main` pushed, the release created as a draft
    by `scripts/release.sh --create`, every file's checksum on GitHub matching `SHA256SUMS`.
 3. Done for the main video 2026-12-14 (human interventions 72; production log 132): uploaded and scheduled,

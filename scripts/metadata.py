@@ -127,7 +127,8 @@ run it again after any change to them. The human uploads.
 - **The M6 gate is passed** (the full-size picture, the thumbnail, the subtitles, the Shorts: human interventions
   67). The upload files are also staged under their release names in `release/` (`scripts/release.sh`):
   `chapter-one_1080p.mp4`, `chapter-one_short_<id>.mp4`, `chapter-one.en.srt`, `chapter-one_thumbnail.jpg`.
-- **Open the links the agent could not.** Its fetcher was refused by the World Economic Forum page (Palantir, "tools
+- **The linked sources are read by the human** (2026-12-14, human interventions 74: "it all checks out"), the five
+  the agent could not open among them: its fetcher was refused by the World Economic Forum page (Palantir, "tools
   for good"), both Axios pages (Stephenson and Meta, 2021; Suno's name, 2023), NPR's own page (read in a
   republication) and Billboard (the CEO's later remark, cited through RouteNote). `config/liner.json` `verify` lists
   them; `log/audits/2026-12-13_m7_triage.md` has what each is relied on for.

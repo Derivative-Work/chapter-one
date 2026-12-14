@@ -3805,3 +3805,14 @@ full resolution render in the meantime". How it was read and what was chosen: de
   repository is still private.
 - **Left, the human's** (`docs/plan.md`, Release): reading the sources again before the video goes live; the
   Shorts; making the repository public; publishing the release; the video as the repository's website.
+
+## 134. 2026-12-14 — The human's reading of the sources recorded
+
+- **Why:** human interventions 74.
+- **Changed:** `config/liner.json` `verify` (a second line: read by the human; nothing the cards print),
+  `scripts/metadata.py` ("Before uploading": the sources are read), `README.md` ("Where it stands"; 74
+  interventions), `docs/plan.md` (Release, step 1 done).
+- **Run:** `.venv/bin/python -I scripts/metadata.py rc3` → `METADATA.md` (74 interventions; the description
+  otherwise as it was). `scripts/audit_prompt.py` run as well: `verify` is not in the prompt, only its date
+  changed, so `docs/audit_prompt.md` is kept as the auditors were given it.
+- **Not done:** no push (the last push was asked for production log 133's work alone).
