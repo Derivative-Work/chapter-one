@@ -37,7 +37,8 @@ about any company or person:** where they discuss a fact, the liner notes and th
   - **The audit (M7):** three audits, from ChatGPT, Gemini and Copilot, verbatim in [`log/audits/`](log/audits/)
     with Claude's triage against the sources; the human ruled on the open findings and approved the changed words
     (human interventions 62, 63).
-- **The release:** v1.0, built by [`scripts/release.sh`](scripts/release.sh), is staged (production log 127).
+- **The release:** v1.0, built by [`scripts/release.sh`](scripts/release.sh), is a draft on GitHub (production log
+  127, 128).
 - **Open, the human's:** opening the five cited pages the agent's fetcher was refused by (listed in
   [`METADATA.md`](METADATA.md)); the upload, from `METADATA.md`; making this repository public and publishing the
   release.

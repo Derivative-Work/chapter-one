@@ -3685,3 +3685,18 @@ full resolution render in the meantime". How it was read and what was chosen: de
 - **Not done, and not asked for:** nothing was pushed, no release was created on GitHub, the repository is private
   (`gh repo view --json visibility`: PRIVATE), and nothing was uploaded.
 
+## 128. 2026-12-14 — `main` pushed; release v1.0 created as a draft (web)
+
+- **Why:** human interventions 68.
+- **Push:** `git push origin main` (29 commits, `aa6da0c..20cd8fc`); the repository is private
+  (`gh repo view --json visibility`: PRIVATE).
+- **Command:** `scripts/release.sh --create`, which stages `release/` again and runs `gh release create v1.0 --draft
+  --target main --title "Chapter One (The Torment Nexus Suite) v1.0" --notes-file docs/release_notes.md` with every
+  file. Log: `log/render_logs/release_v1.0.log`.
+- **Result:** a draft release, "Chapter One (The Torment Nexus Suite) v1.0", tag v1.0 on main (created when it is
+  published), with all 12 files uploaded at their staged sizes. The tars came out the same a third time.
+  **Checked:** GitHub's own SHA-256 of each of the 11 files (`gh api repos/…/releases`, each asset's `digest`)
+  against `release/SHA256SUMS`: all match; `SHA256SUMS` itself is `c538a9b2…` on both sides.
+- **The human's:** opening the five links, the upload, making the repository public, publishing the draft. Until
+  it is published its address is a draft's (`…/releases/tag/untagged-…`).
+

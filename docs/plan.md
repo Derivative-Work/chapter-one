@@ -17,7 +17,7 @@ M1 is approved; the Suno capture can be made at any point.
 
 ## Release (2026-12-14; human interventions 67; production log 127; decisions 57)
 
-The repository is ready to be public and the release v1.0 is staged in `release/` by `scripts/release.sh` (the video,
+The repository is ready to be public and the release v1.0 is a draft on GitHub, staged in `release/` by `scripts/release.sh` (the video,
 the four Shorts, the captions, the thumbnail, `inputs-suno.tar`, `inputs-mix.tar`, `takes.tar`, `SHA256SUMS`; notes in
 `docs/release_notes.md`). Checked before it: no credential, private address or account detail in the tracked files or
 in the history; the Suno page's check sheet shows the cropped page only; the human's screen recording is in no tar.
@@ -25,7 +25,8 @@ in the history; the Suno page's check sheet shows the cropped page only; the hum
 In order, each the human's to do or to ask for:
 
 1. Open the five links the agent could not (`METADATA.md`, "Before uploading").
-2. Push `main` and create the release as a draft: `scripts/release.sh --create` (the agent does both when asked).
+2. Done 2026-12-14 (human interventions 68; production log 128): `main` pushed, the release created as a draft
+   by `scripts/release.sh --create`, every file's checksum on GitHub matching `SHA256SUMS`.
 3. Upload the video and the Shorts from `METADATA.md`; give the agent the link, which goes into `README.md`,
    `docs/release_notes.md` and the Shorts' descriptions.
 4. Make the repository public, then publish the draft release; set the video as the repository's website.
