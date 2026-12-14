@@ -746,3 +746,18 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   (production log 119). The triage proposes; nothing in the video is changed. Seven matters are put to the human
   (A to G), and six findings Claude would not take up are listed for the human to confirm.
 - **Why:** M7; "any audit finding Claude rejects goes to the human".
+
+## 62. 2026-12-13 — The human rules on the triage's seven matters (human, in chat)
+
+- **Said:** "1. Yes, mark the book instead of the company 2. Keep NAMED IT 3. Yes add the liner row 4. Keep the
+  caption with a dictionary link as a linked source 5. The series already has a convention for this: "AI-generated
+  satire. Not investment advice" onscreen for shorts, just use that 6. "Effective Immediately" is fine 7. I don't
+  think that's necessary, and in my read at least the video very strongly agrees with his thesis" and: "The rest make
+  sense. Send me the video change summary and actual text you'll put in for me to approve before rendering"
+- **So:** A: the "turn" Short marks the book in each typed line, not the company. B: Meta keeps NAMED IT (against
+  ChatGPT 1's must-fix; the typed line and the liner row still change). C: Anthropic gets a liner row. D: "Hindi and
+  Urdu: listen." stays, with a dictionary among the sources. E: no new line about money; the Shorts carry the
+  series' "AI-generated satire. Not investment advice". F: the other takes in the capture stay. G: Blechman is not
+  asked first. The triage's fourteen proposed changes and its six findings not taken up are accepted ("The rest make
+  sense").
+- **Gate:** nothing is rendered until the human approves the change summary and the exact words.

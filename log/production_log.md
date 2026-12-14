@@ -3467,3 +3467,26 @@ full resolution render in the meantime". How it was read and what was chosen: de
   shows).
 - **Output:** `log/audits/2026-12-13_m7_triage.md`: 14 changes proposed, 7 matters for the human, 6 findings not
   taken up for the human to confirm, 2 that are not faults in the release file, and the stake check. No change made.
+
+## 120. 2026-12-13 — M7: the take's key and metre measured, for shot 78c's caption (CPU, 1 min)
+
+- **Why:** the triage's row 13: before a caption says the take skipped "odd time signatures" and "key change up a
+  step", the claim is measured (Copilot: no auditor could check it). The brief says so already ("No key change: Suno
+  dropped it"), by ear.
+- **Command:** `.venv/bin/python -I scripts/key_meter.py` (the bare take, `audio/song/chapter-one-suno.wav`; chroma
+  of its harmonic part; accents on the grid of `timing/map.json`).
+- **Key:** "We'll take the name, we'll take the stone" the last time (271.9 s) against the first (103.2 s): the same
+  pitch (best shift 0 semitones, correlation 0.985; a whole step up, +2, is not among the three best). The reprise
+  before and after that downbeat: shift 0 (0.945). The reprise as a whole fits G major, as the Oath does. **No step
+  up in the last chorus.**
+- **Not one key, though:** every passage fits G major except the Overture's swell (E minor, its relative) and "Turn
+  the Page" (D minor, 128 to 162 s). `scripts/audit_prompt.py` says "one tempo, one metre and one key": wrong about
+  the key, to be corrected when the prompt is made again.
+- **Metre:** in every passage with a beat the accents repeat every 2, 4 and 8 pulses (0.395 s a pulse) and their
+  multiples; a repeat of 5 or 7 pulses leads nowhere. Two quiet passages say little either way: the Overture's swell
+  (7 pulses scores 0.25 beside 0.29 for 2) and "The Margins" (all scores under 0.33). **No odd metre found.**
+- **Also checked for the words to come** (fetch agent, searches): Platts' "A Dictionary of Urdu, Classical Hindi,
+  and English" has "sunnā … To hear, to listen" (one source for both languages); Amodei's essay opens, is dated
+  October 2024, and its first footnote links the poem; Microsoft's partnership with Suno in Copilot was announced
+  December 19, 2023 (TechCrunch, Thurrott); the Business Insider page on Stephenson is not reachable at its .nl,
+  .in or .com addresses from here.
