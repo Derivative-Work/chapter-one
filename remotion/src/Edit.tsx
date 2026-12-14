@@ -63,10 +63,10 @@ export const ShotBody: React.FC<{shot: any}> = ({shot}) => {
 };
 
 /** One shot in the frame: its look, its place (pushed left while a card lies beside it), its dissolve in. */
-const ShotFrame: React.FC<{shot: any}> = ({shot}) => {
+const ShotFrame: React.FC<{shot: any; split: boolean}> = ({shot, split}) => {
   const local = useCurrentFrame();
   const id = shot.id as string;
-  const on = splitOn(local + shot.start_frame);
+  const on = split ? splitOn(local + shot.start_frame) : 0;
   const pic = PICTURE_OF[id];
   // beside the card the picture keeps the look it ended on; past its own end (under a dissolve) a shot keeps its last look
   const state = pic ? lookAt(pic, SHOTS[pic].frames - 1, SHOTS[pic].frames) : lookAt(id, Math.min(local, shot.frames - 1), shot.frames);
@@ -112,7 +112,8 @@ const Gloss: React.FC<{frame: number}> = ({frame}) => {
   );
 };
 
-export const Edit: React.FC<{audio?: boolean; captions?: boolean}> = ({audio = true, captions = true}) => {
+/** split: the stamp shots' split layout (off in the vertical cuts, which lay the card under the picture: Shorts.tsx). */
+export const Edit: React.FC<{audio?: boolean; captions?: boolean; split?: boolean}> = ({audio = true, captions = true, split = true}) => {
   const frame = useCurrentFrame();
   const shots = MAP.shots as any[];
   return (
@@ -123,16 +124,16 @@ export const Edit: React.FC<{audio?: boolean; captions?: boolean}> = ({audio = t
         const tail = i + 1 < shots.length ? DISSOLVE[shots[i + 1].id] ?? 0 : 0;
         return (
           <Sequence key={s.id} from={s.start_frame} durationInFrames={s.frames + tail} name={`${s.id} ${s.type}`}>
-            <ShotFrame shot={s} />
+            <ShotFrame shot={s} split={split} />
           </Sequence>
         );
       })}
-      {RUNS.map((r) => (
+      {(split ? RUNS : []).map((r) => (
         <Sequence key={r.cardIn} from={r.cardIn} durationInFrames={r.cardOut + MOVE - r.cardIn} name={`card beside ${r.stamps.join(' ')}`}>
           <CardBeside run={r} />
         </Sequence>
       ))}
-      {/* the vertical cut (Short.tsx) sets the sung line under the picture, larger */}
+      {/* the vertical cuts (Shorts.tsx) set the sung line under the picture, larger */}
       {captions ? <Captions frame={frame} beside={splitOn(frame)} /> : null}
       <Gloss frame={frame} />
       {/* the picture goes down with the room tone over the edit's last second */}

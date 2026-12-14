@@ -725,3 +725,15 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   "in context most of them sound okay" for the rest; no recordings are coming, so the master at −14 LUFS can be made.
 - **Done:** see production log 116.
 - **Why:** M6's gate.
+
+## 60. 2026-12-13 — The audits are in: read and summarize only (human, in chat)
+
+- **Said:** "audits are in -- see ~/Downloads/chapter-one-*-audit.md. read and summarize, don't make any changes
+  yet", then: "also got Copilot in there for good measure"
+- **Done by the human:** ran `docs/audit_prompt.md` in three other labs' apps: ChatGPT (OpenAI; web access, the
+  video attached), Gemini (Google; no web access, the video attached: the labelled review copy) and Copilot
+  (Microsoft; some web access, no video).
+- **Done by the agent:** the three files read and summarized in chat. Nothing in the video, the cards, the Shorts or
+  the configs is changed in answer to them; the files are not yet copied into `log/audits/` and no triage is
+  written: both wait for the human's word.
+- **Why:** M7.

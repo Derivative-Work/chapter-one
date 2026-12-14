@@ -44,8 +44,12 @@ const Ink: React.FC<{name: string; p: number; x: number; y: number; w: number; h
   );
 };
 
+/** True where the page's type is left out: a vertical cut shows the drawing large and sets the line on its pad (Shorts.tsx). */
+export const BareMargins = React.createContext(false);
+
 /** The lines of The Margins as the page's type: each word is there from its own frame of the timing map. */
-const Type: React.FC<{lines: number[]; frame: number; x?: number}> = ({lines, frame, x = TEXT.x}) => (
+const Type: React.FC<{lines: number[]; frame: number; x?: number}> = (props) => (React.useContext(BareMargins) ? null : <TypeSet {...props} />);
+const TypeSet: React.FC<{lines: number[]; frame: number; x?: number}> = ({lines, frame, x = TEXT.x}) => (
   <div style={{position: 'absolute', left: x, top: TEXT.y, width: 940, fontFamily: SERIF, fontSize: TEXT.size, color: PAL.ink, lineHeight: `${TEXT.pitch}px`}}>
     {lines.map((i) => {
       const l = LINES[`The Margins|${i}`];

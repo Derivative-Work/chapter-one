@@ -3411,3 +3411,41 @@ full resolution render in the meantime". How it was read and what was chosen: de
   the Erebor and Oculus years; the gloss "Hindi and Urdu" against the liner note's "Hindi".
 - **Not done:** no claim was checked by the agent in this step; the audit is the human's to run in another lab's
   app, and its answer goes verbatim into `log/audits/`.
+
+## 118. 2026-12-13 — M6: four Shorts in place of the 60-second vertical cut (CPU: Remotion, 17 min, twice)
+
+- **Why:** human interventions 57, 58; decisions 55. Built and started before the audits came in (human
+  interventions 60); nothing in them answers the audits yet.
+- **Made:** `config/shorts.json` (the four stretches, each Short's box, per-shot `views`, the card's rows and marks),
+  `remotion/src/Shorts.tsx` (compositions `Short-turn`, `Short-margins`, `Short-reprise`, `Short-oath`; `ids`: each
+  shot named under the safe zone), `DueDateCard.tsx CardRows` (the card's rows in the Short's own pixels, a row
+  marked, the others dimmed), `Edit split={false}` (no split layout), `Captions margins since=` (the margins' lines
+  on the pad; a cut's first page lies there plain), `Marginalia.tsx BareMargins` (the page's type left out),
+  `scripts/m6_shorts.sh` (under `scripts/capped.sh 12`). The first draft's config, component, script and renders:
+  `archive/m6/short_v1/`.
+- **Framing:** two stills of each of the 27 shots looked at (`scratch/n8/src_s1..4.jpg`) to set the views; shot 60's
+  own camera draws back over the spread, so its view goes through four keys to keep the probe and then the swarm in
+  the box (seven moments looked at, `scratch/n8/s60.jpg`).
+- **Check that the edit itself is unchanged** by the new props: frames 1560, 2970, 5800 and 6400 of `Edit` rendered
+  again and held against the same frames of `renders/final/chapter-one_1080p_rc2.mp4`: after a 6-pixel blur no
+  difference over 4 grey levels (the encode's own; a moved line of type would show).
+- **Command:** `scripts/m6_shorts.sh rc2 4` (concurrency 4; another project's ComfyUI was running: the machine's
+  used memory peaked at 13.1 GB, 26 GB left available; each render's own peak 1.7 to 7.0 GB). First run 20:40 to
+  21:00; two faults seen in its frames and mended: a page of the line before the cut turned away on the pad over a
+  Short's first frames (margins, oath), and shot 60's view lost the probe as the shot's camera drew back. Second
+  run 21:02 to 21:19. The first run's files: `archive/m6/shorts_rc2_first/`.
+- **Outputs** (1080×1920, H.264, BT.709 tagged; the edit's sound at the master's level, so a loud passage is
+  louder):
+  | Short | shots | frames | file | size | loudness |
+  | --- | --- | --- | --- | --- | --- |
+  | turn | 35–41 + 12 held | 809 (33.7 s) | `renders/final/chapter-one_short_turn_rc2.mp4` | 17.9 MB | −14.5 LUFS |
+  | margins | 59–63 | 723 (30.1 s) | `renders/final/chapter-one_short_margins_rc2.mp4` | 24.4 MB | −13.4 LUFS |
+  | reprise | 65–73 | 590 (24.6 s) | `renders/final/chapter-one_short_reprise_rc2.mp4` | 25.5 MB | −11.8 LUFS |
+  | oath | 27–32 | 405 (16.9 s) | `renders/final/chapter-one_short_oath_rc2.mp4` | 10.2 MB | −14.7 LUFS |
+  Labelled half-size copies for notes: `review/m6/short_<id>_rc2_ids.mp4` (1.2 to 2.8 MB each, sent); sheets
+  `review/m6/short_<id>_rc2.jpg`.
+- **Looked at:** ten frames of each full-size file (`scratch/n8/shorts_rc2_sheet.jpg`, from the first run), each
+  Short's first frames and the turn's cuts and tail from the second: every mark on its shot, OCULUS landing on
+  "that's all.", the pad plain on frame 1, nothing outside y 140 to 1400 but the notes' label, no frame of 78a,
+  78b or 78c (the composition refuses them).
+- **Not heard by the agent:** the 2-frame rise and the fades.

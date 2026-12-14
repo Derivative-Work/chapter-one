@@ -50,6 +50,70 @@ const Stamp: React.FC<{i: number; age: number}> = ({i, age}) => {
   );
 };
 
+/** The card's rows for a vertical cut (config/shorts.json; human interventions 58: "the card on the same screen, along
+ * with some sort of indicator which company is being discussed"), in the cut's own pixels: `n` rows from row `top` (the
+ * card slides when `top` changes), each stamp there from its own frame of the edit and its typed line with it. The row
+ * of the stamp `mark` (a stamp's shot) is run over with a marker, `on` of the way in, and the other rows stand back. */
+export const CardRows: React.FC<{frame: number; w: number; rowH: number; n: number; top: number; mark: string | null; on: number}> = ({frame, w, rowH, n, top, mark, on}) => {
+  const HEAD_H = 40;
+  const rows = ALL.filter((s) => s.tier !== null);
+  const landing = rows.find((s) => frame - stampFrame(s.shot) >= -5 && frame - stampFrame(s.shot) <= 14);
+  const age = landing ? frame - stampFrame(landing.shot) : 99;
+  const jolt = landing && age >= 0 ? 5 * Math.exp(-age / 2.2) * Math.cos(age * 1.9) : 0;
+  const press = landing ? interpolate(age, [-5, -1, 1, 6], [0, 0.4, 0.3, 0], clamp) : 0;
+  return (
+    <div style={{position: 'absolute', left: 0, top: jolt, width: w, height: HEAD_H + n * rowH, background: `linear-gradient(180deg, ${PAL.paper} 0%, ${PAL.paper_shade} 100%)`,
+      boxShadow: '0 8px 22px rgba(0,0,0,0.5)', borderRadius: 5, overflow: 'hidden'}}>
+      <svg width={0} height={0} style={{position: 'absolute'}}>
+        <defs>
+          <filter id="rows-ink" x="-5%" y="-20%" width="110%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves={2} seed={seed('ink')} result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.72" result="holes" />
+            <feComposite in="SourceGraphic" in2="holes" operator="in" result="worn" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={2} seed={seed('ink') + 1} result="w" />
+            <feDisplacementMap in="worn" in2="w" scale={3} />
+          </filter>
+        </defs>
+      </svg>
+      <div style={{...printed, position: 'absolute', left: 0, width: w, top: 9, textAlign: 'center'}}>{HEAD.labels.date_due}</div>
+      <div style={{position: 'absolute', left: 0, top: HEAD_H, width: w, height: n * rowH, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: w, transform: `translateY(${-top * rowH}px)`}}>
+          {Array.from({length: ROWS + 1}, (_, r) => (
+            <div key={r} style={{position: 'absolute', left: 30, right: 30, top: rowH * r, borderTop: '1.5px solid #5f7fa3', opacity: 0.45}} />
+          ))}
+          <div style={{position: 'absolute', left: 30, top: 0, height: rowH * ROWS, borderLeft: '1.5px solid #5f7fa3', opacity: 0.45}} />
+          <div style={{position: 'absolute', left: w - 30, top: 0, height: rowH * ROWS, borderLeft: '1.5px solid #5f7fa3', opacity: 0.45}} />
+          {rows.map((s, i) => {
+            const marked = mark === s.shot;
+            const a = frame - stampFrame(s.shot);
+            const hit = interpolate(a, [0, 3], [1.14, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+            const typedOn = interpolate(frame, [SHOTS[s.shot].start_frame, SHOTS[s.shot].start_frame + 5], [0, 1], clamp);
+            return (
+              <div key={s.shot} style={{position: 'absolute', left: 0, top: rowH * i, width: w, height: rowH, opacity: mark && !marked ? 1 - 0.62 * on : 1}}>
+                {marked ? <div style={{position: 'absolute', left: 44, right: 44, top: 7, height: rowH - 13, background: PAL.marker ?? '#ffdc3c', opacity: 0.62 * on,
+                  borderRadius: '9px 14px 11px 16px', transform: 'rotate(-0.35deg)', mixBlendMode: 'multiply'}} /> : null}
+                {a >= 0 ? (
+                  <div style={{position: 'absolute', left: 0, width: w, top: rowH * 0.36, height: 0, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+                    <div style={{transform: `translateX(${(hash(seed('stamp_jitter'), 1, i) - 0.5) * 30}px) rotate(${(hash(seed('stamp_jitter'), 0, i) - 0.5) * 4}deg) scale(${hit})`,
+                      fontFamily: TYPE, fontSize: s.text.join('').length > 22 ? 40 : 45, letterSpacing: 1.5, color: INKS[i % INKS.length], whiteSpace: 'nowrap', filter: 'url(#rows-ink)',
+                      opacity: 0.96, fontWeight: 700, WebkitTextStroke: '0.6px currentColor', mixBlendMode: 'multiply'}}>{s.text.join(STAMPS.separator)}</div>
+                  </div>
+                ) : null}
+                {s.blurb && typedOn > 0 ? <div style={{...typed, position: 'absolute', left: 0, width: w, top: rowH * 0.62, textAlign: 'center', fontSize: 26, opacity: 0.88 * typedOn}}>{s.blurb}</div> : null}
+              </div>
+            );
+          })}
+          {press > 0 && landing ? (
+            <div style={{position: 'absolute', left: w / 2 - 400, top: rowH * rows.indexOf(landing) + rowH * 0.36 - 50, width: 800, height: 100, background: '#1b1410',
+              opacity: press, filter: 'blur(14px)', transform: `scale(${interpolate(age, [-5, 0, 6], [1.5, 1, 1.5], clamp)})`, borderRadius: 16}} />
+          ) : null}
+        </div>
+      </div>
+      <div style={{position: 'absolute', left: 30, right: 30, top: HEAD_H - 4, borderTop: `2px solid ${PAL.rust}`, opacity: 0.6}} />
+    </div>
+  );
+};
+
 /** The card's place when it lies beside the picture (SplitTrial; human interventions 37): its scale, and the frame's x where its sleeve ground begins. */
 export const SIDE = {scale: 0.84, left: W - Math.round(0.84 * CW) - 112};
 

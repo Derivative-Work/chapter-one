@@ -13,16 +13,20 @@ import {SIDE} from './DueDateCard';
 const C = LOOK.captions;
 const PART: Record<string, React.CSSProperties> = {author: {}, founder: {fontWeight: 700}, engineers: {letterSpacing: 3, textTransform: 'uppercase', fontSize: C.font_px * 0.86},
   everyone: {fontWeight: 700}};
-const OFF: [number, number][] = (C.off_in_shots as string[]).map((id) => [SHOTS[id].start_frame, SHOTS[id].end_frame]);
-const off = (frame: number) => OFF.some(([a, b]) => frame >= a && frame < b);
+/** The margins, whose lines are the page's own type in the edit; a vertical cut leaves that type out and sets them on the pad (Shorts.tsx). */
+export const MARGIN_SHOTS = ['55', '56', '57', '58', '59', '60', '61', '63'];
+const spans = (ids: string[]): [number, number][] => ids.map((id) => [SHOTS[id].start_frame, SHOTS[id].end_frame]);
+const OFF = spans(C.off_in_shots as string[]);
+const OFF_BARE = spans((C.off_in_shots as string[]).filter((id) => !MARGIN_SHOTS.includes(id)));
+const offIn = (OFF: [number, number][], frame: number) => OFF.some(([a, b]) => frame >= a && frame < b);
 const TURN = C.turn_f as number; // frames a page takes to turn
 const LEAD = C.turn_lead_f as number; // the turn starts this many frames before the next line, so the line is in view on its frame
 const INOUT = C.in_out_f as number;
 
 type Page = {line: any; from: number; to: number; turns: boolean; first: boolean};
 /** Each line's page: from its first frame to the frame the next page takes over (turns) or the pad leaves. */
-const PAGES: Page[] = (() => {
-  const lines = (MAP.lines as any[]).filter((l) => !off(l.start_frame));
+const pages = (OFF: [number, number][]): Page[] => {
+  const lines = (MAP.lines as any[]).filter((l) => !offIn(OFF, l.start_frame));
   return lines.map((l, i) => {
     const next = lines[i + 1];
     const prev = lines[i - 1];
@@ -31,9 +35,11 @@ const PAGES: Page[] = (() => {
     const turns = joined(l, next);
     return {line: l, from: l.start_frame, to: turns ? next.start_frame : l.end_frame + C.hold_f, turns, first: !joined(prev, l)};
   });
-})();
+};
+const PAGES_EDIT = pages(OFF);
+const PAGES_BARE = pages(OFF_BARE);
 
-export const lineAt = (frame: number): any | null => PAGES.find((p) => frame >= p.from && frame < p.to)?.line ?? null;
+export const lineAt = (frame: number): any | null => PAGES_EDIT.find((p) => frame >= p.from && frame < p.to)?.line ?? null;
 
 const Sheet: React.FC<{line: any | null; w: number; h: number; style?: React.CSSProperties; shade?: number}> = ({line, w, h, style, shade = 0}) => (
   <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -76,17 +82,20 @@ const Turning: React.FC<{line: any; w: number; h: number; t: number}> = ({line, 
   return <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformStyle: 'preserve-3d'}}>{strip(0)}</div>;
 };
 
-/** beside: how far the due-date card lies beside the picture (0 to 1); the pad then sits under the picture, clear of the card. */
-export const Captions: React.FC<{frame: number; beside?: number}> = ({frame, beside = 0}) => {
-  if (off(frame)) return null;
+/** margins: the margins' lines too (a vertical cut). since: the edit frame a cut begins on. beside: how far the due-date card lies beside the picture (0 to 1); the pad then sits under the picture, clear of the card. */
+export const Captions: React.FC<{frame: number; beside?: number; margins?: boolean; since?: number}> = ({frame, beside = 0, margins = false, since}) => {
+  const PAGES = margins ? PAGES_BARE : PAGES_EDIT;
+  if (offIn(margins ? OFF_BARE : OFF, frame)) return null;
   // the page in view, and the one turning away over it (the page before, for TURN frames from LEAD before this one's line)
   const k = PAGES.findIndex((p) => frame >= p.from - (p.first ? 3 : LEAD) && frame < p.to - (p.turns ? LEAD : 0) + (p.turns ? 0 : INOUT));
   if (k < 0) return null;
   const p = PAGES[k];
-  const prev = !p.first ? PAGES[k - 1] : null;
+  // a cut that begins at `since` (a vertical cut) knows nothing of the line before it: its first page lies there, plain
+  const fresh = since !== undefined && p.from - 3 <= since + 1;
+  const prev = !p.first && !fresh ? PAGES[k - 1] : null;
   const t0 = p.from - LEAD;
   const turn = prev ? interpolate(frame, [t0, t0 + TURN], [0, 1], clamp) : 1;
-  const enter = p.first ? interpolate(frame, [p.from - 3, p.from - 3 + INOUT], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)}) : 1; // nearly there on the line's own frame
+  const enter = fresh ? 1 : p.first ? interpolate(frame, [p.from - 3, p.from - 3 + INOUT], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)}) : 1; // nearly there on the line's own frame
   const leave = !p.turns ? interpolate(frame, [p.to, p.to + INOUT], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 0;
   const w = C.page_w_px + (SIDE.left - 88 - C.page_w_px) * beside;
   const h = C.page_h_px + (C.page_h_split_px - C.page_h_px) * beside;

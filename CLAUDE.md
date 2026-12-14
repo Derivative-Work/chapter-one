@@ -179,9 +179,13 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   holds it against the approved frame in `renders/m4`: the same command gives the same pixels, so after a change to a
   set's script every shot it was not meant to change must still come out at 0.00. `scripts/m6_stage.py` stages the
   full-size frames (`m5_stage.py` puts the animatic's back); `scripts/m6_final.sh [tag]` renders the edit →
-  `renders/final/` and a labelled half-size copy for notes → `review/m6/`; `scripts/srt.py` → `subtitles/`; the
-  vertical cut is `config/short.json` and `remotion/src/Short.tsx` (never 78a, 78b or 78c in it), rendered by
-  `scripts/m6_short.sh [tag]`; the thumbnail is `config/thumbnail.json`, `scripts/thumbnail.sh` (the slam in 40: the
+  `renders/final/` and a labelled half-size copy for notes → `review/m6/`; a change to the sound alone is put on
+  the rendered picture with `ffmpeg -c:v copy` (production log 116); `scripts/srt.py` → `subtitles/`; the
+  vertical cuts are four Shorts, each one unbroken stretch of the edit (`config/shorts.json`,
+  `remotion/src/Shorts.tsx`, compositions `Short-<id>`; decisions 55; never 78a, 78b or 78c in one): the picture
+  enlarged per shot (`views`), the card's rows under it with the company's row marked where the Short has a `card`,
+  the sung line on the pad; rendered by `scripts/m6_shorts.sh [tag]` (a labelled half-size copy for notes and the
+  full-size file of each); the thumbnail is `config/thumbnail.json`, `scripts/thumbnail.sh` (the slam in 40: the
   due-date card's blurbs name real books). A full-size render is written as BT.709 and tagged
   (`--color-space=bt709`): left to itself Remotion writes BT.601 without a tag, which players take for BT.709 at
   this size (production log 114).

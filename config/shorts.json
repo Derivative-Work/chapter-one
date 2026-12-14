@@ -1,0 +1,67 @@
+{
+ "_doc": "M6: the vertical cuts (remotion/src/Shorts.tsx, compositions Short-<id>, 1080x1920; scripts/m6_shorts.sh). Human interventions 57, 58: in place of the brief's one 60-second cut, four Shorts, each one unbroken stretch of the edit (from the first frame of shot 'from' to the last of shot 'to') with the edit's own sound from its first frame, no end card. Top to bottom, inside the platforms' safe zone (safe: y from, to): the title on one line; the picture, in a box of 'box' pixels: the edit's frame without its split layout and its caption pad, enlarged until it fills the box, the part shown set per shot in 'views' (shot: [x, y, zoom], x and y the middle of what is shown as shares of the frame, zoom 1 the least that fills the box; a list of [share of the shot, x, y, zoom]: the view moves through them, as shot 60's does while its own camera draws back over the spread); 'card', where given: 'rows' rows of the due-date card under the picture, from the row 'top' names for the shot in view (the card slides when it changes), each stamp there from its own frame of the edit, and the row of the stamp 'mark' names for the shot (by the stamp's shot in config/stamps.json) run over with a marker while the others stand back: which company the line is about; the sung line on the caption pad, pad_w wide (in the margins too, whose page type is left out of the picture: 'bare_margins'); the foot line and the sticker's first line (config/sleeve.json). tail_f: frames the last picture is held while the sound goes down; in_f, out_f: frames the sound takes to come up and go down. The titles are the brief's names of the movements, and the track's; the foot line is the track's title: for the human's eye (decisions 55). No Short may hold 78a (the etching names Suno), 78b or 78c.",
+ "size": [1080, 1920],
+ "safe": [140, 1400],
+ "pad_w": 1000,
+ "in_f": 2,
+ "out_f": 14,
+ "foot": "Chapter One (The Torment Nexus Suite)",
+ "card_row_h": 102,
+ "shorts": [
+  {
+   "id": "turn",
+   "title": "Turn the Page",
+   "what": "\"But turn the page…\" to \"No spoilers!\": each wonder of chapter one goes bad, its company's row marked on the card",
+   "from": "35", "to": "41", "tail_f": 12,
+   "box": [1080, 552],
+   "views": {},
+   "card": {"rows": 4, "top": {"35": 0}, "mark": {"36": "11", "37": "13", "38": "15", "39": "17"}}
+  },
+  {
+   "id": "margins",
+   "title": "The Margins",
+   "what": "\"The monster in my final chapter…\" to \"We called it a roadmap.\": the ink drawings, large",
+   "from": "59", "to": "63", "tail_f": 0,
+   "box": [1080, 1000],
+   "bare_margins": true,
+   "views": {
+    "59": [0.78, 0.47, 1.25],
+    "60": [[0, 0.78, 0.47, 1.25], [0.33, 0.72, 0.5, 1.0], [0.65, 0.72, 0.5, 1.0], [1, 0.5, 0.5, 1.0]],
+    "61": [0.78, 0.5, 1.1],
+    "62": [0.53, 0.5, 1.0],
+    "63": [0.78, 0.5, 1.1]
+   }
+  },
+  {
+   "id": "reprise",
+   "title": "Chapter One",
+   "what": "the Grand Reprise's sung part: the whole premise, once, loud",
+   "from": "65", "to": "73", "tail_f": 0, "out_f": 24,
+   "box": [1080, 1000],
+   "views": {
+    "65": [0.5, 0.5, 1.0],
+    "66": [0.5, 0.5, 1.0],
+    "67": [0.5, 0.5, 1.0],
+    "68": [0.62, 0.5, 1.0],
+    "69": [0.45, 0.5, 1.0],
+    "70": [0.45, 0.5, 1.0],
+    "71": [0.5, 0.5, 1.0],
+    "72": [0.5, 0.5, 1.0],
+    "73": [0.47, 0.5, 1.0]
+   }
+  },
+  {
+   "id": "oath",
+   "title": "The Founders' Oath",
+   "what": "\"We'll take the name, we'll take the stone…\" to \"that's all.\": the stamp OCULUS lands on the last line",
+   "from": "27", "to": "32", "tail_f": 0,
+   "box": [1080, 552],
+   "views": {
+    "29": [0.45, 0.55, 1.2],
+    "30": [0.62, 0.52, 1.2],
+    "31": [0.62, 0.52, 1.2]
+   },
+   "card": {"rows": 4, "top": {"27": 0, "29": 1}, "mark": {"27": "11", "28": "13", "29": "31", "30": "31", "31": "31", "32": "31"}}
+  }
+ ]
+}

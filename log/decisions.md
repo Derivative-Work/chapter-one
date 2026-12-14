@@ -1274,3 +1274,50 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   made without it, is `archive/m6/rc1_bt601/`.
 - **The hand under the page's corner** (production log 112) changes five approved shots by a few pixels (35, 64,
   76, 77, 77a): told to the human with the first candidate.
+
+## 55. 2026-12-13 — M6: four Shorts in place of the 60-second cut; the sounds stay code-made (agent; human interventions 57 to 59)
+
+- **A deviation from the brief, asked for by the human.** The brief's vertical cut is one 60-second piece ("the
+  Chapter One verse, 'No spoilers!' and the tone arm lifting"). The human asked for other options ("the others have
+  performed better when their scope is limited and they get to the point right away") and took four of five offered
+  (human interventions 58): each is one unbroken stretch of the edit with its sound from the first frame, and there
+  is no end card. `config/shorts.json`, `remotion/src/Shorts.tsx`, compositions `Short-<id>`:
+  **turn** (shots 35–41, 33.7 s with its tail), **margins** (59–63, 30.1 s), **reprise** (65–73, 24.6 s),
+  **oath** (27–32, 16.9 s). The first draft (decisions 53): `archive/m6/short_v1/`. The fifth option (the keynote
+  slide, 46–47) was not taken up. The brief's deliverable "a 60-second vertical cut" is replaced by these four; the
+  tone arm is in none of them.
+- **Layout** (all inside y 140 to 1400, clear of the platforms' buttons): a one-line title; the picture enlarged to
+  fill a box (1080×552 above a card, 1080×1000 otherwise: up to 1.8 times the old strip's size on screen), the part
+  shown set per shot (`views`); the sung line on the edit's pad; a foot line with the track's title and the
+  sticker's "AI-generated satire". The edit's split layout is off in the Shorts (`Edit split={false}`): where
+  stamps matter the card lies under the picture.
+- **"The card on the same screen, along with some sort of indicator which company is being discussed"** (the human,
+  on the first Short): four rows of the due-date card lie under the picture with their typed lines
+  (`DueDateCard.tsx CardRows`), and while a shot is on screen the row of the company its line answers to is run over
+  with a yellow marker (the reveal's own way of pointing at words, 78c) while the other rows stand back:
+  36 PALANTIR, 37 EREBOR, 38 META, 39 "HER"; none in 35, 40 and 41. The pairing is the song's own (each wonder of
+  the Chapter One verse, where its stamp landed, comes back in this verse in the same order). **Open, and put to
+  the auditor** (`docs/audit_prompt.md`, check 6): the full video lands no stamp in this verse; marking a company's
+  row beside "wakes the dragon" or "while the real world burns away" may read as a statement about that company
+  and not about the book it took a name from. The typed line under each stamp says what the company did; nothing
+  else is added.
+- **The oath** has the same card: PALANTIR on "we'll take the stone", EREBOR on "we'll take the golden hall", then
+  the card moves up a row and the empty fifth row is marked from "and hand the book to every hire" until OCULUS
+  lands on "that's all." as in the edit. The real book titles of shots 29 and 30 are in it (the human: "I'm okay
+  with the real book titles appearing on the shorts").
+- **The margins** show the drawing large and leave the page's own type out (`Marginalia.tsx BareMargins`); the lines
+  are on the pad (`Captions margins`), which the edit does not use in those shots. A page laid out tall, type over
+  drawing, was weighed and not built: shot 60 moves over the whole spread.
+- **Titles:** the brief's names of the movements ("Turn the Page", "The Margins", "The Founders' Oath") and the
+  track's ("Chapter One") for the reprise; the foot line is the track's title. Not in the brief as Short titles:
+  for the human's eye.
+- **Sound:** a 2-frame rise (each Short starts on a sung line), 14 frames down at the end (24 in the reprise, which
+  ends inside the held chord); **turn** holds its last picture 12 frames while the sound goes down, so "No
+  spoilers!" is not cut short.
+- **The sounds are not recorded after all.** The human had meant to record the non-musical sounds (human
+  interventions 55, 56); after hearing the edit ("in context most of them sound okay") they asked only for the
+  browsing, the page turn and the stamp to be made broadband, and picked a take of each (human interventions 59).
+  All added sounds are therefore code-made (decisions 6 stands, without "placeholder"), and the master at −14 LUFS
+  is the edit's sound as it now is (production log 116).
+- **Each Short sent for notes names its shots** under the safe zone (`ids`; human interventions 34); the full-size
+  files do not.
