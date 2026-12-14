@@ -799,3 +799,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   lamp in shot 70 left as they are, the first liner card's layout. The repository is made ready to be public and a
   release is staged the way the series' other videos made theirs. Pushing, the release on GitHub and making the
   repository public are not asked for here and are put to the human.
+
+## 68. 2026-12-14 — Push and create the draft release (human, in chat)
+
+- **Asked** (the agent): "Shall I push `main` to the private GitHub repository and create release v1.0 there as a
+  draft?"
+- **Said:** "yes go ahead"
+- **So:** `main` is pushed to `origin` (private) and `scripts/release.sh --create` makes release v1.0 as a draft.
+  Making the repository public and publishing the release stay with the human.
