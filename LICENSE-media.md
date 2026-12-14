@@ -13,7 +13,7 @@ ownership reason as "subscribed" (a paid plan), so the free tier's terms, under 
 
 ## What this covers
 
-- The video in all its cuts, with its captions, liner-notes cards and thumbnail.
+- The video in all its cuts (the main video and the four Shorts), with its captions, liner-notes cards and thumbnail.
 - The music: the Suno v6 take "The Torment Nexus Suite: Chapter One" (320986f5), its Suno Studio stems and the edited
   soundtrack (`audio/`, `edit/audio/`).
 - The generated paintings, the Blender sets and figures built from them, and the frames rendered from them.
@@ -38,4 +38,4 @@ ownership reason as "subscribed" (a paid plan), so the free tier's terms, under 
 ## Attribution
 
 Credit "Chapter One (The Torment Nexus Suite)" by Albert Armea, made with Claude Code (Fable 5.2) and Suno v6, licensed
-CC BY-NC-SA 4.0, with a link to the repository once it is public.
+CC BY-NC-SA 4.0, with a link to https://github.com/Derivative-Work/chapter-one.

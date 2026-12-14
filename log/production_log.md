@@ -3648,3 +3648,40 @@ full resolution render in the meantime". How it was read and what was chosen: de
 - `.venv/bin/python -I scripts/metadata.py rc3` -> `METADATA.md` (description 4,356 characters, 9 chapters),
   `docs/sources.md` (20 links). `scripts/manifest.sh`.
 
+## 127. 2026-12-14 — The repository made ready to be public; release v1.0 staged (CPU, 12 s)
+
+- **Why:** human interventions 67; decisions 57.
+- **Checked before anything is published** (tracked files: 1,556, 257 MB; history: 127 commits):
+  - **Credentials:** none (`git grep` for key, secret, token, password and bearer assignments, GitHub and API key
+    shapes and JWTs: no hit).
+  - **Addresses:** two, both type designers' in the fonts' licence texts (`remotion/public/fonts/OFL-*.txt`).
+  - **The history:** no audio, video, capture, raw page dump or scratch file was ever committed
+    (`git log --all --name-only`); no blob over 20 MB.
+  - **Account details:** `docs/suno/clip.json` has the series' public Suno handle, as the siblings' records do;
+    `docs/planning_chat/planning_chat.json` the creator's first name. `review/m5/capture.jpg`, the one tracked
+    picture of the Suno page outside the video's frames, was looked at: the cropped page, no account name, no
+    address, no browser bar. The recording itself (`assets/capture/`) is git-ignored and goes into no tar (the
+    script refuses a tar that holds it).
+  - **Local paths** (`/home/…` in 548 render logs and a few archived sheets' notes): left, as in the siblings'
+    public repositories.
+- **Script:** `scripts/release.sh`, after Sitting On It's. It hard-links the videos into `release/` (git-ignored),
+  copies the captions and the thumbnail, and writes three tars, sorted and without the local user. It fails if any
+  file is 2 GiB or more, if a tar holds the screen recording, if a file in a tar isn't in the manifest, or if the
+  manifest's lines for the audio, the takes and the final renders no longer match.
+- **Command:** `scripts/release.sh` (`log/render_logs/release_v1.0_stage.log`; 12 s; run twice: the three tars came
+  out byte for byte the same).
+- **Staged** (3.7 GB in all):
+  - `chapter-one_1080p.mp4` (523.9 MB, the third candidate) and the four Shorts (10.3 to 25.5 MB);
+  - `chapter-one.en.srt`; `chapter-one_thumbnail.jpg` (1280x720, 261 kB) and `.png` (1920x1080, 3.4 MB);
+  - `inputs-suno.tar` (823.6 MB, 13 files), `inputs-mix.tar` (387.2 MB, 23 files), `takes.tar` (2,098.3 MB, 1,547
+    files: 49 MB under GitHub's limit for one file);
+  - `SHA256SUMS` (the video `3962032a…`, `takes.tar` `c311bd09…`).
+- **Written:** `README.md` in the siblings' form (what it is, the conflict of interest, where it stands, how it was
+  made, how it's staged, sources, where things are, reproducing it, licences, credits; every link in it checked
+  against the tree); `docs/release_notes.md`; `LICENSE-media.md` (the repository's address in the attribution; the
+  Shorts named); `scripts/metadata.py` -> `METADATA.md` (the gate passed, the staged names, what follows the
+  upload; 67 interventions); `docs/plan.md` (M5 and M6 done, M7 done but for the human's links, a Release section
+  with the order of what is left); `CLAUDE.md`.
+- **Not done, and not asked for:** nothing was pushed, no release was created on GitHub, the repository is private
+  (`gh repo view --json visibility`: PRIVATE), and nothing was uploaded.
+

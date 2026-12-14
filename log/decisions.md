@@ -1386,3 +1386,23 @@ Asked for by the human (human interventions 13). In `config/picks_proposed.json`
   laid out for, and the table ran off the frame. The words are the human's (human interventions 63) and were not
   cut to fit: the margins, the columns and the type were (the case column 34 to 32 px on both table cards, so the
   two cards match).
+
+## 57. 2026-12-14 — The release: what it holds and what it leaves out (agent; human interventions 67)
+
+- **The form is the series'**: the upload files under plain names, the audio and the takes git doesn't hold in
+  tars under GitHub's 2 GiB limit, checksums, notes; built by a script that checks itself against the manifest.
+- **Left out: the human's screen recording of the Suno page.** `.gitignore` already keeps it out of git "checked
+  for the account name, email and payment details before anything is published"; its browser bars and the
+  player's bar are exactly what `config/capture.json` crops away. What the video shows of it is in the video.
+- **In, though it regenerates: the code-made sounds** (`audio/sfx`, 19 files, 7.7 MB, without the trial takes).
+  They are the takes the human picked by ear, and the tar is then everything the edit's sound is made from.
+- **Left out: every shot's frames** (26 GB at full size), the edit's sound, the earlier candidates and the
+  rejects: each has its command in the production log and its checksum in the manifest.
+- **The Shorts have no caption files:** the sung line is in the picture, on the pad.
+- **"Prepare" is read as local work only.** Pushing 28 commits, creating the draft release (an upload of 3.7 GB to
+  GitHub) and the repository's visibility are outward steps the human did not name; `CLAUDE.md` and the session's
+  rule are to push only when asked. The order of what is left is in `docs/plan.md`, Release.
+- **Open, the human's: five cited pages** the agent's fetcher was refused by. M7's gate reads "Resolve every flag
+  before release"; the audits' flags are resolved by the human's rulings, and these five are the one check the
+  agent could not make itself. The release is staged with that said in the README, the plan and `METADATA.md`.
+

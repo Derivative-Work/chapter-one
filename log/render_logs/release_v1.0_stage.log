@@ -1,0 +1,27 @@
+inputs-suno.tar: 13 files
+inputs-mix.tar: 23 files
+takes.tar: 1547 files
+total 3823100
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub        974 Dec 14 08:33 SHA256SUMS
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub       3577 Dec 14 08:33 chapter-one.en.srt
+-rw-rw-r-- 2 antiai-aiclub antiai-aiclub  523865740 Dec 14 03:26 chapter-one_1080p.mp4
+-rw-rw-r-- 2 antiai-aiclub antiai-aiclub   24451036 Dec 14 04:02 chapter-one_short_margins.mp4
+-rw-rw-r-- 2 antiai-aiclub antiai-aiclub   10268704 Dec 14 04:10 chapter-one_short_oath.mp4
+-rw-rw-r-- 2 antiai-aiclub antiai-aiclub   25457826 Dec 14 04:08 chapter-one_short_reprise.mp4
+-rw-rw-r-- 2 antiai-aiclub antiai-aiclub   17928444 Dec 14 03:59 chapter-one_short_turn.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub     260903 Dec 14 08:33 chapter-one_thumbnail.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub    3447142 Dec 14 08:33 chapter-one_thumbnail.png
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  387225600 Dec 14 08:33 inputs-mix.tar
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub  823613440 Dec 14 08:33 inputs-suno.tar
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 2098298880 Dec 14 08:33 takes.tar
+3962032a06de3e0d522d7b25d5993bc8e171ebc644976c931f5b1d58f24818ad  chapter-one_1080p.mp4
+d658f7d3ed46f9fbe2f053cef0a0afd440c23d613620e74d2fca5a135dd58e93  chapter-one_short_turn.mp4
+49a32b62aff01288be9da7e34d69cd3a1f5a0e0b7eee757b9f9b4509a538897e  chapter-one_short_margins.mp4
+66cb94a643f42c0ca46944fa9bbc327abb10e78a8365cf363203bb1964503ae5  chapter-one_short_reprise.mp4
+3b33c4e57fc197c82a85c2b0416ab6859c233e55a695b466680c7ccc059ab0f2  chapter-one_short_oath.mp4
+5beee9488efc7d8939eb870385f49eef06e3fb7f168e57eeea653071766ba99c  chapter-one.en.srt
+e0ee21977be750a722ff931a3603949dd5bdd3e1a8137e3986bfc1018f1e8538  chapter-one_thumbnail.jpg
+a44f1f896c69a86ac81745138539443c4682c8f21545f92a888ee5aefd8c7ad1  chapter-one_thumbnail.png
+9f065617807812ed7515a52e9b508c9577fd138d04fabfaf0027a09038650e86  inputs-suno.tar
+569092b08b5e9446bedd52200fddd5b60f94fbfa8bdaba4c190b05dc5e9caa45  inputs-mix.tar
+c311bd09e72f89a7b7a70fa6be8106d8e4f1bf2a67f643900994ac15744c4c11  takes.tar

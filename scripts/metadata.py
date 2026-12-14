@@ -123,13 +123,16 @@ YouTube metadata for the main video and the four vertical Shorts, ready to paste
 run it again after any change to them. The human uploads.
 
 **Before uploading:**
-- **The M6 gate** (the full-size picture, the thumbnail, the subtitles, the Shorts) and M7's "resolve every flag" are
-  the human's to pass (`docs/plan.md`).
+- **The M6 gate is passed** (the full-size picture, the thumbnail, the subtitles, the Shorts: human interventions
+  67). The upload files are also staged under their release names in `release/` (`scripts/release.sh`):
+  `chapter-one_1080p.mp4`, `chapter-one_short_<id>.mp4`, `chapter-one.en.srt`, `chapter-one_thumbnail.jpg`.
 - **Open the links the agent could not.** Its fetcher was refused by the World Economic Forum page (Palantir, "tools
   for good"), both Axios pages (Stephenson and Meta, 2021; Suno's name, 2023), NPR's own page (read in a
   republication) and Billboard (the CEO's later remark, cited through RouteNote). `config/liner.json` `verify` lists
   them; `log/audits/2026-12-13_m7_triage.md` has what each is relied on for.
 - **Make the repository public.** The description links {REPO}, which is private.
+- **After the upload:** the video's link goes into `README.md` ("Watch it on YouTube"), `docs/release_notes.md`
+  ("Watch") and each Short's description; then the release v1.0 is published (`docs/plan.md`, Release).
 - **Intervention count:** {N_HUMAN} when this file was written (`grep -c '^## ' log/human_interventions.md`); run the
   script again before upload.
 - **Altered content:** the description's first line, the sleeve's sticker and the Shorts' foot line say

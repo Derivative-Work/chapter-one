@@ -789,3 +789,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Said:** "also at the opening the author needs more frames to smooth out the rotation a bit"
 - **So:** in shot 8 the Author turns from the lectern to the camera in three cards (from behind, in profile at frame
   40, from the front at frame 52). The turn gets poses in between, so that it does not jump from one view to the next.
+
+## 67. 2026-12-14 — The third candidate approved; prepare the repository for release (human, in chat)
+
+- **Said:** "these are all good. prepare the repository for release"
+- **So:** the M6 gate is passed on the third candidate (`renders/final/chapter-one_1080p_rc3.mp4`, the four Shorts
+  `…_short_<id>_rc3.mp4`, the thumbnail and the SRT), with what the agent had put to the human along with it: its
+  picks for the turn's poses in shot 8, the pool of light under the tower top's figures and the pale line beside the
+  lamp in shot 70 left as they are, the first liner card's layout. The repository is made ready to be public and a
+  release is staged the way the series' other videos made theirs. Pushing, the release on GitHub and making the
+  repository public are not asked for here and are put to the human.

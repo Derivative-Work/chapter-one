@@ -209,6 +209,11 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   goes verbatim into `log/audits/`, and any finding Claude rejects goes to the human. The first audit (ChatGPT,
   Gemini, Copilot; 2026-12-13) is triaged in `log/audits/2026-12-13_m7_triage.md`, the human's rulings in human
   interventions 62; a change to a stamp or a liner row is put to the human in its exact words before any render.
+- **The release** (human interventions 67; decisions 57): `scripts/release.sh` stages v1.0 in `release/` from the
+  approved candidate (`RC=` in the script) and checks every file in its tars against the manifest;
+  `scripts/release.sh --create` makes the draft on GitHub, only when the human asks, as with any push. The human's
+  screen recording (`assets/capture/`) goes into no tar. `docs/release_notes.md` and the README's "Where it stands"
+  are written by hand; `METADATA.md` by `scripts/metadata.py`. The order of what is left is in `docs/plan.md`, Release.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).
 - **Sibling projects** in `~/Projects` are reference only: read them for method, never modify them.
