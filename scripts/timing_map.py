@@ -219,7 +219,7 @@ def main():
     md += [f"| `{b['id']}` | {b['song_s']:.2f} | {tc(b['s'])} | {b['frame']} | {b['in_shot']} | "
            f"{'in the take' if b['in_take'] else b['gain_db']} | {b['why']} |" for b in bells]
     md += ["", "## Added sounds", "",
-           "Placeholders made in code (`scripts/sfx_synth.py`) until sources are approved; added after the post-filter.", "",
+           "Made in code (`scripts/sfx_synth.py`; the browsing, the stamp and the page turn by `scripts/sfx_broadband.py`, picked by the human: human interventions 59); added after the post-filter.", "",
            "| Sound | Source | Edit time | Frame | Length (s) | In shot | Song time | Note |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for s in sounds:
         md.append(f"| `{s['id']}` | {s['source']} | {tc(s['edit_start'])} | {s['frame']} | {s['dur']:.2f} | {s['in_shot']} | "

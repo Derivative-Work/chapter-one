@@ -3390,3 +3390,24 @@ full resolution render in the meantime". How it was read and what was chosen: de
   `archive/m6/rc1/`.
 - **Not heard by the agent.** The other code-made sounds (the slam, the needle, the crackle, the arm's click, the
   room tone) are as they were.
+
+## 117. 2026-12-13 — M7: the audit prompt (CPU, a second)
+
+- **Why:** human interventions 58: "Also give me the audit prompt". The brief has no text for it (M7: "a fact check
+  of every stamp and liner-notes claim, plus the conflict-of-interest audit, by another lab's model"), so it is
+  written here, after Sitting On It's `scripts/audit_prompt.py`.
+- **Command:** `.venv/bin/python -I scripts/audit_prompt.py` (new) → `docs/audit_prompt.md` (36,491 characters; as
+  of Dec 13, 2026; sent). Written in the script: the auditor's task, the stakes to declare (Anthropic, OpenAI, Meta,
+  Palantir, Erebor, Microsoft, Suno, the picture models), the project's rules, twelve checks (facts, years, tiers,
+  quotes, the brief's open facts, fairness in every direction, the conflict of interest, real people, other people's
+  work, the Suno reveal, the disclosure, anything that reads as a claim about a company's soundness), the answer's
+  form, and Claude's own choices to check first. Read from the video's own files: the 88 shots with their times
+  (`timing/map.json`), the 59 lines as sung with each stamp where it lands, the card (`config/stamps.json`,
+  `config/sleeve.json`), the liner notes as the two cards print them with each link (`config/liner.json`), the
+  other words on screen, the four Shorts with the row each marks word by word (`config/shorts.json`), and the
+  description's 15 links.
+- **Put to the auditor as questions, not settled here:** whether marking a company's row beside each line of "Turn
+  the Page" in a Short turns the novel's warning into a statement of fact; whether Anthropic belongs on the card;
+  the Erebor and Oculus years; the gloss "Hindi and Urdu" against the liner note's "Hindi".
+- **Not done:** no claim was checked by the agent in this step; the audit is the human's to run in another lab's
+  app, and its answer goes verbatim into `log/audits/`.

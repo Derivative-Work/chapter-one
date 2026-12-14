@@ -46,7 +46,10 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   passages where the fallback would step in. The music is the whole take, uncut and never stretched: **edit time =
   song time + 8 s** (`config/edl.json`). `timing/map.json` (`scripts/timing_map.py`) is the one timing source: shots,
   lines, words, chimes, added sounds and the grid in edit seconds and 24 fps frames. The lyrics as sung are confirmed;
-  the bar lines are estimates. The non-musical sounds are code-made placeholders (decisions 6).
+  the bar lines are estimates. The non-musical sounds are made in code (`scripts/sfx_synth.py`, decisions 6); the
+  browsing, the stamp and the page turn are noise alone, without a pitch, a take of its own for each time one falls
+  (`scripts/sfx_broadband.py final`; picked by the human, human interventions 59). The edit's sound
+  (`scripts/audio_edit.py`) is the master: −14.0 LUFS by one gain, no limiter.
 - **Licence:** like the rest of the series, MIT code (`LICENSE`) and CC BY-NC-SA 4.0 video and assets
   (`LICENSE-media.md`), confirmed by the human (human interventions 8).
 - **Logs:** `log/production_log.md` gets one entry per generation, render or analysis step, with the command and output
@@ -182,6 +185,10 @@ read the latest entries of `log/production_log.md` and `log/human_interventions.
   due-date card's blurbs name real books). A full-size render is written as BT.709 and tagged
   (`--color-space=bt709`): left to itself Remotion writes BT.601 without a tag, which players take for BT.709 at
   this size (production log 114).
+- **The audit** (M7): `scripts/audit_prompt.py` writes `docs/audit_prompt.md` from the files the video is made from
+  (the shots, the lyric with its stamps, the card, the liner notes with their links, the Shorts, Claude's own choices
+  to check first); run it again after any change to them. The human pastes it into another lab's model; the answer
+  goes verbatim into `log/audits/`, and any finding Claude rejects goes to the human.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (79 GB free at setup).
 - **Sibling projects** in `~/Projects` are reference only: read them for method, never modify them.
